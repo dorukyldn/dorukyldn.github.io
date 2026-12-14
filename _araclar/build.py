@@ -70,7 +70,7 @@ def page(path, title, desc, body, current="", extra_head=""):
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261214u">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261214dn">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -79,6 +79,7 @@ def page(path, title, desc, body, current="", extra_head=""):
     <nav class="nav">
       {nav("projeler/index.html", "Projeler", "Projects", "projeler")}
       {nav("blog/index.html", "Blog", "Blog", "blog")}
+      {nav("ders-notlari/index.html", "Ders Notları", "Notes", "ders")}
       {nav("hakkimda.html", "Hakkımda", "About", "hakkimda")}
       <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
       <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
@@ -728,4 +729,8 @@ page(POST["url"], (POST["title"][0] + " · Doruk Yıldön", POST["title"][1] + "
 nf = f"""<h1 class="page-title">{t("Sayfa bulunamadı", "Page not found")}</h1>
 <p>{t("Aradığın sayfa yok ya da taşınmış.", "The page you are looking for does not exist or has moved.")} <a href="/">{t("Ana sayfa", "Home")}</a></p>"""
 page("404.html", ("Sayfa bulunamadı", "Page not found"), "404", nf)
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import ders_notlari
+ders_notlari.build(page, t, b, KATEX)
 print("ok")
