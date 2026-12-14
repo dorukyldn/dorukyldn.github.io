@@ -46,7 +46,10 @@ def figure(m, course, lang="tr"):
     """'::sekil dosya.svg | açıklama' satırını satır içi SVG şekle çevirir."""
     FIGN[0] += 1
     word = "Figure" if lang == "en" else "Şekil"
-    svg = (IMG / course / "img" / m.group(1).strip()).read_text(encoding="utf-8")
+    name, _, w = m.group(1).strip().partition("@")
+    svg = (IMG / course / "img" / name).read_text(encoding="utf-8")
+    if w:  # '::sekil dosya.svg@60 | ...' -> şekli sütun genişliğinin %60'ına sınırla
+        svg = svg.replace("<svg ", f'<svg style="max-width:{int(w)}%;margin:0 auto" ', 1)
     cap = m.group(2).strip()
     return f'\n<figure>{svg}<figcaption>{word} {FIGN[0]}. {cap}</figcaption></figure>\n'
 
