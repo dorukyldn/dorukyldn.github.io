@@ -32,7 +32,8 @@ def b(tag, tr, en, attrs=""):
 
 LANG_BOOT = """<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
 if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
-document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;})();</script>"""
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>"""
 
 LANG_JS = """<script>{
 const H=document.documentElement;
@@ -41,6 +42,12 @@ document.title=H.getAttribute('data-title-'+l)||document.title;
 for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l)}
 for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
 set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
 }</script>"""
 
 
@@ -63,7 +70,7 @@ def page(path, title, desc, body, current="", extra_head=""):
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261214t">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261214u">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -73,6 +80,7 @@ def page(path, title, desc, body, current="", extra_head=""):
       {nav("projeler/index.html", "Projeler", "Projects", "projeler")}
       {nav("blog/index.html", "Blog", "Blog", "blog")}
       {nav("hakkimda.html", "Hakkımda", "About", "hakkimda")}
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
       <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
     </nav>
   </div>
