@@ -1,0 +1,169 @@
+"""Ders notları bölümünü üretir (build.py sonunda çağrılır).
+
+Kaynak: _araclar/ders_notlari/<ders>/videolar.tsv (video_id, kod, İngilizce başlık)
+ve her ders için <kod>.md. .md dosyası ilk satırlarda "anahtar: değer" başlıkları,
+boş satırdan sonra Markdown gövde içerir. Matematik: satır içi \\( \\), blok $$ $$.
+Notlar yalnız Türkçe yazılır; sayfa iskeleti iki dilli.
+"""
+import html
+import pathlib
+import re
+
+import markdown
+
+SRC = pathlib.Path(__file__).resolve().parent / "ders_notlari"
+
+COURSES = [
+    dict(
+        slug="razavi",
+        title=("Razavi · Elektronik 1 ve 2", "Razavi · Electronics 1 & 2"),
+        lead=("Behzad Razavi'nin (UCLA) temel elektronik derslerinden ders ders çalışma notları: yarıiletkenler, diyot, BJT, MOSFET, kuvvetlendirici katları, akım aynaları, fark kuvvetlendiricisi, frekans cevabı, geri besleme ve kararlılık.",
+              "Lecture-by-lecture study notes from Behzad Razavi's (UCLA) fundamentals of electronics courses: semiconductors, diodes, BJTs, MOSFETs, amplifier stages, current mirrors, differential pairs, frequency response, feedback and stability."),
+        playlist="https://www.youtube.com/playlist?list=PLyYrySVqmyVPzvVlPW-TTzHhNWg1J_0LU",
+        parts={"E1": ("Elektronik 1", "Electronics 1"), "E2": ("Elektronik 2", "Electronics 2")},
+    ),
+]
+
+CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin kaynak kitabını (Razavi, <i>Fundamentals of Microelectronics</i>) esas alın.",
+          "These are my own study notes written while watching Prof. Behzad Razavi's (UCLA) lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video and the course textbook (Razavi, <i>Fundamentals of Microelectronics</i>). The notes are written in Turkish.")
+
+
+def parse(path):
+    text = path.read_text(encoding="utf-8")
+    head, _, body = text.partition("\n\n")
+    meta = {}
+    for line in head.splitlines():
+        k, _, v = line.partition(":")
+        meta[k.strip()] = v.strip()
+    return meta, body
+
+
+IMG = SRC.parent.parent / "ders-notlari"
+FIGN = [0]
+
+
+def figure(m, course):
+    """'::sekil dosya.svg | açıklama' satırını satır içi SVG şekle çevirir."""
+    FIGN[0] += 1
+    svg = (IMG / course / "img" / m.group(1).strip()).read_text(encoding="utf-8")
+    cap = m.group(2).strip()
+    return f'\n<figure>{svg}<figcaption>Şekil {FIGN[0]}. {cap}</figcaption></figure>\n'
+
+
+def md_to_html(body, course="razavi"):
+    """Matematiği Markdown'dan koruyarak HTML'e çevirir."""
+    store = []
+    FIGN[0] = 0
+
+    raw = []
+
+    def keep(m):
+        store.append(m.group(0))
+        return f"\x00{len(store) - 1}\x00"
+
+    def keep_raw(h):
+        raw.append(h)
+        return f"\n\n\x01{len(raw) - 1}\x01\n\n"
+
+    body = re.sub(r"\$\$.+?\$\$|\\\(.+?\\\)", keep, body, flags=re.S)
+    body = re.sub(r"^::sekil\s+([^|\n]+)\|(.*)$", lambda m: keep_raw(figure(m, course)), body, flags=re.M)
+    out = markdown.markdown(body, extensions=["tables", "sane_lists"])
+    out = re.sub(r"(?:<p>)?\x01(\d+)\x01(?:</p>)?", lambda m: raw[int(m.group(1))], out)
+    out = re.sub(r"\x00(\d+)\x00", lambda m: html.escape(store[int(m.group(1))], quote=False), out)
+    return out
+
+
+def slugify(s):
+    s = s.lower().translate(str.maketrans("çğıöşüâî", "cgiosuai"))
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def add_ids(h):
+    """h2'lere kimlik ekler, içindekiler listesini döndürür."""
+    toc, seen = [], set()
+
+    def rep(m):
+        txt = re.sub(r"<[^>]+>", "", m.group(1))
+        i = slugify(txt) or "b"
+        while i in seen:
+            i += "-2"
+        seen.add(i)
+        toc.append((i, m.group(1)))
+        return f'<h2 id="{i}">{m.group(1)}</h2>'
+
+    return re.sub(r"<h2>(.+?)</h2>", rep, h), toc
+
+
+def build(page, t, b, katex):
+    katex2 = katex.replace('"../assets', '"../../assets')
+    course_cards = []
+    for c in COURSES:
+        d = SRC / c["slug"]
+        rows = [l.split("\t") for l in (d / "videolar.tsv").read_text(encoding="utf-8").splitlines() if l.strip()]
+        lectures = []
+        for vid, kod, en_title in rows:
+            f = d / f"{kod}.md"
+            if f.exists():
+                meta, body = parse(f)
+                lectures.append(dict(vid=vid, kod=kod, en=en_title, meta=meta, body=body,
+                                     url=f"{kod.lower()}.html"))
+        for i, L in enumerate(lectures):
+            part, no = L["kod"].split("-")
+            ptr, pen = c["parts"][part]
+            h, toc = add_ids(md_to_html(L["body"]))
+            toc_html = "".join(f'<li><a href="#{a}">{x}</a></li>' for a, x in toc)
+            prev = lectures[i - 1] if i else None
+            nxt = lectures[i + 1] if i + 1 < len(lectures) else None
+            nav = (f'<a href="{prev["url"]}">← {html.escape(prev["meta"]["baslik"])}</a>' if prev else '<span></span>') + \
+                  (f'<a href="{nxt["url"]}">{html.escape(nxt["meta"]["baslik"])} →</a>' if nxt else '<a href="index.html">' + t("Ders listesi", "Lecture list") + '</a>')
+            yt = f'https://www.youtube.com/watch?v={L["vid"]}'
+            body = f"""<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html">{t(*c["title"])}</a> · {t(ptr, pen)} · {t("Ders", "Lecture")} {int(no)}{(" · " + L["meta"]["sure"]) if L["meta"].get("sure") else ""}</div>
+  <h1>{html.escape(L["meta"]["baslik"])}</h1>
+  <p class="lead">{L["meta"].get("ozet", "")}</p>
+  <div class="tags"><a href="{yt}">▶ {t("Videoyu YouTube'da izle", "Watch on YouTube")}</a><a href="{c["playlist"]}">{t("Oynatma listesi", "Playlist")}</a></div>
+</header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{L["vid"]}" title="{html.escape(L["en"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="meta">{t("Orijinal başlık", "Original title")}: <i>{html.escape(L["en"])}</i></p>
+<nav class="toc"><strong>{t("Başlıklar", "Contents")}</strong><ol>{toc_html}</ol></nav>
+<div class="prose">{h}</div>
+<p class="meta credit">{t(*CREDIT)}</p>
+<div class="post-nav">{nav}</div>
+</article>"""
+            page(f"ders-notlari/{c['slug']}/{L['url']}",
+                 (f"{L['meta']['baslik']} · Ders Notları", f"{L['en']} · Lecture Notes"),
+                 L["meta"].get("ozet", "")[:150].replace('"', "'"), body, "ders", katex2)
+
+        groups = []
+        for part, (ptr, pen) in c["parts"].items():
+            items = []
+            for vid, kod, en_title in rows:
+                if not kod.startswith(part):
+                    continue
+                L = next((x for x in lectures if x["kod"] == kod), None)
+                no = int(kod.split("-")[1])
+                if L:
+                    items.append(f'<li><span class="no">{no:02d}</span><div><a class="title" href="{L["url"]}">{html.escape(L["meta"]["baslik"])}</a>'
+                                 f'<p>{L["meta"].get("ozet", "")}</p></div></li>')
+                else:
+                    items.append(f'<li class="soon"><span class="no">{no:02d}</span><div><span class="title">{html.escape(en_title)}</span>'
+                                 f'<p>{t("Notlar hazırlanıyor.", "Notes in progress.")}</p></div></li>')
+            done = sum(1 for x in lectures if x["kod"].startswith(part))
+            total = sum(1 for r in rows if r[1].startswith(part))
+            groups.append(f'<h2 class="area-title" id="{part.lower()}">{t(ptr, pen)} <small>{done}/{total}</small></h2>\n<ol class="lecture-list">{"".join(items)}</ol>')
+        idx = f"""<div class="page-head"><h1 class="page-title">{t(*c["title"])}</h1>
+{b("p", c["lead"][0], c["lead"][1], 'class="intro"')}</div>
+<nav class="jump">{"".join(f'<a href="#{p.lower()}">{t(*n)}</a>' for p, n in c["parts"].items())}<a href="{c["playlist"]}">{t("YouTube oynatma listesi", "YouTube playlist")}</a></nav>
+{"".join(groups)}
+<p class="meta credit">{t(*CREDIT)}</p>"""
+        page(f"ders-notlari/{c['slug']}/index.html", (c["title"][0] + " · Ders Notları", c["title"][1] + " · Lecture Notes"),
+             c["lead"][1][:150], idx, "ders")
+        n = len(lectures)
+        course_cards.append(f'<article class="card"><span class="tag">{t(f"{n} ders notu", f"{n} lecture notes")}</span>'
+                            f'<h3><a href="{c["slug"]}/index.html">{t(*c["title"])}</a></h3><p>{t(*c["lead"])}</p></article>')
+
+    top = f"""<div class="page-head"><h1 class="page-title">{t("Ders <em>Notları</em>", "Lecture <em>Notes</em>")}</h1>
+{b("p", "İzlediğim ders serilerinden ders ders, başlık başlık çıkardığım çalışma notları.", "Study notes I take from lecture series, organised by lecture and topic.", 'class="intro"')}</div>
+<div class="cards two" style="margin-top:40px">{"".join(course_cards)}</div>"""
+    page("ders-notlari/index.html", ("Ders Notları · Doruk Yıldön", "Lecture Notes · Doruk Yıldön"), "Ders notları / Lecture notes", top, "ders")
