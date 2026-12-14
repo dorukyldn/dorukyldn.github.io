@@ -40,7 +40,7 @@ LANG_JS = """<script>{
 const H=document.documentElement;
 function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
 document.title=H.getAttribute('data-title-'+l)||document.title;
-for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l)}
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
 for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
 set(H.getAttribute('data-lang'));
 const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
@@ -52,8 +52,18 @@ mq.addEventListener('change',mark);mark();
 }</script>"""
 
 
-def page(path, title, desc, body, current="", extra_head=""):
+SITE = "https://dorukyldn.github.io/"
+
+
+def page(path, title, desc, body, current="", extra_head="", og="assets/og/site.png", og_type="website"):
     depth = path.count("/")
+    url = SITE + (path[:-10] if path.endswith("index.html") else path)
+    og_meta = (f'<meta property="og:type" content="{og_type}">\n<meta property="og:site_name" content="Doruk Yıldön">\n'
+               f'<meta property="og:title" content="{title[0]}">\n<meta property="og:description" content="{desc}">\n'
+               f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}{og}">\n'
+               f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+               f'<meta name="twitter:card" content="summary_large_image">\n<link rel="canonical" href="{url}">\n'
+               f'<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="{SITE}feed.xml">')
     r = "../" * depth
 
     def nav(href, tr, en, key):
@@ -67,11 +77,12 @@ def page(path, title, desc, body, current="", extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title[0]}</title>
 <meta name="description" content="{desc}">
+{og_meta}
 {LANG_BOOT}
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261214x">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261214y">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -83,6 +94,7 @@ def page(path, title, desc, body, current="", extra_head=""):
       {nav("blog/index.html", "Blog", "Blog", "blog")}
       {nav("ders-notlari/index.html", "Ders Notları", "Notes", "ders")}
       {nav("hakkimda.html", "Hakkımda", "About", "hakkimda")}
+      <a class="theme srch" href="{r}ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
       <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
       <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
     </nav>
@@ -98,7 +110,7 @@ def page(path, title, desc, body, current="", extra_head=""):
     <div>
       <p class="big"><a href="mailto:{EMAIL}">{t("Birlikte bir şey yapalım →", "Let's build something →")}</a></p>
       <div class="links">{contact_links()}</div>
-      <div class="copy">© 2026 Sabahattin Doruk Yıldön</div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="{r}feed.xml">RSS</a></div>
     </div>
   </div>
 </footer>
@@ -350,9 +362,12 @@ POST = dict(
     date=("14 Aralık 2026", "14 December 2026"), read=("6 dk okuma", "6 min read"),
     lead=("Dizi tasarlarken eleman aralığını neden yarım dalga boyunun biraz altında tutarız? Tarama açısı, grating lob ve dizi faktörü üzerinden kısa bir bakış.",
           "Why do we keep element spacing just under half a wavelength? A short look at scan angle, grating lobes and the array factor."),
+    tags=("phased-array", "antenna", "array-factor"),
 )
 sys.path.insert(0, str(ROOT / "_araclar"))
 from yazilar import POSTS  # noqa: E402
+import og as OG  # noqa: E402
+OG.make("assets/og/site.png", "RF, mikrodalga ve RFIC tasarımı: dalgadan silikona", "Sabahattin Doruk Yıldön")
 ALL_POSTS = POSTS + [POST]
 
 
@@ -646,6 +661,7 @@ page("hakkimda.html", ("Hakkımda · Doruk Yıldön", "About · Doruk Yıldön")
 # ---------------------------------------------------------------- blog
 blog = f"""<div class="page-head"><h1 class="page-title">Bl<em>og</em></h1>
 {b("p", "RF, anten, IC ve PCB tasarımı üzerine teknik notlar.", "Technical notes on RF, antenna, IC and PCB design.", 'class="intro"')}</div>
+<div class="tags" style="margin:0 0 22px">{"".join(f'<a href="etiket/{x}.html">#{x}</a>' for x in sorted({x for P in ALL_POSTS for x in P["tags"]}))}</div>
 <ul class="post-list">
 {post_list("../")}
 </ul>"""
@@ -660,7 +676,7 @@ svg = (ROOT / "assets/dizi-faktoru.svg").read_text()
 eq_af = r"$$|AF(\theta)| = \left|\frac{\sin(N\psi/2)}{N\sin(\psi/2)}\right|, \qquad \psi = \frac{2\pi d}{\lambda}\left(\sin\theta - \sin\theta_0\right)$$"
 eq_g = r"$$\sin\theta_g = \sin\theta_0 \mp \frac{\lambda}{d}$$"
 eq_c = r"$$\frac{d}{\lambda} < \frac{1}{1 + |\sin\theta_{\max}|}$$"
-tags = " ".join(f'<a href="index.html">#{x}</a>' for x in ("phased-array", "antenna", "array-factor"))
+tags = " ".join(f'<a href="etiket/{x}.html">#{x}</a>' for x in POST["tags"])
 
 TR_BODY = rf"""<p>Faz dizili bir antende ışını elektronik olarak yönlendirmek için her elemana kademeli bir faz kayması uygularız. Bu esneklik bedava değil: elemanlar arasındaki mesafe <em>d</em> fazla açılırsa, ana ışının yanında ona eşit büyüklükte istenmeyen ışınlar ortaya çıkar. Bunlara <b>grating lob</b> denir.</p>
 <h2 id="af">Dizi faktörü</h2>
@@ -734,11 +750,12 @@ article = f"""<article>
 <p class="meta">{t("Grafik <code>web/_araclar/dizi_faktoru_svg.py</code> ile üretildi.", "Plot generated with <code>web/_araclar/dizi_faktoru_svg.py</code>.")}</p>
 <div class="post-nav"><a href="index.html">{t("← Tüm yazılar", "← All posts")}</a><a href="#">{t("Başa dön ↑", "Back to top ↑")}</a></div>
 </article>"""
-page(POST["url"], (POST["title"][0] + " · Doruk Yıldön", POST["title"][1] + " · Doruk Yıldön"), POST["lead"][1], article, "blog", KATEX)
+page(POST["url"], (POST["title"][0] + " · Doruk Yıldön", POST["title"][1] + " · Doruk Yıldön"), POST["lead"][0], article, "blog", KATEX,
+     og=OG.make("assets/og/" + POST["url"].split("/")[-1].replace(".html", ".png"), POST["title"][0], "Blog · " + POST["date"][0]), og_type="article")
 
 # ---------------------------------------------------------------- yeni yazılar
 for P in POSTS:
-    ptags = " ".join(f'<a href="index.html">#{x}</a>' for x in P["tags"])
+    ptags = " ".join(f'<a href="etiket/{x}.html">#{x}</a>' for x in P["tags"])
     toc_tr = "".join(f'<li><a href="#{a}">{l}</a></li>' for a, l in P["toc_tr"])
     toc_en = "".join(f'<li><a href="#{a}">{l}</a></li>' for a, l in P["toc_en"])
     art = f"""<article>
@@ -754,7 +771,32 @@ for P in POSTS:
 <div class="prose en">{P["en"]}</div>
 <div class="post-nav"><a href="index.html">{t("← Tüm yazılar", "← All posts")}</a><a href="#">{t("Başa dön ↑", "Back to top ↑")}</a></div>
 </article>"""
-    page(P["url"], (P["title"][0] + " · Doruk Yıldön", P["title"][1] + " · Doruk Yıldön"), P["lead"][1], art, "blog", KATEX)
+    page(P["url"], (P["title"][0] + " · Doruk Yıldön", P["title"][1] + " · Doruk Yıldön"), P["lead"][0], art, "blog", KATEX,
+         og=OG.make("assets/og/" + P["url"].split("/")[-1].replace(".html", ".png"), P["title"][0], "Blog · " + P["date"][0]), og_type="article")
+
+# ---------------------------------------------------------------- RSS
+from xml.sax.saxutils import escape as _x  # noqa: E402
+PUBDATE = "Mon, 14 Dec 2026 09:00:00 +0300"
+items = "".join(
+    f"""
+  <item>
+    <title>{_x(P["title"][0])}</title>
+    <link>{SITE}{P["url"]}</link>
+    <guid isPermaLink="true">{SITE}{P["url"]}</guid>
+    <pubDate>{P.get("pub", PUBDATE)}</pubDate>
+    <description>{_x(P["lead"][0] + " / " + P["lead"][1])}</description>
+  </item>""" for P in ALL_POSTS)
+(ROOT / "feed.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Doruk Yıldön · Blog</title>
+  <link>{SITE}blog/</link>
+  <atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/>
+  <description>RF, anten, IC ve PCB tasarımı üzerine teknik notlar / Technical notes on RF, antenna, IC and PCB design.</description>
+  <language>tr</language>{items}
+</channel>
+</rss>
+""")
 
 # ---------------------------------------------------------------- araçlar
 TOOLS = [
@@ -791,4 +833,41 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ders_notlari
 ders_notlari.build(page, t, b, KATEX)
+# ---------------------------------------------------------------- etiket sayfaları
+for tag in sorted({x for P in ALL_POSTS for x in P["tags"]}):
+    lst = "\n".join(post_item("../../", P) for P in ALL_POSTS if tag in P["tags"])
+    body = f"""<div class="page-head"><h1 class="page-title">#{tag}</h1>
+{b("p", "Bu etiketi taşıyan yazılar.", "Posts with this tag.", 'class="intro"')}</div>
+<ul class="post-list" style="margin-top:28px">
+{lst}
+</ul>
+<p><a href="../index.html">{t("← Tüm yazılar", "← All posts")}</a></p>"""
+    page(f"blog/etiket/{tag}.html", (f"#{tag} · Blog", f"#{tag} · Blog"), f"#{tag}", body, "blog")
+
+# ---------------------------------------------------------------- arama
+ARA_JS = r"""<script>{
+const q=document.getElementById('q'),out=document.getElementById('res'),info=document.getElementById('info');
+{const u=new URLSearchParams(location.search).get('q');if(u)q.value=u}
+const norm=s=>(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const K={blog:['Yazı','Post'],ders:['Ders notu','Lecture note'],proje:['Proje','Project'],sayfa:['Sayfa','Page']};
+let D=[];const lang=()=>document.documentElement.dataset.lang==='en'?1:0;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function snip(x,w){const n=norm(x),i=n.indexOf(w);if(i<0)return esc(x.slice(0,160))+'…';const a=Math.max(0,i-70);return(a?'…':'')+esc(x.slice(a,i))+'<mark>'+esc(x.slice(i,i+w.length))+'</mark>'+esc(x.slice(i+w.length,i+w.length+110))+'…'}
+function run(){const ws=norm(q.value).split(/\s+/).filter(w=>w.length>1);history.replaceState(null,'',ws.length?'?q='+encodeURIComponent(q.value):location.pathname);
+ if(!ws.length){out.innerHTML='';info.textContent='';return}
+ const L=lang();const r=[];for(const d of D){const T=norm(d.t+' '+d.e),X=norm(d.x);let sc=0,ok=true;for(const w of ws){const a=T.includes(w),b=X.includes(w);if(!a&&!b){ok=false;break}sc+=(a?5:0)+(b?1:0)}if(ok)r.push([sc,d])}
+ r.sort((a,b)=>b[0]-a[0]);info.textContent=L?r.length+' results':r.length+' sonuç';
+ out.innerHTML=r.slice(0,40).map(([,d])=>`<li><div class="meta">${K[d.k][L]}</div><a class="title" href="../${d.u}">${esc(L?d.e:d.t)}</a><p>${snip(d.x,ws[0])}</p></li>`).join('')}
+fetch('../assets/search.json').then(r=>r.json()).then(j=>{D=j;run()});
+q.addEventListener('input',run);document.addEventListener('langchange',run);q.focus();
+}</script>"""
+ara = f"""<div class="page-head"><h1 class="page-title">{t("A<em>ra</em>", "Sea<em>rch</em>")}</h1>
+{b("p", "Yazılarda, ders notlarında ve projelerde ara. Türkçe karakter yazmak zorunlu değil.", "Search posts, lecture notes and projects.", 'class="intro"')}</div>
+<div class="search-box"><input id="q" type="search" autocomplete="off" placeholder="ör. Doherty, Smith, Wilkinson, NF…" aria-label="Ara / Search"><span id="info" class="meta"></span></div>
+<ul class="post-list" id="res"></ul>{ARA_JS}"""
+page("ara/index.html", ("Ara · Doruk Yıldön", "Search · Doruk Yıldön"), "Ara / Search", ara)
+
+import re as _re  # noqa: E402
+import arama  # noqa: E402
+print("arama dizini:", arama.build(ROOT, PROJECTS, lambda x: _re.sub(r"<[^>]+>", " ", x)))
 print("ok")
