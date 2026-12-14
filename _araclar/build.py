@@ -497,7 +497,7 @@ about = f"""<div class="page-head">
 </div>
 <div class="about">
 <aside>
-  <img class="avatar" src="assets/avatar.svg" alt="Profil fotoğrafı / Profile photo">
+  <img class="avatar" src="assets/img/doruk.webp" alt="Sabahattin Doruk Yıldön">
   <div class="side-card">Sabahattin Doruk Yıldön<br>{t("Kıdemli RF tasarım mühendisi", "Senior RF design engineer")}<br>{t("İstanbul, Türkiye", "Istanbul, Türkiye")}<br><br>
   <a href="mailto:{EMAIL}">{EMAIL}</a><br>{li_side}<br><a href="https://github.com/dorukyldn">github.com/dorukyldn</a></div>
 </aside>
