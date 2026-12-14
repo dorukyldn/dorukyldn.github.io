@@ -50,11 +50,11 @@ for v in range(0, -41, -10):
 out.append(f'<rect class="a" x="{ml}" y="{mt}" width="{pw}" height="{ph}" fill="none"/>')
 out.append(f'<text x="{ml+pw/2}" y="{H-6}" text-anchor="middle">θ (derece)</text>')
 out.append(f'<text transform="translate(14 {mt+ph/2}) rotate(-90)" text-anchor="middle">|AF| (dB)</text>')
-out.append(f'<path d="{path(af_db(0.5))}" fill="none" stroke="#2b7a78" stroke-width="2"/>')
-out.append(f'<path d="{path(af_db(0.7))}" fill="none" stroke="#d1495b" stroke-width="2" stroke-dasharray="6 4"/>')
-out.append(f'<g transform="translate({ml+12} {mt+16})"><line x1="0" y1="0" x2="24" y2="0" stroke="#2b7a78" stroke-width="2"/>'
+out.append(f'<path d="{path(af_db(0.5))}" fill="none" stroke="#35f0d2" stroke-width="2"/>')
+out.append(f'<path d="{path(af_db(0.7))}" fill="none" stroke="#ff8a2a" stroke-width="2" stroke-dasharray="6 4"/>')
+out.append(f'<g transform="translate({ml+12} {mt+16})"><line x1="0" y1="0" x2="24" y2="0" stroke="#35f0d2" stroke-width="2"/>'
            '<text x="30" y="4">d = 0.5λ</text>'
-           '<line x1="0" y1="18" x2="24" y2="18" stroke="#d1495b" stroke-width="2" stroke-dasharray="6 4"/>'
+           '<line x1="0" y1="18" x2="24" y2="18" stroke="#ff8a2a" stroke-width="2" stroke-dasharray="6 4"/>'
            '<text x="30" y="22">d = 0.7λ</text></g>')
 out.append('</svg>')
 print("\n".join(out))

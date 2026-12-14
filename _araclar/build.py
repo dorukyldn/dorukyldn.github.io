@@ -7,6 +7,16 @@ Gizlilik: faz dizisi işlerinde frekans, ürün adı veya müşteri bilgisi yaz�
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+EMAIL = "dorukyldn@gmail.com"
+LINKEDIN = None  # profil linki gelince: "https://www.linkedin.com/in/..."
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">')
+
+
+def contact_links():
+    li = (f'<a href="{LINKEDIN}">LinkedIn</a>' if LINKEDIN else '<span class="placeholder">LinkedIn</span>')
+    return (f'<a href="mailto:{EMAIL}">{EMAIL}</a>{li}<a href="https://github.com/dorukyldn">GitHub</a>'
+            f'<a href="https://dorukyldn.github.io/quantum/">{t("Kuantum Tezgahı", "Quantum Bench")}</a>')
 
 
 def t(tr, en):
@@ -51,6 +61,8 @@ def page(path, title, desc, body, current="", extra_head=""):
 <meta name="description" content="{desc}">
 {LANG_BOOT}
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
+{FONTS}
+<meta name="theme-color" content="#06080b">
 <link rel="stylesheet" href="{r}assets/site.css">
 {extra_head}</head>
 <body>
@@ -72,8 +84,11 @@ def page(path, title, desc, body, current="", extra_head=""):
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 Sabahattin Doruk Yıldön</span>
-    <span><a href="https://github.com/dorukyldn">GitHub</a> · <a href="https://dorukyldn.github.io/quantum/">{t("Kuantum Tezgahı", "Quantum Bench")}</a> · <span class="placeholder">LinkedIn</span> · <span class="placeholder">{t("E-posta", "Email")}</span></span>
+    <div>
+      <p class="big"><a href="mailto:{EMAIL}">{t("Birlikte bir şey yapalım →", "Let's build something →")}</a></p>
+      <div class="links">{contact_links()}</div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön</div>
+    </div>
   </div>
 </footer>
 {LANG_JS}
@@ -256,64 +271,123 @@ def project_block(p, r=""):
                f'<figcaption>{t(*p["cap"])}</figcaption></figure>')
     link = ""
     if p.get("link"):
-        link = f'<p><a href="{p["link"]}">{t("Portala git →", "Open the portal →")}</a></p>'
-    return f"""<section class="project" id="{p["id"]}">
+        link = f'<p style="margin-top:14px"><a class="btn ghost" href="{p["link"]}">{t("Portala git →", "Open the portal →")}</a></p>'
+    cls = "project" if fig else "project noimg"
+    return f"""<section class="{cls}" id="{p["id"]}">
+<div>
 <div class="tag">{p["tag"]}</div>
 <h3>{t(*p["h"])}</h3>
 <p>{t(*p["p"])}</p>
 <ul>{items}</ul>
-{link}{fig}
+{link}
+</div>
+{fig}
 </section>"""
 
 
 # ---------------------------------------------------------------- ana sayfa
-area_cards = "\n".join(card(a[0].upper() if a[0] in ("rfic", "rf", "pcb") else t(a[1], a[2]),
-                            t(a[1], a[2]), t(a[3], a[4]), f"projeler/index.html#{a[0]}") for a in AREAS)
-featured = [p for p in PROJECTS if p["id"] in ("pa24", "dsa50", "spdt165", "quantum")]
-feat_cards = "\n".join(card(p["tag"], t(*p["h"]), t(*p["p"]), f"projeler/index.html#{p['id']}") for p in featured)
+SCOPE_JS = r"""<script>{
+const cv=document.getElementById('beam');const ctx=cv.getContext('2d');
+const N=16,d=0.5;const rd=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const oT=document.getElementById('r-theta'),oP=document.getElementById('r-phase');
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+const ro=new ResizeObserver(()=>{size();if(rd)draw(0.35)});ro.observe(cv);
+function af(th,t0){const psi=2*Math.PI*d*(Math.sin(th)-Math.sin(t0));const den=N*Math.sin(psi/2);
+ if(Math.abs(den)<1e-9)return 1;return Math.abs(Math.sin(N*psi/2)/den)}
+function draw(t0){
+ ctx.clearRect(0,0,W,H);
+ const cx=W/2,cy=H*0.80,R=Math.min(W*0.40,H*0.70);
+ ctx.lineWidth=1;
+ for(let k=1;k<=4;k++){ctx.strokeStyle='rgba(53,240,210,'+(k==4?.28:.12)+')';ctx.beginPath();ctx.arc(cx,cy,R*k/4,Math.PI,2*Math.PI);ctx.stroke()}
+ ctx.font='11px "JetBrains Mono",monospace';ctx.fillStyle='rgba(139,152,167,.9)';ctx.textAlign='center';
+ for(let a=-90;a<=90;a+=30){const r=a*Math.PI/180;ctx.strokeStyle='rgba(53,240,210,.10)';ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.lineTo(cx+R*Math.sin(r),cy-R*Math.cos(r));ctx.stroke();ctx.fillText(a+'°',cx+(R+16)*Math.sin(r),cy-(R+16)*Math.cos(r)+4)}
+ 
+ ctx.beginPath();
+ for(let i=0;i<=360;i++){const th=-Math.PI/2+Math.PI*i/360;let g=20*Math.log10(Math.max(af(th,t0),1e-4));g=Math.max(g,-40);
+  const r=R*(1+g/40);const x=cx+r*Math.sin(th),y=cy-r*Math.cos(th);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ ctx.closePath();ctx.fillStyle='rgba(53,240,210,.10)';ctx.fill();
+ ctx.shadowColor='rgba(53,240,210,.9)';ctx.shadowBlur=14;ctx.strokeStyle='#35f0d2';ctx.lineWidth=2;ctx.stroke();ctx.shadowBlur=0;
+ ctx.strokeStyle='rgba(255,138,42,.85)';ctx.setLineDash([4,5]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,cy);
+ ctx.lineTo(cx+R*1.02*Math.sin(t0),cy-R*1.02*Math.cos(t0));ctx.stroke();ctx.setLineDash([]);
+ const step=2*Math.PI*d*Math.sin(t0);const ew=Math.min(18,(W*0.8)/N-4);const x0=cx-(N*(ew+4))/2;
+ for(let n=0;n<N;n++){let ph=((-n*step)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const h=6+18*ph/(2*Math.PI);
+  ctx.fillStyle='hsl('+(170+ph/(2*Math.PI)*40)+',90%,'+(40+20*ph/(2*Math.PI))+'%)';ctx.fillRect(x0+n*(ew+4),cy+22,ew,h)}
+ if(oT){oT.textContent=(t0*180/Math.PI).toFixed(1)+'°';oP.textContent=(step*180/Math.PI).toFixed(1)+'°'}
+}
+size();
+if(rd){draw(0.35)}else{const t1=performance.now();(function loop(now){draw(Math.sin((now-t1)/2600)*0.95);requestAnimationFrame(loop)})(t1)}
+}</script>"""
+
+feat_cards = "\n".join(
+    f'<div class="card">{f"""<div class="fig" style="background-image:url(assets/img/{p["img"]})"></div>""" if p.get("img") else ""}'
+    f'<div class="tag">{p["tag"]}</div><h3><a href="projeler/index.html#{p["id"]}">{t(*p["h"])}</a></h3><p>{t(*p["p"])}</p></div>'
+    for p in PROJECTS if p["id"] in ("pa24", "dsa50", "spdt165", "quantum"))
+area_cards = "\n".join(
+    f'<div class="card"><div class="tag">{a[0].upper() if a[0] != "anten" else t("ANTEN", "ANTENNA")}</div>'
+    f'<h3><a href="projeler/index.html#{a[0]}">{t(a[1], a[2])}</a></h3><p>{t(a[3], a[4])}</p></div>' for a in AREAS)
 
 home = f"""<section class="hero">
-  {b("h1", "Merhaba, ben Doruk.<br>RF, mikrodalga ve RFIC tasarımı yapıyorum.", "Hi, I'm Doruk.<br>I design RF, microwave and RFIC hardware.")}
-  {b("p", "Çip üstü mm-dalga devrelerden RF kartlara, faz dizili anten sistemlerinden ölçüm otomasyonuna ve süperiletken qubit'lerin RF tarafına kadar çalışıyorum. Burada projelerimi ve teknik notlarımı paylaşıyorum.",
-     "My work spans on-chip mm-wave circuits, RF boards, phased-array antenna systems, test automation and the RF side of superconducting qubits. This is where I share my projects and technical notes.")}
-  <ul class="chips">
-    <li>RFIC</li><li>SiGe BiCMOS</li><li>GaAs pHEMT</li><li>{t("Faz dizisi", "Phased array")}</li><li>RF PCB</li><li>openEMS</li><li>ngspice / Xyce</li><li>KLayout</li><li>Python</li><li>Quantum RF</li>
-  </ul>
+<div>
+  <p class="who">Sabahattin Doruk Yıldön · {t("RF / RFIC tasarım mühendisi", "RF / RFIC design engineer")}</p>
+  {b("h1", "Dalgadan <em>silikona.</em>", "From wave <em>to silicon.</em>")}
+  {b("p", "mm-dalga çipler, RF kartlar ve faz dizili anten sistemleri tasarlıyorum. Şematikten DRC temiz layout'a, ölçüm tezgahından süperiletken qubit'lerin RF tarafına kadar.",
+     "I design mm-wave chips, RF boards and phased-array antenna systems. From schematic to DRC-clean layout, from the test bench to the RF side of superconducting qubits.", 'class="lead"')}
+  <div class="cta"><a class="btn" href="projeler/index.html">{t("Projeleri gör", "See the work")} →</a><a class="btn ghost" href="mailto:{EMAIL}">{t("İletişime geç", "Get in touch")}</a></div>
+  <ul class="chips"><li>SiGe BiCMOS</li><li>GaAs pHEMT</li><li>openEMS</li><li>ngspice · Xyce</li><li>KLayout</li><li>KiCad</li><li>pyvisa</li></ul>
+</div>
+<div class="scope" role="img" aria-label="Canlı faz dizisi ışın örüntüsü / Live phased-array beam pattern">
+  <div class="label">{t("16 ELEMAN · d = λ/2 · CANLI", "16 ELEMENTS · d = λ/2 · LIVE")}</div>
+  <canvas id="beam"></canvas>
+  <div class="readout"><div>{t("Tarama açısı", "Scan angle")}<b class="c" id="r-theta">0.0°</b></div><div>{t("Faz adımı", "Phase step")}<b id="r-phase">0.0°</b></div><div>{t("Örüntü", "Pattern")}<b>10 dB/{t("halka", "ring")}</b></div></div>
+</div>
 </section>
 
-<h2 class="section-title">{t("Çalışma alanları", "What I work on")}</h2>
-<div class="cards">
-{area_cards}
+<section class="band">
+<h2 class="section-title">{t("Çalışma alanları", "Disciplines")}</h2>
+<p class="section-sub">{t("Silikondan sisteme altı alan, tek akış.", "Six disciplines, one flow from silicon to system.")}</p>
+<div class="cards">{area_cards}</div>
+<div class="stats">
+  <div><b>200 GHz</b><span>{t("D-bant SPDT ile ulaşılan en yüksek frekans", "highest band reached, with a D-band SPDT")}</span></div>
+  <div><b>4</b><span>{t("açık PDK'da RFIC tasarımı (SG13G2)", "RFIC designs in an open PDK (SG13G2)")}</span></div>
+  <div><b>%100</b><span>{t("açık kaynak EDA akışı: ngspice, Xyce, openEMS, KLayout", "open-source EDA flow: ngspice, Xyce, openEMS, KLayout")}</span></div>
+  <div><b>2</b><span>{t("dilde teknik içerik: Türkçe ve İngilizce", "languages of technical content: Turkish and English")}</span></div>
 </div>
+</section>
 
-<h2 class="section-title">{t("Öne çıkan projeler", "Featured projects")}</h2>
-<div class="cards two">
-{feat_cards}
-</div>
-<p style="margin-top:14px"><a href="projeler/index.html">{t("Tüm projeler →", "All projects →")}</a></p>
+<section class="band">
+<h2 class="section-title">{t("Öne çıkan işler", "Selected work")}</h2>
+<p class="section-sub">{t("Sayılar benzetim sonucudur; ayrıntılar proje sayfasında.", "Numbers are simulation results; details on the projects page.")}</p>
+<div class="cards two">{feat_cards}</div>
+<p style="margin-top:20px"><a class="btn ghost" href="projeler/index.html">{t("Tüm projeler →", "All projects →")}</a></p>
+</section>
 
-<h2 class="section-title">{t("Son yazılar", "Latest writing")}</h2>
+<section class="band">
+<h2 class="section-title">{t("Yazılar", "Writing")}</h2>
 <ul class="post-list">
 {post_item()}
 </ul>
+</section>
+{SCOPE_JS}
 """
 page("index.html", ("Doruk Yıldön · RF ve RFIC tasarımı", "Doruk Yıldön · RF and RFIC design"),
-     "RF, mikrodalga, RFIC, faz dizisi, PCB, ölçüm otomasyonu ve kuantum RF üzerine kişisel site / Personal site on RF, RFIC, phased arrays, PCB, test automation and quantum RF.",
+     "RF, mikrodalga, RFIC, faz dizisi, PCB, ölçüm otomasyonu ve kuantum RF / RF, RFIC, phased arrays, PCB, test automation and quantum RF.",
      home)
 
 # ---------------------------------------------------------------- projeler
 order = ["rfic", "anten", "pcb", "olcum", "quantum", "ai"]
-toc = " · ".join(f'<a href="#{k}">{t(*AREA_TITLES[k])}</a>' for k in order)
+toc = "".join(f'<a href="#{k}">{t(*AREA_TITLES[k])}</a>' for k in order)
 secs = []
 for k in order:
     ps = [p for p in PROJECTS if p["area"] == k]
     secs.append(f'<h2 class="area-title" id="{k}">{t(*AREA_TITLES[k])}</h2>\n' + "\n".join(project_block(p, "../") for p in ps))
-proj = f"""<h1 class="page-title">{t("Projeler", "Projects")}</h1>
-{b("p", "Sayılar aksi yazılmadıkça benzetim sonucudur (ölçüm değil). Açık PDK projeleri IHP SG13G2 ile, yalnız açık kaynak araçlarla yapıldı.",
-   "Unless stated otherwise, numbers are simulation results, not measurements. Open-PDK projects use IHP SG13G2 and open-source tools only.", 'class="meta intro"')}
-<nav class="jump">{toc}</nav>
-<p class="meta" id="rf">{t("RF tasarımı (kaskad bütçe, frekans planı, LO zinciri) aşağıdaki RFIC ve PCB projelerinin içinde yer alıyor.",
-                          "RF design work (cascade budgets, frequency planning, LO chains) sits inside the RFIC and PCB projects below.")}</p>
+proj = f"""<div class="page-head">
+<h1 class="page-title">{t("Pro<em>jeler</em>", "Pro<em>jects</em>")}</h1>
+{b("p", "Sayılar aksi yazılmadıkça benzetim sonucudur (ölçüm değil). Açık PDK projeleri IHP SG13G2 ile, yalnız açık kaynak araçlarla yapıldı. RF tasarımı (kaskad bütçe, frekans planı, LO zinciri) RFIC ve PCB projelerinin içinde.",
+   "Unless stated otherwise, numbers are simulation results, not measurements. Open-PDK projects use IHP SG13G2 and open-source tools only. RF design work (cascade budgets, frequency planning, LO chains) sits inside the RFIC and PCB projects.", 'class="intro"')}
+</div>
+<nav class="jump" id="rf">{toc}</nav>
 {chr(10).join(secs)}
 """
 page("projeler/index.html", ("Projeler · Doruk Yıldön", "Projects · Doruk Yıldön"), "Projeler / Projects", proj, "projeler")
@@ -330,13 +404,16 @@ SKILLS = [
     (("Yazılım", "Software"), "Python (NumPy, SciPy, scikit-rf, matplotlib), JavaScript, Three.js, LangGraph, MCP"),
 ]
 skills = "".join(f"<tr><th>{t(*k)}</th><td>{v}</td></tr>" for k, v in SKILLS)
-about = f"""<div class="about-head">
-  <img class="avatar" src="assets/avatar.svg" alt="Profil fotoğrafı / Profile photo">
-  <div>
-    <h1 style="font-size:30px;margin:0">Sabahattin Doruk Yıldön</h1>
-    <div class="meta">{t("RF / RFIC tasarım mühendisi", "RF / RFIC design engineer")} · <span class="placeholder">{t("Şehir", "City")}</span></div>
-  </div>
+li_side = (f'<a href="{LINKEDIN}">LinkedIn</a>' if LINKEDIN else '<span class="placeholder">LinkedIn</span>')
+about = f"""<div class="page-head">
+<h1 class="page-title">{t("Hakkım<em>da</em>", "Ab<em>out</em>")}</h1>
 </div>
+<div class="about">
+<aside>
+  <img class="avatar" src="assets/avatar.svg" alt="Profil fotoğrafı / Profile photo">
+  <div class="side-card">Sabahattin Doruk Yıldön<br>{t("RF / RFIC tasarım mühendisi", "RF / RFIC design engineer")}<br><span class="placeholder">{t("Şehir", "City")}</span><br><br>
+  <a href="mailto:{EMAIL}">{EMAIL}</a><br>{li_side}<br><a href="https://github.com/dorukyldn">github.com/dorukyldn</a></div>
+</aside>
 <div class="prose">
 {b("p", "RF ve mikrodalga donanımı tasarlıyorum: çip üstü mm-dalga devreler, RF kartlar ve faz dizili anten sistemleri. Kart seviyesindeki RF tasarımla çip üstü devre tasarımı arasındaki köprü en çok ilgimi çeken yer. Açık kaynak EDA araçlarıyla (ngspice, Xyce, openEMS, KLayout) tasarımdan layout'a kadar tekrar üretilebilir akışlar kurmayı seviyorum.",
    "I design RF and microwave hardware: on-chip mm-wave circuits, RF boards and phased-array antenna systems. The bridge between board-level RF and on-chip circuit design is what interests me most. I like building reproducible schematic-to-layout flows with open-source EDA tools (ngspice, Xyce, openEMS, KLayout).")}
@@ -353,14 +430,13 @@ about = f"""<div class="about-head">
 <li>{t("DC–50 GHz 6-bit dijital adımlı zayıflatıcı (IEEE formatında taslak)", "DC–50 GHz 6-bit digital step attenuator (IEEE-format draft)")}</li>
 <li>{t("165 GHz SPDT anahtarının açık kaynak akışla yeniden üretimi (taslak)", "Open-source reproduction of a 165 GHz SPDT switch (draft)")}</li>
 </ul>
-<h2>{t("İletişim", "Contact")}</h2>
-<p><a href="https://github.com/dorukyldn">GitHub</a> · <span class="placeholder">LinkedIn</span> · <span class="placeholder">{t("E-posta", "Email")}</span></p>
+</div>
 </div>"""
 page("hakkimda.html", ("Hakkımda · Doruk Yıldön", "About · Doruk Yıldön"), "Hakkımda / About", about, "hakkimda")
 
 # ---------------------------------------------------------------- blog
-blog = f"""<h1 class="page-title">Blog</h1>
-{b("p", "RF, anten, IC ve PCB tasarımı üzerine teknik notlar.", "Technical notes on RF, antenna, IC and PCB design.", 'class="meta intro"')}
+blog = f"""<div class="page-head"><h1 class="page-title">Bl<em>og</em></h1>
+{b("p", "RF, anten, IC ve PCB tasarımı üzerine teknik notlar.", "Technical notes on RF, antenna, IC and PCB design.", 'class="intro"')}</div>
 <ul class="post-list">
 {post_item("../")}
 </ul>"""
