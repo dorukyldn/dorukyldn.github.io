@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Projeler · Doruk Yıldön" data-title-en="Projects · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projeler · Doruk Yıldön</title>
+<meta name="description" content="Projeler / Projects">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html" aria-current="page"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<h1 class="page-title"><span class="tr">Projeler</span><span class="en">Projects</span></h1>
+<p class="tr" class="meta intro">Sayılar aksi yazılmadıkça benzetim sonucudur (ölçüm değil). Açık PDK projeleri IHP SG13G2 ile, yalnız açık kaynak araçlarla yapıldı.</p>
+<p class="en" class="meta intro">Unless stated otherwise, numbers are simulation results, not measurements. Open-PDK projects use IHP SG13G2 and open-source tools only.</p>
+<nav class="jump"><a href="#rfic"><span class="tr">RFIC tasarımı</span><span class="en">RFIC design</span></a> · <a href="#anten"><span class="tr">Anten ve faz dizisi</span><span class="en">Antennas & phased arrays</span></a> · <a href="#pcb"><span class="tr">PCB tasarımı</span><span class="en">PCB design</span></a> · <a href="#olcum"><span class="tr">Ölçüm otomasyonu</span><span class="en">Test automation</span></a> · <a href="#quantum"><span class="tr">Kuantum RF</span><span class="en">Quantum RF</span></a> · <a href="#ai"><span class="tr">Yazılım ve yapay zeka</span><span class="en">Software & AI</span></a></nav>
+<p class="meta" id="rf"><span class="tr">RF tasarımı (kaskad bütçe, frekans planı, LO zinciri) aşağıdaki RFIC ve PCB projelerinin içinde yer alıyor.</span><span class="en">RF design work (cascade budgets, frequency planning, LO chains) sits inside the RFIC and PCB projects below.</span></p>
+<h2 class="area-title" id="rfic"><span class="tr">RFIC tasarımı</span><span class="en">RFIC design</span></h2>
+<section class="project" id="pa24">
+<div class="tag">RFIC · GaAs → SiGe</div>
+<h3><span class="tr">24 GHz sınıf-AB güç yükselteci</span><span class="en">24 GHz class-AB power amplifier</span></h3>
+<p><span class="tr">Lisans tezimdeki GaAs pHEMT güç yükseltecinin, IHP SG13G2 açık PDK ile ve yalnız açık kaynak araçlarla (ngspice, Xyce, openEMS, KLayout) SiGe HBT'ye taşınması. Dört hücre, transformatör tabanlı 4-yollu birleştirme.</span><span class="en">Porting the GaAs pHEMT power amplifier from my BSc thesis to SiGe HBTs in the IHP SG13G2 open PDK, using only open-source tools (ngspice, Xyce, openEMS, KLayout). Four cells, transformer-based four-way combining.</span></p>
+<ul><li><span class="tr">Tez (GaAs, AWR benzetimi): G 8.1 dB, P1dB 24.8 dBm, PAE %37.3</span><span class="en">Thesis (GaAs, AWR simulation): G 8.1 dB, P1dB 24.8 dBm, PAE 37.3 %</span></li><li><span class="tr">SG13G2 (EM'li benzetim): G 10.4 dB, OP1dB 22.2 dBm, Psat 25.0 dBm, PAE %19.0, K/μ > 1</span><span class="en">SG13G2 (EM-backed simulation): G 10.4 dB, OP1dB 22.2 dBm, Psat 25.0 dBm, PAE 19.0 %, K/μ > 1</span></li><li><span class="tr">Layout 1815 × 1627 µm = 2.95 mm², DRC temiz (yoğunluk dolgusu hariç)</span><span class="en">Layout 1815 × 1627 µm = 2.95 mm², DRC clean (except density fill)</span></li><li><span class="tr">Xyce harmonik denge ile bağımsız doğrulama: transient ile fark ≤ 0.03 dB</span><span class="en">Independent check with Xyce harmonic balance: ≤ 0.03 dB from transient</span></li></ul>
+<figure><img src="../assets/img/pa24-layout.webp" alt="24 GHz class-AB power amplifier" loading="lazy"><figcaption><span class="tr">PA24 layout: (a) tek hücre, (b) 4-yollu PA.</span><span class="en">PA24 layout: (a) single cell, (b) four-way PA.</span></figcaption></figure>
+</section>
+<section class="project" id="dsa50">
+<div class="tag">RFIC · SiGe BiCMOS</div>
+<h3><span class="tr">DC–50 GHz 6-bit dijital adımlı zayıflatıcı</span><span class="en">DC–50 GHz 6-bit digital step attenuator</span></h3>
+<p><span class="tr">Beamformer kanalının genlik kontrol bloğu olarak tasarlanan, 0.5 dB adımlı 31.5 dB aralıklı DSA. Köprülü-T / Pi bit hücreleri, faz telafisi, bit başına dağıtık sürücü ve glitch bastırma.</span><span class="en">A 31.5 dB range, 0.5 dB step DSA intended as the amplitude-control block of a beamformer channel. Bridged-T / Pi bit cells, phase compensation, a distributed per-bit driver and glitch suppression.</span></p>
+<ul><li><span class="tr">EM-kalibreli model, pedli: referans kayıp 6.0 dB @ 50 GHz, RMS genlik hatası 0.35 dB, RMS faz hatası 5.3°, monoton</span><span class="en">EM-calibrated model with pads: reference loss 6.0 dB @ 50 GHz, RMS amplitude error 0.35 dB, RMS phase error 5.3°, monotonic</span></li><li><span class="tr">Geçişte glitch +8.9 dB'den ≤ +0.34 dB'e indirildi (gecikme zinciri + ölçekli kapı direnci)</span><span class="en">Switching glitch reduced from +8.9 dB to ≤ +0.34 dB (delay chain + scaled gate resistance)</span></li><li><span class="tr">Kalıp taslağı ≈ 2.36 × 0.52 mm; hücreler DRC/LVS kontrollü</span><span class="en">Die draft ≈ 2.36 × 0.52 mm; cells DRC/LVS checked</span></li></ul>
+<figure><img src="../assets/img/dsa50-layout.webp" alt="DC–50 GHz 6-bit digital step attenuator" loading="lazy"><figcaption><span class="tr">DSA50 tam kalıp montajı ve bit hücreleri.</span><span class="en">DSA50 full-die assembly and bit cells.</span></figcaption></figure>
+</section>
+<section class="project" id="spdt165">
+<div class="tag">RFIC · <span class="tr">D-bant</span><span class="en">D-band</span></div>
+<h3><span class="tr">165 GHz SPDT anahtarının açık araçlarla yeniden üretimi</span><span class="en">Reproducing a 165 GHz SPDT switch with open tools</span></h3>
+<p><span class="tr">Ters-doymuş SiGe HBT'lerle yapılmış, yayımlanmış bir 140–200 GHz SPDT anahtarını (Bozkurt vd., SIU 2026) ticari ADS/Momentum yerine ngspice + openEMS + KLayout akışıyla yeniden kurmak ve farkların nedenlerini ayrıştırmak.</span><span class="en">Rebuilding a published 140–200 GHz SPDT switch based on reverse-saturated SiGe HBTs (Bozkurt et al., SIU 2026) with an ngspice + openEMS + KLayout flow instead of commercial ADS/Momentum, and explaining where the results differ.</span></p>
+<ul><li><span class="tr">HBT karakterizasyonu: Ron 3.45 Ω / Coff 32.9 fF (makale 3.47 Ω / 32.7 fF)</span><span class="en">HBT characterisation: Ron 3.45 Ω / Coff 32.9 fF (paper 3.47 Ω / 32.7 fF)</span></li><li><span class="tr">openEMS 9-portlu pasif ağ, 5.45 M hücre; S21 @ 165 GHz −2.09 dB (makale ≈ −2.3 dB)</span><span class="en">openEMS 9-port passive network, 5.45 M cells; S21 @ 165 GHz −2.09 dB (paper ≈ −2.3 dB)</span></li><li><span class="tr">Duyarlılık analiziyle S11, S22 ve yalıtım farklarının kök nedenleri</span><span class="en">Sensitivity analysis tracing the root causes of the S11, S22 and isolation gaps</span></li></ul>
+<figure><img src="../assets/img/spdt165-layout.webp" alt="Reproducing a 165 GHz SPDT switch with open tools" loading="lazy"><figcaption><span class="tr">SPDT165 pedli layout, 500 × 400 µm.</span><span class="en">SPDT165 layout with pads, 500 × 400 µm.</span></figcaption></figure>
+</section>
+<section class="project" id="up44">
+<div class="tag">RFIC · SiGe BiCMOS</div>
+<h3><span class="tr">24–44 GHz geniş bant I/Q upconverter</span><span class="en">24–44 GHz wideband I/Q upconverter</span></h3>
+<p><span class="tr">Ticari sınıftaki geniş bant upconverter'ların açık PDK karşılığı: LO çarpıcı zinciri, I/Q Gilbert mikser, VVA, sürücü yükselteç, bandgap/bias, kalibrasyon DAC'leri ve SPI register haritası (RTL). Çalışma sürüyor.</span><span class="en">An open-PDK counterpart of commercial wideband upconverters: LO multiplier chain, I/Q Gilbert mixer, VVA, driver amplifier, bandgap/bias, calibration DACs and an SPI register map (RTL). Work in progress.</span></p>
+<ul><li><span class="tr">Sürücü zinciri @ 40 GHz (şematik): G 29.7 dB, OP1dB 11.3 dBm, OIP3 22.0 dBm</span><span class="en">Driver chain @ 40 GHz (schematic): G 29.7 dB, OP1dB 11.3 dBm, OIP3 22.0 dBm</span></li><li><span class="tr">Brokaw bandgap 1.02 V, 18.9 ppm/K; 9-bit ofset DAC ile LO kaçağı kalibrasyonu</span><span class="en">Brokaw bandgap 1.02 V, 18.9 ppm/K; LO-leakage calibration with a 9-bit offset DAC</span></li><li><span class="tr">Kalıp planı 1.60 × 1.60 mm, 30 ped; hücreler DRC temiz</span><span class="en">Floorplan 1.60 × 1.60 mm, 30 pads; cells DRC clean</span></li></ul>
+
+</section>
+<h2 class="area-title" id="anten"><span class="tr">Anten ve faz dizisi</span><span class="en">Antennas & phased arrays</span></h2>
+<section class="project" id="bfic">
+<div class="tag"><span class="tr">Faz dizisi · gizli</span><span class="en">Phased array · confidential</span></div>
+<h3><span class="tr">Faz dizili anten için beamformer IC ve alt sistem</span><span class="en">Beamformer IC and subsystem for a phased array</span></h3>
+<p><span class="tr">Çok kanallı bir beamformer IC ve onu kullanan faz dizili anten alt sistemi üzerinde uçtan uca çalışma. Ayrıntılar ve frekans bilgisi gizlidir.</span><span class="en">End-to-end work on a multi-channel beamformer IC and the phased-array subsystem built around it. Details and frequency information are confidential.</span></p>
+<ul><li><span class="tr">Kanal line-up'ı: LNA, faz kaydırıcı, VGA, T/R anahtarı, çip üstü bölücü/birleştirici</span><span class="en">Channel line-up: LNA, phase shifter, VGA, T/R switch, on-chip splitter/combiner</span></li><li><span class="tr">SPI arayüzü ve register haritası (Verilog RTL, iverilog/yosys), FPGA SPI çekirdeği</span><span class="en">SPI interface and register map (Verilog RTL, iverilog/yosys), FPGA SPI core</span></li><li><span class="tr">STM32 firmware: ışın yönlendirme hesabı, kalibrasyon tabloları, ALC, CRC'li komut protokolü</span><span class="en">STM32 firmware: beam-steering maths, calibration tables, ALC, CRC-protected command protocol</span></li><li><span class="tr">Pad ring, güç ızgarası, DRC/LVS/PEX akışı ve MPW kalıp montajı</span><span class="en">Pad ring, power grid, DRC/LVS/PEX flow and MPW die assembly</span></li></ul>
+
+</section>
+<h2 class="area-title" id="pcb"><span class="tr">PCB tasarımı</span><span class="en">PCB design</span></h2>
+<section class="project" id="lnb">
+<div class="tag">PCB · RF</div>
+<h3><span class="tr">Uydu haberleşmesi alıcı/verici kartları</span><span class="en">Satellite-communication receiver/transmitter boards</span></h3>
+<p><span class="tr">LNB ve BUC/SSPA sınıfı ürünler için RF kart tasarımı: blok diyagramdan şematiğe, dağıtık filtrelerden kavite bölmelerine, Gerber/BOM/PnP ve mekanik ekibe STEP teslimine kadar.</span><span class="en">RF board design for LNB and BUC/SSPA class products: from block diagram to schematic, from distributed filters to cavity partitions, through Gerber/BOM/PnP and STEP hand-off to the mechanical team.</span></p>
+<ul><li><span class="tr">KiCad 10 ile çok katmanlı RF kartlar, kontrollü empedanslı GCPW ve via çitleri</span><span class="en">Multi-layer RF boards in KiCad 10, controlled-impedance GCPW with via fences</span></li><li><span class="tr">Dalga kılavuzu–mikroşerit geçişi, derinlik frezesi ve hassas hizalama pimleri</span><span class="en">Waveguide-to-microstrip transition, depth milling and precision alignment pins</span></li><li><span class="tr">Gereksinim uyum matrisi, kaskad bütçe ve spur/görüntü analizi betikleri</span><span class="en">Requirement compliance matrix, cascade budget and spur/image analysis scripts</span></li></ul>
+
+</section>
+<h2 class="area-title" id="olcum"><span class="tr">Ölçüm otomasyonu</span><span class="en">Test automation</span></h2>
+<section class="project" id="olcum">
+<div class="tag"><span class="tr">Ölçüm · Python</span><span class="en">Test · Python</span></div>
+<h3><span class="tr">Ölçüm otomasyonu ve kalibrasyon araçları</span><span class="en">Test automation and calibration tooling</span></h3>
+<p><span class="tr">Laboratuvar cihazlarını tek bir Python test tezgahında toplayan, sanal DUT ile cihaz olmadan da koşabilen ölçüm altyapısı.</span><span class="en">A measurement framework that brings lab instruments into one Python test bench and can also run without hardware against a virtual DUT.</span></p>
+<ul><li><span class="tr">SCPI/pyvisa sürücüleri: VNA, spektrum analizörü, sinyal üreteci, güç ölçer, DC kaynak; güvenlik kilitleri</span><span class="en">SCPI/pyvisa drivers: VNA, spectrum analyser, signal generator, power meter, DC supply; safety interlocks</span></li><li><span class="tr">scikit-rf ile çok hatlı NIST TRL on-wafer kalibrasyonu ve IEEE P370 2×Thru de-embedding</span><span class="en">Multiline NIST TRL on-wafer calibration and IEEE P370 2×Thru de-embedding with scikit-rf</span></li><li><span class="tr">Ölçüm belirsizlik bütçesi, gereksinim izlenebilirliği ve otomatik test raporu</span><span class="en">Measurement uncertainty budget, requirement traceability and automatic test reports</span></li></ul>
+
+</section>
+<h2 class="area-title" id="quantum"><span class="tr">Kuantum RF</span><span class="en">Quantum RF</span></h2>
+<section class="project" id="quantum">
+<div class="tag">Quantum RF</div>
+<h3><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></h3>
+<p><span class="tr">Süperiletken qubit donanımını VNA, Smith abağı, spektrum analizörü ve osiloskop ekranlarında anlatan, tarayıcıda çalışan iki dilli eğitim portalı.</span><span class="en">A bilingual, in-browser teaching portal that explains superconducting qubit hardware on the screens of RF instruments: VNA, Smith chart, spectrum analyser and oscilloscope.</span></p>
+<ul><li><span class="tr">Qubit = doğrusal olmayan endüktörlü LC tankı; rezonatör S21'i ile dispersif okuma</span><span class="en">A qubit as an LC tank with a nonlinear inductor; dispersive readout through a resonator's S21</span></li><li><span class="tr">Smith abağında Qi/Qe ayrımı, 20 ns kapı dalga şekilleri, T1 = Q faktörü, T2 = faz gürültüsü</span><span class="en">Separating Qi/Qe on the Smith chart, 20 ns gate waveforms, T1 as a Q factor, T2 as phase noise</span></li><li><span class="tr">Kriyostat link bütçesi, birkaç fotonluk alıcı, frekans çoğullamalı okuma, kablolama darboğazı</span><span class="en">Cryostat link budget, few-photon receivers, frequency-multiplexed readout, the wiring bottleneck</span></li></ul>
+<p><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Portala git →</span><span class="en">Open the portal →</span></a></p>
+</section>
+<h2 class="area-title" id="ai"><span class="tr">Yazılım ve yapay zeka</span><span class="en">Software & AI</span></h2>
+<section class="project" id="jarvis">
+<div class="tag"><span class="tr">Yazılım · Yapay zeka</span><span class="en">Software · AI</span></div>
+<h3><span class="tr">Jarvis AI ve HoloJarvis</span><span class="en">Jarvis AI and HoloJarvis</span></h3>
+<p><span class="tr">Yerel çalışan, araç kullanabilen kişisel bir yapay zeka asistanı ve el hareketleriyle kontrol edilen 3B mühendislik modelleri.</span><span class="en">A locally running, tool-using personal AI assistant, and 3D engineering models controlled by hand gestures.</span></p>
+<ul><li><span class="tr">Jarvis AI: LangGraph ReAct ajanı, Qdrant vektör hafıza (RAG), FastMCP araç sistemi, Ollama ile yerel model</span><span class="en">Jarvis AI: LangGraph ReAct agent, Qdrant vector memory (RAG), FastMCP tool system, local models via Ollama</span></li><li><span class="tr">HoloJarvis: MediaPipe el takibi + Three.js; patlatılmış 3B modeller (faz dizisi, VNA, reflektör anten…)</span><span class="en">HoloJarvis: MediaPipe hand tracking + Three.js; exploded 3D models (phased array, VNA, reflector antenna…)</span></li><li><span class="tr">Faz dizisi modelinde gerçek dizi faktörüyle ışın yönlendirme ve grating lob gösterimi</span><span class="en">Beam steering with the exact array factor, including grating lobes, in the phased-array model</span></li></ul>
+
+</section>
+
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Sabahattin Doruk Yıldön</span>
+    <span><a href="https://github.com/dorukyldn">GitHub</a> · <a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a> · <span class="placeholder">LinkedIn</span> · <span class="placeholder"><span class="tr">E-posta</span><span class="en">Email</span></span></span>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l)}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+}</script>
+</body>
+</html>

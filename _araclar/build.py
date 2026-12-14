@@ -1,0 +1,457 @@
+"""Kişisel siteyi (TR/EN) üretir. Kullanım: python3 web/_araclar/build.py
+
+Her metin iki dilde yazılır; sayfa <html data-lang="tr|en"> ile birini gösterir.
+Sayılar benzetim sonuçlarıdır (ölçüm değil); kaynakları repodaki proje klasörleridir.
+Gizlilik: faz dizisi işlerinde frekans, ürün adı veya müşteri bilgisi yazılmaz.
+"""
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def t(tr, en):
+    """Satır içi iki dilli metin."""
+    return f'<span class="tr">{tr}</span><span class="en">{en}</span>'
+
+
+def b(tag, tr, en, attrs=""):
+    """Blok düzeyinde iki dilli eleman."""
+    a = f" {attrs}" if attrs else ""
+    return f'<{tag} class="tr"{a}>{tr}</{tag}>\n<{tag} class="en"{a}>{en}</{tag}>'
+
+
+LANG_BOOT = """<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;})();</script>"""
+
+LANG_JS = """<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l)}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+}</script>"""
+
+
+def page(path, title, desc, body, current="", extra_head=""):
+    depth = path.count("/")
+    r = "../" * depth
+
+    def nav(href, tr, en, key):
+        cur = ' aria-current="page"' if key == current else ""
+        return f'<a href="{r}{href}"{cur}>{t(tr, en)}</a>'
+
+    html = f"""<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="{title[0]}" data-title-en="{title[1]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title[0]}</title>
+<meta name="description" content="{desc}">
+{LANG_BOOT}
+<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{r}assets/site.css">
+{extra_head}</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{r}index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      {nav("projeler/index.html", "Projeler", "Projects", "projeler")}
+      {nav("blog/index.html", "Blog", "Blog", "blog")}
+      {nav("hakkimda.html", "Hakkımda", "About", "hakkimda")}
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+{body}
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Sabahattin Doruk Yıldön</span>
+    <span><a href="https://github.com/dorukyldn">GitHub</a> · <a href="https://dorukyldn.github.io/quantum/">{t("Kuantum Tezgahı", "Quantum Bench")}</a> · <span class="placeholder">LinkedIn</span> · <span class="placeholder">{t("E-posta", "Email")}</span></span>
+  </div>
+</footer>
+{LANG_JS}
+</body>
+</html>
+"""
+    out = ROOT / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html)
+
+
+# ---------------------------------------------------------------- içerik
+AREAS = [
+    ("rfic", "RFIC tasarımı", "RFIC design",
+     "SiGe BiCMOS ve GaAs pHEMT ile mm-dalga güç yükselteci, anahtar, zayıflatıcı ve upconverter blokları; şematikten DRC temiz layout'a kadar.",
+     "mm-wave power amplifiers, switches, attenuators and upconverter blocks in SiGe BiCMOS and GaAs pHEMT, from schematic to DRC-clean layout."),
+    ("rf", "RF tasarımı", "RF design",
+     "Kaskad kazanç/NF/doğrusallık bütçesi, frekans planı ve spur analizi, LO zinciri, kararlılık ve bias ağları.",
+     "Cascaded gain/NF/linearity budgets, frequency planning and spur analysis, LO chains, stability and bias networks."),
+    ("anten", "Anten ve faz dizisi", "Antennas & phased arrays",
+     "Faz dizili anten sistemleri ve beamformer IC tabanlı alt sistemler: dizi geometrisi, ışın yönlendirme, kanal kalibrasyonu.",
+     "Phased-array antenna systems and beamformer-IC based subsystems: array geometry, beam steering, channel calibration."),
+    ("pcb", "PCB tasarımı", "PCB design",
+     "RF kartlar: stackup ve kontrollü empedans, dalga kılavuzu ve koaksiyel geçişler, ekranlama, DFM ve mekanik teslim (KiCad).",
+     "RF boards: stackup and controlled impedance, waveguide and coaxial transitions, shielding, DFM and mechanical hand-off (KiCad)."),
+    ("olcum", "Ölçüm otomasyonu", "Test automation",
+     "SCPI/pyvisa ile VNA, spektrum analizörü ve güç kaynağı sürücüleri; on-wafer TRL kalibrasyonu, de-embedding, belirsizlik bütçesi.",
+     "VNA, spectrum analyser and supply drivers over SCPI/pyvisa; on-wafer TRL calibration, de-embedding, uncertainty budgets."),
+    ("quantum", "Kuantum RF", "Quantum RF",
+     "Süperiletken qubit donanımını RF mühendisinin diliyle anlatmak: rezonatör okuma, kriyostat link bütçesi, birkaç fotonluk alıcılar.",
+     "Explaining superconducting qubit hardware in an RF engineer's language: resonator readout, cryostat link budgets, few-photon receivers."),
+]
+
+
+def card(tag, h, p, href=None):
+    head = f'<a href="{href}">{h}</a>' if href else h
+    return f'<div class="card"><div class="tag">{tag}</div><h3>{head}</h3><p>{p}</p></div>'
+
+
+# Projeler: (id, etiket, başlık tr/en, özet tr/en, maddeler [(tr,en)], görsel, bağlantı)
+PROJECTS = [
+    dict(id="pa24", area="rfic",
+         tag="RFIC · GaAs → SiGe",
+         h=("24 GHz sınıf-AB güç yükselteci", "24 GHz class-AB power amplifier"),
+         p=("Lisans tezimdeki GaAs pHEMT güç yükseltecinin, IHP SG13G2 açık PDK ile ve yalnız açık kaynak araçlarla (ngspice, Xyce, openEMS, KLayout) SiGe HBT'ye taşınması. Dört hücre, transformatör tabanlı 4-yollu birleştirme.",
+            "Porting the GaAs pHEMT power amplifier from my BSc thesis to SiGe HBTs in the IHP SG13G2 open PDK, using only open-source tools (ngspice, Xyce, openEMS, KLayout). Four cells, transformer-based four-way combining."),
+         items=[("Tez (GaAs, AWR benzetimi): G 8.1 dB, P1dB 24.8 dBm, PAE %37.3",
+                 "Thesis (GaAs, AWR simulation): G 8.1 dB, P1dB 24.8 dBm, PAE 37.3 %"),
+                ("SG13G2 (EM'li benzetim): G 10.4 dB, OP1dB 22.2 dBm, Psat 25.0 dBm, PAE %19.0, K/μ > 1",
+                 "SG13G2 (EM-backed simulation): G 10.4 dB, OP1dB 22.2 dBm, Psat 25.0 dBm, PAE 19.0 %, K/μ > 1"),
+                ("Layout 1815 × 1627 µm = 2.95 mm², DRC temiz (yoğunluk dolgusu hariç)",
+                 "Layout 1815 × 1627 µm = 2.95 mm², DRC clean (except density fill)"),
+                ("Xyce harmonik denge ile bağımsız doğrulama: transient ile fark ≤ 0.03 dB",
+                 "Independent check with Xyce harmonic balance: ≤ 0.03 dB from transient")],
+         img="pa24-layout.webp",
+         cap=("PA24 layout: (a) tek hücre, (b) 4-yollu PA.", "PA24 layout: (a) single cell, (b) four-way PA.")),
+    dict(id="dsa50", area="rfic",
+         tag="RFIC · SiGe BiCMOS",
+         h=("DC–50 GHz 6-bit dijital adımlı zayıflatıcı", "DC–50 GHz 6-bit digital step attenuator"),
+         p=("Beamformer kanalının genlik kontrol bloğu olarak tasarlanan, 0.5 dB adımlı 31.5 dB aralıklı DSA. Köprülü-T / Pi bit hücreleri, faz telafisi, bit başına dağıtık sürücü ve glitch bastırma.",
+            "A 31.5 dB range, 0.5 dB step DSA intended as the amplitude-control block of a beamformer channel. Bridged-T / Pi bit cells, phase compensation, a distributed per-bit driver and glitch suppression."),
+         items=[("EM-kalibreli model, pedli: referans kayıp 6.0 dB @ 50 GHz, RMS genlik hatası 0.35 dB, RMS faz hatası 5.3°, monoton",
+                 "EM-calibrated model with pads: reference loss 6.0 dB @ 50 GHz, RMS amplitude error 0.35 dB, RMS phase error 5.3°, monotonic"),
+                ("Geçişte glitch +8.9 dB'den ≤ +0.34 dB'e indirildi (gecikme zinciri + ölçekli kapı direnci)",
+                 "Switching glitch reduced from +8.9 dB to ≤ +0.34 dB (delay chain + scaled gate resistance)"),
+                ("Kalıp taslağı ≈ 2.36 × 0.52 mm; hücreler DRC/LVS kontrollü",
+                 "Die draft ≈ 2.36 × 0.52 mm; cells DRC/LVS checked")],
+         img="dsa50-layout.webp",
+         cap=("DSA50 tam kalıp montajı ve bit hücreleri.", "DSA50 full-die assembly and bit cells.")),
+    dict(id="spdt165", area="rfic",
+         tag="RFIC · " + t("D-bant", "D-band"),
+         h=("165 GHz SPDT anahtarının açık araçlarla yeniden üretimi", "Reproducing a 165 GHz SPDT switch with open tools"),
+         p=("Ters-doymuş SiGe HBT'lerle yapılmış, yayımlanmış bir 140–200 GHz SPDT anahtarını (Bozkurt vd., SIU 2026) ticari ADS/Momentum yerine ngspice + openEMS + KLayout akışıyla yeniden kurmak ve farkların nedenlerini ayrıştırmak.",
+            "Rebuilding a published 140–200 GHz SPDT switch based on reverse-saturated SiGe HBTs (Bozkurt et al., SIU 2026) with an ngspice + openEMS + KLayout flow instead of commercial ADS/Momentum, and explaining where the results differ."),
+         items=[("HBT karakterizasyonu: Ron 3.45 Ω / Coff 32.9 fF (makale 3.47 Ω / 32.7 fF)",
+                 "HBT characterisation: Ron 3.45 Ω / Coff 32.9 fF (paper 3.47 Ω / 32.7 fF)"),
+                ("openEMS 9-portlu pasif ağ, 5.45 M hücre; S21 @ 165 GHz −2.09 dB (makale ≈ −2.3 dB)",
+                 "openEMS 9-port passive network, 5.45 M cells; S21 @ 165 GHz −2.09 dB (paper ≈ −2.3 dB)"),
+                ("Duyarlılık analiziyle S11, S22 ve yalıtım farklarının kök nedenleri",
+                 "Sensitivity analysis tracing the root causes of the S11, S22 and isolation gaps")],
+         img="spdt165-layout.webp",
+         cap=("SPDT165 pedli layout, 500 × 400 µm.", "SPDT165 layout with pads, 500 × 400 µm.")),
+    dict(id="up44", area="rfic",
+         tag="RFIC · SiGe BiCMOS",
+         h=("24–44 GHz geniş bant I/Q upconverter", "24–44 GHz wideband I/Q upconverter"),
+         p=("Ticari sınıftaki geniş bant upconverter'ların açık PDK karşılığı: LO çarpıcı zinciri, I/Q Gilbert mikser, VVA, sürücü yükselteç, bandgap/bias, kalibrasyon DAC'leri ve SPI register haritası (RTL). Çalışma sürüyor.",
+            "An open-PDK counterpart of commercial wideband upconverters: LO multiplier chain, I/Q Gilbert mixer, VVA, driver amplifier, bandgap/bias, calibration DACs and an SPI register map (RTL). Work in progress."),
+         items=[("Sürücü zinciri @ 40 GHz (şematik): G 29.7 dB, OP1dB 11.3 dBm, OIP3 22.0 dBm",
+                 "Driver chain @ 40 GHz (schematic): G 29.7 dB, OP1dB 11.3 dBm, OIP3 22.0 dBm"),
+                ("Brokaw bandgap 1.02 V, 18.9 ppm/K; 9-bit ofset DAC ile LO kaçağı kalibrasyonu",
+                 "Brokaw bandgap 1.02 V, 18.9 ppm/K; LO-leakage calibration with a 9-bit offset DAC"),
+                ("Kalıp planı 1.60 × 1.60 mm, 30 ped; hücreler DRC temiz",
+                 "Floorplan 1.60 × 1.60 mm, 30 pads; cells DRC clean")]),
+    dict(id="bfic", area="anten",
+         tag=t("Faz dizisi · gizli", "Phased array · confidential"),
+         h=("Faz dizili anten için beamformer IC ve alt sistem", "Beamformer IC and subsystem for a phased array"),
+         p=("Çok kanallı bir beamformer IC ve onu kullanan faz dizili anten alt sistemi üzerinde uçtan uca çalışma. Ayrıntılar ve frekans bilgisi gizlidir.",
+            "End-to-end work on a multi-channel beamformer IC and the phased-array subsystem built around it. Details and frequency information are confidential."),
+         items=[("Kanal line-up'ı: LNA, faz kaydırıcı, VGA, T/R anahtarı, çip üstü bölücü/birleştirici",
+                 "Channel line-up: LNA, phase shifter, VGA, T/R switch, on-chip splitter/combiner"),
+                ("SPI arayüzü ve register haritası (Verilog RTL, iverilog/yosys), FPGA SPI çekirdeği",
+                 "SPI interface and register map (Verilog RTL, iverilog/yosys), FPGA SPI core"),
+                ("STM32 firmware: ışın yönlendirme hesabı, kalibrasyon tabloları, ALC, CRC'li komut protokolü",
+                 "STM32 firmware: beam-steering maths, calibration tables, ALC, CRC-protected command protocol"),
+                ("Pad ring, güç ızgarası, DRC/LVS/PEX akışı ve MPW kalıp montajı",
+                 "Pad ring, power grid, DRC/LVS/PEX flow and MPW die assembly")]),
+    dict(id="lnb", area="pcb",
+         tag="PCB · RF",
+         h=("Uydu haberleşmesi alıcı/verici kartları", "Satellite-communication receiver/transmitter boards"),
+         p=("LNB ve BUC/SSPA sınıfı ürünler için RF kart tasarımı: blok diyagramdan şematiğe, dağıtık filtrelerden kavite bölmelerine, Gerber/BOM/PnP ve mekanik ekibe STEP teslimine kadar.",
+            "RF board design for LNB and BUC/SSPA class products: from block diagram to schematic, from distributed filters to cavity partitions, through Gerber/BOM/PnP and STEP hand-off to the mechanical team."),
+         items=[("KiCad 10 ile çok katmanlı RF kartlar, kontrollü empedanslı GCPW ve via çitleri",
+                 "Multi-layer RF boards in KiCad 10, controlled-impedance GCPW with via fences"),
+                ("Dalga kılavuzu–mikroşerit geçişi, derinlik frezesi ve hassas hizalama pimleri",
+                 "Waveguide-to-microstrip transition, depth milling and precision alignment pins"),
+                ("Gereksinim uyum matrisi, kaskad bütçe ve spur/görüntü analizi betikleri",
+                 "Requirement compliance matrix, cascade budget and spur/image analysis scripts")]),
+    dict(id="olcum", area="olcum",
+         tag=t("Ölçüm · Python", "Test · Python"),
+         h=("Ölçüm otomasyonu ve kalibrasyon araçları", "Test automation and calibration tooling"),
+         p=("Laboratuvar cihazlarını tek bir Python test tezgahında toplayan, sanal DUT ile cihaz olmadan da koşabilen ölçüm altyapısı.",
+            "A measurement framework that brings lab instruments into one Python test bench and can also run without hardware against a virtual DUT."),
+         items=[("SCPI/pyvisa sürücüleri: VNA, spektrum analizörü, sinyal üreteci, güç ölçer, DC kaynak; güvenlik kilitleri",
+                 "SCPI/pyvisa drivers: VNA, spectrum analyser, signal generator, power meter, DC supply; safety interlocks"),
+                ("scikit-rf ile çok hatlı NIST TRL on-wafer kalibrasyonu ve IEEE P370 2×Thru de-embedding",
+                 "Multiline NIST TRL on-wafer calibration and IEEE P370 2×Thru de-embedding with scikit-rf"),
+                ("Ölçüm belirsizlik bütçesi, gereksinim izlenebilirliği ve otomatik test raporu",
+                 "Measurement uncertainty budget, requirement traceability and automatic test reports")]),
+    dict(id="quantum", area="quantum",
+         tag="Quantum RF",
+         h=("Kuantum Tezgahı", "Quantum Bench"),
+         p=("Süperiletken qubit donanımını VNA, Smith abağı, spektrum analizörü ve osiloskop ekranlarında anlatan, tarayıcıda çalışan iki dilli eğitim portalı.",
+            "A bilingual, in-browser teaching portal that explains superconducting qubit hardware on the screens of RF instruments: VNA, Smith chart, spectrum analyser and oscilloscope."),
+         items=[("Qubit = doğrusal olmayan endüktörlü LC tankı; rezonatör S21'i ile dispersif okuma",
+                 "A qubit as an LC tank with a nonlinear inductor; dispersive readout through a resonator's S21"),
+                ("Smith abağında Qi/Qe ayrımı, 20 ns kapı dalga şekilleri, T1 = Q faktörü, T2 = faz gürültüsü",
+                 "Separating Qi/Qe on the Smith chart, 20 ns gate waveforms, T1 as a Q factor, T2 as phase noise"),
+                ("Kriyostat link bütçesi, birkaç fotonluk alıcı, frekans çoğullamalı okuma, kablolama darboğazı",
+                 "Cryostat link budget, few-photon receivers, frequency-multiplexed readout, the wiring bottleneck")],
+         link="https://dorukyldn.github.io/quantum/"),
+    dict(id="jarvis", area="ai",
+         tag=t("Yazılım · Yapay zeka", "Software · AI"),
+         h=("Jarvis AI ve HoloJarvis", "Jarvis AI and HoloJarvis"),
+         p=("Yerel çalışan, araç kullanabilen kişisel bir yapay zeka asistanı ve el hareketleriyle kontrol edilen 3B mühendislik modelleri.",
+            "A locally running, tool-using personal AI assistant, and 3D engineering models controlled by hand gestures."),
+         items=[("Jarvis AI: LangGraph ReAct ajanı, Qdrant vektör hafıza (RAG), FastMCP araç sistemi, Ollama ile yerel model",
+                 "Jarvis AI: LangGraph ReAct agent, Qdrant vector memory (RAG), FastMCP tool system, local models via Ollama"),
+                ("HoloJarvis: MediaPipe el takibi + Three.js; patlatılmış 3B modeller (faz dizisi, VNA, reflektör anten…)",
+                 "HoloJarvis: MediaPipe hand tracking + Three.js; exploded 3D models (phased array, VNA, reflector antenna…)"),
+                ("Faz dizisi modelinde gerçek dizi faktörüyle ışın yönlendirme ve grating lob gösterimi",
+                 "Beam steering with the exact array factor, including grating lobes, in the phased-array model")]),
+]
+
+AREA_TITLES = {a[0]: (a[1], a[2]) for a in AREAS}
+AREA_TITLES["ai"] = ("Yazılım ve yapay zeka", "Software & AI")
+
+POST = dict(
+    url="blog/faz-dizisi-grating-lob.html",
+    title=("Faz dizili antenlerde eleman aralığı ve grating lob",
+           "Element spacing and grating lobes in phased arrays"),
+    date=("14 Aralık 2026", "14 December 2026"), read=("6 dk okuma", "6 min read"),
+    lead=("Dizi tasarlarken eleman aralığını neden yarım dalga boyunun biraz altında tutarız? Tarama açısı, grating lob ve dizi faktörü üzerinden kısa bir bakış.",
+          "Why do we keep element spacing just under half a wavelength? A short look at scan angle, grating lobes and the array factor."),
+)
+
+
+def post_item(r=""):
+    return f"""<li>
+  <div class="meta">{t(*POST["date"])} · {t(*POST["read"])}</div>
+  <a class="title" href="{r}{POST["url"]}">{t(*POST["title"])}</a>
+  <p>{t(*POST["lead"])}</p>
+</li>"""
+
+
+def project_block(p, r=""):
+    items = "".join(f"<li>{t(a, e)}</li>" for a, e in p["items"])
+    fig = ""
+    if p.get("img"):
+        fig = (f'<figure><img src="{r}assets/img/{p["img"]}" alt="{p["h"][1]}" loading="lazy">'
+               f'<figcaption>{t(*p["cap"])}</figcaption></figure>')
+    link = ""
+    if p.get("link"):
+        link = f'<p><a href="{p["link"]}">{t("Portala git →", "Open the portal →")}</a></p>'
+    return f"""<section class="project" id="{p["id"]}">
+<div class="tag">{p["tag"]}</div>
+<h3>{t(*p["h"])}</h3>
+<p>{t(*p["p"])}</p>
+<ul>{items}</ul>
+{link}{fig}
+</section>"""
+
+
+# ---------------------------------------------------------------- ana sayfa
+area_cards = "\n".join(card(a[0].upper() if a[0] in ("rfic", "rf", "pcb") else t(a[1], a[2]),
+                            t(a[1], a[2]), t(a[3], a[4]), f"projeler/index.html#{a[0]}") for a in AREAS)
+featured = [p for p in PROJECTS if p["id"] in ("pa24", "dsa50", "spdt165", "quantum")]
+feat_cards = "\n".join(card(p["tag"], t(*p["h"]), t(*p["p"]), f"projeler/index.html#{p['id']}") for p in featured)
+
+home = f"""<section class="hero">
+  {b("h1", "Merhaba, ben Doruk.<br>RF, mikrodalga ve RFIC tasarımı yapıyorum.", "Hi, I'm Doruk.<br>I design RF, microwave and RFIC hardware.")}
+  {b("p", "Çip üstü mm-dalga devrelerden RF kartlara, faz dizili anten sistemlerinden ölçüm otomasyonuna ve süperiletken qubit'lerin RF tarafına kadar çalışıyorum. Burada projelerimi ve teknik notlarımı paylaşıyorum.",
+     "My work spans on-chip mm-wave circuits, RF boards, phased-array antenna systems, test automation and the RF side of superconducting qubits. This is where I share my projects and technical notes.")}
+  <ul class="chips">
+    <li>RFIC</li><li>SiGe BiCMOS</li><li>GaAs pHEMT</li><li>{t("Faz dizisi", "Phased array")}</li><li>RF PCB</li><li>openEMS</li><li>ngspice / Xyce</li><li>KLayout</li><li>Python</li><li>Quantum RF</li>
+  </ul>
+</section>
+
+<h2 class="section-title">{t("Çalışma alanları", "What I work on")}</h2>
+<div class="cards">
+{area_cards}
+</div>
+
+<h2 class="section-title">{t("Öne çıkan projeler", "Featured projects")}</h2>
+<div class="cards two">
+{feat_cards}
+</div>
+<p style="margin-top:14px"><a href="projeler/index.html">{t("Tüm projeler →", "All projects →")}</a></p>
+
+<h2 class="section-title">{t("Son yazılar", "Latest writing")}</h2>
+<ul class="post-list">
+{post_item()}
+</ul>
+"""
+page("index.html", ("Doruk Yıldön · RF ve RFIC tasarımı", "Doruk Yıldön · RF and RFIC design"),
+     "RF, mikrodalga, RFIC, faz dizisi, PCB, ölçüm otomasyonu ve kuantum RF üzerine kişisel site / Personal site on RF, RFIC, phased arrays, PCB, test automation and quantum RF.",
+     home)
+
+# ---------------------------------------------------------------- projeler
+order = ["rfic", "anten", "pcb", "olcum", "quantum", "ai"]
+toc = " · ".join(f'<a href="#{k}">{t(*AREA_TITLES[k])}</a>' for k in order)
+secs = []
+for k in order:
+    ps = [p for p in PROJECTS if p["area"] == k]
+    secs.append(f'<h2 class="area-title" id="{k}">{t(*AREA_TITLES[k])}</h2>\n' + "\n".join(project_block(p, "../") for p in ps))
+proj = f"""<h1 class="page-title">{t("Projeler", "Projects")}</h1>
+{b("p", "Sayılar aksi yazılmadıkça benzetim sonucudur (ölçüm değil). Açık PDK projeleri IHP SG13G2 ile, yalnız açık kaynak araçlarla yapıldı.",
+   "Unless stated otherwise, numbers are simulation results, not measurements. Open-PDK projects use IHP SG13G2 and open-source tools only.", 'class="meta intro"')}
+<nav class="jump">{toc}</nav>
+<p class="meta" id="rf">{t("RF tasarımı (kaskad bütçe, frekans planı, LO zinciri) aşağıdaki RFIC ve PCB projelerinin içinde yer alıyor.",
+                          "RF design work (cascade budgets, frequency planning, LO chains) sits inside the RFIC and PCB projects below.")}</p>
+{chr(10).join(secs)}
+"""
+page("projeler/index.html", ("Projeler · Doruk Yıldön", "Projects · Doruk Yıldön"), "Projeler / Projects", proj, "projeler")
+
+# ---------------------------------------------------------------- hakkımda
+SKILLS = [
+    (("RFIC", "RFIC"), "LNA, PA, SPDT/SP4T, DSA, VVA, Gilbert mixer, LO multipliers, bandgap, DAC; SiGe BiCMOS (IHP SG13G2), GaAs pHEMT"),
+    (("EM ve pasifler", "EM & passives"), "openEMS, Sonnet/HFSS/CST setup, inductors/transformers/baluns, Wilkinson & Wei-Chi combiners, S-parameter post-processing, vector fitting"),
+    (("Devre benzetimi", "Circuit simulation"), "ngspice, Xyce (harmonic balance), Qucs-S, AWR/ADS; load-pull, PVT and Monte Carlo"),
+    (("IC layout ve doğrulama", "IC layout & verification"), "KLayout, magic, DRC/LVS/PEX, pad ring, GSG pads, MPW die assembly"),
+    (("Dijital ve gömülü", "Digital & embedded"), "Verilog, iverilog, yosys, SPI/register maps, FPGA, STM32 C firmware"),
+    (("PCB", "PCB"), "KiCad 10, stackup, controlled impedance, GCPW, waveguide transitions, Gerber/BOM/PnP, STEP"),
+    (("Ölçüm", "Test"), "VNA, spectrum analyser, NF and power measurements, SCPI/pyvisa, scikit-rf, TRL / P370 de-embedding"),
+    (("Yazılım", "Software"), "Python (NumPy, SciPy, scikit-rf, matplotlib), JavaScript, Three.js, LangGraph, MCP"),
+]
+skills = "".join(f"<tr><th>{t(*k)}</th><td>{v}</td></tr>" for k, v in SKILLS)
+about = f"""<div class="about-head">
+  <img class="avatar" src="assets/avatar.svg" alt="Profil fotoğrafı / Profile photo">
+  <div>
+    <h1 style="font-size:30px;margin:0">Sabahattin Doruk Yıldön</h1>
+    <div class="meta">{t("RF / RFIC tasarım mühendisi", "RF / RFIC design engineer")} · <span class="placeholder">{t("Şehir", "City")}</span></div>
+  </div>
+</div>
+<div class="prose">
+{b("p", "RF ve mikrodalga donanımı tasarlıyorum: çip üstü mm-dalga devreler, RF kartlar ve faz dizili anten sistemleri. Kart seviyesindeki RF tasarımla çip üstü devre tasarımı arasındaki köprü en çok ilgimi çeken yer. Açık kaynak EDA araçlarıyla (ngspice, Xyce, openEMS, KLayout) tasarımdan layout'a kadar tekrar üretilebilir akışlar kurmayı seviyorum.",
+   "I design RF and microwave hardware: on-chip mm-wave circuits, RF boards and phased-array antenna systems. The bridge between board-level RF and on-chip circuit design is what interests me most. I like building reproducible schematic-to-layout flows with open-source EDA tools (ngspice, Xyce, openEMS, KLayout).")}
+{b("p", "Son dönemde süperiletken qubit donanımının RF tarafıyla da ilgileniyorum ve bunu RF mühendislerine anlatan iki dilli bir portal hazırladım.",
+   "Lately I have also been working on the RF side of superconducting qubit hardware, and built a bilingual portal that explains it to RF engineers.")}
+<h2>{t("Eğitim", "Education")}</h2>
+<p><b>{t("Lisans", "BSc")}</b>, {t("Yeditepe Üniversitesi", "Yeditepe University")} · 2021<br>
+{t("Tez", "Thesis")}: <i>A 24 GHz RFIC Power Amplifier Design in 0.25-µm GaAs pHEMT Process</i></p>
+<h2>{t("Yetkinlikler ve araçlar", "Skills & tools")}</h2>
+<table class="skills">{skills}</table>
+<h2>{t("Yayınlar ve taslaklar", "Publications & drafts")}</h2>
+<ul>
+<li>{t("24 GHz SiGe HBT güç yükselteci, açık PDK ile (IEEE formatında taslak)", "24 GHz SiGe HBT power amplifier in an open PDK (IEEE-format draft)")}</li>
+<li>{t("DC–50 GHz 6-bit dijital adımlı zayıflatıcı (IEEE formatında taslak)", "DC–50 GHz 6-bit digital step attenuator (IEEE-format draft)")}</li>
+<li>{t("165 GHz SPDT anahtarının açık kaynak akışla yeniden üretimi (taslak)", "Open-source reproduction of a 165 GHz SPDT switch (draft)")}</li>
+</ul>
+<h2>{t("İletişim", "Contact")}</h2>
+<p><a href="https://github.com/dorukyldn">GitHub</a> · <span class="placeholder">LinkedIn</span> · <span class="placeholder">{t("E-posta", "Email")}</span></p>
+</div>"""
+page("hakkimda.html", ("Hakkımda · Doruk Yıldön", "About · Doruk Yıldön"), "Hakkımda / About", about, "hakkimda")
+
+# ---------------------------------------------------------------- blog
+blog = f"""<h1 class="page-title">Blog</h1>
+{b("p", "RF, anten, IC ve PCB tasarımı üzerine teknik notlar.", "Technical notes on RF, antenna, IC and PCB design.", 'class="meta intro"')}
+<ul class="post-list">
+{post_item("../")}
+</ul>"""
+page("blog/index.html", ("Blog · Doruk Yıldön", "Blog · Doruk Yıldön"), "Blog", blog, "blog")
+
+KATEX = """<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\\\(',right:'\\\\)',display:false}]})"></script>
+"""
+svg = (ROOT / "assets/dizi-faktoru.svg").read_text()
+eq_af = r"$$|AF(\theta)| = \left|\frac{\sin(N\psi/2)}{N\sin(\psi/2)}\right|, \qquad \psi = \frac{2\pi d}{\lambda}\left(\sin\theta - \sin\theta_0\right)$$"
+eq_g = r"$$\sin\theta_g = \sin\theta_0 \mp \frac{\lambda}{d}$$"
+eq_c = r"$$\frac{d}{\lambda} < \frac{1}{1 + |\sin\theta_{\max}|}$$"
+tags = " ".join(f'<a href="index.html">#{x}</a>' for x in ("phased-array", "antenna", "array-factor"))
+
+TR_BODY = rf"""<p>Faz dizili bir antende ışını elektronik olarak yönlendirmek için her elemana kademeli bir faz kayması uygularız. Bu esneklik bedava değil: elemanlar arasındaki mesafe <em>d</em> fazla açılırsa, ana ışının yanında ona eşit büyüklükte istenmeyen ışınlar ortaya çıkar. Bunlara <b>grating lob</b> denir.</p>
+<h2 id="af">Dizi faktörü</h2>
+<p>Uniform genlikli, \(N\) elemanlı doğrusal bir dizinin \(\theta_0\) yönüne taranmış dizi faktörü:</p>
+{eq_af}
+<p>Payda \(\psi = 2\pi m\) (\(m\) tamsayı) olduğu her noktada sıfırlanır ve dizi faktörü yeniden 1'e çıkar. \(m=0\) ana ışındır; \(m \neq 0\) çözümleri görünür bölgeye (\(|\sin\theta| \le 1\)) düşerse grating lob oluşur.</p>
+<h2 id="kosul">Grating lob koşulu</h2>
+<p>\(m = \pm 1\) için grating lobun yönü:</p>
+{eq_g}
+<p>Bunun görünür bölgenin dışında kalması için, en kötü tarama açısı \(\theta_{{\max}}\) için:</p>
+{eq_c}
+<div class="callout"><b>Kural:</b> Geniş açılı tarama yapacaksan \(d\) yarım dalga boyuna yaklaşır. \(\pm 60^\circ\) tarama için sınır \(d/\lambda \approx 0.536\), \(\pm 45^\circ\) için \(\approx 0.586\).</div>
+<h2 id="ornek">Sayısal örnek</h2>
+<p>16 elemanlı uniform bir diziyi \(45^\circ\) yönüne taradığımızı düşünelim. Grafik, iki eleman aralığı için normalize dizi faktörünü gösteriyor (eleman örüntüsü dahil değil).</p>
+<figure>{svg}<figcaption>Şekil 1. 16 elemanlı dizi, \(\theta_0 = 45^\circ\). \(d = 0.7\lambda\) için yaklaşık \(-46^\circ\)'de ana ışınla eşit seviyede grating lob oluşuyor.</figcaption></figure>
+<table><thead><tr><th>d / λ</th><th>Grating lob (θ₀ = 45°)</th><th>Yorum</th></tr></thead><tbody>
+<tr><td>0.50</td><td>yok</td><td>±90°'ye kadar güvenli</td></tr>
+<tr><td>0.586</td><td>tam −90°'de</td><td>45° tarama için sınır</td></tr>
+<tr><td>0.70</td><td>≈ −46°</td><td>görünür bölgede, kabul edilemez</td></tr></tbody></table>
+<p>Hesap: \(\sin\theta_g = \sin 45^\circ - 1/0.7 \approx -0.72\), yani \(\theta_g \approx -46^\circ\).</p>
+<h2 id="pratik">Pratikte neye dikkat ediyoruz</h2>
+<ul>
+<li><b>En yüksek frekans belirler.</b> Bant genişse koşulu bandın üst ucundaki \(\lambda\) ile kontrol et.</li>
+<li><b>Eleman örüntüsü yardımcı olur ama kurtarmaz.</b> Elemanın kazancı geniş açılarda düşer; grating lobu bastırır ama yok etmez.</li>
+<li><b>Aralığı küçültmenin de bedeli var.</b> Daha sık eleman; daha fazla kanal, güç ve daha sıkışık bir PCB demek. Beamformer IC başına kanal sayısı ve ısı yoğunluğu doğrudan etkilenir.</li>
+<li><b>Tarama kaybı ve karşılıklı kuplaj.</b> Küçük aralıkta kuplaj artar, aktif yansıma katsayısı taramayla değişir. Bunu ancak tam dalga EM benzetimi (sonsuz dizi / Floquet hücresi) gösterir.</li>
+</ul>
+<blockquote>Grafik ideal izotropik elemanlarla hesaplanmış bir ön tahmindir; gerçek tasarımda eleman örüntüsü ve kuplaj EM benzetimiyle eklenmelidir.</blockquote>"""
+
+EN_BODY = rf"""<p>To steer the beam of a phased array electronically we apply a progressive phase shift across the elements. That freedom has a price: if the element spacing <em>d</em> grows too large, extra beams as strong as the main beam appear. These are <b>grating lobes</b>.</p>
+<h2 id="af-en">Array factor</h2>
+<p>For a uniformly excited linear array of \(N\) elements steered to \(\theta_0\):</p>
+{eq_af}
+<p>The denominator vanishes whenever \(\psi = 2\pi m\) (\(m\) an integer), and the array factor returns to 1. \(m=0\) is the main beam; if any \(m \neq 0\) solution falls inside visible space (\(|\sin\theta| \le 1\)), a grating lob appears.</p>
+<h2 id="kosul-en">Grating-lobe condition</h2>
+<p>For \(m = \pm 1\) the grating lobe points to:</p>
+{eq_g}
+<p>Keeping it out of visible space for the worst-case scan angle \(\theta_{{\max}}\) requires:</p>
+{eq_c}
+<div class="callout"><b>Rule:</b> for wide-angle scanning, \(d\) approaches half a wavelength. The limit is \(d/\lambda \approx 0.536\) for \(\pm 60^\circ\) scan and \(\approx 0.586\) for \(\pm 45^\circ\).</div>
+<h2 id="ornek-en">Worked example</h2>
+<p>Take a 16-element uniform array steered to \(45^\circ\). The plot shows the normalised array factor for two spacings (element pattern not included).</p>
+<figure>{svg}<figcaption>Figure 1. 16-element array, \(\theta_0 = 45^\circ\). With \(d = 0.7\lambda\) a full-size grating lobe appears near \(-46^\circ\).</figcaption></figure>
+<table><thead><tr><th>d / λ</th><th>Grating lobe (θ₀ = 45°)</th><th>Comment</th></tr></thead><tbody>
+<tr><td>0.50</td><td>none</td><td>safe up to ±90°</td></tr>
+<tr><td>0.586</td><td>exactly at −90°</td><td>limit for 45° scan</td></tr>
+<tr><td>0.70</td><td>≈ −46°</td><td>in visible space, unacceptable</td></tr></tbody></table>
+<p>From the formula: \(\sin\theta_g = \sin 45^\circ - 1/0.7 \approx -0.72\), so \(\theta_g \approx -46^\circ\).</p>
+<h2 id="pratik-en">What matters in practice</h2>
+<ul>
+<li><b>The highest frequency sets the limit.</b> For a wide band, check the condition at the top-of-band \(\lambda\).</li>
+<li><b>The element pattern helps but does not save you.</b> Element gain rolls off at wide angles and attenuates the grating lobe without removing it.</li>
+<li><b>Tighter spacing has a cost.</b> More elements mean more channels, more power and a denser PCB; channels per beamformer IC and heat density follow directly.</li>
+<li><b>Scan loss and mutual coupling.</b> Coupling grows at small spacing and the active reflection coefficient changes with scan. Only full-wave EM simulation (infinite array / Floquet cell) shows this.</li>
+</ul>
+<blockquote>The plot is an early estimate with ideal isotropic elements; a real design must add the element pattern and coupling from EM simulation.</blockquote>"""
+
+article = f"""<article>
+<header class="post-header">
+  <div class="meta">{t(*POST["date"])} · {t(*POST["read"])}</div>
+  <h1>{t(*POST["title"])}</h1>
+  <p class="lead">{t(*POST["lead"])}</p>
+  <div class="tags">{tags}</div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol>
+<li><a href="#af">Dizi faktörü</a></li><li><a href="#kosul">Grating lob koşulu</a></li><li><a href="#ornek">Sayısal örnek</a></li><li><a href="#pratik">Pratikte neye dikkat ediyoruz</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol>
+<li><a href="#af-en">Array factor</a></li><li><a href="#kosul-en">Grating-lobe condition</a></li><li><a href="#ornek-en">Worked example</a></li><li><a href="#pratik-en">What matters in practice</a></li></ol></nav>
+<div class="prose tr">{TR_BODY}</div>
+<div class="prose en">{EN_BODY.replace('aria-label="16 elemanlı dizide 45 derece taramada dizi faktörü"', 'aria-label="Array factor of a 16-element array steered to 45 degrees"').replace("θ (derece)", "θ (degrees)")}</div>
+<p class="meta">{t("Grafik <code>web/_araclar/dizi_faktoru_svg.py</code> ile üretildi.", "Plot generated with <code>web/_araclar/dizi_faktoru_svg.py</code>.")}</p>
+<div class="post-nav"><a href="index.html">{t("← Tüm yazılar", "← All posts")}</a><a href="#">{t("Başa dön ↑", "Back to top ↑")}</a></div>
+</article>"""
+page(POST["url"], (POST["title"][0] + " · Doruk Yıldön", POST["title"][1] + " · Doruk Yıldön"), POST["lead"][1], article, "blog", KATEX)
+
+nf = f"""<h1 class="page-title">{t("Sayfa bulunamadı", "Page not found")}</h1>
+<p>{t("Aradığın sayfa yok ya da taşınmış.", "The page you are looking for does not exist or has moved.")} <a href="/">{t("Ana sayfa", "Home")}</a></p>"""
+page("404.html", ("Sayfa bulunamadı", "Page not found"), "404", nf)
+print("ok")
