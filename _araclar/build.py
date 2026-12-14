@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 EMAIL = "dorukyldn@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">')
 
 
 def contact_links():
@@ -62,8 +62,8 @@ def page(path, title, desc, body, current="", extra_head=""):
 {LANG_BOOT}
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
-<meta name="theme-color" content="#06080b">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261214c">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261214t">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -373,6 +373,39 @@ def project_block(p, r=""):
 </section>"""
 
 
+
+def smith_svg():
+    import cmath, math
+    S = 200  # radius in px, centre at (S,S)
+    def P(g): return f"{S + S*g.real:.1f},{S - S*g.imag:.1f}"
+    out = [f'<svg class="smith" viewBox="-20 -20 {2*S+40} {2*S+40}" role="img" aria-label="Smith abağı / Smith chart">',
+           f'<defs><clipPath id="uc"><circle cx="{S}" cy="{S}" r="{S}"/></clipPath></defs>',
+           f'<circle cx="{S}" cy="{S}" r="{S}" class="sm-o"/>', '<g clip-path="url(#uc)" class="sm-g">']
+    for r in (0.2, 0.5, 1, 2, 5):
+        out.append(f'<circle cx="{S + S*r/(1+r):.1f}" cy="{S}" r="{S/(1+r):.1f}"/>')
+    for x in (0.2, 0.5, 1, 2, 5):
+        for sg in (1, -1):
+            out.append(f'<circle cx="{2*S}" cy="{S - sg*S/x:.1f}" r="{S/x:.1f}"/>')
+    out.append(f'<line x1="0" y1="{S}" x2="{2*S}" y2="{S}"/></g>')
+    # sweep of a series RLC load seen through a short line: a believable S11 loop
+    pts = []
+    for i in range(241):
+        f = 0.35 + 1.3*i/240
+        zl = 0.5 + 1j*0.35*(f - 1/f)
+        z1, bl = 0.72, math.pi/2*f
+        tn = math.tan(bl)
+        z = z1*(zl + 1j*z1*tn)/(z1 + 1j*zl*tn)
+        pts.append((z - 1)/(z + 1))
+    d = "M" + " L".join(P(g) for g in pts)
+    out.append(f'<path id="s11" d="{d}" class="sm-t"/>')
+    gm = min(pts, key=abs)
+    out.append(f'<circle cx="{S}" cy="{S}" r="4" class="sm-c"/>')
+    out.append(f'<text x="{S+10}" y="{S-10}" class="sm-l">50 Ω</text>')
+    out.append(f'<text x="{S + S*pts[-1].real + 10:.1f}" y="{S - S*pts[-1].imag:.1f}" class="sm-l a">S11</text>')
+    out.append('<circle r="7" class="sm-m"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#s11"/></animateMotion></circle>')
+    out.append('</svg>')
+    return "".join(out)
+
 # ---------------------------------------------------------------- ana sayfa
 SCOPE_JS = r"""<script>{
 const cv=document.getElementById('beam');const ctx=cv.getContext('2d');
@@ -387,21 +420,21 @@ function draw(t0){
  ctx.clearRect(0,0,W,H);
  const cx=W/2,cy=H*0.80,R=Math.min(W*0.40,H*0.70);
  ctx.lineWidth=1;
- for(let k=1;k<=4;k++){ctx.strokeStyle='rgba(53,240,210,'+(k==4?.28:.12)+')';ctx.beginPath();ctx.arc(cx,cy,R*k/4,Math.PI,2*Math.PI);ctx.stroke()}
- ctx.font='11px "JetBrains Mono",monospace';ctx.fillStyle='rgba(139,152,167,.9)';ctx.textAlign='center';
- for(let a=-90;a<=90;a+=30){const r=a*Math.PI/180;ctx.strokeStyle='rgba(53,240,210,.10)';ctx.beginPath();ctx.moveTo(cx,cy);
+ for(let k=1;k<=4;k++){ctx.strokeStyle='rgba(255,255,255,'+(k==4?.28:.12)+')';ctx.beginPath();ctx.arc(cx,cy,R*k/4,Math.PI,2*Math.PI);ctx.stroke()}
+ ctx.font='11px "JetBrains Mono",monospace';ctx.fillStyle='rgba(255,255,255,.7)';ctx.textAlign='center';
+ for(let a=-90;a<=90;a+=30){const r=a*Math.PI/180;ctx.strokeStyle='rgba(255,255,255,.10)';ctx.beginPath();ctx.moveTo(cx,cy);
   ctx.lineTo(cx+R*Math.sin(r),cy-R*Math.cos(r));ctx.stroke();ctx.fillText(a+'°',cx+(R+16)*Math.sin(r),cy-(R+16)*Math.cos(r)+4)}
  
  ctx.beginPath();
  for(let i=0;i<=360;i++){const th=-Math.PI/2+Math.PI*i/360;let g=20*Math.log10(Math.max(af(th,t0),1e-4));g=Math.max(g,-40);
   const r=R*(1+g/40);const x=cx+r*Math.sin(th),y=cy-r*Math.cos(th);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
- ctx.closePath();ctx.fillStyle='rgba(53,240,210,.10)';ctx.fill();
- ctx.shadowColor='rgba(53,240,210,.9)';ctx.shadowBlur=14;ctx.strokeStyle='#35f0d2';ctx.lineWidth=2;ctx.stroke();ctx.shadowBlur=0;
- ctx.strokeStyle='rgba(255,138,42,.85)';ctx.setLineDash([4,5]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,cy);
+ ctx.closePath();ctx.fillStyle='rgba(255,255,255,.10)';ctx.fill();
+ ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke();
+ ctx.strokeStyle='rgba(255,90,54,.95)';ctx.setLineDash([4,5]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,cy);
  ctx.lineTo(cx+R*1.02*Math.sin(t0),cy-R*1.02*Math.cos(t0));ctx.stroke();ctx.setLineDash([]);
  const step=2*Math.PI*d*Math.sin(t0);const ew=Math.min(18,(W*0.8)/N-4);const x0=cx-(N*(ew+4))/2;
  for(let n=0;n<N;n++){let ph=((-n*step)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const h=6+18*ph/(2*Math.PI);
-  ctx.fillStyle='hsl('+(170+ph/(2*Math.PI)*40)+',90%,'+(40+20*ph/(2*Math.PI))+'%)';ctx.fillRect(x0+n*(ew+4),cy+22,ew,h)}
+  ctx.fillStyle='hsl('+(8+ph/(2*Math.PI)*30)+',100%,'+(55+15*ph/(2*Math.PI))+'%)';ctx.fillRect(x0+n*(ew+4),cy+22,ew,h)}
  if(oT){oT.textContent=(t0*180/Math.PI).toFixed(1)+'°';oP.textContent=(step*180/Math.PI).toFixed(1)+'°'}
 }
 size();
@@ -411,25 +444,21 @@ if(rd){draw(0.35)}else{const t1=performance.now();(function loop(now){draw(Math.
 feat_cards = "\n".join(
     f'<div class="card">{f"""<div class="fig" style="background-image:url(assets/img/{p["img"]})"></div>""" if p.get("img") else ""}'
     f'<div class="tag">{p["tag"]}</div><h3><a href="projeler/index.html#{p["id"]}">{t(*p["h"])}</a></h3><p>{t(*p["p"])}</p></div>'
-    for p in PROJECTS if p["id"] in ("pa24", "dsa50", "spdt165", "quantum"))
+    for p in PROJECTS if p["id"] in ("pa24", "dsa50", "spdt165", "vuhf-ics"))
 area_cards = "\n".join(
-    f'<div class="card"><div class="tag">{a[0].upper() if a[0] != "anten" else t("ANTEN", "ANTENNA")}</div>'
+    f'<div class="card">'
     f'<h3><a href="projeler/index.html#{a[0]}">{t(a[1], a[2])}</a></h3><p>{t(a[3], a[4])}</p></div>' for a in AREAS)
 
-home = f"""<section class="hero">
+home = f"""<section class="hero"><div class="hero-in">
 <div>
-  <p class="who">Sabahattin Doruk Yıldön · {t("RF / RFIC tasarım mühendisi", "RF / RFIC design engineer")}</p>
+  <p class="who"><img src="assets/img/doruk.webp" alt="" width="48" height="48"><span><b>Sabahattin Doruk Yıldön</b><br>{t("RF / mikrodalga ve RFIC tasarım mühendisi", "RF / microwave and RFIC design engineer")}</span></p>
   {b("h1", "Dalgadan <em>silikona.</em>", "From wave <em>to silicon.</em>")}
   {b("p", "mm-dalga çipler, RF kartlar ve faz dizili anten sistemleri tasarlıyorum. Şematikten DRC temiz layout'a, ölçüm tezgahından süperiletken qubit'lerin RF tarafına kadar.",
      "I design mm-wave chips, RF boards and phased-array antenna systems. From schematic to DRC-clean layout, from the test bench to the RF side of superconducting qubits.", 'class="lead"')}
   <div class="cta"><a class="btn" href="projeler/index.html">{t("Projeleri gör", "See the work")} →</a><a class="btn ghost" href="mailto:{EMAIL}">{t("İletişime geç", "Get in touch")}</a></div>
   <ul class="chips"><li>SiGe BiCMOS</li><li>GaAs pHEMT</li><li>openEMS</li><li>ngspice · Xyce</li><li>KLayout</li><li>KiCad</li><li>pyvisa</li></ul>
 </div>
-<div class="scope die">
-  <div class="label">PA24 · {t("4-YOLLU SiGe PA", "4-WAY SiGe PA")} · 2.95 mm²</div>
-  <img src="assets/img/pa24-layout.webp" alt="PA24 layout">
-  <div class="readout"><div>{t("Kazanç", "Gain")}<b class="c">10.4 dB</b></div><div>OP1dB<b>22.2 dBm</b></div><div>PAE<b>{t("%19", "19 %")}</b></div></div>
-</div>
+<div class="hero-art">{smith_svg()}</div>
 </div>
 </section>
 
