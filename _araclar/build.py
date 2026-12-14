@@ -251,12 +251,15 @@ PROJECTS = [
                  "Measurement uncertainty budget, requirement traceability and automatic test reports")]),
     dict(id="crpa", area="anten",
          tag=t("Anten · Dizi işleme", "Antenna · Array processing"),
-         h=("CRPA anti-jam laboratuvarı", "CRPA anti-jam lab"),
-         p=("Kontrollü alım örüntülü anten (CRPA) dizileri için tarayıcıda çalışan etkileşimli laboratuvar: girişimi bastıran uyarlamalı ağırlıkları adım adım gösterir.",
-            "An interactive in-browser lab for controlled reception pattern antenna (CRPA) arrays, showing step by step how adaptive weights null out interference."),
-         items=[("Güç inversiyonu (PI), MVDR ve SMI ışın biçimlendirme", "Power inversion (PI), MVDR and SMI beamforming"),
-                ("LMS / NLMS / RLS uyarlamalı algoritmalar, yakınsama karşılaştırması", "LMS / NLMS / RLS adaptive algorithms and convergence comparison"),
-                ("Uzay-zaman uyarlamalı işleme (STAP) ve örüntü/sıfır görselleştirme", "Space-time adaptive processing (STAP) and pattern/null visualisation")],
+         h=("GNSS CRPA anti-jam araştırma hattı", "GNSS CRPA anti-jam research pipeline"),
+         p=("Kontrollü alım örüntülü (CRPA) GNSS antenleri için tarayıcıda çalışan araştırma tezgahı: araştırmadan sonuca yedi istasyonda algoritma, dizilim ve senaryo karşılaştırması.",
+            "An in-browser research bench for controlled reception pattern (CRPA) GNSS antennas: seven stations from research to result, comparing algorithms, array geometries and threat scenarios."),
+         items=[("22 algoritmalık kütüphane: PI, MVDR/SMI, LCMV, GSC, LMS/NLMS/RLS, STAP ve diğerleri; kaynak ve karmaşıklık künyesiyle",
+                 "A 22-algorithm library: PI, MVDR/SMI, LCMV, GSC, LMS/NLMS/RLS, STAP and more, each with sources and complexity"),
+                ("Dizilim araştırması, patern stüdyosu ve adım adım hesap izi",
+                 "Array geometry study, pattern studio and a step-by-step calculation trace"),
+                ("Senaryo kurucu, güç muhasebesi ve algoritma × dizilim karşılaştırma matrisi",
+                 "Scenario builder, power accounting and an algorithm × array comparison matrix")],
          link="https://dorukyldn.github.io/crpa/"),
     dict(id="quantum", area="quantum",
          tag="Quantum RF",
@@ -316,6 +319,9 @@ PUBS = [
     ("A 3.3–3.8 GHz High-Efficiency Doherty Power Amplifier for Sub-6 GHz Air and Space Communication Transmitters",
      "S. Aksoy, <b>S. D. Yıldön</b>, İ. Şişman, T. Haykır Ergin",
      "11th Int. Conf. on Recent Advances in Air and Space Technologies (RAST), 2026", "10.1109/RAST69551.2026.11672551"),
+    ("Designing and Realization of Switched Filterbank for Transmit Systems at UHF/VHF",
+     "<b>S. D. Yıldön</b> et al.",
+     "International Symposium ELMAR, Zadar, 2024", ""),
     ("Designing of Harmonics Filter for Radio Systems at 30–49 MHz",
      "E. Erden, M. Tekbaş, <b>S. D. Yıldön</b>, S. Topaloğlu",
      "10th Int. Conf. on Recent Advances in Air and Space Technologies (RAST), 2023", "10.1109/RAST57548.2023.10197917"),
@@ -330,7 +336,7 @@ PUBS = [
 
 def pubs_html():
     return '<ul class="pubs">' + "".join(
-        f'<li><div class="pv">{v}</div><div class="pt"><a href="https://doi.org/{d}">{ti}</a></div><div class="pa">{a}</div></li>'
+        f'<li><div class="pv">{v}</div><div class="pt">{f'<a href="https://doi.org/{d}">{ti}</a>' if d else ti}</div><div class="pa">{a}</div></li>'
         for ti, a, v, d in PUBS) + "</ul>"
 
 
@@ -425,8 +431,8 @@ home = f"""<section class="hero">
 <div class="stats">
   <div><b>200 GHz</b><span>{t("D-bant SPDT ile ulaşılan en yüksek frekans", "highest band reached, with a D-band SPDT")}</span></div>
   <div><b>4</b><span>{t("açık PDK'da RFIC tasarımı (SG13G2)", "RFIC designs in an open PDK (SG13G2)")}</span></div>
-  <div><b>%100</b><span>{t("açık kaynak EDA akışı: ngspice, Xyce, openEMS, KLayout", "open-source EDA flow: ngspice, Xyce, openEMS, KLayout")}</span></div>
-  <div><b>2</b><span>{t("dilde teknik içerik: Türkçe ve İngilizce", "languages of technical content: Turkish and English")}</span></div>
+  <div><b>{t("5 yıl", "5 yrs")}</b><span>{t("sektörde HF'den 40 GHz'e aktif ve pasif mikrodalga tasarımı", "of industry work in active and passive microwave design, HF to 40 GHz")}</span></div>
+  <div><b>5</b><span>{t("IEEE konferans bildirisi", "IEEE conference papers")}</span></div>
 </div>
 </section>
 
@@ -475,12 +481,14 @@ page("projeler/index.html", ("Projeler · Doruk Yıldön", "Projects · Doruk Y�
 SKILLS = [
     (("RFIC", "RFIC"), "LNA, PA, SPDT/SP4T, DSA, VVA, Gilbert mixer, LO multipliers, bandgap, DAC; SiGe BiCMOS (IHP SG13G2), GaAs pHEMT"),
     (("EM ve pasifler", "EM & passives"), "openEMS, Sonnet/HFSS/CST setup, inductors/transformers/baluns, Wilkinson & Wei-Chi combiners, S-parameter post-processing, vector fitting"),
-    (("Devre benzetimi", "Circuit simulation"), "ngspice, Xyce (harmonic balance), Qucs-S, AWR/ADS; load-pull, PVT and Monte Carlo"),
+    (("Devre benzetimi", "Circuit simulation"), "AWR Microwave Office, Cadence, ngspice, Xyce (harmonic balance), Qucs-S; load-pull, PVT and Monte Carlo"),
     (("IC layout ve doğrulama", "IC layout & verification"), "KLayout, magic, DRC/LVS/PEX, pad ring, GSG pads, MPW die assembly"),
+    (("Aktif RF", "Active RF"), "PAs (Doherty, LDMOS, GaN, GaAs pHEMT), LNAs, mixers, RF switches, PLL synthesizers"),
+    (("Pasif mikrodalga", "Passive microwave"), "Wilkinson dividers (equal/unequal, multisection), couplers, diplexers, cavity/helical/lumped filters, band-stop & harmonic filters, switched filter banks, multicouplers"),
     (("Dijital ve gömülü", "Digital & embedded"), "Verilog, iverilog, yosys, SPI/register maps, FPGA, STM32 C firmware"),
-    (("PCB", "PCB"), "KiCad 10, stackup, controlled impedance, GCPW, Gerber/BOM/PnP, STEP"),
-    (("Ölçüm", "Test"), "VNA, spectrum analyser, NF and power measurements, SCPI/pyvisa, scikit-rf, TRL / P370 de-embedding"),
-    (("Yazılım", "Software"), "Python (NumPy, SciPy, scikit-rf, matplotlib), JavaScript, Three.js, LangGraph, MCP"),
+    (("PCB", "PCB"), "Altium Designer, KiCad 10, stackup, controlled impedance, GCPW, Gerber/BOM/PnP, STEP"),
+    (("Ölçüm", "Test"), "Rohde & Schwarz VNA (automated array phase calibration), 2.92 mm up to 40 GHz, spectrum analyser, P1dB/IP3/harmonics, NF and power measurements, SCPI/pyvisa, scikit-rf, TRL / P370 de-embedding"),
+    (("Yazılım", "Software"), "MATLAB / Simulink, Python (NumPy, SciPy, scikit-rf, matplotlib), JavaScript, Three.js, LangGraph, MCP"),
 ]
 skills = "".join(f"<tr><th>{t(*k)}</th><td>{v}</td></tr>" for k, v in SKILLS)
 li_side = (f'<a href="{LINKEDIN}">LinkedIn</a>' if LINKEDIN else '<span class="placeholder">LinkedIn</span>')
@@ -490,17 +498,46 @@ about = f"""<div class="page-head">
 <div class="about">
 <aside>
   <img class="avatar" src="assets/avatar.svg" alt="Profil fotoğrafı / Profile photo">
-  <div class="side-card">Sabahattin Doruk Yıldön<br>{t("RF / RFIC tasarım mühendisi", "RF / RFIC design engineer")}<br><span class="placeholder">{t("Şehir", "City")}</span><br><br>
+  <div class="side-card">Sabahattin Doruk Yıldön<br>{t("Kıdemli RF tasarım mühendisi", "Senior RF design engineer")}<br>{t("İstanbul, Türkiye", "Istanbul, Türkiye")}<br><br>
   <a href="mailto:{EMAIL}">{EMAIL}</a><br>{li_side}<br><a href="https://github.com/dorukyldn">github.com/dorukyldn</a></div>
 </aside>
 <div class="prose">
+{b("p", "HF'den 40 GHz'e kadar aktif ve pasif mikrodalga devre ve sistem tasarımında 5 yıllık sektör deneyimim var. Donanımı benzetimden ölçüme, doğrulamaya ve üretime kadar götürüyorum: güç yükselteçleri (Doherty, LDMOS, GaN, GaAs pHEMT RFIC), frekans sentezleyiciler, filtreler ve güç bölücü ağları. VNA, spektrum analizörü ve sinyal üreteciyle yoğun laboratuvar deneyimim, faz dizilerinin otomatik faz kalibrasyonu ve verim odaklı layout incelemesi de buna dahil.",
+   "I have five years of industry experience in active and passive microwave circuit and system design from HF up to 40 GHz, taking hardware from simulation through measurement, validation and production: power amplifiers (Doherty, LDMOS, GaN, GaAs pHEMT RFIC), frequency synthesis, filters and power-division networks. That includes extensive lab work with VNAs, spectrum analysers and signal generators, automated phase calibration of phased arrays, and yield-driven layout review.")}
 {b("p", "RF ve mikrodalga donanımı tasarlıyorum: çip üstü mm-dalga devreler, RF kartlar ve faz dizili anten sistemleri. Kart seviyesindeki RF tasarımla çip üstü devre tasarımı arasındaki köprü en çok ilgimi çeken yer. Açık kaynak EDA araçlarıyla (ngspice, Xyce, openEMS, KLayout) tasarımdan layout'a kadar tekrar üretilebilir akışlar kurmayı seviyorum.",
    "I design RF and microwave hardware: on-chip mm-wave circuits, RF boards and phased-array antenna systems. The bridge between board-level RF and on-chip circuit design is what interests me most. I like building reproducible schematic-to-layout flows with open-source EDA tools (ngspice, Xyce, openEMS, KLayout).")}
 {b("p", "Son dönemde süperiletken qubit donanımının RF tarafıyla da ilgileniyorum ve bunu RF mühendislerine anlatan iki dilli bir portal hazırladım.",
    "Lately I have also been working on the RF side of superconducting qubit hardware, and built a bilingual portal that explains it to RF engineers.")}
+<h2>{t("Deneyim", "Experience")}</h2>
+<div class="exp">
+<h3>{t("Kıdemli RF Tasarım Mühendisi", "Senior RF Design Engineer")} <span>· {t("İstanbul", "Istanbul")} · {t("Haz 2026 – günümüz", "Jun 2026 – present")}</span></h3>
+<ul>
+<li>{t("Beamformer IC değerlendirme kartı testleri: kanal seviyesinde kazanç ve faz karakterizasyonu", "Evaluation-board testing of beamformer ICs: channel-level gain and phase characterisation")}</li>
+<li>{t("Faz dizili anten sistemlerinin donanım entegrasyonu, teslim ve müşteri kabulüne kadar", "Hardware integration of phased-array antenna systems through delivery and customer acceptance")}</li>
+<li>{t("VNA ile otomatik dizi faz kalibrasyonu ve dizi seviyesinde RF doğrulama", "Automated array phase calibration with a VNA and array-level RF validation")}</li>
+</ul>
+<h3>{t("Kıdemli RF Tasarım Mühendisi", "Senior RF Design Engineer")} <span>· Telsan · {t("Tem – Eyl 2025", "Jul – Sep 2025")}</span></h3>
+<ul>
+<li>{t("Sıkı elektriksel ve mekanik şartnamelere uyan multikuplörler, kavite ve helisel filtreler", "Multicouplers, cavity and helical filters to strict electrical and mechanical specifications")}</li>
+<li>{t("AR-GE ile üretim arasında köprü (DFM): verim ve tekrarlanabilirlik için layout incelemesi, montaj hattı geri bildirimiyle tasarım değişiklikleri", "R&D-to-production bridge (DFM): layout review for yield and repeatability, design changes from assembly-line feedback")}</li>
+</ul>
+<h3>{t("RF Tasarım Mühendisi", "RF Design Engineer")} <span>· Tron Elektronik · {t("Oca 2022 – Oca 2025 (2021'de stajyer)", "Jan 2022 – Jan 2025 (intern in 2021)")}</span></h3>
+<ul>
+<li>{t("18–40 GHz MMIC sürücü yükselteç (2.92 mm): kazanç 20 ±1.5 dB, OP1dB 21 dBm, VSWR < 1.5:1, NF 4 dB", "18–40 GHz MMIC driver amplifier (2.92 mm): gain 20 ±1.5 dB, OP1dB 21 dBm, VSWR < 1.5:1, NF 4 dB")}</li>
+<li>{t("10–40 GHz çok kademeli 2 yollu Wilkinson bölücü: araya girme kaybı < 0.8 dB, izolasyon > 25 dB", "10–40 GHz multisection 2-way Wilkinson divider: insertion loss < 0.8 dB, isolation > 25 dB")}</li>
+<li>{t("100 W AB sınıfı LDMOS PA (20–500 MHz): P1dB > 100 W, harmonikler < −30 dBc, kazanç düzlüğü ±0.5 dB; 2 W dengeli LDMOS PA (HF/VHF)", "100 W class-AB LDMOS PA (20–500 MHz): P1dB > 100 W, harmonics < −30 dBc, gain flatness ±0.5 dB; 2 W balanced LDMOS PA (HF/VHF)")}</li>
+<li>{t("2–3000 MHz PLL frekans sentezleyici: faz gürültüsü < −100 dBc/Hz @ 10 kHz", "2–3000 MHz PLL synthesizer: phase noise < −100 dBc/Hz @ 10 kHz")}</li>
+<li>{t("Faz kararlı anten dağıtım sistemi (2–3000 MHz): faz farkı ≤ 2°, genlik dengesizliği ≤ 0.3 dB, izolasyon > 35 dB", "Phase-stable antenna distribution system (2–3000 MHz): phase difference ≤ 2°, amplitude imbalance ≤ 0.3 dB, isolation > 35 dB")}</li>
+<li>{t("50 W PIN diyotlu anahtarlı filtre bankası (< 100 ns), 1×8 multikuplör (20–1000 MHz), VHF röle ön ucu, 20–200 MHz fiber optik RF linki", "50 W PIN-diode switched filter bank (< 100 ns), 1×8 multicoupler (20–1000 MHz), VHF repeater front end, 20–200 MHz fibre-optic RF link")}</li>
+</ul>
+</div>
 <h2>{t("Eğitim", "Education")}</h2>
-<p><b>{t("Lisans", "BSc")}</b>, {t("Yeditepe Üniversitesi", "Yeditepe University")} · 2021<br>
-{t("Tez", "Thesis")}: <i>A 24 GHz RFIC Power Amplifier Design in 0.25-µm GaAs pHEMT Process</i></p>
+<p><b>{t("Yüksek lisans", "MSc")}</b>, {t("Elektrik-Elektronik Müh., Yeditepe Üniversitesi", "Electrical & Electronics Eng., Yeditepe University")} · 2023 – 2026<br>
+{t("Tez", "Thesis")}: <i>Wilkinson Power Divider Design for X-Band Space Communication</i> ({t("tasarım, üretim ve VNA ölçümü; savunma Ekim 2026", "design, fabrication and VNA characterisation; defence October 2026")})</p>
+<p><b>{t("Lisans", "BSc")}</b>, {t("Elektrik-Elektronik Müh., Yeditepe Üniversitesi", "Electrical & Electronics Eng., Yeditepe University")} · 2015 – 2021<br>
+{t("Tez", "Thesis")}: <i>A 24 GHz RFIC Power Amplifier Design in 0.25-µm GaAs pHEMT Process</i> ({t("TÜBİTAK 2209 destekli", "supported by TÜBİTAK 2209")})</p>
+<h2>{t("Diller", "Languages")}</h2>
+<p>{t("Türkçe (ana dil) · İngilizce (akıcı) · Almanca (başlangıç)", "Turkish (native) · English (fluent) · German (beginner)")}</p>
 <h2>{t("Yetkinlikler ve araçlar", "Skills & tools")}</h2>
 <table class="skills">{skills}</table>
 <h2>{t("IEEE yayınları", "IEEE publications")}</h2>
