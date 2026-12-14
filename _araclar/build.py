@@ -426,7 +426,7 @@ SKILLS = [
     (("Devre benzetimi", "Circuit simulation"), "ngspice, Xyce (harmonic balance), Qucs-S, AWR/ADS; load-pull, PVT and Monte Carlo"),
     (("IC layout ve doğrulama", "IC layout & verification"), "KLayout, magic, DRC/LVS/PEX, pad ring, GSG pads, MPW die assembly"),
     (("Dijital ve gömülü", "Digital & embedded"), "Verilog, iverilog, yosys, SPI/register maps, FPGA, STM32 C firmware"),
-    (("PCB", "PCB"), "KiCad 10, stackup, controlled impedance, GCPW, waveguide transitions, Gerber/BOM/PnP, STEP"),
+    (("PCB", "PCB"), "KiCad 10, stackup, controlled impedance, GCPW, Gerber/BOM/PnP, STEP"),
     (("Ölçüm", "Test"), "VNA, spectrum analyser, NF and power measurements, SCPI/pyvisa, scikit-rf, TRL / P370 de-embedding"),
     (("Yazılım", "Software"), "Python (NumPy, SciPy, scikit-rf, matplotlib), JavaScript, Three.js, LangGraph, MCP"),
 ]
