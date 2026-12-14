@@ -63,7 +63,7 @@ def page(path, title, desc, body, current="", extra_head=""):
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#06080b">
-<link rel="stylesheet" href="{r}assets/site.css">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261214b">
 {extra_head}</head>
 <body>
 <header class="site-header">
