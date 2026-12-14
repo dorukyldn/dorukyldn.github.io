@@ -5,6 +5,7 @@ Sayılar benzetim sonuçlarıdır (ölçüm değil); kaynakları repodaki proje 
 Gizlilik: faz dizisi işlerinde frekans, ürün adı veya müşteri bilgisi yazılmaz.
 """
 import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EMAIL = "dorukyldn@gmail.com"
@@ -70,7 +71,7 @@ def page(path, title, desc, body, current="", extra_head=""):
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261214u">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261214v">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -78,6 +79,7 @@ def page(path, title, desc, body, current="", extra_head=""):
     <a class="brand" href="{r}index.html">doruk<span>.</span>yıldön</a>
     <nav class="nav">
       {nav("projeler/index.html", "Projeler", "Projects", "projeler")}
+      {nav("araclar/index.html", "Araçlar", "Tools", "araclar")}
       {nav("blog/index.html", "Blog", "Blog", "blog")}
       {nav("hakkimda.html", "Hakkımda", "About", "hakkimda")}
       <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -348,14 +350,21 @@ POST = dict(
     lead=("Dizi tasarlarken eleman aralığını neden yarım dalga boyunun biraz altında tutarız? Tarama açısı, grating lob ve dizi faktörü üzerinden kısa bir bakış.",
           "Why do we keep element spacing just under half a wavelength? A short look at scan angle, grating lobes and the array factor."),
 )
+sys.path.insert(0, str(ROOT / "_araclar"))
+from yazilar import POSTS  # noqa: E402
+ALL_POSTS = POSTS + [POST]
 
 
-def post_item(r=""):
+def post_item(r="", P=POST):
     return f"""<li>
-  <div class="meta">{t(*POST["date"])} · {t(*POST["read"])}</div>
-  <a class="title" href="{r}{POST["url"]}">{t(*POST["title"])}</a>
-  <p>{t(*POST["lead"])}</p>
+  <div class="meta">{t(*P["date"])} · {t(*P["read"])}</div>
+  <a class="title" href="{r}{P["url"]}">{t(*P["title"])}</a>
+  <p>{t(*P["lead"])}</p>
 </li>"""
+
+
+def post_list(r="", n=None):
+    return "\n".join(post_item(r, P) for P in ALL_POSTS[:n])
 
 
 SCOPE_HTML = f"""<div class="scope" role="img" aria-label="Canlı faz dizisi ışın örüntüsü / Live phased-array beam pattern">
@@ -532,8 +541,9 @@ home = f"""<section class="hero"><div class="hero-in">
 <section class="band">
 <h2 class="section-title">{t("Yazılar", "Writing")}</h2>
 <ul class="post-list">
-{post_item()}
+{post_list("", 3)}
 </ul>
+<p><a href="blog/index.html">{t("Tüm yazılar →", "All posts →")}</a></p>
 </section>
 """
 page("index.html", ("Doruk Yıldön · RF ve RFIC tasarımı", "Doruk Yıldön · RF and RFIC design"),
@@ -636,7 +646,7 @@ page("hakkimda.html", ("Hakkımda · Doruk Yıldön", "About · Doruk Yıldön")
 blog = f"""<div class="page-head"><h1 class="page-title">Bl<em>og</em></h1>
 {b("p", "RF, anten, IC ve PCB tasarımı üzerine teknik notlar.", "Technical notes on RF, antenna, IC and PCB design.", 'class="intro"')}</div>
 <ul class="post-list">
-{post_item("../")}
+{post_list("../")}
 </ul>"""
 page("blog/index.html", ("Blog · Doruk Yıldön", "Blog · Doruk Yıldön"), "Blog", blog, "blog")
 
@@ -724,6 +734,54 @@ article = f"""<article>
 <div class="post-nav"><a href="index.html">{t("← Tüm yazılar", "← All posts")}</a><a href="#">{t("Başa dön ↑", "Back to top ↑")}</a></div>
 </article>"""
 page(POST["url"], (POST["title"][0] + " · Doruk Yıldön", POST["title"][1] + " · Doruk Yıldön"), POST["lead"][1], article, "blog", KATEX)
+
+# ---------------------------------------------------------------- yeni yazılar
+for P in POSTS:
+    ptags = " ".join(f'<a href="index.html">#{x}</a>' for x in P["tags"])
+    toc_tr = "".join(f'<li><a href="#{a}">{l}</a></li>' for a, l in P["toc_tr"])
+    toc_en = "".join(f'<li><a href="#{a}">{l}</a></li>' for a, l in P["toc_en"])
+    art = f"""<article>
+<header class="post-header">
+  <div class="meta">{t(*P["date"])} · {t(*P["read"])}</div>
+  <h1>{t(*P["title"])}</h1>
+  <p class="lead">{t(*P["lead"])}</p>
+  <div class="tags">{ptags}</div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol>{toc_tr}</ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol>{toc_en}</ol></nav>
+<div class="prose tr">{P["tr"]}</div>
+<div class="prose en">{P["en"]}</div>
+<div class="post-nav"><a href="index.html">{t("← Tüm yazılar", "← All posts")}</a><a href="#">{t("Başa dön ↑", "Back to top ↑")}</a></div>
+</article>"""
+    page(P["url"], (P["title"][0] + " · Doruk Yıldön", P["title"][1] + " · Doruk Yıldön"), P["lead"][1], art, "blog", KATEX)
+
+# ---------------------------------------------------------------- araçlar
+TOOLS = [
+    ("araclar/rf-kampi/", t("Etkileşimli · Türkçe", "Interactive · Turkish"),
+     ("RF Mülakat ve Ölçüm Kampı", "RF Interview and Measurement Camp"),
+     ("P1dB, IP3, gürültü figürü, dinamik aralık, VNA, Smith abağı, PLL ve kalifikasyon üzerine cevaplı soru kartları; rastgele sayılarla adım adım çözülen hesap pratikleri; VNA ve spektrum analizörü blok şemaları ve Smith abağında empedans eşleme aracı. İlerleme tarayıcıda saklanır.",
+      "Question cards with worked answers on P1dB, IP3, noise figure, dynamic range, VNA, Smith chart, PLL and qualification; calculation drills with random numbers and step-by-step solutions; VNA and spectrum analyser block diagrams and a Smith-chart matching tool. Progress is kept in your browser.")),
+    ("araclar/ate-rehber/", t("Görsel rehber · Türkçe", "Visual guide · Turkish"),
+     ("ATE Görsel Rehber", "ATE Visual Guide"),
+     ("Tezgâhta ölçülen bir RF çipin üretimde saniyeler içinde nasıl test edildiği, on iki çizimle: test hücresi, wafer sort ve final test, loadboard, kalibrasyon, tezgâh–ATE korelasyonu, guardband, GR&R, multisite, beamformer testi ve verim.",
+      "How an RF chip measured on the bench is tested in seconds in production, in twelve drawings: test cell, wafer sort and final test, loadboard, calibration, bench–ATE correlation, guardband, GR&R, multisite, beamformer testing and yield.")),
+    ("crpa/", t("Araştırma tezgâhı", "Research bench"),
+     ("GNSS CRPA Anti-Jam Araştırma Hattı", "GNSS CRPA Anti-Jam Research Line"),
+     ("Kontrollü alım örüntülü (CRPA) GNSS antenleri için araştırma tezgâhı: 22 algoritmalık kütüphane, dizilim araştırması ve araştırmadan sonuca yedi istasyon.",
+      "A research bench for controlled reception pattern (CRPA) GNSS antennas: a 22-algorithm library, array-geometry study and seven stations from research to result.")),
+    ("crpa/lab/", t("Benzetim laboratuvarı", "Simulation lab"),
+     ("CRPA Anti-Jam Laboratuvarı", "CRPA Anti-Jam Lab"),
+     ("Araştırma hattının ilk sürümü: PI, MVDR/SMI, LMS/NLMS/RLS ve STAP algoritmalarını adım adım anlatan ve etkileşimli olarak benzeten eğitim laboratuvarı.",
+      "The first version of the pipeline: a teaching lab that explains PI, MVDR/SMI, LMS/NLMS/RLS and STAP step by step and simulates them interactively.")),
+]
+tool_cards = "\n".join(card(tag, f'<a href="../{href}">{t(*h)}</a>', t(*pp)) for href, tag, h, pp in TOOLS)
+tools = f"""<div class="page-head">
+<h1 class="page-title">{t("Ara<em>çlar</em>", "To<em>ols</em>")}</h1>
+{b("p", "Tarayıcıda çalışan etkileşimli çalışma araçları ve benzetim tezgâhları. Kurulum gerekmez; veriler yalnız tarayıcınızda kalır. Değerler öğretim amaçlı örnektir.",
+   "Interactive study tools and simulation benches that run in the browser. Nothing to install; data stays in your browser. Values are illustrative examples.", 'class="intro"')}
+</div>
+<div class="cards two" style="margin-top:32px">{tool_cards}</div>"""
+page("araclar/index.html", ("Araçlar · Doruk Yıldön", "Tools · Doruk Yıldön"), "Araçlar / Tools", tools, "araclar")
 
 nf = f"""<h1 class="page-title">{t("Sayfa bulunamadı", "Page not found")}</h1>
 <p>{t("Aradığın sayfa yok ya da taşınmış.", "The page you are looking for does not exist or has moved.")} <a href="/">{t("Ana sayfa", "Home")}</a></p>"""

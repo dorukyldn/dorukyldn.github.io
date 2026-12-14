@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Harmonik enjeksiyonla PA verimi: fikir ve hesap defteri · Doruk Yıldön" data-title-en="PA efficiency with harmonic injection: the idea and the accounting · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonik enjeksiyonla PA verimi: fikir ve hesap defteri · Doruk Yıldön</title>
+<meta name="description" content="Why does a second harmonic injected into the drain raise a GaN PA's efficiency, and what is left once the auxiliary arm's DC is counted? A comparison from the HSPA24 design.">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214v">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">14 Aralık 2026</span><span class="en">14 December 2026</span> · <span class="tr">6 dk okuma</span><span class="en">6 min read</span></div>
+  <h1><span class="tr">Harmonik enjeksiyonla PA verimi: fikir ve hesap defteri</span><span class="en">PA efficiency with harmonic injection: the idea and the accounting</span></h1>
+  <p class="lead"><span class="tr">Drene enjekte edilen ikinci harmonik GaN PA'nın verimini neden artırır, yardımcı kolun DC'si sayılınca geriye ne kalır? HSPA24 tasarımından bir karşılaştırma.</span><span class="en">Why does a second harmonic injected into the drain raise a GaN PA's efficiency, and what is left once the auxiliary arm's DC is counted? A comparison from the HSPA24 design.</span></p>
+  <div class="tags"><a href="index.html">#power-amplifier</a> <a href="index.html">#gan</a> <a href="index.html">#harmonic-injection</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#neden">Verim nereye gidiyor?</a></li><li><a href="#ab">Yükte mi, drende mi?</a></li><li><a href="#defter">Hesap defteri</a></li><li><a href="#sonuc">Sonuç</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#neden-en">Where does efficiency go?</a></li><li><a href="#ab-en">Load or drain?</a></li><li><a href="#defter-en">The accounting</a></li><li><a href="#sonuc-en">Result</a></li></ol></nav>
+<div class="prose tr"><p>HSPA24, 2.4 GHz'te çalışan 10 W sınıfı bir GaN güç yükselteci kartı. Fikir basit: ana yükseltecin dren gerilimini, dışarıdan doğru faz ve genlikte enjekte edilen ikinci harmonikle şekillendirip verimi artırmak. Bu yazı fikrin neden çalıştığını ve hesap defterinin neden düşündüğümüz kadar cömert olmadığını anlatıyor.</p>
+<figure><img src="../assets/img/pcb-hspa24.webp" alt="HSPA24 kartının KiCad 3B görünümü" loading="lazy"><figcaption>Şekil 1. HSPA24, 120 × 80 mm RO4350B kart (KiCad 3B görünüm).</figcaption></figure>
+<h2 id="neden">Verim nereye gidiyor?</h2>
+<p>Bir transistörde kaybedilen güç, dren akımı ile dren geriliminin aynı anda sıfırdan farklı olduğu anlardan gelir. Sınıf-B'de akım yarım sinüstür ve gerilim saf sinüsse ideal verim \(\pi/4 \approx \%78.5\)'te kalır. Gerilim dalgasına uygun fazda harmonikler eklenirse, akımın aktığı aralıkta gerilim daha uzun süre düşük kalır, örtüşme azalır ve aynı besleme geriliminde temel bileşen genliği büyür. Sınıf-F ve ters sınıf-F bunu pasif harmonik sonlandırmalarla yapar.</p>
+<h2 id="ab">Yükte toplama mı, drene enjeksiyon mu?</h2>
+<p>İkinci harmoniği iki yerden verebilirsiniz. İdeal dalga şekilleriyle yaptığımız karşılaştırmada:</p>
+<ul>
+<li><b>A, yükte toplama:</b> \(2f_0\) gücü çıkışta toplanır. Ana kolun dalga şeklini değiştirmediği için verimi artırmıyor.</li>
+<li><b>B, drene enjeksiyon:</b> \(2f_0\), frekans katlayıcılı bir yardımcı koldan ana transistörün drenine verilir. İdeal hesapta, yardımcı kolun verimi %50 varsayılırsa ve yardımcı kolun DC'si dahil edilirse sistem dren verimi %86 (diz oranı k = 0) ve %79 (k = 0.1) oluyor; tek başına sınıf-B'de bu değerler %78.5 ve %70.7. En iyi nokta \(V_2/V_1 \approx 0.28\), düz tabanlı dren gerilimi.</li>
+</ul>
+<p>Bu yüzden B seçildi: ana kol bir diplexer üzerinden \(f_0\)'ı yüke, \(2f_0\)'ı kendi drenine görüyor.</p>
+<h2 id="defter">Hesap defteri: yardımcı kolun DC'si</h2>
+<p>Sistem verimi yalnız ana kolu değil, her iki kolun DC gücünü de saymak zorunda:</p>
+$$\mathrm{PAE}_{\mathrm{sis}} = \frac{P_{\mathrm{out}} - P_{\mathrm{in}}}{P_{\mathrm{DC,ana}} + P_{\mathrm{DC,yard}}}$$
+<p>Şartnamedeki %65 PAE hedefi, yardımcı kolun DC'si dahil edildiğinde ana kolun dren veriminin %73–77 olmasını gerektiriyordu (el hesabı). Frekans katlayıcı tek başına negatif dönüşüm kazancı verdiği için yardımcı kola +7…+9 dB'lik bir sürücü gerekti ve yardımcı kolun kendi verimi %14–23 aralığında kaldı. İdeal modelde B'nin işe yaraması için yardımcı kol veriminin %30–35'in üstünde olması gerekiyordu; %20'de enjeksiyon hiç yarar sağlamıyor. Asıl soru şuydu: enjekte edilen harmoniğin ana kolda kazandırdığı verim, yardımcı kolun yaktığı DC'yi geçiyor mu?</p>
+<h2 id="sonuc">Sonuç: model düzeltmeli karşılaştırma</h2>
+<p>Açık kaynak ASM-HEMT modeliyle (ngspice) yapılan ve modelin datasheet'e göre iyimserliği için düzeltilen benzetimde dört seçeneği yan yana koyduk:</p>
+<table><thead><tr><th>Ana kol \(2f_0\) sonlandırması</th><th>PAE (benzetim, düzeltilmiş)</th></tr></thead><tbody>
+<tr><td>Pasif reaktif \(2f_0\) sonlandırma</td><td>%63.5</td></tr>
+<tr><td>B: drene aktif enjeksiyon</td><td>%62.1</td></tr>
+<tr><td>\(2f_0\) kısa devre</td><td>%56.9</td></tr>
+<tr><td>A: yükte toplama</td><td>%51.7</td></tr></tbody></table>
+<p>Tablonun söylediği açık: doğru seçilmiş pasif bir harmonik sonlandırma, aktif enjeksiyonla aynı verimi yardımcı kol olmadan veriyor. Aktif enjeksiyonun asıl değeri, harmonik faz ve genliğini çalışma sırasında ayarlayabilmek; bu da bant genişliği veya sıcaklık değişimine karşı bir esneklik. Kart, ana kol tam devre benzetiminde 40–41 dBm çıkış, ≤ −53 dBc harmonik ve 10 MHz–18 GHz koşulsuz kararlılıkla üretime hazırlandı; verim iddiası ölçümle doğrulanacak.</p>
+<blockquote>Tüm sayılar benzetim ve el hesabıdır. GaN modeli datasheet'e göre iyimser olduğu için dren verimine −9 puan, kazanca −3 dB düzeltme payı uygulandı.</blockquote></div>
+<div class="prose en"><p>HSPA24 is a 10 W class GaN power amplifier board at 2.4 GHz. The idea is simple: shape the main amplifier's drain voltage with a second harmonic injected from outside, at the right phase and amplitude, and raise efficiency. This post explains why the idea works and why the accounting is less generous than it first looks.</p>
+<figure><img src="../assets/img/pcb-hspa24.webp" alt="KiCad 3D view of the HSPA24 board" loading="lazy"><figcaption>Figure 1. HSPA24, 120 × 80 mm RO4350B board (KiCad 3D view).</figcaption></figure>
+<h2 id="neden-en">Where does efficiency go?</h2>
+<p>Power lost in a transistor comes from the moments when drain current and drain voltage are both non-zero. In class B the current is a half-sine, and with a pure sinusoidal voltage the ideal efficiency stops at \(\pi/4 \approx 78.5\,\%\). Adding harmonics to the voltage at the right phase keeps the voltage low for longer while current flows, cuts the overlap and increases the fundamental amplitude for the same supply. Class F and inverse class F do this with passive harmonic terminations.</p>
+<h2 id="ab-en">Combine at the load, or inject into the drain?</h2>
+<p>The second harmonic can be applied in two places. Comparing ideal waveforms:</p>
+<ul>
+<li><b>A, combining at the load:</b> the \(2f_0\) power is summed at the output. It does not change the main arm's waveform, so it does not raise efficiency.</li>
+<li><b>B, drain injection:</b> \(2f_0\) from a frequency-doubler auxiliary arm is fed into the main transistor's drain. In the ideal calculation, assuming 50 % auxiliary-arm efficiency and counting its DC, system drain efficiency reaches 86 % (knee ratio k = 0) and 79 % (k = 0.1), against 78.5 % and 70.7 % for plain class B. The optimum is \(V_2/V_1 \approx 0.28\), a flat-bottomed drain voltage.</li>
+</ul>
+<p>So B was chosen: through a diplexer the main arm delivers \(f_0\) to the load and sees \(2f_0\) at its own drain.</p>
+<h2 id="defter-en">The accounting: auxiliary DC power</h2>
+<p>System efficiency has to count the DC power of both arms, not just the main one:</p>
+$$\mathrm{PAE}_{\mathrm{sys}} = \frac{P_{\mathrm{out}} - P_{\mathrm{in}}}{P_{\mathrm{DC,main}} + P_{\mathrm{DC,aux}}}$$
+<p>With the auxiliary DC included, the 65 % PAE target in the specification required a main-arm drain efficiency of 73–77 % (hand calculation). A frequency doubler alone has negative conversion gain, so the auxiliary arm needed a +7…+9 dB driver, and its own efficiency stayed at 14–23 %. In the ideal model B only pays off if the auxiliary arm is more than 30–35 % efficient; at 20 % injection brings no benefit at all. The real question became: does the efficiency the injected harmonic buys in the main arm exceed the DC the auxiliary arm burns?</p>
+<h2 id="sonuc-en">Result: a model-corrected comparison</h2>
+<p>Using the open-source ASM-HEMT model in ngspice, corrected for the model's optimism against the datasheet, we compared four options side by side:</p>
+<table><thead><tr><th>Main-arm \(2f_0\) termination</th><th>PAE (simulation, corrected)</th></tr></thead><tbody>
+<tr><td>Passive reactive \(2f_0\) termination</td><td>63.5 %</td></tr>
+<tr><td>B: active drain injection</td><td>62.1 %</td></tr>
+<tr><td>\(2f_0\) short</td><td>56.9 %</td></tr>
+<tr><td>A: combining at the load</td><td>51.7 %</td></tr></tbody></table>
+<p>The table is clear: a well-chosen passive harmonic termination gives the same efficiency as active injection without an auxiliary arm. The real value of active injection is that harmonic phase and amplitude can be tuned in operation, which buys flexibility against bandwidth or temperature changes. In full-circuit simulation of the main arm the board reaches 40–41 dBm output, ≤ −53 dBc harmonics and unconditional stability from 10 MHz to 18 GHz, and it is ready for fabrication; the efficiency claim will be checked by measurement.</p>
+<blockquote>All numbers are simulation and hand calculation. Because the GaN model is optimistic against the datasheet, corrections of −9 points on drain efficiency and −3 dB on gain were applied.</blockquote></div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön</div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l)}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

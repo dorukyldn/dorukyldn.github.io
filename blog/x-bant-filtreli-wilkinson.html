@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="X-bant filtreli Wilkinson bölücü: harmonikleri bölücünün içinde bastırmak · Doruk Yıldön" data-title-en="An X-band filtering Wilkinson divider: suppressing harmonics inside the divider · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-bant filtreli Wilkinson bölücü: harmonikleri bölücünün içinde bastırmak · Doruk Yıldön</title>
+<meta name="description" content="My MSc thesis: adding second- and third-harmonic suppression to an 8–12 GHz two-section Wilkinson divider in one layer, without DGS. Design, measurement and lessons.">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214v">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">14 Aralık 2026</span><span class="en">14 December 2026</span> · <span class="tr">7 dk okuma</span><span class="en">7 min read</span></div>
+  <h1><span class="tr">X-bant filtreli Wilkinson bölücü: harmonikleri bölücünün içinde bastırmak</span><span class="en">An X-band filtering Wilkinson divider: suppressing harmonics inside the divider</span></h1>
+  <p class="lead"><span class="tr">Yüksek lisans tezim: 8–12 GHz iki kademeli Wilkinson bölücüye, tek katmanda ve DGS kullanmadan ikinci ve üçüncü harmonik bastırma eklemek. Tasarım, ölçüm ve dersler.</span><span class="en">My MSc thesis: adding second- and third-harmonic suppression to an 8–12 GHz two-section Wilkinson divider in one layer, without DGS. Design, measurement and lessons.</span></p>
+  <div class="tags"><a href="index.html">#wilkinson</a> <a href="index.html">#x-band</a> <a href="index.html">#filter</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#sorun">Sorun</a></li><li><a href="#yapi">Yapı</a></li><li><a href="#neden-cift">Neden çift saplama?</a></li><li><a href="#olcum">Ölçüm</a></li><li><a href="#dersler">Dersler</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#sorun-en">The problem</a></li><li><a href="#yapi-en">Structure</a></li><li><a href="#neden-cift-en">Why pairs?</a></li><li><a href="#olcum-en">Measurement</a></li><li><a href="#dersler-en">Lessons</a></li></ol></nav>
+<div class="prose tr"><p>Yüksek lisans tezimde X-bant (8–12 GHz) için filtreli bir Wilkinson güç bölücü tasarladım, ürettim ve 32 GHz'e kadar ölçtüm. Bu yazı tasarımın mantığını ve ölçümün bana öğrettiklerini özetliyor.</p>
+<h2 id="sorun">Sorun: Wilkinson ikinci harmoniği görmez</h2>
+<p>Klasik Wilkinson bölücünün çeyrek dalga kolları \(2f_0\)'da yarım dalga olur. Bölücü ikinci harmoniğe karşı şeffaflaşır, izolasyonu sağlayan tek mod dengesi de bozulur. Doyuma yakın sürülen bir GaN güç yükseltecinin ürettiği \(2f_0\) ve \(3f_0\) bileşenleri, 10 GHz merkez frekansında 20 ve 30 GHz civarına düşer. Olağan çözüm her çıkışa ayrı bir filtre koymaktır; bu da alan, ağırlık ve kayıp demektir. Kayıp LNA önündeyse doğrudan gürültü figürüne eklenir, PA arkasındaysa verimi düşürür.</p>
+<h2 id="yapi">Yapı: üç mekanizma tek katmanda</h2>
+<ul>
+<li><b>İki kademeli binom transformatör.</b> Çift mod analizinde her yarı devre, 50 Ω port ile 100 Ω arasında iki kademeli bir çeyrek dalga transformatöre indirgenir. Kademeler 59.4 Ω ve 84.1 Ω; izolasyon dirençleri 141 Ω ve 100 Ω. İki kademe, tek kademeli bölücünün veremeyeceği %40 bağıl bant genişliğini sağlıyor.</li>
+<li><b>Topraklı kısa devre saplamalar.</b> Giriş hattının iki yanındaki çeyrek dalga kısa devre saplamalar \(f_0\)'da açık devre gibi davranır, bandın altında enerjiyi toprağa çeker ve alt bant kenarını belirler. \(2f_0\)'da yarım dalga oldukları için kısa devreyi ana hatta taşır ve 20 GHz'te kendiliğinden bir iletim sıfırı üretirler.</li>
+<li><b>Çiftler hâlinde açık saplamalar.</b> Her kolda dört açık saplama, 20/23 GHz ve 29/33 GHz'e iletim sıfırı koyar. Her saplama bağlandığı hattın empedansında (84.1, 59.4 ve 50 Ω) boyutlandı; böylece süzme işlevi ana yola genişlik basamağı eklemiyor. Toprak düzlemi kesintisiz, DGS yok.</li>
+</ul>
+<p>Açık saplamanın sıfır frekansı, çeyrek dalga olduğu frekanstır:</p>
+$$L = \frac{c}{4 f_n \sqrt{\varepsilon_{\mathrm{eff}}}}$$
+<p>RO4350B üzerinde \(\varepsilon_{\mathrm{eff}} \approx 2.64\) ile 20 GHz için \(L \approx 2.31\) mm çıkıyor. Açık uç saçak kapasitesini telafi etmek için tam dalga optimizasyonunda bu saplama 2.20 mm'ye kısaltıldı.</p>
+<h2 id="neden-cift">Neden tek saplama değil de çift?</h2>
+<p>Harmonik başına tek saplama dar bir çentik verir; sıfır biraz kayınca derinlik çöker. 20–33 GHz'te saplamalar yalnız 1.4–2.3 mm uzunluğunda; dispersiyon, saçak alanı ve T-birleşim reaktansı sıfırları hedefin hissedilir bir yüzdesi kadar kaydırıyor. İki saplamayla bir harmonik bölgesini kuşatınca komşu sıfırlar birleşip sürekli bir söndürme bandı oluşturuyor ve kaymayı tolere ediyor.</p>
+<h2 id="olcum">Ölçüm</h2>
+<p>Prototip 0.508 mm RO4350B üzerinde CNC ile üretildi (50 × 30 mm) ve 0.5–32 GHz arasında VNA ile ölçüldü.</p>
+<table><thead><tr><th>Büyüklük (ölçüm)</th><th>Değer</th></tr></thead><tbody>
+<tr><td>Dönüş kaybı, tüm portlar, 8–12 GHz</td><td>&gt; 12.7 dB</td></tr>
+<tr><td>İzolasyon, 8 → 12 GHz</td><td>12.9 → 19.7 dB</td></tr>
+<tr><td>İletim |S21|, 8–11.5 GHz</td><td>−4.2 ± 0.25 dB</td></tr>
+<tr><td>Söndürme, 20–23 GHz / 29–32 GHz</td><td>&gt; 34 dB / &gt; 31 dB</td></tr>
+<tr><td>Söndürme, 20–30 GHz sürekli</td><td>&gt; 29.8 dB</td></tr>
+<tr><td>Ölçülen sıfırların hedeften sapması</td><td>%1.4–3.9 aşağı</td></tr></tbody></table>
+<h2 id="dersler">Ölçümün öğrettikleri</h2>
+<ul>
+<li><b>Sıfırlar hep aşağı kaydı.</b> Geçiş bandı yerinde kaldığı için asıl neden aşırı aşındırma değil; yüksek frekansta artan \(\varepsilon_{\mathrm{eff}}\), saçak alanı ve konnektör geçişleri birlikte etkiliyor. Çift saplama yerleşimi bu kaymayı boşluk açmadan yuttu.</li>
+<li><b>İzolasyonu topoloji sınırlıyor.</b> Hedef 20 dB idi; 8 GHz'te 12.9 dB kaldı. İdeal hat ve dirençlerle devre benzetimi de aynı sınırı gösteriyordu: frekanstan bağımsız iki direnç, %40 bantta değişen tek mod admitansını izleyemiyor. Çözüm dağıtık bir izolasyon ağı.</li>
+<li><b>Giriş uyumunu saplama yüklemesi bozuyor.</b> Binom sentez yüksüz yarı devreyi varsayıyor; saplamaların T-birleşime eklediği reaktans hesapta yok. Bir sonraki sürümde bu yükleme sentezin içine alınmalı.</li>
+</ul>
+<blockquote>Tezdeki tasarım ve ölçüm verileri, hazırlanmakta olan dergi makalesinin konusudur; yazı yalnız ana sonuçları özetliyor.</blockquote></div>
+<div class="prose en"><p>For my MSc thesis I designed, built and measured, up to 32 GHz, a filtering Wilkinson power divider for X-band (8–12 GHz). This post summarises the design logic and what the measurement taught me.</p>
+<h2 id="sorun-en">The problem: a Wilkinson cannot see the second harmonic</h2>
+<p>The quarter-wave arms of a classic Wilkinson divider become half-wave lines at \(2f_0\). The divider turns transparent to the second harmonic and loses the odd-mode balance its isolation relies on. A GaN power amplifier driven near saturation puts its \(2f_0\) and \(3f_0\) products around 20 and 30 GHz for a 10 GHz centre. The usual fix is a separate filter on each output, which costs area, mass and loss: ahead of an LNA the loss adds straight to the noise figure, after a PA it lowers efficiency.</p>
+<h2 id="yapi-en">Structure: three mechanisms in one layer</h2>
+<ul>
+<li><b>Two-section binomial transformer.</b> Under even-mode excitation each half-circuit reduces to a two-section quarter-wave transformer between the 50 Ω port and 100 Ω. The sections are 59.4 Ω and 84.1 Ω; the isolation resistors are 141 Ω and 100 Ω. Two sections give the 40 % fractional bandwidth a single section cannot.</li>
+<li><b>Grounded short stubs.</b> Quarter-wave short stubs on both sides of the input feed look open at \(f_0\), shunt energy to ground below the band and set the lower band edge. At \(2f_0\) they are half-wave long, transfer the short to the main line and add an intrinsic transmission zero at 20 GHz.</li>
+<li><b>Open stubs in pairs.</b> Four open stubs per arm place zeros at 20/23 GHz and 29/33 GHz. Each stub is sized at the impedance of the line it loads (84.1, 59.4 and 50 Ω), so filtering adds no width step to the through path. The ground plane is continuous, with no DGS.</li>
+</ul>
+<p>An open stub creates a zero where it is a quarter-wave long:</p>
+$$L = \frac{c}{4 f_n \sqrt{\varepsilon_{\mathrm{eff}}}}$$
+<p>On RO4350B with \(\varepsilon_{\mathrm{eff}} \approx 2.64\) this gives \(L \approx 2.31\) mm for 20 GHz. Full-wave optimisation shortened it to 2.20 mm to compensate the open-end fringing capacitance.</p>
+<h2 id="neden-cift-en">Why pairs instead of one stub?</h2>
+<p>One stub per harmonic gives a narrow notch whose depth collapses once the zero moves. Between 20 and 33 GHz the stubs are only 1.4–2.3 mm long, and dispersion, fringing and junction reactance shift the zeros by a noticeable fraction of the target. Bracketing each harmonic region with two stubs merges neighbouring zeros into a continuous stopband that tolerates the shift.</p>
+<h2 id="olcum-en">Measurement</h2>
+<p>The prototype was CNC-milled on 0.508 mm RO4350B (50 × 30 mm) and measured with a VNA from 0.5 to 32 GHz.</p>
+<table><thead><tr><th>Quantity (measured)</th><th>Value</th></tr></thead><tbody>
+<tr><td>Return loss, all ports, 8–12 GHz</td><td>&gt; 12.7 dB</td></tr>
+<tr><td>Isolation, 8 → 12 GHz</td><td>12.9 → 19.7 dB</td></tr>
+<tr><td>Transmission |S21|, 8–11.5 GHz</td><td>−4.2 ± 0.25 dB</td></tr>
+<tr><td>Rejection, 20–23 GHz / 29–32 GHz</td><td>&gt; 34 dB / &gt; 31 dB</td></tr>
+<tr><td>Rejection, continuous 20–30 GHz</td><td>&gt; 29.8 dB</td></tr>
+<tr><td>Measured zeros vs target</td><td>1.4–3.9 % low</td></tr></tbody></table>
+<h2 id="dersler-en">What the measurement taught me</h2>
+<ul>
+<li><b>The zeros always moved down.</b> The passband stayed in place, so over-etching is not the main cause; rising \(\varepsilon_{\mathrm{eff}}\) at high frequency, fringing and the connector launches act together. The paired layout absorbed the shift without opening a gap.</li>
+<li><b>The topology limits isolation.</b> The target was 20 dB; at 8 GHz it stayed at 12.9 dB. A circuit simulation with ideal lines and resistors showed the same limit: two frequency-independent resistors cannot follow an odd-mode admittance that changes across a 40 % band. The fix is a distributed isolation network.</li>
+<li><b>Stub loading spoils the input match.</b> The binomial synthesis assumes an unloaded half-circuit; the reactance the stubs add at the T-junction is not in it. The next version should fold that loading into the synthesis.</li>
+</ul>
+<blockquote>The thesis design and measurements are the subject of a journal paper in preparation; this post only summarises the main results.</blockquote></div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön</div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l)}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

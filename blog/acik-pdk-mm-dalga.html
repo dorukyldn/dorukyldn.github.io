@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Açık PDK ile mm-dalga IC tasarımı: dört bloktan notlar · Doruk Yıldön" data-title-en="mm-wave IC design with an open PDK: notes from four blocks · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Açık PDK ile mm-dalga IC tasarımı: dört bloktan notlar · Doruk Yıldön</title>
+<meta name="description" content="What I learned designing a 24 GHz PA, a 50 GHz attenuator, a 165 GHz switch and an upconverter with IHP SG13G2 and open tools only (ngspice, Xyce, openEMS, KLayout).">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214v">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">14 Aralık 2026</span><span class="en">14 December 2026</span> · <span class="tr">7 dk okuma</span><span class="en">7 min read</span></div>
+  <h1><span class="tr">Açık PDK ile mm-dalga IC tasarımı: dört bloktan notlar</span><span class="en">mm-wave IC design with an open PDK: notes from four blocks</span></h1>
+  <p class="lead"><span class="tr">IHP SG13G2 ve yalnız açık araçlarla (ngspice, Xyce, openEMS, KLayout) 24 GHz PA, 50 GHz zayıflatıcı, 165 GHz anahtar ve upconverter tasarlarken öğrendiklerim.</span><span class="en">What I learned designing a 24 GHz PA, a 50 GHz attenuator, a 165 GHz switch and an upconverter with IHP SG13G2 and open tools only (ngspice, Xyce, openEMS, KLayout).</span></p>
+  <div class="tags"><a href="index.html">#open-pdk</a> <a href="index.html">#rfic</a> <a href="index.html">#mm-wave</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#akis">Akış</a></li><li><a href="#ders1">EM ve pedler</a></li><li><a href="#ders2">Teknoloji ve hedef</a></li><li><a href="#ders3">İki çözücü</a></li><li><a href="#ders4">Yeniden üretmek</a></li><li><a href="#ders5">Geçişler</a></li><li><a href="#sinirlar">Sınırlar</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#akis-en">The flow</a></li><li><a href="#ders1-en">EM and pads</a></li><li><a href="#ders2-en">Technology and target</a></li><li><a href="#ders3-en">Two solvers</a></li><li><a href="#ders4-en">Reproducing</a></li><li><a href="#ders5-en">Transitions</a></li><li><a href="#sinirlar-en">Limits</a></li></ol></nav>
+<div class="prose tr"><p>Son bir yılda dört mm-dalga ve RF IC bloğunu yalnız açık araçlarla, IHP'nin açık SG13G2 SiGe BiCMOS PDK'sıyla tasarladım: 24 GHz güç yükselteci, DC–50 GHz dijital adımlı zayıflatıcı, 165 GHz SPDT anahtar ve 24–44 GHz I/Q upconverter. Ticari ADS/Cadence/Momentum yok; ngspice, Xyce, openEMS ve KLayout var. Bu yazı o akıştan çıkardığım notlar.</p>
+<figure><img src="../assets/img/pa24-layout.webp" alt="PA24 layout: tek hücre ve 4-yollu PA" loading="lazy"><figcaption>Şekil 1. PA24 layout: (a) tek hücre, (b) transformatörle 4-yollu birleştirilmiş PA.</figcaption></figure>
+<h2 id="akis">Akış</h2>
+<table><thead><tr><th>Adım</th><th>Araç</th></tr></thead><tbody>
+<tr><td>Şematik ve DC/AC/geçici benzetim</td><td>ngspice (PDK'nın HBT modelleriyle)</td></tr>
+<tr><td>Harmonik denge, bağımsız doğrulama</td><td>Xyce</td></tr>
+<tr><td>Pasif yapılar: transformatör, hat, ped</td><td>openEMS (FDTD)</td></tr>
+<tr><td>Layout, DRC, LVS</td><td>KLayout</td></tr>
+<tr><td>Son işleme, S-parametre, grafik</td><td>Python (scikit-rf, numpy)</td></tr></tbody></table>
+<h2 id="ders1">1. Her pasif yapıyı EM'e sokun, pedler dahil</h2>
+<p>mm-dalgada transformatörün kaybı ve pedlerin parazitik kapasitesi bloğun performansını belirler. DSA50'de pedler dahil EM-kalibreli modelle 50 GHz'te referans kayıp 6.0 dB, RMS genlik hatası 0.35 dB ve RMS faz hatası 5.3° çıktı. Pedsiz bir şematik bu sayıları göstermez.</p>
+<h2 id="ders2">2. Teknoloji değişince hedef de değişir</h2>
+<p>PA24, lisans tezimdeki 0.25 µm GaAs pHEMT güç yükseltecinin SiGe HBT'ye taşınması. GaAs tasarım (AWR benzetimi) 8.1 dB kazanç, 24.8 dBm P1dB ve %37.3 PAE veriyordu. SG13G2'de EM'li benzetim 10.4 dB kazanç, 22.2 dBm OP1dB, 25.0 dBm Psat ve %19.0 PAE verdi. Fark tasarım hatası değil, teknoloji farkı: HBT'nin düşük kırılma gerilimi kat başına çıkış gücünü sınırlar; gücü dört hücreyi transformatörle birleştirerek toplamak gerekir, birleştirici kaybı da PAE'den yer.</p>
+<h2 id="ders3">3. Sonucu iki bağımsız çözücüyle sağlayın</h2>
+<p>Açık araçlarda "simülatör doğru mu?" sorusunu siz yanıtlarsınız. PA24'te ngspice geçici analiz sonucunu Xyce harmonik dengeyle karşılaştırdım; fark ≤ 0.03 dB kaldı. SPDT165'te önce HBT'yi karakterize edip yayımlanmış makaleyle karşılaştırdım: Ron 3.45 Ω / Coff 32.9 fF, makalede 3.47 Ω / 32.7 fF.</p>
+<h2 id="ders4">4. Yeniden üretmek en iyi öğretmen</h2>
+<p>SPDT165, yayımlanmış bir 140–200 GHz anahtarı ticari akış yerine açık akışla yeniden kurma denemesi. openEMS'te 9 portlu pasif ağ (5.45 M hücre) 165 GHz'te −2.09 dB S21 verdi; makalede yaklaşık −2.3 dB. Farkların kaynağını duyarlılık analiziyle tek tek ayırmak, kendi tasarımına geçmeden önce akışa güven kazandırıyor.</p>
+<h2 id="ders5">5. Geçişleri de tasarlayın</h2>
+<p>Bir dijital adımlı zayıflatıcıda bitler değişirken kısa süreli kazanç sıçramaları (glitch) olur. DSA50'de gecikme zinciri ve ölçekli kapı direnciyle bu sıçrama +8.9 dB'den ≤ +0.34 dB'e indi. Statik S-parametreler bunu göstermez; geçici benzetim gerekir.</p>
+<h2 id="sinirlar">Sınırlar</h2>
+<ul>
+<li>FDTD büyük ve ince yapılarda yavaş; ağ yoğunluğu ve port tanımı için yakınsama testi şart.</li>
+<li>Yoğunluk dolgusu (fill) gibi son adımlar açık akışta hâlâ elle uğraştırıyor; PA24 DRC temiz, yoğunluk dolgusu hariç.</li>
+<li>Sonuçların hepsi benzetim; ölçüm, üretim (MPW) sonrasına kalıyor.</li>
+</ul>
+<blockquote>Ayrıntılı sayılar ve görseller <a href="../projeler/index.html#rfic">Projeler</a> sayfasında.</blockquote></div>
+<div class="prose en"><p>Over the last year I designed four mm-wave and RF IC blocks with open tools only, using IHP's open SG13G2 SiGe BiCMOS PDK: a 24 GHz power amplifier, a DC–50 GHz digital step attenuator, a 165 GHz SPDT switch and a 24–44 GHz I/Q upconverter. No commercial ADS, Cadence or Momentum; just ngspice, Xyce, openEMS and KLayout. These are my notes from that flow.</p>
+<figure><img src="../assets/img/pa24-layout.webp" alt="PA24 layout: single cell and four-way PA" loading="lazy"><figcaption>Figure 1. PA24 layout: (a) single cell, (b) four-way transformer-combined PA.</figcaption></figure>
+<h2 id="akis-en">The flow</h2>
+<table><thead><tr><th>Step</th><th>Tool</th></tr></thead><tbody>
+<tr><td>Schematic and DC/AC/transient simulation</td><td>ngspice (with the PDK's HBT models)</td></tr>
+<tr><td>Harmonic balance, independent check</td><td>Xyce</td></tr>
+<tr><td>Passives: transformers, lines, pads</td><td>openEMS (FDTD)</td></tr>
+<tr><td>Layout, DRC, LVS</td><td>KLayout</td></tr>
+<tr><td>Post-processing, S-parameters, plots</td><td>Python (scikit-rf, numpy)</td></tr></tbody></table>
+<h2 id="ders1-en">1. Put every passive through EM, pads included</h2>
+<p>At mm-wave, transformer loss and pad parasitic capacitance set the block's performance. For DSA50 the EM-calibrated model with pads gave a 6.0 dB reference loss at 50 GHz, 0.35 dB RMS amplitude error and 5.3° RMS phase error. A schematic without pads does not show these numbers.</p>
+<h2 id="ders2-en">2. A new technology means a new target</h2>
+<p>PA24 ports the 0.25 µm GaAs pHEMT power amplifier from my BSc thesis to SiGe HBTs. The GaAs design (AWR simulation) gave 8.1 dB gain, 24.8 dBm P1dB and 37.3 % PAE. In SG13G2 the EM-backed simulation gave 10.4 dB gain, 22.2 dBm OP1dB, 25.0 dBm Psat and 19.0 % PAE. The gap is technology, not a design mistake: the HBT's low breakdown voltage limits output power per stage, so power has to be combined from four cells through transformers, and combiner loss eats into PAE.</p>
+<h2 id="ders3-en">3. Check results with two independent solvers</h2>
+<p>With open tools, you answer "is the simulator right?" yourself. For PA24 I compared the ngspice transient result with Xyce harmonic balance; they agreed within 0.03 dB. For SPDT165 I first characterised the HBT against the published paper: Ron 3.45 Ω / Coff 32.9 fF versus 3.47 Ω / 32.7 fF in the paper.</p>
+<h2 id="ders4-en">4. Reproducing is the best teacher</h2>
+<p>SPDT165 rebuilds a published 140–200 GHz switch with an open flow instead of a commercial one. The 9-port passive network in openEMS (5.45 M cells) gave −2.09 dB S21 at 165 GHz against about −2.3 dB in the paper. Separating the causes of each gap with a sensitivity analysis builds trust in the flow before moving on to your own design.</p>
+<h2 id="ders5-en">5. Design the transitions too</h2>
+<p>A digital step attenuator shows short gain spikes (glitches) while bits change. In DSA50 a delay chain and scaled gate resistance brought the spike down from +8.9 dB to ≤ +0.34 dB. Static S-parameters do not show this; it takes transient simulation.</p>
+<h2 id="sinirlar-en">Limits</h2>
+<ul>
+<li>FDTD is slow for large, fine structures; convergence tests on mesh density and port definition are a must.</li>
+<li>Final steps such as density fill still take manual effort in an open flow; PA24 is DRC clean except density fill.</li>
+<li>All results are simulation; measurement waits for fabrication (MPW).</li>
+</ul>
+<blockquote>Detailed numbers and images are on the <a href="../projeler/index.html#rfic">Projects</a> page.</blockquote></div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön</div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l)}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

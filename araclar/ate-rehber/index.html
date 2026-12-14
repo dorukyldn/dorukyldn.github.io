@@ -1,0 +1,434 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ATE Görsel Rehber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500&display=swap">
+<style>
+/* VOICE work: technical explainer, studied on a phone
+   IDEA a lab poster: each ATE concept is one labelled engineering drawing
+   PICTURE the ATE stack (tester → test head → loadboard → socket/probe → handler) drawn large at the top
+   COLOUR white panels, oxford blue bands and lines, magenta for the signal path and the key number
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT title band, big stack drawing; then numbered-free sections: drawing beside text on laptop, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e6ecf8);--mut:light-dark(#55617c,#9aa8c4);--line:light-dark(#c9d1e3,#26365e);--soft:light-dark(#eef2fa,#0e1a3a);--band:light-dark(#0b1f4b,#0e1a3a);--bandink:#ffffff;--mag:light-dark(#e0115f,#ff4f8d);--grn:light-dark(#11804a,#46c482);--amb:light-dark(#b26a00,#f0a93a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+h1{font:800 clamp(34px,5vw,52px)/1.05 "Red Hat Display",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+header p{margin:0;max-width:62ch;color:#c9d4ee}
+h2{font:700 clamp(24px,3vw,32px)/1.1 "Red Hat Display",sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+h3{font:700 18px/1.25 "Red Hat Display",sans-serif;margin:0 0 6px}
+p{margin:0 0 10px}
+.sec{border-top:1px solid var(--line)}
+.two{display:grid;gap:clamp(16px,3vw,40px);align-items:start}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fig{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;min-width:560px}
+.fig.sm svg{min-width:420px}
+svg text{font-family:"Red Hat Text",sans-serif;fill:var(--ink);font-size:13px}
+svg .s{fill:var(--mut);font-size:11.5px}
+svg .b{font-weight:700}
+svg .m{fill:var(--mag);font-weight:700}
+svg .c{text-anchor:middle}
+.box{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.boxs{fill:var(--soft);stroke:var(--line);stroke-width:1.2}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.5}
+.lm{fill:none;stroke:var(--mag);stroke-width:2.4}
+.ld{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+.fm{fill:var(--mag)}.fi{fill:var(--ink)}.fg{fill:var(--grn)}.fa{fill:var(--amb)}.fl{fill:var(--line)}
+ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:5px}
+.key{border-left:4px solid var(--mag);padding:8px 12px;background:var(--soft);border-radius:0 8px 8px 0;margin:10px 0 0}
+.key b{color:var(--mag)}
+.f{font:500 14px "Red Hat Mono",monospace;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:block;margin:8px 0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:700;padding:8px 6px;border-bottom:2px solid var(--ink)}
+td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;width:24%}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+nav.toc a{color:var(--bandink);text-decoration:none;border:1px solid #3b5590;border-radius:999px;padding:5px 11px;font-size:14px}
+nav.toc a:hover{background:#1c3570}
+.quote{font-size:17px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;width:auto}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}}
+</style>
+
+<header class="band"><div class="in">
+  <h1>ATE görsel rehber</h1>
+  <p>RF ürün ve test mühendisliğine hazırlık için: tezgâhta ölçtüğün çipin üretimde saniyeler içinde nasıl test edildiğini on iki çizimle anlatır. Değerler örnektir.</p>
+  <nav class="toc">
+    <a href="#yapi">Sistem</a><a href="#akis">Üretim akışı</a><a href="#sort">Wafer sort / final</a><a href="#dib">Loadboard</a><a href="#kal">Kalibrasyon</a><a href="#kor">Korelasyon</a><a href="#gb">Guardband</a><a href="#grr">GR&amp;R</a><a href="#ms">Multisite</a><a href="#bf">Beamformer testi</a><a href="#yield">Verim</a><a href="#bus">SPI/I2C/I3C</a><a href="#esc">Test escape</a>
+  </nav>
+</div></header>
+
+<section class="band" id="yapi"><div class="in two">
+  <div class="scroll fig"><svg viewBox="0 0 700 430" role="img" aria-label="ATE sistem yığını">
+    <rect class="box" x="20" y="20" width="200" height="390" rx="10"/>
+    <text class="b c" x="120" y="46">Tester ana kabini</text>
+    <text class="s c" x="120" y="64">güç · soğutma · bilgisayar</text>
+    <rect class="boxs" x="40" y="80" width="160" height="70" rx="6"/><text class="c" x="120" y="110">Test programı</text><text class="s c" x="120" y="128">SmarTest / IG-XL</text>
+    <rect class="boxs" x="40" y="165" width="160" height="70" rx="6"/><text class="c" x="120" y="195">Veri kaydı</text><text class="s c" x="120" y="213">STDF → analiz</text>
+    <rect class="boxs" x="40" y="250" width="160" height="70" rx="6"/><text class="c" x="120" y="280">Handler / prober</text><text class="s c" x="120" y="298">kontrolü</text>
+    <path class="ln" d="M220 215H262"/>
+    <rect class="box" x="262" y="40" width="190" height="270" rx="10"/>
+    <text class="b c" x="357" y="66">Test head</text>
+    <g>
+      <rect class="boxs" x="278" y="82" width="158" height="44" rx="5"/><text class="c" x="357" y="102">DC kaynak / ölçü</text><text class="s c" x="357" y="118">PMU, DPS: akım, gerilim</text>
+      <rect class="boxs" x="278" y="134" width="158" height="44" rx="5"/><text class="c" x="357" y="154">Dijital pinler</text><text class="s c" x="357" y="170">SPI · I2C · I3C desenleri</text>
+      <rect x="278" y="186" width="158" height="54" rx="5" fill="var(--bg)" stroke="var(--mag)" stroke-width="2"/><text class="c m" x="357" y="207">RF kaynak + alıcı</text><text class="s c" x="357" y="225">sinyal üreteci, SA, VNA</text><text class="s c" x="357" y="238">tek kartta</text>
+      <rect class="boxs" x="278" y="248" width="158" height="44" rx="5"/><text class="c" x="357" y="268">Zaman / tetik</text><text class="s c" x="357" y="284">senkron ölçüm</text>
+    </g>
+    <path class="lm" d="M452 213H490"/>
+    <rect class="box" x="490" y="150" width="190" height="60" rx="6"/>
+    <text class="b c" x="585" y="176">Loadboard (DIB)</text><text class="s c" x="585" y="194">çipe özel PCB</text>
+    <path class="lm" d="M585 210V240"/>
+    <rect x="530" y="240" width="110" height="40" rx="6" fill="var(--bg)" stroke="var(--mag)" stroke-width="2"/>
+    <text class="c m" x="585" y="265">Soket / probe</text>
+    <path class="lm" d="M585 280V306"/>
+    <rect class="fm" x="563" y="306" width="44" height="26" rx="3"/><text class="c b" x="585" y="324" style="fill:#fff">DUT</text>
+    <path class="ld" d="M200 285H500V350H560"/>
+    <rect class="boxs" x="490" y="350" width="190" height="56" rx="6"/><text class="c" x="585" y="374">Handler (paketli çip)</text><text class="s c" x="585" y="392">ya da prober (wafer)</text>
+    <text class="s" x="460" y="140">RF yolu</text>
+  </svg></div>
+  <div>
+    <h2>Sistem: tezgâhın tek kabine sıkışmış hâli</h2>
+    <p>Tezgâhında ayrı duran sinyal üreteci, spektrum analizörü, VNA, güç kaynağı ve SPI'yı süren MCU, ATE'de test head içindeki kartlardır. Hepsini tek bir test programı yönetir.</p>
+    <ul>
+      <li><b>Loadboard</b> tester kaynaklarını çipin pinlerine bağlar; her ürüne özeldir.</li>
+      <li><b>Soket</b> paketli çip için, <b>probe kartı</b> wafer üzerindeki die için.</li>
+      <li><b>Handler</b> çipleri sokete taşır ve sonuca göre kutulara ayırır.</li>
+    </ul>
+    <div class="key"><b>Tek cümle:</b> karakterizasyon "çip ne yapıyor?" sorusunu cevaplar, ATE "bu çip spec'e uyuyor mu?" sorusunu saniyeler içinde cevaplar.</div>
+  </div>
+</div></section>
+
+<section class="band sec" id="akis"><div class="in">
+  <h2>Üretim akışı: çip iki kez test edilir</h2>
+  <div class="scroll fig"><svg viewBox="0 0 980 220" role="img" aria-label="Üretim test akışı">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--ink)"/></marker></defs>
+    <circle class="boxs" cx="70" cy="90" r="52"/><g id="wf"></g>
+    <text class="b c" x="70" y="170">Wafer</text><text class="s c" x="70" y="188">fab çıkışı</text>
+    <path class="ln" d="M126 90H176" marker-end="url(#ar)"/>
+    <rect x="180" y="55" width="150" height="70" rx="8" fill="var(--bg)" stroke="var(--mag)" stroke-width="2"/><text class="c m" x="255" y="86">Wafer sort</text><text class="s c" x="255" y="106">probe kartı</text>
+    <text class="s c" x="255" y="150">kötü die işaretlenir</text><text class="s c" x="255" y="166">(KGD)</text>
+    <path class="ln" d="M330 90H380" marker-end="url(#ar)"/>
+    <rect class="box" x="384" y="55" width="150" height="70" rx="8"/><text class="c b" x="459" y="86">Kesim + paket</text><text class="s c" x="459" y="106">yalnız iyi die</text>
+    <path class="ln" d="M534 90H584" marker-end="url(#ar)"/>
+    <rect x="588" y="55" width="150" height="70" rx="8" fill="var(--bg)" stroke="var(--mag)" stroke-width="2"/><text class="c m" x="663" y="86">Final test</text><text class="s c" x="663" y="106">soket + handler</text>
+    <path class="ln" d="M738 90H788" marker-end="url(#ar)"/>
+    <g id="bins"></g>
+    <path class="ld" d="M255 125V200H663V125"/><text class="s c" x="459" y="196">her çipin her test sonucu → STDF → verim, Cpk, Pareto</text>
+  </svg></div>
+  <p style="margin-top:12px">Wafer sort ucuz bir elemedir: paketleme parasını kötü die'a harcamamak için. Final test kalite garantisidir: müşteriye giden çip buradan geçer. Bin 1 iyi çiptir; diğer bin numaraları çipin hangi testten kaldığını söyler.</p>
+</div></section>
+
+<section class="band sec" id="sort"><div class="in two">
+  <div class="scroll fig"><svg viewBox="0 0 640 300" role="img" aria-label="Wafer sort ve final test karşılaştırma">
+    <text class="b c" x="160" y="26">Wafer sort</text>
+    <rect class="boxs" x="40" y="215" width="240" height="18" rx="3"/><text class="s c" x="160" y="254">wafer, termal chuck üzerinde</text>
+    <rect class="fi" x="130" y="203" width="60" height="12" rx="2"/><text class="s" x="196" y="212">die</text>
+    <rect class="box" x="60" y="70" width="200" height="40" rx="5"/><text class="c" x="160" y="95">Probe kartı</text>
+    <path class="lm" d="M140 110L148 200M160 110V200M180 110L172 200"/>
+    <text class="m" x="196" y="160">G S G</text><text class="s" x="196" y="176">iğneleri</text>
+    <text class="s c" x="160" y="280">zorluk: temas, iğne aşınması, kalibrasyon</text>
+    <line x1="320" y1="40" x2="320" y2="280" stroke="var(--line)"/>
+    <text class="b c" x="480" y="26">Final test</text>
+    <rect class="box" x="380" y="200" width="200" height="30" rx="4"/><text class="s c" x="480" y="250">loadboard</text>
+    <path class="ln" d="M405 200V140H555V200"/><text class="s" x="560" y="160">soket</text>
+    <rect class="fm" x="450" y="150" width="60" height="30" rx="3"/><text class="c b" x="480" y="170" style="fill:#fff">paket</text>
+    <path class="lm" d="M460 180V200M480 180V200M500 180V200"/>
+    <rect class="boxs" x="440" y="70" width="80" height="44" rx="5"/><text class="c" x="480" y="96">handler</text><path class="ln" d="M480 114V146"/>
+    <text class="s c" x="480" y="280">zorluk: soket kaybı, temas ömrü, multisite</text>
+  </svg></div>
+  <div>
+    <h2>Wafer sort ve final test</h2>
+    <p>mmWave'de wafer üzerinde RF ölçmek zordur: GSG probe'ları kalibrasyon alt tabakası (ISS) ile kalibre edilir, pad etkisi çıkarılır, temas tekrarlanabilirliği ve iğne aşınması izlenir.</p>
+    <p>Bu yüzden wafer sort'ta genelde DC, SPI ve sınırlı RF testi yapılır; tam RF ölçümü final teste bırakılır. Ne kadar RF'i wafer'da ölçeceğin maliyet ile doğruluk arasındaki bir karardır.</p>
+    <div class="key"><b>Probe station sorusu gelirse:</b> "On-wafer kalibrasyon, konnektörlü ölçümde referans düzlemini taşımakla aynı mantık; fark ISS ve pad de-embedding."</div>
+  </div>
+</div></section>
+
+<section class="band sec" id="dib"><div class="in two">
+  <div>
+    <h2>Loadboard: çipe özel ara kart</h2>
+    <p>Dört siteli bir loadboard'un üstten görünüşü. Her site aynı devreyi taşır; tester'ın RF portları sitelere dağıtılır.</p>
+    <ul>
+      <li><b>RF hatları:</b> kontrollü empedans (GCPW), via çiti, sitelerde mümkün olduğunca eşit uzunluk.</li>
+      <li><b>Röleler:</b> farklı test yapılandırmaları için; kayıpları ve ömürleri bilinmeli.</li>
+      <li><b>Dekuplaj</b> çipe yakın, <b>Kelvin</b> (force/sense) besleme hatları.</li>
+      <li><b>Yüklenici yönetimi:</b> pin haritası, stackup, empedans ve kabul kriterleri senden çıkar; tasarımı inceleyip kartı sen doğrularsın.</li>
+    </ul>
+    <div class="key"><b>EVB ile farkı:</b> çok site, röle matrisi ve tester pin eşlemesi.</div>
+  </div>
+  <div class="scroll fig sm"><svg viewBox="0 0 460 460" role="img" aria-label="Dört siteli loadboard üstten görünüş">
+    <circle cx="230" cy="230" r="215" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+    <circle cx="230" cy="230" r="196" class="ld"/><text class="s c" x="230" y="30">pogo halkası: tester bağlantıları</text>
+    <g id="sites"></g>
+    <text class="s c" x="230" y="446">kare = soket · pembe = RF hattı · küçük kutu = röle · nokta = dekuplaj</text>
+  </svg></div>
+</div></section>
+
+<section class="band sec" id="kal"><div class="in">
+  <h2>Kalibrasyon: referans düzlemi soket ucunda</h2>
+  <div class="scroll fig"><svg viewBox="0 0 980 200" role="img" aria-label="ATE RF kalibrasyon zinciri">
+    <g id="chain"></g>
+  </svg></div>
+  <p style="margin-top:12px">Tester kendi portunda kalibredir. Aradaki kablo, loadboard yolu, röle ve soket kayıpları her site için ölçülüp (VNA ya da kalibrasyon kartıyla) de-embed edilir. Sonra bir golden unit ile doğrulanır. VNA'da referans düzlemini konnektörden DUT'a taşıdığın işin üretimdeki karşılığı budur.</p>
+</div></section>
+
+<section class="band sec" id="kor"><div class="in two">
+  <div class="scroll fig sm"><svg id="scat" viewBox="0 0 460 340" role="img" aria-label="Tezgâh ile ATE korelasyon grafiği"></svg></div>
+  <div>
+    <h2>Korelasyon: tezgâh ile ATE aynı şeyi mi söylüyor?</h2>
+    <ol style="padding-left:20px;margin:0 0 10px">
+      <li>Parametre aralığını kapsayan 5–10 golden unit seç ve tezgâhta dikkatle ölç.</li>
+      <li>Aynı çipleri ATE'de her sitede ölç.</li>
+      <li>Farkın türüne bak: sabit ofset mi, frekansa bağlı mı, çipten çipe değişiyor mu?</li>
+      <li>Kaynağını düzelt; kalan sabit farkı ofset olarak uygula ve belgele.</li>
+    </ol>
+    <div class="key"><b>Okuma:</b> noktalar çizgiye paralel ama kaymışsa bu bir ofsettir (kayıp, kalibrasyon düzlemi). Saçılma büyükse ölçüm koşulu farklıdır (sıcaklık, bias, bekleme süresi).</div>
+  </div>
+</div></section>
+
+<section class="band sec" id="gb"><div class="in two">
+  <div>
+    <h2>Guardband ve Cpk</h2>
+    <p>Datasheet limiti (LSL, USL) müşteriye verilen sözdür. Test limiti, ölçüm belirsizliği kadar içeri çekilir. Böylece sınırda olan kötü bir çip, ölçüm hatası yüzünden geçmiş sayılmaz.</p>
+    <span class="f">Cpk = min(USL − μ, μ − LSL) / 3σ</span>
+    <p>Cpk ≥ 1.33 genelde yeterlidir; 1.67 daha güvenli bir hedeftir. Guardband'i genişletmek kaçağı azaltır ama verimi düşürür. Bu dengeyi GR&amp;R ve Cpk verisiyle sen kurarsın.</p>
+  </div>
+  <div class="scroll fig sm"><svg id="bell" viewBox="0 0 460 300" role="img" aria-label="Dağılım, spec limitleri ve guardband"></svg></div>
+</div></section>
+
+<section class="band sec" id="grr"><div class="in two">
+  <div class="scroll fig sm"><svg viewBox="0 0 460 280" role="img" aria-label="GR&R kabul bölgeleri">
+    <text class="b" x="20" y="30">%GRR: ölçüm sistemi toleransın ne kadarını yiyor?</text>
+    <rect x="20" y="60" width="42" height="40" class="fg"/><rect x="62" y="60" width="84" height="40" class="fa"/><rect x="146" y="60" width="274" height="40" class="fm"/>
+    <text class="s" x="20" y="120">0</text><text class="s c" x="62" y="120">%10</text><text class="s c" x="146" y="120">%30</text><text class="s" x="390" y="120">%100</text>
+    <text x="20" y="150" class="b" style="fill:var(--grn)">&lt; %10 iyi</text>
+    <text x="150" y="150" class="b" style="fill:var(--amb)">%10–30 koşullu</text>
+    <text x="320" y="150" class="m">&gt; %30 kabul edilmez</text>
+    <text class="b" x="20" y="196">Örnek düzen</text>
+    <g id="grrgrid"></g>
+  </svg></div>
+  <div>
+    <h2>GR&amp;R: aynı çipi tekrar tekrar ölçmek</h2>
+    <p><b>Tekrarlanabilirlik:</b> aynı çip, aynı site, soketten çıkarıp takarak tekrar ölçüm. <b>Yeniden üretilebilirlik:</b> farklı site, loadboard ya da tester arasındaki fark.</p>
+    <span class="f">%GRR = 6·σ_ölçüm / (USL − LSL) × 100</span>
+    <p>Kötü çıkarsa sırayla bak: soket teması, kablo ve konnektör, ölçüm ayarları (ortalama, IFBW), ısınma süresi, siteye özgü kalibrasyon.</p>
+  </div>
+</div></section>
+
+<section class="band sec" id="ms"><div class="in two">
+  <div>
+    <h2>Multisite ve test süresi</h2>
+    <p>Test süresi doğrudan maliyettir; bir saniye milyonlarca çiple çarpılır. Aynı anda dört çip test etmek, çip başına süreyi yaklaşık dörtte birine indirir. Ama RF kaynağı paylaşılıyorsa RF testleri sıralı kalır.</p>
+    <ul>
+      <li>DC ve dijital testleri RF ile paralel çalıştır.</li>
+      <li>Frekans ve güç durumu değişimini en aza indir; IFBW, RBW ve ortalama sayısını ayarla.</li>
+      <li>Cpk'sı çok yüksek testleri örneklemeye ya da "karakterizasyonla garanti"ye taşı.</li>
+    </ul>
+  </div>
+  <div class="scroll fig sm"><svg id="tt" viewBox="0 0 460 300" role="img" aria-label="Tek site ve dört site test süresi"></svg></div>
+</div></section>
+
+<section class="band sec" id="bf"><div class="in">
+  <h2>Beamformer: üretimde ne test edilir?</h2>
+  <p>Her kanalın bütün faz × kazanç durumlarını ölçmek saatler sürer. Üretimde bitler tek tek (bit ağırlıkları) ölçülür; tam tarama karakterizasyonda yapılır.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Test</th><th>Üretim (ATE)</th><th>Karakterizasyon</th><th>Neden</th></tr></thead>
+    <tbody id="bftab"></tbody>
+  </table></div>
+  <div class="key"><b>Özet:</b> Her şey üretimde test edilmez. Seçim riske, test süresine ve karakterizasyon verisine göre yapılır; sahada en çok önem taşıyan parametre önceliklidir.</div>
+</div></section>
+
+<section class="band sec" id="yield"><div class="in two">
+  <div class="scroll fig sm"><svg id="yld" viewBox="0 0 460 330" role="img" aria-label="Pareto ve wafer haritası"></svg></div>
+  <div>
+    <h2>Verim düştüğünde</h2>
+    <ol style="padding-left:20px;margin:0 0 10px">
+      <li><b>Pareto:</b> en çok hangi bin'ler arttı?</li>
+      <li><b>Ölçüm mü, çip mi?</b> Site, soket ve loadboard bazında ayır; golden unit'i ölç; kalanları yeniden test et.</li>
+      <li><b>Wafer haritası:</b> kenarda toplanan hatalar genelde prosese işaret eder.</li>
+      <li><b>Ekiplerle:</b> fab, paket, tasarım; kök neden ve aksiyon 8D raporuyla.</li>
+    </ol>
+    <div class="key"><b>Kural:</b> sadece bir sitede kalan çip varsa, sorun neredeyse kesin test donanımındadır.</div>
+  </div>
+</div></section>
+
+<section class="band sec" id="bus"><div class="in two">
+  <div>
+    <h2>SPI, I2C ve I3C</h2>
+    <p><b>SPI</b> dört hatlı, hızlı ve adressizdir; beamformer'larda hızlı hüzme güncellemesi için yaygındır. <b>I2C</b> iki hatlı, adresli, pull-up dirençli ve yavaştır. <b>I3C</b> I2C'nin halefidir: iki hat, push-pull ile çok daha hızlı, dinamik adres ve kesme desteği, I2C ile geriye uyumlu.</p>
+    <p>ATE'de dijital pin kartları bu protokolleri desen olarak sürer; okunan register değeri beklenenle karşılaştırılır.</p>
+  </div>
+  <div class="scroll fig sm"><svg viewBox="0 0 460 300" role="img" aria-label="SPI, I2C ve I3C hatları">
+    <g id="bus3"></g>
+  </svg></div>
+</div></section>
+
+<section class="band sec" id="esc"><div class="in two">
+  <div class="scroll fig sm"><svg viewBox="0 0 460 340" role="img" aria-label="Test escape döngüsü">
+    <g id="loop"></g>
+  </svg></div>
+  <div>
+    <h2>Test escape: ATE'den geçti, sahada kaldı</h2>
+    <p>Müşterinin dizisinde sorun çıkaran bir çip, test kapsamında bir boşluk olduğunu gösterir. Döngü kapanınca test programı güçlenir.</p>
+    <p>Sistem tarafını da gören mühendis, dizide görülen bir çip davranışının ATE'de nasıl yakalanacağını önerebilir. Çip başına ATE ofset verisi, dizi kalibrasyonunu da kısaltabilir.</p>
+  </div>
+</div></section>
+
+
+<script>
+{
+const NS="http://www.w3.org/2000/svg";
+const el=(p,t,a,tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;p.appendChild(e);return e;};
+const $=s=>document.querySelector(s);
+
+/* wafer mini */
+const wf=$("#wf");
+for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=70+i*10,y=90+j*10;if((i*10)**2+(j*10)**2<44**2){const bad=((i*7+j*13)%9===0);el(wf,"rect",{x:x-4,y:y-4,width:8,height:8,class:bad?"fm":"fi",opacity:bad?1:.75});}}
+
+/* bins */
+const bins=$("#bins");
+[["Bin 1","iyi → sevkiyat","fg"],["Bin 3","kazanç dışı","fm"],["Bin 5","SPI hatası","fm"],["Bin 7","akım yüksek","fm"]].forEach(([n,d,c],i)=>{
+  const y=22+i*40; el(bins,"rect",{x:792,y,width:22,height:28,rx:3,class:c}); el(bins,"text",{x:822,y:y+13,class:"b"},n); el(bins,"text",{x:822,y:y+27,class:"s"},d);
+});
+
+/* loadboard sites */
+const st=$("#sites");
+[[150,150],[310,150],[150,310],[310,310]].forEach(([x,y],k)=>{
+  el(st,"rect",{x:x-30,y:y-30,width:60,height:60,rx:6,class:"box"});
+  el(st,"rect",{x:x-12,y:y-12,width:24,height:24,class:"fm"});
+  el(st,"text",{x,y:y+48,class:"s c"},"site "+(k+1));
+  const ox=x<230?-1:1, oy=y<230?-1:1;
+  el(st,"path",{d:`M${x+ox*30} ${y}H${x+ox*70}L${x+ox*95} ${y+oy*40}`,class:"lm"});
+  el(st,"path",{d:`M${x} ${y+oy*30}V${y+oy*62}`,class:"lm"});
+  el(st,"rect",{x:x+ox*70-8,y:y-7,width:16,height:14,rx:2,class:"boxs"});
+  el(st,"rect",{x:x-7,y:y+oy*62-7,width:14,height:14,rx:2,class:"boxs"});
+  for(let d=0;d<3;d++) el(st,"circle",{cx:x-ox*(40),cy:y-18+d*18,r:4,class:"fi"});
+});
+el(st,"text",{x:230,y:236,class:"s c"},"ortak");el(st,"text",{x:230,y:250,class:"s c"},"dijital/DC");
+
+/* calibration chain */
+const ch=$("#chain");
+const parts=[["Tester RF portu","kalibreli",""],["Kablo / blind-mate","−1.2 dB",""],["Loadboard yolu","−0.9 dB",""],["Röle","−0.4 dB",""],["Soket","−0.5 dB",""],["DUT pini","",""]];
+const w=130,g=30;
+parts.forEach(([n,l],i)=>{
+  const x=20+i*(w+g), last=i===parts.length-1;
+  el(ch,"rect",{x,y:50,width:w,height:56,rx:7,class:last?"fm":"box"});
+  el(ch,"text",{x:x+w/2,y:83,class:"c b",style:last?"fill:#fff":""},n);
+  if(l) el(ch,"text",{x:x+w/2,y:130,class:"s c"},l);
+  if(i<parts.length-1) el(ch,"path",{d:`M${x+w} 78H${x+w+g}`,class:"lm"});
+});
+const rx=20+5*(w+g)-g/2;
+el(ch,"path",{d:`M${rx} 26V156`,stroke:"var(--mag)","stroke-width":2.5,"stroke-dasharray":"6 4",fill:"none"});
+el(ch,"text",{x:rx,y:20,class:"c m"},"referans düzlemi");
+el(ch,"text",{x:20,y:186,class:"s"},"Toplam −3.0 dB (örnek): her site için ayrı tablo; site'ler arası fark ±0.2 dB içinde tutulur.");
+
+/* correlation scatter */
+{const s=$("#scat"),L=56,R=440,T=20,B=290,x0=10,x1=20;
+ const X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-x0)/(x1-x0)*(B-T);
+ for(let v=10;v<=20;v+=2){el(s,"line",{x1:X(v),y1:T,x2:X(v),y2:B,stroke:"var(--line)"});el(s,"line",{x1:L,y1:Y(v),x2:R,y2:Y(v),stroke:"var(--line)"});el(s,"text",{x:X(v),y:B+16,class:"s c"},v);el(s,"text",{x:L-8,y:Y(v)+4,class:"s",style:"text-anchor:end"},v);}
+ el(s,"line",{x1:X(10),y1:Y(10),x2:X(20),y2:Y(20),class:"ld"});
+ el(s,"text",{x:X(19.4),y:Y(19.9)-6,class:"s",style:"text-anchor:end"},"ideal y = x");
+ const pts=[11.2,12.1,13.0,13.6,14.4,15.1,16.0,16.8,17.5,18.6],off=-0.6;
+ el(s,"line",{x1:X(10),y1:Y(10+off),x2:X(20),y2:Y(20+off),stroke:"var(--mag)","stroke-width":1.6});
+ let sd=7;const r=()=>{sd=sd*16807%2147483647;return sd/2147483647-.5;};
+ pts.forEach(p=>el(s,"circle",{cx:X(p),cy:Y(p+off+r()*0.3),r:5,class:"fm"}));
+ el(s,"text",{x:X(14.5),y:Y(11.6),class:"m"},"ofset ≈ −0.6 dB");
+ el(s,"text",{x:(L+R)/2,y:334,class:"s c"},"Tezgâh kazancı (dB), golden unit'ler");
+ el(s,"text",{x:14,y:(T+B)/2,class:"s c",transform:`rotate(-90 14 ${(T+B)/2})`},"ATE kazancı (dB)");
+}
+
+/* bell curve */
+{const s=$("#bell"),L=20,R=440,B=250,T=40,mu=0,sg=1,lo=-4.5,hi=4.5;
+ const X=v=>L+(v-lo)/(hi-lo)*(R-L),f=v=>Math.exp(-((v-mu)**2)/(2*sg*sg));
+ let d=`M${X(lo)} ${B}`;for(let v=lo;v<=hi;v+=.05)d+=`L${X(v).toFixed(1)} ${(B-f(v)*(B-T)).toFixed(1)}`;d+=`L${X(hi)} ${B}Z`;
+ el(s,"path",{d,fill:"color-mix(in srgb,var(--ink) 14%,transparent)",stroke:"var(--ink)","stroke-width":1.5});
+ el(s,"line",{x1:L,y1:B,x2:R,y2:B,stroke:"var(--ink)"});
+ [[-4,"LSL","var(--ink)"],[4,"USL","var(--ink)"]].forEach(([v,n,c])=>{el(s,"line",{x1:X(v),y1:T-14,x2:X(v),y2:B,stroke:c,"stroke-width":2});el(s,"text",{x:X(v),y:T-20,class:"b c"},n);});
+ [-3.4,3.4].forEach((v,i)=>{el(s,"line",{x1:X(v),y1:T+10,x2:X(v),y2:B,stroke:"var(--mag)","stroke-width":2,"stroke-dasharray":"5 4"});});
+ el(s,"text",{x:X(0),y:T+4,class:"m c"},"test limitleri (içeride)");
+ el(s,"rect",{x:X(3.4),y:B+8,width:X(4)-X(3.4),height:8,class:"fm"});el(s,"rect",{x:X(-4),y:B+8,width:X(-3.4)-X(-4),height:8,class:"fm"});
+ el(s,"text",{x:X(0),y:B+36,class:"s c"},"pembe bant = guardband (ölçüm belirsizliği)");
+ el(s,"text",{x:X(0),y:B-12,class:"s c"},"μ");
+ el(s,"text",{x:X(0),y:B+56,class:"s c"},"Örnek: limitler ±4σ → Cpk = 4/3 ≈ 1.33");
+}
+
+/* GRR grid */
+{const g=$("#grrgrid");
+ el(g,"text",{x:20,y:218,class:"s"},"10 çip × 3 tekrar × 4 site");
+ for(let c=0;c<10;c++)for(let r=0;r<3;r++)for(let si=0;si<4;si++){el(g,"rect",{x:20+c*42+si*9,y:228+r*14,width:7,height:10,rx:1,class:si===0?"fm":"fi",opacity:si===0?1:.55});}
+}
+
+/* test time */
+{const s=$("#tt"),L=90,R=440;
+ const rows=[["Tek site",[["DC",.8],["SPI",.5],["RF",2.2],["DC",.5]],1],["4 site",[["DC",.8],["SPI",.5],["RF ×4 sıralı",2.2*1.6],["DC",.5]],4]];
+ const max=6;const X=v=>L+v/max*(R-L);
+ rows.forEach(([n,segs,k],i)=>{const y=50+i*110;let t=0;
+   el(s,"text",{x:10,y:y+22,class:"b"},n);
+   segs.forEach(([lab,d])=>{el(s,"rect",{x:X(t),y,width:X(t+d)-X(t)-2,height:34,rx:3,class:lab.startsWith("RF")?"fm":"fi",opacity:lab.startsWith("RF")?1:.7});if(X(t+d)-X(t)>40)el(s,"text",{x:(X(t)+X(t+d))/2,y:y+22,class:"c",style:"fill:#fff;font-size:12px"},lab);t+=d;});
+   el(s,"text",{x:10,y:y+58,class:"s"},`toplam ${t.toFixed(1)} s → çip başına ${(t/k).toFixed(2)} s`);
+ });
+ for(let v=0;v<=max;v+=1){el(s,"text",{x:X(v),y:280,class:"s c"},v+" s");}
+ el(s,"text",{x:10,y:296,class:"s"},"Örnek süreler; RF kaynağı paylaşıldığı için RF kısmı tam paralel değil.");
+}
+
+/* beamformer table */
+{const rows=[
+ ["Continuity, kaçak akım","Her çip","—","Montaj ve kısa devre hatası"],
+ ["Mod başına akım (Tx/Rx/standby)","Her çip","PVT","Bias ve proses sapması"],
+ ["SPI yazma/okuma, register","Her çip","—","Dijital hata ucuz yakalanır"],
+ ["Kanal kazancı","Her kanal, birkaç frekans","Tüm bant","Dizide kanal dengesi"],
+ ["Faz/kazanç bitleri","Bit ağırlıkları","Tüm durumlar, RMS hata","Süre: tüm durumlar saatler"],
+ ["Kanallar arası izolasyon","Seçili","Tüm bant","Hüzme kalitesi"],
+ ["P1dB / Psat","Seçili kanal","Tüm kanal, sıcaklık","Yavaş ölçüm"],
+ ["NF (Rx)","Örneklemeli","Tüm kanal","Yavaş ve hassas"],
+ ["IP3","—","Evet","Karakterizasyonla garanti"],
+ ["Sıcaklık sensörü, dedektör","Her çip","Sıcaklık taraması","Telemetri doğruluğu"]];
+ const cls=v=>v==="—"?'style="color:var(--mut)"':(v.startsWith("Her")?'style="color:var(--mag);font-weight:700"':"");
+ $("#bftab").innerHTML=rows.map(r=>`<tr><td data-l="Test">${r[0]}</td><td data-l="Üretim" ${cls(r[1])}>${r[1]}</td><td data-l="Karakterizasyon">${r[2]}</td><td data-l="Neden">${r[3]}</td></tr>`).join("");
+}
+
+/* yield: pareto + wafer map */
+{const s=$("#yld");
+ el(s,"text",{x:10,y:22,class:"b"},"Pareto: kalan çipler");
+ const bars=[["Bin 3 kazanç",46],["Bin 7 akım",21],["Bin 5 SPI",9],["Bin 9 izolasyon",5]];
+ bars.forEach(([n,v],i)=>{const y=38+i*28;el(s,"text",{x:10,y:y+15,class:"s"},n);el(s,"rect",{x:120,y,width:v*2.6,height:20,rx:2,class:i===0?"fm":"fi",opacity:i===0?1:.6});el(s,"text",{x:126+v*2.6,y:y+15,class:"s"},v);});
+ el(s,"text",{x:10,y:172,class:"b"},"Wafer haritası");
+ const cx=330,cy=245,R=72,st=10;el(s,"circle",{cx,cy,r:R+4,class:"boxs"});
+ for(let x=-R;x<R;x+=st)for(let y=-R;y<R;y+=st){const r=Math.hypot(x+st/2,y+st/2);if(r<R-2){const bad=r>R-18&&((x+y)/st)%3!==0;el(s,"rect",{x:cx+x+1,y:cy+y+1,width:st-2,height:st-2,class:bad?"fm":"fg",opacity:bad?1:.55});}}
+ el(s,"text",{x:10,y:212,class:"s"},"kenarda toplanan Bin 3");el(s,"text",{x:10,y:228,class:"s"},"→ proses ipucu (kalınlık,");el(s,"text",{x:10,y:244,class:"s"},"aşındırma); fab ile bak");
+ el(s,"text",{x:10,y:290,class:"s"},"Tek sitede kalan → donanım");
+}
+
+/* buses */
+{const g=$("#bus3");
+ const block=(y,name,lines,note)=>{el(g,"rect",{x:20,y,width:80,height:lines.length*18+14,rx:5,class:"box"});el(g,"text",{x:60,y:y+18,class:"c b"},"ATE");
+  el(g,"rect",{x:340,y,width:90,height:lines.length*18+14,rx:5,class:"fm"});el(g,"text",{x:385,y:y+18,class:"c b",style:"fill:#fff"},"DUT");
+  lines.forEach((l,i)=>{const yy=y+14+i*18;el(g,"path",{d:`M100 ${yy}H340`,class:"lm"});el(g,"text",{x:220,y:yy-3,class:"s c"},l);});
+  el(g,"text",{x:20,y:y-6,class:"b"},name);el(g,"text",{x:430,y:y-6,class:"s",style:"text-anchor:end"},note);};
+ block(28,"SPI",["SCLK","MOSI","MISO","CS"],"4 hat · hızlı · adres yok");
+ block(150,"I2C",["SCL","SDA"],"2 hat · adresli · pull-up");
+ block(226,"I3C",["SCL","SDA"],"2 hat · push-pull · dinamik adres");
+}
+
+/* escape loop */
+{const g=$("#loop"),cx=230,cy=170,R=118;
+ const st=["Müşteri dizisinde sorun","Çipi geri al, ATE + tezgâhta ölç","Boşluğu bul: durum, sıcaklık, limit","Test listesi / limit güncelle","Etkilenen lotları tara, 8D"];
+ st.forEach((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/st.length,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+   const a2=-Math.PI/2+(i+1)*2*Math.PI/st.length;
+   el(g,"path",{d:`M${(cx+(R-6)*Math.cos(a+.28)).toFixed(1)} ${(cy+(R-6)*Math.sin(a+.28)).toFixed(1)}A${R-6} ${R-6} 0 0 1 ${(cx+(R-6)*Math.cos(a2-.28)).toFixed(1)} ${(cy+(R-6)*Math.sin(a2-.28)).toFixed(1)}`,class:"lm"});
+   el(g,"circle",{cx:x,cy:y,r:13,class:i===0?"fm":"fi"});el(g,"text",{x,y:y+4,class:"c b",style:"fill:#fff;font-size:12px"},i+1);
+   const words=t.split(" "),mid=Math.ceil(words.length/2),ty=y+(Math.sin(a)>0.3?30:-20),anchor=Math.cos(a)>0.3?"start":Math.cos(a)<-0.3?"end":"middle",tx=x+(Math.cos(a)>0.3?16:Math.cos(a)<-0.3?-16:0);
+   el(g,"text",{x:tx,y:ty,class:"s",style:`text-anchor:${anchor}`},words.slice(0,mid).join(" "));
+   el(g,"text",{x:tx,y:ty+14,class:"s",style:`text-anchor:${anchor}`},words.slice(mid).join(" "));
+ });
+ el(g,"text",{x:cx,y:cy,class:"c b"},"test escape");el(g,"text",{x:cx,y:cy+16,class:"c s"},"döngüsü");
+}
+}
+</script>
+
+</body></html>
