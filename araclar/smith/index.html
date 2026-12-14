@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Canlı Smith abağı · Doruk Yıldön" data-title-en="Live Smith chart · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canlı Smith abağı · Doruk Yıldön</title>
+<meta name="description" content="Sürüklenebilir Smith abağı ve L-ağı empedans eşleme hesaplayıcısı.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Canlı Smith abağı · Doruk Yıldön">
+<meta property="og:description" content="Sürüklenebilir Smith abağı ve L-ağı empedans eşleme hesaplayıcısı.">
+<meta property="og:url" content="https://dorukyldn.github.io/araclar/smith/">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/araclar/smith/">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214z">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html" aria-current="page"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<div class="page-head"><p class="kicker"><span class="tr">Araçlar · Smith</span><span class="en">Tools · Smith</span></p><h1 class="page-title"><span class="tr">Canlı Smith <em>abağı</em></span><span class="en">Live Smith <em>chart</em></span></h1>
+<p class="tr" class="intro">Yük noktasını abak üzerinde sürükle ya da empedansı yaz. Yansıma, VSWR ve iki L-ağı eşleme çözümü eleman değerleriyle birlikte anında hesaplanır; eşleme yolu abağa çizilir.</p>
+<p class="en" class="intro">Drag the load point on the chart or type the impedance. Reflection, VSWR and both L-network matching solutions with component values update instantly, and the matching path is drawn on the chart.</p></div>
+<div class="smith-wrap">
+<div class="smith-fig"><svg id="sm" viewBox="-1.12 -1.12 2.24 2.24" role="img" aria-label="Smith abağı / Smith chart"></svg>
+<p class="note"><span class="tr">Noktayı sürükle. Üst yarı endüktif, alt yarı kapasitif.</span><span class="en">Drag the point. Upper half inductive, lower half capacitive.</span></p></div>
+<div>
+<div class="fields">
+<label><span>R<sub>L</sub> (Ω)</span><input id="sR" value="100" inputmode="decimal"></label>
+<label><span>X<sub>L</sub> (Ω)</span><input id="sX" value="50" inputmode="decimal"></label>
+<label><span>Z<sub>0</sub> (Ω)</span><input id="sZ" value="50" inputmode="decimal"></label>
+<label><span>f (GHz)</span><input id="sF" value="2.4" inputmode="decimal"></label>
+</div>
+<div class="out" id="sOut"></div>
+<div class="seg" id="sSol"><button data-v="0" aria-pressed="true"><span class="tr">Çözüm 1</span><span class="en">Solution 1</span></button><button data-v="1" aria-pressed="false"><span class="tr">Çözüm 2</span><span class="en">Solution 2</span></button></div>
+<div class="out" id="sNet"></div>
+<p class="note"><span class="tr">L-ağı: Pozar, Microwave Engineering, 5.1. r<sub>L</sub> > 1 ise yüke paralel eleman yakın, değilse seri eleman yakın. Kayıpsız ideal elemanlar.</span><span class="en">L-network: Pozar, Microwave Engineering, 5.1. If r<sub>L</sub> > 1 the shunt element sits next to the load, otherwise the series element. Ideal lossless elements.</span></p>
+</div></div><script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EN=()=>document.documentElement.dataset.lang==='en';
+const T=(tr,en)=>EN()?en:tr;
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:NaN};
+const fx=(v,d=2)=>!isFinite(v)?'—':(Math.abs(v)>=1e4||(Math.abs(v)<1e-3&&v!==0))?v.toExponential(2):v.toFixed(d);
+const db10=x=>10*Math.log10(x),lin=d=>Math.pow(10,d/10);
+
+const svg=$('#sm'),NS='http://www.w3.org/2000/svg';
+const el=(tag,a,p=svg)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const C=(re,im)=>({re,im}),add=(a,b)=>C(a.re+b.re,a.im+b.im),sub=(a,b)=>C(a.re-b.re,a.im-b.im),
+ mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return C((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d)};
+const G=z=>div(sub(z,C(1,0)),add(z,C(1,0))),Zg=g=>div(add(C(1,0),g),sub(C(1,0),g));
+/* ızgara */
+const grid=el('g',{class:'sg'});
+el('clipPath',{id:'uc'},grid);el('circle',{cx:0,cy:0,r:1},grid.lastChild);
+const gc=el('g',{'clip-path':'url(#uc)'},grid);
+el('circle',{cx:0,cy:0,r:1,class:'o'},grid);
+for(const r of [0.2,0.5,1,2,5])el('circle',{cx:r/(1+r),cy:0,r:1/(1+r)},gc);
+for(const x of [0.2,0.5,1,2,5])for(const s of [1,-1])el('circle',{cx:1,cy:-s/x,r:1/x},gc);
+el('line',{x1:-1,y1:0,x2:1,y2:0},gc);
+for(const r of [0.2,0.5,1,2,5])el('text',{x:(r-1)/(r+1)+0.01,y:-0.015,class:'sl'},grid).textContent=r;
+const path=el('g',{});const dot=el('circle',{r:0.04,class:'pt'});el('circle',{cx:0,cy:0,r:0.018,class:'ctr'});
+let drag=false;
+function toG(ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());let g=C(q.x,-q.y);const m=Math.hypot(g.re,g.im);if(m>0.985)g=C(g.re*0.985/m,g.im*0.985/m);return g}
+function fromG(g){const Z0=num('#sZ'),z=Zg(g);$('#sR').value=fx(z.re*Z0,2);$('#sX').value=fx(z.im*Z0,2);upd()}
+dot.addEventListener('pointerdown',e=>{drag=true;dot.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(drag)fromG(toG(e))});
+svg.addEventListener('pointerup',()=>drag=false);
+svg.addEventListener('click',e=>{if(e.target!==dot)fromG(toG(e))});
+let sol=0;$$('#sSol button').forEach(x=>x.onclick=()=>{sol=+x.dataset.v;$$('#sSol button').forEach(y=>y.setAttribute('aria-pressed',y===x));upd()});
+function comp(kind,v,w){ // kind 'X' seri reaktans, 'B' paralel suseptans
+ if(Math.abs(v)<1e-12)return T('gerekmez','none');
+ if(kind==='X')return v>0?`${T('seri','series')} L = ${fx(v/w*1e9,3)} nH`:`${T('seri','series')} C = ${fx(-1/(w*v)*1e12,3)} pF`;
+ return v>0?`${T('paralel','shunt')} C = ${fx(v/w*1e12,3)} pF`:`${T('paralel','shunt')} L = ${fx(-1/(w*v)*1e9,3)} nH`}
+function lnet(R,X,Z0){const out=[];
+ if(R>Z0){const den=R*R+X*X,sq=Math.sqrt(R/Z0)*Math.sqrt(den-Z0*R);
+  for(const s of [1,-1]){const B=(X+s*sq)/den,Xs=1/B+X*Z0/R-Z0/(B*R);out.push({order:'shunt-first',B,X:Xs})}}
+ else{const r=Math.sqrt(R*(Z0-R));for(const s of [1,-1]){const Xs=s*r-X,B=s*Math.sqrt((Z0-R)/R)/Z0;out.push({order:'series-first',B,X:Xs})}}
+ return out}
+const P=(g)=>`${g.re.toFixed(4)},${(-g.im).toFixed(4)}`;
+function arc(z0,kind,v,Z0,cls){const pts=[];for(let i=0;i<=48;i++){let z;
+  if(kind==='X')z=add(z0,C(0,v*i/48/Z0));else{const y=div(C(1,0),z0);z=div(C(1,0),add(y,C(0,v*Z0*i/48)))}pts.push(P(G(z)))}
+ el('polyline',{points:pts.join(' '),class:cls},path);
+ if(kind==='X')return add(z0,C(0,v/Z0));const y=div(C(1,0),z0);return div(C(1,0),add(y,C(0,v*Z0)))}
+function upd(){const R=num('#sR'),X=num('#sX'),Z0=num('#sZ'),f=num('#sF');path.textContent='';
+ if(!(R>0&&Z0>0&&f>0&&isFinite(X))){$('#sOut').innerHTML='<p class="warn">'+T('R > 0, Z0 > 0 ve f > 0 olmalı.','R, Z0 and f must be > 0.')+'</p>';return}
+ const z=C(R/Z0,X/Z0),g=G(z),m=Math.hypot(g.re,g.im),ang=Math.atan2(g.im,g.re)*180/Math.PI;
+ dot.setAttribute('cx',g.re);dot.setAttribute('cy',-g.im);
+ const y=div(C(1,0),C(R,X)),w=2*Math.PI*f*1e9;
+ $('#sOut').innerHTML=`<div class="kv"><span>Γ</span><b>${fx(m,3)} ∠ ${fx(ang,1)}°</b></div><div class="kv"><span>VSWR</span><b>${m<1?fx((1+m)/(1-m),3):'∞'}</b></div>
+ <div class="kv"><span>RL</span><b>${m>0?fx(-20*Math.log10(m),2)+' dB':'∞'}</b></div><div class="kv"><span>${T('Uyumsuzluk kaybı','Mismatch loss')}</span><b>${fx(-10*Math.log10(1-m*m),3)} dB</b></div>
+ <div class="kv"><span>z = Z/Z<sub>0</sub></span><b>${fx(z.re,3)} ${z.im<0?'−':'+'} j${fx(Math.abs(z.im),3)}</b></div><div class="kv"><span>Y</span><b>${fx(y.re*1e3,3)} ${y.im<0?'−':'+'} j${fx(Math.abs(y.im)*1e3,3)} mS</b></div>`;
+ if(Math.abs(R-Z0)<1e-9&&Math.abs(X)<1e-9){$('#sNet').innerHTML='<p>'+T('Yük zaten eşleşmiş.','The load is already matched.')+'</p>';return}
+ const S=lnet(R,X,Z0)[sol];
+ let zz=z,lines;
+ if(S.order==='shunt-first'){zz=arc(zz,'B',S.B,Z0,'p1');arc(zz,'X',S.X,Z0,'p2');
+  lines=[`1. ${T('Yükün yanına','Next to the load')}: ${comp('B',S.B,w)}`,`2. ${T('Kaynak tarafına','Toward the source')}: ${comp('X',S.X,w)}`]}
+ else{zz=arc(zz,'X',S.X,Z0,'p1');arc(zz,'B',S.B,Z0,'p2');
+  lines=[`1. ${T('Yükün yanına','Next to the load')}: ${comp('X',S.X,w)}`,`2. ${T('Kaynak tarafına','Toward the source')}: ${comp('B',S.B,w)}`]}
+ $('#sNet').innerHTML=lines.map(l=>`<div class="kv wide"><b>${l}</b></div>`).join('')+`<p class="note">B = ${fx(S.B*1e3,4)} mS, X = ${fx(S.X,3)} Ω</p>`}
+['#sR','#sX','#sZ','#sF'].forEach(i=>$(i).addEventListener('input',upd));
+document.addEventListener('langchange',upd);upd();
+}</script>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

@@ -82,7 +82,7 @@ def page(path, title, desc, body, current="", extra_head="", og="assets/og/site.
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261214y">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261214z">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -800,6 +800,18 @@ items = "".join(
 
 # ---------------------------------------------------------------- araçlar
 TOOLS = [
+    ("araclar/hesap/", t("Hesap makinesi", "Calculator"),
+     ("RF hesap makinesi", "RF calculator"),
+     ("Mikroşerit ve topraklı CPW hat genişliği, VSWR · RL · |Γ| dönüşümü, güç birimleri ve Friis/IP3 kaskad bütçe tablosu.",
+      "Microstrip and grounded-CPW line width, VSWR · RL · |Γ| conversion, power units and a Friis/IP3 cascade budget table.")),
+    ("araclar/smith/", t("Etkileşimli", "Interactive"),
+     ("Canlı Smith abağı", "Live Smith chart"),
+     ("Yükü abak üzerinde sürükle; yansıma, VSWR ve iki L-ağı çözümü eleman değerleriyle anında hesaplanır, eşleme yolu abağa çizilir.",
+      "Drag the load on the chart; reflection, VSWR and both L-network solutions with component values update instantly, with the matching path drawn.")),
+    ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
+     ("Faz dizisi oyun alanı", "Phased-array playground"),
+     ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
+      "Play with element count, spacing, scan angle and taper; watch the array factor, HPBW, sidelobes and grating lobes live.")),
     ("araclar/rf-atolyesi/", t("Etkileşimli · Türkçe", "Interactive · Turkish"),
      ("RF Atölyesi", "RF Workshop"),
      ("P1dB, IP3, gürültü figürü, dinamik aralık, VNA, Smith abağı, PLL ve kalifikasyon üzerine cevaplı soru kartları; rastgele sayılarla adım adım çözülen hesap pratikleri; VNA ve spektrum analizörü blok şemaları ve Smith abağında empedans eşleme aracı. İlerleme tarayıcıda saklanır.",
@@ -825,6 +837,16 @@ tools = f"""<div class="page-head">
 </div>
 <div class="cards two" style="margin-top:32px">{tool_cards}</div>"""
 page("araclar/index.html", ("Araçlar · Doruk Yıldön", "Tools · Doruk Yıldön"), "Araçlar / Tools", tools, "araclar")
+import etkilesimli as EK  # noqa: E402
+page("araclar/hesap/index.html", ("RF hesap makinesi · Doruk Yıldön", "RF calculator · Doruk Yıldön"),
+     "Mikroşerit/GCPW hat genişliği, VSWR, güç birimleri ve kaskad bütçe hesaplayıcısı.", EK.hesap(t, b), "araclar")
+page("araclar/smith/index.html", ("Canlı Smith abağı · Doruk Yıldön", "Live Smith chart · Doruk Yıldön"),
+     "Sürüklenebilir Smith abağı ve L-ağı empedans eşleme hesaplayıcısı.", EK.smith(t, b), "araclar")
+page("araclar/faz-dizisi/index.html", ("Faz dizisi oyun alanı · Doruk Yıldön", "Phased-array playground · Doruk Yıldön"),
+     "Doğrusal faz dizisi için etkileşimli dizi faktörü, hüzme genişliği ve grating lob aracı.", EK.dizi(t, b), "araclar")
+_css = (ROOT / "assets/site.css").read_text()
+if "/* etkileşimli araçlar */" not in _css:
+    (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + EK.CSS)
 
 nf = f"""<h1 class="page-title">{t("Sayfa bulunamadı", "Page not found")}</h1>
 <p>{t("Aradığın sayfa yok ya da taşınmış.", "The page you are looking for does not exist or has moved.")} <a href="/">{t("Ana sayfa", "Home")}</a></p>"""

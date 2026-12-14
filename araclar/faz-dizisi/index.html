@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Faz dizisi oyun alanı · Doruk Yıldön" data-title-en="Phased-array playground · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faz dizisi oyun alanı · Doruk Yıldön</title>
+<meta name="description" content="Doğrusal faz dizisi için etkileşimli dizi faktörü, hüzme genişliği ve grating lob aracı.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Faz dizisi oyun alanı · Doruk Yıldön">
+<meta property="og:description" content="Doğrusal faz dizisi için etkileşimli dizi faktörü, hüzme genişliği ve grating lob aracı.">
+<meta property="og:url" content="https://dorukyldn.github.io/araclar/faz-dizisi/">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/araclar/faz-dizisi/">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214z">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html" aria-current="page"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<div class="page-head"><p class="kicker"><span class="tr">Araçlar · Anten</span><span class="en">Tools · Antenna</span></p><h1 class="page-title"><span class="tr">Faz dizisi <em>oyun alanı</em></span><span class="en">Phased-array <em>playground</em></span></h1>
+<p class="tr" class="intro">Doğrusal bir dizinin eleman sayısını, aralığını, tarama açısını ve genlik ağırlığını değiştir; dizi faktörü, hüzme genişliği, yan lob seviyesi ve grating lob durumu anında hesaplanır.</p>
+<p class="en" class="intro">Change the element count, spacing, scan angle and amplitude taper of a linear array; the array factor, beamwidth, sidelobe level and grating-lobe status update instantly.</p></div>
+<div class="arr-wrap">
+<div class="fields arr-ctl">
+<label><span>N <output id="oN"></output></span><input id="aN" type="range" min="2" max="64" value="16"></label>
+<label><span>d/λ <output id="oD"></output></span><input id="aD" type="range" min="0.2" max="1.5" step="0.01" value="0.5"></label>
+<label><span>θ<sub>0</sub> <output id="oT"></output></span><input id="aT" type="range" min="-75" max="75" step="1" value="30"></label>
+<label><span><span class="tr">Ağırlık</span><span class="en">Taper</span></span><select id="aW"><option value="u">Uniform</option><option value="c">Cos</option><option value="hn">Hann</option><option value="hm">Hamming</option></select></label>
+<label class="chk"><input id="aE" type="checkbox"> <span class="tr">Eleman örüntüsü cos θ</span><span class="en">Element pattern cos θ</span></label>
+</div>
+<figure class="arr-fig"><svg id="af" viewBox="0 0 720 340" role="img" aria-label="Dizi faktörü / Array factor"></svg></figure>
+<div class="out" id="aOut"></div>
+</div>
+<p class="note"><span class="tr">AF(θ) = |Σ w<sub>n</sub> e<sup>j n k d (sin θ − sin θ<sub>0</sub>)</sup>| / Σ w<sub>n</sub>; izotropik elemanlar, karşılıklı kuplaj yok. Grating lob koşulu: d/λ < 1/(1 + |sin θ<sub>max</sub>|). Ayrıntı: <a href="../../blog/faz-dizisi-grating-lob.html">grating lob yazısı</a>.</span><span class="en">AF(θ) = |Σ w<sub>n</sub> e<sup>j n k d (sin θ − sin θ<sub>0</sub>)</sup>| / Σ w<sub>n</sub>; isotropic elements, no mutual coupling. Grating-lobe condition: d/λ < 1/(1 + |sin θ<sub>max</sub>|). More in the <a href="../../blog/faz-dizisi-grating-lob.html">grating-lobe post</a>.</span></p><script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EN=()=>document.documentElement.dataset.lang==='en';
+const T=(tr,en)=>EN()?en:tr;
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:NaN};
+const fx=(v,d=2)=>!isFinite(v)?'—':(Math.abs(v)>=1e4||(Math.abs(v)<1e-3&&v!==0))?v.toExponential(2):v.toFixed(d);
+const db10=x=>10*Math.log10(x),lin=d=>Math.pow(10,d/10);
+
+const svg=$('#af'),NS='http://www.w3.org/2000/svg',L=56,R=700,TP=18,B=300,MIN=-50;
+const el=(tag,a,p=svg)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const X=th=>L+(th+90)/180*(R-L),Y=d=>TP+(Math.max(d,MIN)/MIN)*(B-TP);
+function weights(N,w){return Array.from({length:N},(_,n)=>{const x=N>1?n/(N-1):0.5;
+ if(w==='c')return Math.sin(Math.PI*(n+0.5)/N);if(w==='hn')return 0.5-0.5*Math.cos(2*Math.PI*(n+1)/(N+1));if(w==='hm')return 0.54-0.46*Math.cos(2*Math.PI*x);return 1})}
+function draw(){const N=+$('#aN').value,d=+$('#aD').value,t0=+$('#aT').value,w=$('#aW').value,ep=$('#aE').checked;
+ $('#oN').textContent=N;$('#oD').textContent=d.toFixed(2);$('#oT').textContent=t0+'°';
+ const W=weights(N,w),S=W.reduce((a,b)=>a+b,0),s0=Math.sin(t0*Math.PI/180),M=1801,th=[],af=[];
+ for(let i=0;i<M;i++){const t=-90+180*i/(M-1),ps=2*Math.PI*d*(Math.sin(t*Math.PI/180)-s0);let re=0,im=0;
+  for(let n=0;n<N;n++){re+=W[n]*Math.cos(n*ps);im+=W[n]*Math.sin(n*ps)}
+  let a=Math.hypot(re,im)/S;if(ep)a*=Math.max(Math.cos(t*Math.PI/180),1e-6);th.push(t);af.push(20*Math.log10(Math.max(a,1e-9)))}
+ svg.textContent='';
+ for(let t=-90;t<=90;t+=30){el('line',{x1:X(t),y1:TP,x2:X(t),y2:B,class:'gl'});el('text',{x:X(t),y:B+18,'text-anchor':'middle'}).textContent=t+'°'}
+ for(let v=0;v>=MIN;v-=10){el('line',{x1:L,y1:Y(v),x2:R,y2:Y(v),class:'gl'});el('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'}).textContent=v}
+ el('text',{x:(L+R)/2,y:336,'text-anchor':'middle'}).textContent=T('θ (derece)','θ (degrees)');
+ el('text',{transform:`translate(14 ${(TP+B)/2}) rotate(-90)`,'text-anchor':'middle'}).textContent='|AF| (dB)';
+ el('line',{x1:X(t0),y1:TP,x2:X(t0),y2:B,class:'sc'});
+ el('path',{d:'M'+th.map((t,i)=>X(t).toFixed(1)+','+Y(af[i]).toFixed(1)).join(' L'),class:'af'});
+ /* tepe noktaları */
+ const pk=[];for(let i=1;i<M-1;i++)if(af[i]>=af[i-1]&&af[i]>af[i+1])pk.push(i);
+ if(af[0]>af[1])pk.unshift(0);if(af[M-1]>af[M-2])pk.push(M-1);
+ let mi=0;for(let i=0;i<M;i++)if(af[i]>af[mi])mi=i;
+ /* ana lob sınırları: tepeden iki yana ilk minimuma */
+ let lo=mi,hi=mi;while(lo>0&&af[lo-1]<af[lo])lo--;while(hi<M-1&&af[hi+1]<af[hi])hi++;
+ let a3=mi,b3=mi;while(a3>0&&af[a3]>af[mi]-3)a3--;while(b3<M-1&&af[b3]>af[mi]-3)b3++;
+ const hp=th[b3]-th[a3];
+ const gl=pk.filter(i=>(i<lo||i>hi)&&af[i]>af[mi]-1);
+ const sl=pk.filter(i=>(i<lo||i>hi)&&af[i]<=af[mi]-1);let sll=-Infinity;sl.forEach(i=>{if(af[i]>sll)sll=af[i]});
+ gl.forEach(i=>{el('circle',{cx:X(th[i]),cy:Y(af[i]),r:6,class:'gm'})});
+ const lim=1/(1+Math.abs(s0));
+ $('#aOut').innerHTML=`<div class="kv"><span>${T('Ana lob','Main beam')}</span><b>${fx(th[mi],1)}°</b></div><div class="kv"><span>HPBW</span><b>${a3>0&&b3<M-1?fx(hp,1)+'°':'—'}</b></div>
+ <div class="kv"><span>${T('En yüksek yan lob','Peak sidelobe')}</span><b>${isFinite(sll)?fx(sll-af[mi],1)+' dB':'—'}</b></div>
+ <div class="kv"><span>${T('Grating lob','Grating lobe')}</span><b class="${gl.length?'bad':'good'}">${gl.length?gl.map(i=>fx(th[i],1)+'°').join(', '):T('yok','none')}</b></div>
+ <div class="kv"><span>${T('θ0 için d/λ sınırı','d/λ limit for θ0')}</span><b>${fx(lim,3)}</b></div><div class="kv"><span>${T('Açıklık','Aperture')}</span><b>${fx(N*d,2)} λ</b></div>`}
+['#aN','#aD','#aT','#aW','#aE'].forEach(i=>$(i).addEventListener('input',draw));
+document.addEventListener('langchange',draw);draw();
+}</script>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

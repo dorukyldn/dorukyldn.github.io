@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="RF hesap makinesi · Doruk Yıldön" data-title-en="RF calculator · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF hesap makinesi · Doruk Yıldön</title>
+<meta name="description" content="Mikroşerit/GCPW hat genişliği, VSWR, güç birimleri ve kaskad bütçe hesaplayıcısı.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="RF hesap makinesi · Doruk Yıldön">
+<meta property="og:description" content="Mikroşerit/GCPW hat genişliği, VSWR, güç birimleri ve kaskad bütçe hesaplayıcısı.">
+<meta property="og:url" content="https://dorukyldn.github.io/araclar/hesap/">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/araclar/hesap/">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214z">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html" aria-current="page"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<div class="page-head"><p class="kicker"><span class="tr">Araçlar · Hesap</span><span class="en">Tools · Calculator</span></p><h1 class="page-title"><span class="tr">RF hesap <em>makinesi</em></span><span class="en">RF <em>calculator</em></span></h1>
+<p class="tr" class="intro">İletim hattı boyutlandırma, uyumsuzluk, güç birimleri ve kaskad bütçe. Sonuçlar kapalı biçimli formüllerdir; kritik hatlar EM benzetimiyle doğrulanmalıdır.</p>
+<p class="en" class="intro">Transmission-line sizing, mismatch, power units and cascade budgets. Results come from closed-form formulas; critical lines should be verified with EM simulation.</p></div>
+<nav class="jump" style="margin-top:26px"><a href="#hat"><span class="tr">İletim hattı</span><span class="en">Transmission line</span></a><a href="#vswr">VSWR · RL · Γ</a><a href="#guc"><span class="tr">Güç birimleri</span><span class="en">Power units</span></a><a href="#kaskad"><span class="tr">Kaskad bütçe</span><span class="en">Cascade budget</span></a></nav>
+
+<section class="tool" id="hat">
+<h2><span class="tr">İletim hattı genişliği</span><span class="en">Transmission-line width</span></h2>
+<div class="seg" id="lineType"><button data-v="ms" aria-pressed="true"><span class="tr">Mikroşerit</span><span class="en">Microstrip</span></button><button data-v="gcpw" aria-pressed="false"><span class="tr">Topraklı CPW</span><span class="en">Grounded CPW</span></button></div>
+<div class="fields">
+<label><span>Z<sub>0</sub> (Ω)</span><input id="lZ" value="50" inputmode="decimal"></label>
+<label><span>ε<sub>r</sub></span><input id="lEr" value="3.48" inputmode="decimal"></label>
+<label><span>h (mm)</span><input id="lH" value="0.508" inputmode="decimal"></label>
+<label class="gc"><span><span class="tr">Boşluk</span><span class="en">Gap</span> S (mm)</span><input id="lS" value="0.20" inputmode="decimal"></label>
+<label><span>f (GHz)</span><input id="lF" value="10" inputmode="decimal"></label>
+</div>
+<div class="out" id="lOut"></div>
+<p class="note"><span class="tr">Mikroşerit: Hammerstad–Wheeler kapalı ifadeleri (sıfır iletken kalınlığı, dispersiyon yok), genişlik analiz ifadesinin ikiye bölmeyle tersinden bulunur. Topraklı CPW: eliptik integralli kuasi-statik model, üst toprakların geniş olduğu varsayılır. Örnek değerler: RO4350B, 0.508 mm.</span><span class="en">Microstrip: Hammerstad–Wheeler closed forms (zero conductor thickness, no dispersion); width is found by bisection on the analysis formula. Grounded CPW: quasi-static elliptic-integral model, assuming wide top grounds. Defaults: RO4350B, 0.508 mm.</span></p>
+</section>
+
+<section class="tool" id="vswr">
+<h2>VSWR · <span class="tr">dönüş kaybı</span><span class="en">return loss</span> · |Γ|</h2>
+<p class="note"><span class="tr">Herhangi bir kutuya yaz, diğerleri güncellenir.</span><span class="en">Type in any box; the others update.</span></p>
+<div class="fields">
+<label><span>VSWR</span><input id="vV" value="1.5" inputmode="decimal"></label>
+<label><span>RL (dB)</span><input id="vR" inputmode="decimal"></label>
+<label><span>|Γ|</span><input id="vG" inputmode="decimal"></label>
+<label><span>S11 (dB)</span><input id="vS" inputmode="decimal"></label>
+</div>
+<div class="out" id="vOut"></div>
+</section>
+
+<section class="tool" id="guc">
+<h2><span class="tr">Güç birimleri</span><span class="en">Power units</span></h2>
+<div class="fields">
+<label><span>dBm</span><input id="pD" value="30" inputmode="decimal"></label>
+<label><span>W</span><input id="pW" inputmode="decimal"></label>
+<label><span>dBW</span><input id="pB" inputmode="decimal"></label>
+<label><span>V<sub>rms</sub> @ R</span><input id="pV" inputmode="decimal"></label>
+<label><span>R (Ω)</span><input id="pR" value="50" inputmode="decimal"></label>
+</div>
+<div class="out" id="pOut"></div>
+</section>
+
+<section class="tool" id="kaskad">
+<h2><span class="tr">Kaskad bütçe</span><span class="en">Cascade budget</span></h2>
+<p class="note"><span class="tr">Pasif kayıplı eleman için G = −kayıp, NF = kayıp yaz, OIP3'ü boş bırak (∞). Friis ve kaskad IP3 (eş fazlı, kötü durum).</span><span class="en">For a lossy passive enter G = −loss, NF = loss and leave OIP3 empty (∞). Friis and cascaded IP3 (in-phase, worst case).</span></p>
+<div class="scroll"><table class="casc"><thead><tr><th>#</th><th><span class="tr">Kat</span><span class="en">Stage</span></th><th>G (dB)</th><th>NF (dB)</th><th>OIP3 (dBm)</th><th><span class="tr">Top. G</span><span class="en">Cum. G</span></th><th><span class="tr">Top. NF</span><span class="en">Cum. NF</span></th><th><span class="tr">Top. IIP3</span><span class="en">Cum. IIP3</span></th><th></th></tr></thead><tbody id="cBody"></tbody></table></div>
+<div class="row"><button class="btn ghost sm" id="cAdd">+ <span class="tr">Kat ekle</span><span class="en">Add stage</span></button><button class="btn ghost sm" id="cReset"><span class="tr">Örneğe dön</span><span class="en">Reset example</span></button></div>
+<div class="out" id="cOut"></div>
+</section>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EN=()=>document.documentElement.dataset.lang==='en';
+const T=(tr,en)=>EN()?en:tr;
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:NaN};
+const fx=(v,d=2)=>!isFinite(v)?'—':(Math.abs(v)>=1e4||(Math.abs(v)<1e-3&&v!==0))?v.toExponential(2):v.toFixed(d);
+const db10=x=>10*Math.log10(x),lin=d=>Math.pow(10,d/10);
+
+/* ---- eliptik integral K(k), AGM ile ---- */
+const K=k=>{let a=1,b=Math.sqrt(1-k*k);for(let i=0;i<30;i++){const an=(a+b)/2;b=Math.sqrt(a*b);a=an}return Math.PI/(2*a)};
+function msZ(w,h,er){const u=w/h,ee=(er+1)/2+(er-1)/2/Math.sqrt(1+12/u);
+ const z=u<=1?60/Math.sqrt(ee)*Math.log(8/u+u/4):120*Math.PI/(Math.sqrt(ee)*(u+1.393+0.667*Math.log(u+1.444)));return[z,ee]}
+function gcpwZ(w,s,h,er){const k=w/(w+2*s),kp=Math.sqrt(1-k*k),k3=Math.tanh(Math.PI*w/(4*h))/Math.tanh(Math.PI*(w+2*s)/(4*h)),k3p=Math.sqrt(1-k3*k3);
+ const q=K(kp)*K(k3)/(K(k)*K(k3p)),ee=(1+er*q)/(1+q),z=60*Math.PI/Math.sqrt(ee)/(K(k)/K(kp)+K(k3)/K(k3p));return[z,ee]}
+function solve(f,Z){let lo=1e-4,hi=50;for(let i=0;i<80;i++){const m=Math.sqrt(lo*hi);if(f(m)[0]>Z)lo=m;else hi=m}return Math.sqrt(lo*hi)}
+let lt='ms';
+function line(){const Z=num('#lZ'),er=num('#lEr'),h=num('#lH'),S=num('#lS'),f=num('#lF');const o=$('#lOut');
+ $$('.gc').forEach(x=>x.hidden=lt!=='gcpw');
+ if(![Z,er,h,f].every(v=>v>0)||(lt==='gcpw'&&!(S>0))){o.innerHTML='<p class="warn">'+T('Pozitif değerler gir.','Enter positive values.')+'</p>';return}
+ const fn=lt==='ms'?(w=>msZ(w,h,er)):(w=>gcpwZ(w,S,h,er));const w=solve(fn,Z),ee=fn(w)[1];
+ const lg=299.792458/(f*Math.sqrt(ee));
+ o.innerHTML=`<div class="kv"><span>${T('Genişlik','Width')} W</span><b>${fx(w,3)} mm</b></div><div class="kv"><span>W/h</span><b>${fx(w/h,3)}</b></div>
+ <div class="kv"><span>ε<sub>eff</sub></span><b>${fx(ee,3)}</b></div><div class="kv"><span>λ<sub>g</sub> @ ${fx(f,2)} GHz</span><b>${fx(lg,3)} mm</b></div>
+ <div class="kv"><span>λ<sub>g</sub>/4</span><b>${fx(lg/4,3)} mm</b></div><div class="kv"><span>${T('Faz hızı','Phase velocity')}</span><b>${fx(1/Math.sqrt(ee),3)} c</b></div>`}
+$$('#lineType button').forEach(x=>x.onclick=()=>{lt=x.dataset.v;$$('#lineType button').forEach(y=>y.setAttribute('aria-pressed',y===x));line()});
+['#lZ','#lEr','#lH','#lS','#lF'].forEach(i=>$(i).addEventListener('input',line));
+
+/* ---- VSWR ---- */
+function vfrom(src){let g;const v=num('#'+src);
+ if(src==='vV')g=(v-1)/(v+1);else if(src==='vR')g=Math.pow(10,-v/20);else if(src==='vG')g=v;else g=Math.pow(10,v/20);
+ const o=$('#vOut');if(!(g>=0&&g<1)){o.innerHTML='<p class="warn">'+T('Geçerli aralık: 0 ≤ |Γ| < 1, VSWR ≥ 1.','Valid range: 0 ≤ |Γ| < 1, VSWR ≥ 1.')+'</p>';return}
+ const set=(id,val)=>{if(id!==src)$('#'+id).value=val};
+ set('vV',fx((1+g)/(1-g),3));set('vR',g>0?fx(-20*Math.log10(g),2):'∞');set('vG',fx(g,4));set('vS',g>0?fx(20*Math.log10(g),2):'−∞');
+ const ml=-10*Math.log10(1-g*g);
+ o.innerHTML=`<div class="kv"><span>${T('Uyumsuzluk kaybı','Mismatch loss')}</span><b>${fx(ml,3)} dB</b></div><div class="kv"><span>${T('Yansıyan güç','Reflected power')}</span><b>${fx(100*g*g,2)} %</b></div><div class="kv"><span>${T('İletilen güç','Transmitted power')}</span><b>${fx(100*(1-g*g),2)} %</b></div>`}
+['vV','vR','vG','vS'].forEach(i=>$('#'+i).addEventListener('input',()=>vfrom(i)));
+
+/* ---- güç ---- */
+function pfrom(src){const R=num('#pR');let P;const v=num('#'+src);
+ if(src==='pD')P=1e-3*Math.pow(10,v/10);else if(src==='pW')P=v;else if(src==='pB')P=Math.pow(10,v/10);else if(src==='pV')P=v*v/R;else P=1e-3*Math.pow(10,num('#pD')/10);
+ const o=$('#pOut');if(!(P>0&&R>0)){o.innerHTML='<p class="warn">'+T('Pozitif güç ve direnç gir.','Enter positive power and resistance.')+'</p>';return}
+ const set=(id,val)=>{if(id!==src)$('#'+id).value=val};
+ set('pD',fx(10*Math.log10(P*1e3),2));set('pW',fx(P,P<1?6:3));set('pB',fx(10*Math.log10(P),2));set('pV',fx(Math.sqrt(P*R),4));
+ const vp=Math.sqrt(2*P*R);o.innerHTML=`<div class="kv"><span>${T('V<sub>tepe</sub>','V<sub>peak</sub>')}</span><b>${fx(vp,4)} V</b></div><div class="kv"><span>${T('V<sub>tepe-tepe</sub>','V<sub>pp</sub>')}</span><b>${fx(2*vp,4)} V</b></div><div class="kv"><span>I<sub>rms</sub></span><b>${fx(Math.sqrt(P/R)*1e3,3)} mA</b></div>`}
+['pD','pW','pB','pV','pR'].forEach(i=>$('#'+i).addEventListener('input',()=>pfrom(i)));
+
+/* ---- kaskad ---- */
+const EX=[["LNA",18,1.2,30],["Filtre / Filter",-2,2,""],["Mikser / Mixer",-7,8,20],["IF amp",20,4,35]];
+let rows=EX.map(r=>r.slice());
+function crender(){const tb=$('#cBody');tb.innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td><input data-i="${i}" data-c="0" value="${r[0]}"></td><td><input data-i="${i}" data-c="1" value="${r[1]}" inputmode="decimal"></td><td><input data-i="${i}" data-c="2" value="${r[2]}" inputmode="decimal"></td><td><input data-i="${i}" data-c="3" value="${r[3]}" inputmode="decimal" placeholder="∞"></td><td class="c" data-o="g${i}"></td><td class="c" data-o="n${i}"></td><td class="c" data-o="p${i}"></td><td><button class="x" data-del="${i}" aria-label="sil">×</button></td></tr>`).join('');
+ tb.querySelectorAll('input').forEach(x=>x.addEventListener('input',()=>{rows[x.dataset.i][x.dataset.c]=x.value;ccalc()}));
+ tb.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{rows.splice(+x.dataset.del,1);crender()});ccalc()}
+function ccalc(){let G=1,F=1,inv=0,ok=true;
+ rows.forEach((r,i)=>{const g=parseFloat(String(r[1]).replace(',','.')),n=parseFloat(String(r[2]).replace(',','.')),o=parseFloat(String(r[3]).replace(',','.'));
+  if(!isFinite(g)||!isFinite(n)){ok=false;return}
+  F+= (lin(n)-1)/G; if(isFinite(o)){const iip=lin(o-g);inv+=G/iip}
+  G*=lin(g);
+  document.querySelector(`[data-o=g${i}]`).textContent=fx(db10(G),1);document.querySelector(`[data-o=n${i}]`).textContent=fx(db10(F),2);
+  document.querySelector(`[data-o=p${i}]`).textContent=inv>0?fx(db10(1/inv),1):'∞'});
+ const o=$('#cOut');if(!ok||!rows.length){o.innerHTML='<p class="warn">'+T('Her katta G ve NF gerekli.','Each stage needs G and NF.')+'</p>';return}
+ const iip=inv>0?db10(1/inv):Infinity;
+ o.innerHTML=`<div class="kv"><span>${T('Toplam kazanç','Total gain')}</span><b>${fx(db10(G),2)} dB</b></div><div class="kv"><span>${T('Toplam NF','Total NF')}</span><b>${fx(db10(F),2)} dB</b></div><div class="kv"><span>T<sub>e</sub></span><b>${fx(290*(F-1),1)} K</b></div><div class="kv"><span>IIP3</span><b>${isFinite(iip)?fx(iip,2)+' dBm':'∞'}</b></div><div class="kv"><span>OIP3</span><b>${isFinite(iip)?fx(iip+db10(G),2)+' dBm':'∞'}</b></div>`}
+$('#cAdd').onclick=()=>{rows.push(["",10,3,""]);crender()};$('#cReset').onclick=()=>{rows=EX.map(r=>r.slice());crender()};
+function all(){line();vfrom('vV');pfrom('pD');crender()}
+document.addEventListener('langchange',all);all();
+}</script>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
