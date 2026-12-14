@@ -4,7 +4,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 plt.rcParams.update({'svg.fonttype':'path','font.family':'DejaVu Sans','mathtext.fontset':'dejavusans','font.size':12})
-ACC='#ff4a1c'; COB='#1240e0'
+ACC='#ff4a1c'; COB='#2f62ff'
 def themify(svg):
     svg = re.sub(r'<\?xml.*?\?>\s*','',svg,flags=re.S)
     svg = re.sub(r'<!DOCTYPE.*?>\s*','',svg,flags=re.S)
