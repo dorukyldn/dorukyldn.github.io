@@ -1,0 +1,1395 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CRPA Anti-Jam Laboratuvarı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="CRPA (Controlled Reception Pattern Antenna) çalışma prensibi: anlatım ve etkileşimli simülatör">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Düzen: üstte sekme şeridi; simülatörde solda kontrol rafı, sağda ölçüm panelleri (alet rafı gibi). */
+:root{
+  --bg:#EDF1F0; --panel:#FFFFFF; --panel2:#F5F8F7; --fg:#14222B; --muted:#56676F; --line:#D0D9D7; --grid:#E3E9E7;
+  --accent:#1C5A9C; --accent-soft:#DCE8F5; --jam:#BE3E27; --sat:#147A63; --warn:#9C620E; --ok:#2C7A4B; --bad:#B0261D;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1418; --panel:#141E24; --panel2:#19252C; --fg:#DAE3E6; --muted:#8C9FA7; --line:#2A3A43; --grid:#21303A;
+    --accent:#6FA7E6; --accent-soft:#1D3248; --jam:#F07C62; --sat:#48C39F; --warn:#E2A94B; --ok:#5CC38A; --bad:#F2776C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --panel:#141E24; --panel2:#19252C; --fg:#DAE3E6; --muted:#8C9FA7; --line:#2A3A43; --grid:#21303A;
+  --accent:#6FA7E6; --accent-soft:#1D3248; --jam:#F07C62; --sat:#48C39F; --warn:#E2A94B; --ok:#5CC38A; --bad:#F2776C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;letter-spacing:.01em;text-wrap:balance;margin:0}
+h1{font-size:30px;line-height:1.1}
+h2{font-size:24px;line-height:1.15}
+h3{font-size:19px}
+h4{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+p{margin:0}
+code,.mono{font-family:var(--f-mono);font-size:12.5px}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-block:20px 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;gap:4px;min-width:0}
+.brand .sub{color:var(--muted);font-size:13px;max-width:70ch}
+.brand .tag{font-family:var(--f-mono);font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px}
+nav.tabs button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:500}
+nav.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.themebtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+
+main{padding-top:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.panel > h3{margin-bottom:8px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.panel > h3 small{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:400}
+.note{font-size:12.5px;color:var(--muted)}
+.asm{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;color:var(--warn);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.asm-line{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* ---------- Anlatım ---------- */
+.learn{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}
+.steps{display:flex;flex-direction:column;gap:2px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);align-self:start}
+.steps button{display:flex;gap:10px;align-items:baseline;text-align:left;background:transparent;border:0;border-left:2px solid var(--line);padding:7px 10px;cursor:pointer;color:var(--muted)}
+.steps button b{font-family:var(--f-mono);font-weight:500;font-size:12px}
+.steps button[aria-current="true"]{border-left-color:var(--accent);color:var(--fg);background:var(--accent-soft)}
+.step{display:flex;flex-direction:column;gap:14px}
+.step .lead{font-size:15px;max-width:72ch}
+.step .body{display:flex;flex-direction:column;gap:10px;max-width:72ch}
+.formula{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;overflow-x:auto;font-size:16px}
+.formula math{font-size:1.08em}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start}
+.mini .plot{height:320px;min-width:0}
+.mini .ctrls{display:flex;flex-direction:column;gap:10px}
+.readout{font-family:var(--f-mono);font-size:12.5px;background:var(--panel2);border-radius:4px;padding:8px 10px;border:1px solid var(--line);white-space:pre-wrap}
+.subtabs{display:flex;flex-wrap:wrap;gap:4px}
+.subtabs button{background:transparent;border:1px solid var(--line);border-radius:4px;padding:4px 10px;cursor:pointer;font-size:13px}
+.subtabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.refs{margin-top:22px}
+.refs ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+
+/* ---------- Simülatör ---------- */
+.sim{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.rack{display:flex;flex-direction:column;gap:10px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);max-height:calc(100vh - 20px);overflow:auto;padding-right:4px}
+.rack details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.rack summary{cursor:pointer;padding:9px 12px;font-family:var(--f-display);font-size:16px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.rack summary::after{content:"+";color:var(--muted)}
+.rack details[open] summary::after{content:"−"}
+.rack .in{padding:2px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:13px}
+.field > span{color:var(--muted)}
+.field input[type=number],.field select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+.field input[type=checkbox]{justify-self:start}
+.row2{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer;font-size:13px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+.lst{display:flex;flex-direction:column;gap:6px}
+.item{border:1px solid var(--line);border-radius:4px;padding:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 6px;font-size:12px;background:var(--panel2)}
+.item label{display:flex;flex-direction:column;gap:1px;color:var(--muted);min-width:0}
+.item input,.item select{width:100%;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:2px 4px;color:var(--fg);font-size:12px}
+.item .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:11.5px}
+.item .hd .x{background:transparent;border:0;cursor:pointer;color:var(--muted);font-size:15px;line-height:1}
+.item.jam .hd b{color:var(--jam)} .item.sat .hd b{color:var(--sat)}
+
+.board{display:flex;flex-direction:column;gap:14px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;display:flex;flex-direction:column;gap:0;min-width:130px;flex:1 1 130px}
+.kpi span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kpi b{font-family:var(--f-display);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi i{font-style:normal;font-size:11.5px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500;border:1px solid currentColor}
+.pill.ok{color:var(--ok)} .pill.bad{color:var(--bad)} .pill.warn{color:var(--warn)}
+.flags{display:flex;flex-wrap:wrap;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.plotbox{height:340px;min-width:0}
+.plotbox.tall{height:420px}
+.skywrap{display:flex;flex-direction:column;gap:6px;align-items:center}
+#sky{width:100%;max-width:440px;aspect-ratio:1/1;touch-action:none;cursor:crosshair}
+.cbar{width:100%;max-width:440px;display:flex;flex-direction:column;gap:2px}
+.cbar .g{height:10px;border-radius:2px}
+.cbar .l{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+th:first-child,td:first-child{text-align:left}
+td.ok{color:var(--ok);font-weight:600} td.bad{color:var(--bad);font-weight:600}
+.dotj{color:var(--jam)} .dots{color:var(--sat)}
+.anim{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.anim .prog{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.inline-sel{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.inline-sel select,.inline-sel input{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+
+/* ---------- Doğrulama ---------- */
+.vt{display:flex;flex-direction:column;gap:12px;max-width:1000px}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(10,16,20,.55);display:flex;align-items:center;justify-content:center;z-index:50;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;width:min(860px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.modal textarea{width:100%;min-height:240px;font-family:var(--f-mono);font-size:12px;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:8px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.imgs figure{margin:0;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.imgs img{border:1px solid var(--line);border-radius:4px;background:#fff}
+
+@media (max-width: 980px){
+  .sim{grid-template-columns:minmax(0,1fr)}
+  .rack{position:static;max-height:none;overflow:visible;padding-right:0}
+  .learn{grid-template-columns:minmax(0,1fr)}
+  .steps{position:static;flex-direction:row;flex-wrap:wrap}
+  .steps button{border-left:0;border-bottom:2px solid var(--line)}
+  .steps button[aria-current="true"]{border-bottom-color:var(--accent)}
+  .mini{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 700px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:26px}
+  .field{grid-template-columns:minmax(0,1fr) 110px}
+}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+
+<header class="top">
+  <div class="brand">
+    <span class="tag">GNSS anti-jam · dizi sinyal işleme</span>
+    <h1>CRPA Anti-Jam Laboratuvarı</h1>
+    <p class="sub">Controlled Reception Pattern Antenna: bir anten dizisinin karıştırıcı (jammer) yönlerine nasıl null koyduğunu adım adım anlatır ve aynı matematiği canlı olarak simüle eder.</p>
+  </div>
+  <div class="row2">
+    <nav class="tabs" role="tablist" aria-label="Bölümler">
+      <button role="tab" id="tab-learn" aria-selected="true" data-tab="learn">Nasıl çalışır</button>
+      <button role="tab" id="tab-sim" aria-selected="false" data-tab="sim">Simülatör</button>
+      <button role="tab" id="tab-test" aria-selected="false" data-tab="test">Doğrulama</button>
+    </nav>
+    <button class="themebtn" id="themeBtn" title="Tema">Tema: sistem</button>
+  </div>
+</header>
+
+<main>
+<!-- =================== ANLATIM =================== -->
+<section id="view-learn" class="learn">
+  <div class="steps" id="stepNav"></div>
+  <div class="step" id="stepBox"></div>
+</section>
+
+<!-- =================== SİMÜLATÖR =================== -->
+<section id="view-sim" class="sim" hidden>
+  <aside class="rack" id="rack">
+    <details open><summary>Senaryo</summary><div class="in">
+      <div class="field"><span>Hazır ayar</span>
+        <select id="preset">
+          <option value="cw1">Tek CW jammer</option>
+          <option value="nm1">N−1 jammer (sınır)</option>
+          <option value="n">N jammer (aşırı yük)</option>
+          <option value="wb">Geniş bant: uzay ve STAP</option>
+          <option value="move">Hareketli jammer</option>
+          <option value="near">Jammer uyduya yakın</option>
+        </select></div>
+      <div class="row2"><button class="btn primary" id="btnPreset">Hazır ayarı yükle</button></div>
+      <p class="note" id="presetNote"></p>
+    </div></details>
+
+    <details open><summary>Dizi</summary><div class="in">
+      <label class="field"><span>Eleman sayısı N</span><select id="c_N" data-k="N" data-t="int"><option>4</option><option>7</option><option>9</option><option>16</option></select></label>
+      <label class="field"><span>Geometri</span><select id="c_geom" data-k="geom"><option value="hex">Altıgen</option><option value="circ">Dairesel (merkez + halka)</option><option value="lin">Doğrusal</option><option value="square">Kare</option></select></label>
+      <label class="field"><span>Eleman aralığı d/λ</span><input id="c_d" type="number" step="0.05" min="0.1" max="2" data-k="d" data-t="num"></label>
+      <label class="field"><span>Bant</span><select id="c_band" data-k="band"><option value="L1">GPS L1</option><option value="L2">GPS L2</option><option value="L5">GPS L5</option><option value="E1">Galileo E1</option><option value="B1">BeiDou B1</option><option value="custom">Serbest</option></select></label>
+      <label class="field"><span>Merkez frekans f₀ (MHz)</span><input id="c_f0" type="number" step="0.01" data-k="f0MHz" data-t="num"></label>
+      <label class="field"><span>Alıcı bandı B (MHz)</span><input id="c_B" type="number" step="0.001" min="0.1" max="60" data-k="BMHz" data-t="num"></label>
+    </div></details>
+
+    <details><summary>Eleman ve hatalar</summary><div class="in">
+      <label class="field"><span>Eleman deseni</span><select id="c_pat" data-k="elemPat"><option value="iso">İzotropik</option><option value="cos">cos^q(θ) güç</option></select></label>
+      <label class="field"><span>q üssü</span><input id="c_q" type="number" step="0.1" min="0" max="6" data-k="q" data-t="num"></label>
+      <label class="field"><span>Genlik hatası (dB RMS)</span><input id="c_ge" type="number" step="0.1" min="0" max="6" data-k="gainErr" data-t="num"></label>
+      <label class="field"><span>Faz hatası (° RMS)</span><input id="c_pe" type="number" step="0.5" min="0" max="60" data-k="phaseErr" data-t="num"></label>
+      <label class="field"><span>Kanal gecikme hatası (ns RMS)</span><input id="c_te" type="number" step="0.1" min="0" max="20" data-k="tauErr" data-t="num"></label>
+      <label class="field"><span>Komşu kuplaj (dB, ≤ −60 kapalı)</span><input id="c_cp" type="number" step="1" min="-80" max="-6" data-k="coup" data-t="num"></label>
+      <label class="field"><span>Rastgele tohum</span><input id="c_seed" type="number" step="1" min="1" data-k="seed" data-t="int"></label>
+      <p class="asm-line"><span class="asm">VARSAYIM</span>Kuplaj: C<sub>mn</sub> = κ·(0.5λ/d<sub>mn</sub>)·e<sup>−jkd<sub>mn</sub></sup>. Hatalar elemana sabit, tohumla tekrarlanabilir.</p>
+    </div></details>
+
+    <details open><summary>Uydular</summary><div class="in">
+      <div class="lst" id="satList"></div>
+      <div class="row2"><button class="btn" id="addSat">+ Uydu ekle</button></div>
+    </div></details>
+
+    <details open><summary>Jammer'lar</summary><div class="in">
+      <div class="lst" id="jamList"></div>
+      <div class="row2"><button class="btn" id="addJam">+ Jammer ekle</button></div>
+      <p class="asm-line">Gökyüzü haritasında işaretleri fareyle ya da parmakla sürükleyebilirsin.</p>
+    </div></details>
+
+    <details open><summary>Algoritma</summary><div class="in">
+      <label class="field"><span>Kısıt</span><select id="c_cons" data-k="cons"><option value="pi">Power Inversion (w₁ = 1)</option><option value="mvdr">MVDR / Capon (wᴴa_s = 1)</option></select></label>
+      <label class="field"><span>Çözücü</span><select id="c_solver" data-k="solver"><option value="smi">SMI + diagonal loading</option><option value="lms">LMS (Frost)</option><option value="nlms">NLMS</option><option value="rls">RLS</option></select></label>
+      <label class="field"><span>İdeal R kullan (K→∞)</span><input id="c_ideal" type="checkbox" data-k="covIdeal" data-t="bool"></label>
+      <label class="field"><span>Snapshot sayısı K</span><input id="c_K" type="number" step="50" min="10" max="8000" data-k="K" data-t="int"></label>
+      <label class="field"><span>Diagonal loading δ/σ²</span><input id="c_dl" type="number" step="0.1" min="0" max="1000" data-k="delta" data-t="num"></label>
+      <label class="field"><span>LMS μ (× 2/λ<sub>max</sub>)</span><input id="c_mu" type="number" step="0.01" min="0.0001" max="5" data-k="mu" data-t="num"></label>
+      <label class="field"><span>NLMS μ̃ (0–2)</span><input id="c_nmu" type="number" step="0.01" min="0.0001" max="2" data-k="nmu" data-t="num"></label>
+      <label class="field"><span>RLS unutma faktörü λ</span><input id="c_lam" type="number" step="0.001" min="0.9" max="1" data-k="lam" data-t="num"></label>
+      <label class="field"><span>STAP tap sayısı M (1 = yalnız uzay)</span><select id="c_M" data-k="M" data-t="int"><option>1</option><option>3</option><option>5</option><option>7</option></select></label>
+      <label class="field"><span>Çok ışınlı MVDR (her uyduya ayrı w)</span><input id="c_mb" type="checkbox" data-k="multibeam" data-t="bool"></label>
+    </div></details>
+
+    <details><summary>Alıcı ve ADC</summary><div class="in">
+      <label class="field"><span>ADC bit (0 = ideal)</span><select id="c_bits" data-k="bits" data-t="int"><option value="0">İdeal</option><option>2</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option></select></label>
+      <label class="field"><span>AGC açık</span><input id="c_agc" type="checkbox" data-k="agc" data-t="bool"></label>
+      <label class="field"><span>Kilit eşiği (dB-Hz)</span><input id="c_th" type="number" step="1" min="10" max="45" data-k="cn0Th" data-t="num"></label>
+      <label class="field"><span>Desen dinamik aralığı (dB)</span><input id="c_dyn" type="number" step="5" min="20" max="100" data-k="dyn" data-t="num"></label>
+      <p class="asm-line"><span class="asm">VARSAYIM</span>AGC açıkken tam ölçek = 4σ (kanal RMS), kapalıyken yalnız termal gürültüye göre. Kuantalama gürültüsü kanallar arası bağımsız beyaz kabul edilir.</p>
+    </div></details>
+
+    <details open><summary>Animasyon</summary><div class="in">
+      <div class="anim">
+        <button class="btn primary" id="btnPlay">Oynat</button>
+        <button class="btn" id="btnStop" disabled>Durdur</button>
+        <span class="prog" id="animProg">hazır</span>
+      </div>
+      <label class="field"><span>Hız (snapshot / kare)</span><select id="animSpeed"><option value="2">2</option><option value="5" selected>5</option><option value="20">20</option><option value="50">50</option></select></label>
+      <p class="note">Seçili çözücü snapshot snapshot uyarlanır; SMI animasyonu son 10·N·M snapshot'lık kayan pencere kullanır.</p>
+    </div></details>
+
+    <details><summary>Dışa aktar</summary><div class="in">
+      <div class="row2">
+        <button class="btn" id="exJson">Senaryo JSON</button>
+        <button class="btn" id="imJson">JSON yükle</button>
+      </div>
+      <div class="row2">
+        <button class="btn" id="exW">Ağırlıklar CSV</button>
+        <button class="btn" id="exP">Desen CSV</button>
+        <button class="btn" id="exT">Tablo CSV</button>
+      </div>
+      <div class="row2"><button class="btn" id="exPng">Grafikler PNG</button></div>
+      <input type="file" id="fileIn" accept=".json,application/json" hidden>
+    </div></details>
+  </aside>
+
+  <div class="board" id="board">
+    <div class="chips" id="kpis"></div>
+    <div class="flags" id="flags"></div>
+
+    <div class="grid2">
+      <div class="panel"><h3>Gökyüzü haritası <small>az–el, bant ortalamalı |AF|² (dB)</small></h3>
+        <div class="skywrap">
+          <canvas id="sky" aria-label="Gökyüzü haritası: ışıma deseni ısı haritası, uydu ve jammer işaretleri"></canvas>
+          <div class="cbar"><div class="g" id="cbarG"></div><div class="l"><span id="cbarLo"></span><span>dB</span><span id="cbarHi"></span></div></div>
+          <p class="note"><span class="dots">●</span> uydu (halkalı = hedef) &nbsp; <span class="dotj">▲</span> jammer. Kuzey yukarıda, azimut saat yönünde.</p>
+        </div>
+      </div>
+      <div class="panel"><h3>3B ışıma deseni <small>yarım küre, yarıçap ∝ dB</small></h3><div class="plotbox tall" id="p3d"></div></div>
+    </div>
+
+    <div class="panel"><h3>Uydu ve jammer özeti <small>son ağırlık vektörüyle</small></h3>
+      <div class="tblwrap" id="tbl"></div>
+      <p class="asm-line"><span class="asm">VARSAYIM</span>Efektif C/N₀ ≈ SINR<sub>out</sub>·B (artık girişim beyaz kabul edilir). J/S referansı: C/N₀ = 44 dB-Hz'e karşılık gelen sinyal gücü (≈ −130 dBm, NF ≈ 0 dB). Null derinliği = uyarlamalı / uyarlamasız (quiescent) jammer çıkış gücü.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="panel"><h3>Polar kesit <small id="cutLbl"></small></h3>
+        <div class="inline-sel"><label for="cutEl">Elevasyon kesiti (°)</label><input id="cutEl" type="range" min="0" max="89" step="1"><span id="cutElV" class="mono"></span></div>
+        <div class="plotbox" id="pPolar"></div></div>
+      <div class="panel"><h3>Özdeğer spektrumu <small id="eigLbl"></small></h3><div class="plotbox" id="pEig"></div></div>
+    </div>
+
+    <div class="panel"><h3>Yakınsama <small>hedef uydu için SINR<sub>out</sub>, aynı veri üzerinde</small></h3>
+      <div class="inline-sel"><label for="convY">Y ekseni</label><select id="convY"><option value="sinr">SINR (dB)</option><option value="pow">Çıkış gücü |y|² (dB)</option></select></div>
+      <div class="plotbox" id="pConv"></div></div>
+
+    <div class="grid2">
+      <div class="panel"><h3>Ağırlık vektörü <small>referans tap: genlik, faz ve kompleks düzlem</small></h3><div class="plotbox" id="pW"></div></div>
+      <div class="panel"><h3>Frekans yanıtı <small>jammer ve hedef uydu yönlerinde |H(θ,f)|²</small></h3><div class="plotbox" id="pF"></div>
+        <p class="asm-line"><span class="asm">VARSAYIM</span>Geniş bant jammer, bant içinde eşit aralıklı 24 tonla; chirp ve darbeli jammer kovaryansta ortalama güçleriyle modellenir.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== DOĞRULAMA =================== -->
+<section id="view-test" class="vt" hidden>
+  <div class="panel">
+    <h3>Self-test <small>sabit tohumlu senaryolarla matematik çekirdeğini doğrular</small></h3>
+    <p class="note">Her test kendi senaryosunu kurar; simülatördeki ayarları değiştirmez.</p>
+    <div class="row2" style="margin-top:8px"><button class="btn primary" id="btnTest">Self-test'i çalıştır</button><span class="prog mono" id="testProg"></span></div>
+  </div>
+  <div class="panel"><div class="tblwrap" id="testTbl"><p class="note">Henüz çalıştırılmadı.</p></div></div>
+</section>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <div class="row2" style="justify-content:space-between;align-items:center"><h3 id="mTitle">Dışa aktar</h3><button class="btn" id="mClose">Kapat</button></div>
+    <p class="note" id="mNote"></p>
+    <div id="mBody"></div>
+    <div class="row2" id="mBtns"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/*CORE-BEGIN*/
+// ======================================================================
+// CRPA çekirdeği: dizi geometrisi, sinyal üreteci, kovaryans, çözücüler,
+// metrikler. Tarayıcıdan bağımsızdır (Node ile test edilebilir).
+// Kompleks vektör/matris: interleaved Float64Array [re0,im0,re1,im1,...],
+// matris satır öncelikli: A[i][j] -> 2*(i*n+j).
+// ======================================================================
+const CL = 299792458, D2R = Math.PI / 180, TWO_PI = 2 * Math.PI;
+// PHN: her jammer tonunun osilatör faz gürültüsü (rad/örnek, rastgele yürüyüş). Aynı frekanstaki
+// bağımsız jammer'ların koherent görünmesini önler; tayf ≈ 0.003·B genişler (VARSAYIM).
+const PHN = 0.15;
+const PULSE_DUTY = 0.1, PULSE_PER = 100, CHIRP_PER = 64, CN0_REF = 44;
+const db = x => 10 * Math.log10(Math.max(x, 1e-30));
+const lin = x => Math.pow(10, x / 10);
+
+function mulberry32(a) {
+  return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function makeRng(seed) {
+  const u = mulberry32((seed >>> 0) || 1); let spare = null;
+  return { u, g() { // standart normal (Marsaglia polar)
+    if (spare !== null) { const s = spare; spare = null; return s; }
+    let a, b, r; do { a = 2 * u() - 1; b = 2 * u() - 1; r = a * a + b * b; } while (r >= 1 || r === 0);
+    const f = Math.sqrt(-2 * Math.log(r) / r); spare = b * f; return a * f; } };
+}
+
+// ---------------------------- doğrusal cebir ----------------------------
+const LA = {
+  // aᴴb
+  dot(a, b, n) { let re = 0, im = 0;
+    for (let i = 0; i < n; i++) { const ar = a[2*i], ai = a[2*i+1], br = b[2*i], bi = b[2*i+1];
+      re += ar * br + ai * bi; im += ar * bi - ai * br; } return [re, im]; },
+  // Re(wᴴ R w)
+  quad(R, w, n) { let s = 0;
+    for (let i = 0; i < n; i++) { let tr = 0, ti = 0; const row = 2 * i * n;
+      for (let j = 0; j < n; j++) { const k = row + 2 * j, rr = R[k], ri = R[k+1], wr = w[2*j], wi = w[2*j+1];
+        tr += rr * wr - ri * wi; ti += rr * wi + ri * wr; }
+      s += w[2*i] * tr + w[2*i+1] * ti; } return s; },
+  // y = A x
+  mv(A, x, n) { const y = new Float64Array(2 * n);
+    for (let i = 0; i < n; i++) { let tr = 0, ti = 0; const row = 2 * i * n;
+      for (let j = 0; j < n; j++) { const k = row + 2 * j, ar = A[k], ai = A[k+1], xr = x[2*j], xi = x[2*j+1];
+        tr += ar * xr - ai * xi; ti += ar * xi + ai * xr; } y[2*i] = tr; y[2*i+1] = ti; } return y; },
+  norm2(v, n) { let s = 0; for (let i = 0; i < 2 * n; i++) s += v[i] * v[i]; return s; },
+  // R += p · v vᴴ
+  addOuter(R, v, p, n) {
+    for (let i = 0; i < n; i++) { const vr = v[2*i] * p, vi = v[2*i+1] * p, row = 2 * i * n;
+      for (let j = 0; j < n; j++) { const ur = v[2*j], ui = v[2*j+1];
+        R[row + 2*j] += vr * ur + vi * ui; R[row + 2*j + 1] += vi * ur - vr * ui; } } },
+  // A x = b  (Gauss eleme, kısmi pivot). Tekil ise null.
+  solve(A, b, n) {
+    const a = A.slice(), x = b.slice();
+    for (let c = 0; c < n; c++) {
+      let piv = c, best = -1;
+      for (let r = c; r < n; r++) { const k = 2 * (r * n + c), m = a[k] * a[k] + a[k+1] * a[k+1]; if (m > best) { best = m; piv = r; } }
+      if (!(best > 0)) return null;
+      if (piv !== c) {
+        for (let j = 0; j < n; j++) { const k1 = 2 * (c * n + j), k2 = 2 * (piv * n + j);
+          let t = a[k1]; a[k1] = a[k2]; a[k2] = t; t = a[k1+1]; a[k1+1] = a[k2+1]; a[k2+1] = t; }
+        let t = x[2*c]; x[2*c] = x[2*piv]; x[2*piv] = t; t = x[2*c+1]; x[2*c+1] = x[2*piv+1]; x[2*piv+1] = t;
+      }
+      const kp = 2 * (c * n + c), pr = a[kp], pi = a[kp+1], den = pr * pr + pi * pi, ir = pr / den, ii = -pi / den;
+      for (let r = c + 1; r < n; r++) {
+        const k = 2 * (r * n + c), fr = a[k] * ir - a[k+1] * ii, fi = a[k] * ii + a[k+1] * ir;
+        if (fr === 0 && fi === 0) continue;
+        for (let j = c; j < n; j++) { const kc = 2 * (c * n + j), kr = 2 * (r * n + j);
+          a[kr] -= fr * a[kc] - fi * a[kc+1]; a[kr+1] -= fr * a[kc+1] + fi * a[kc]; }
+        x[2*r] -= fr * x[2*c] - fi * x[2*c+1]; x[2*r+1] -= fr * x[2*c+1] + fi * x[2*c];
+      }
+    }
+    for (let r = n - 1; r >= 0; r--) {
+      let sr = x[2*r], si = x[2*r+1];
+      for (let j = r + 1; j < n; j++) { const k = 2 * (r * n + j); sr -= a[k] * x[2*j] - a[k+1] * x[2*j+1]; si -= a[k] * x[2*j+1] + a[k+1] * x[2*j]; }
+      const k = 2 * (r * n + r), pr = a[k], pi = a[k+1], den = pr * pr + pi * pi;
+      x[2*r] = (sr * pr + si * pi) / den; x[2*r+1] = (si * pr - sr * pi) / den;
+    }
+    return x;
+  },
+  // Gerçek simetrik matrisin özdeğerleri: dönüşümlü (cyclic) Jacobi
+  jacobi(S, m) {
+    const a = S.slice(); let fro = 0; for (let i = 0; i < m * m; i++) fro += a[i] * a[i];
+    for (let sweep = 0; sweep < 60; sweep++) {
+      let off = 0; for (let p = 0; p < m; p++) for (let q = p + 1; q < m; q++) off += a[p*m+q] * a[p*m+q];
+      if (off <= 1e-26 * fro) break;
+      for (let p = 0; p < m - 1; p++) for (let q = p + 1; q < m; q++) {
+        const apq = a[p*m+q]; if (Math.abs(apq) < 1e-300) continue;
+        const app = a[p*m+p], aqq = a[q*m+q], th = (aqq - app) / (2 * apq);
+        const t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < m; k++) { if (k === p || k === q) continue;
+          const akp = a[k*m+p], akq = a[k*m+q];
+          a[k*m+p] = a[p*m+k] = c * akp - s * akq; a[k*m+q] = a[q*m+k] = s * akp + c * akq; }
+        a[p*m+p] = app - t * apq; a[q*m+q] = aqq + t * apq; a[p*m+q] = a[q*m+p] = 0;
+      }
+    }
+    const ev = []; for (let i = 0; i < m; i++) ev.push(a[i*m+i]); return ev;
+  },
+  // Hermitian A (n×n) özdeğerleri: [[Re,−Im],[Im,Re]] gömmesiyle 2n×2n Jacobi; her özdeğer çift gelir.
+  eigH(A, n) {
+    const m = 2 * n, S = new Float64Array(m * m);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const k = 2 * (i * n + j), re = A[k], im = A[k+1];
+      S[i*m+j] = re; S[(i+n)*m+(j+n)] = re; S[i*m+(j+n)] = -im; S[(i+n)*m+j] = im; }
+    const ev = LA.jacobi(S, m).sort((x, y) => y - x), out = [];
+    for (let i = 0; i < m; i += 2) out.push(ev[i]); return out;
+  },
+  // en büyük özdeğer (kuvvet yinelemesi)
+  lamMax(A, n) { let v = new Float64Array(2 * n); for (let i = 0; i < n; i++) v[2*i] = 1 + 0.1 * i; let lam = 0;
+    for (let it = 0; it < 80; it++) { const y = LA.mv(A, v, n), nn = Math.sqrt(LA.norm2(y, n)); if (!(nn > 0)) return 0;
+      for (let i = 0; i < 2 * n; i++) v[i] = y[i] / nn; lam = nn; } return lam; },
+  cholOk(A, n) { // Hermitian pozitif tanımlı mı?
+    const L = new Float64Array(2 * n * n);
+    for (let j = 0; j < n; j++) {
+      let d = A[2*(j*n+j)]; for (let k = 0; k < j; k++) { const l = 2*(j*n+k); d -= L[l]*L[l] + L[l+1]*L[l+1]; }
+      if (!(d > 0)) return false; const ljj = Math.sqrt(d); L[2*(j*n+j)] = ljj;
+      for (let i = j + 1; i < n; i++) { let sr = A[2*(i*n+j)], si = A[2*(i*n+j)+1];
+        for (let k = 0; k < j; k++) { const a = 2*(i*n+k), b = 2*(j*n+k); sr -= L[a]*L[b] + L[a+1]*L[b+1]; si -= L[a+1]*L[b] - L[a]*L[b+1]; }
+        L[2*(i*n+j)] = sr / ljj; L[2*(i*n+j)+1] = si / ljj; } }
+    return true; }
+};
+
+// ---------------------------- dizi geometrisi ----------------------------
+const BANDS = { L1:{f:1575.42,B:2.046}, L2:{f:1227.60,B:2.046}, L5:{f:1176.45,B:20.46}, E1:{f:1575.42,B:4.092}, B1:{f:1561.098,B:4.092} };
+
+// Eleman konumları (λ₀ biriminde). x = doğu, y = kuzey, z = yukarı.
+function arrayPositions(N, geom, d) {
+  if (geom === 'lin') return Array.from({length:N}, (_, i) => [(i - (N - 1) / 2) * d, 0, 0]);
+  if (geom === 'circ') {
+    if (N <= 3) { const R = d / (2 * Math.sin(Math.PI / N)); return Array.from({length:N}, (_, k) => [R*Math.sin(TWO_PI*k/N), R*Math.cos(TWO_PI*k/N), 0]); }
+    const n = N - 1, R = d / (2 * Math.sin(Math.PI / n)), P = [[0, 0, 0]];
+    for (let k = 0; k < n; k++) P.push([R * Math.sin(TWO_PI * k / n), R * Math.cos(TWO_PI * k / n), 0]); return P;
+  }
+  if (geom === 'square') { const s = Math.round(Math.sqrt(N)); if (s * s === N) { const P = [];
+    for (let i = 0; i < s; i++) for (let j = 0; j < s; j++) P.push([(i - (s - 1) / 2) * d, (j - (s - 1) / 2) * d, 0]); return P; } }
+  const pts = [], L = 5;
+  for (let i = -L; i <= L; i++) for (let j = -L; j <= L; j++)
+    pts.push(geom === 'hex' ? [(i + j / 2) * d, j * Math.sqrt(3) / 2 * d, 0] : [i * d, j * d, 0]);
+  const ang = p => (Math.atan2(p[0], p[1]) + TWO_PI) % TWO_PI;
+  pts.sort((a, b) => (a[0]**2 + a[1]**2) - (b[0]**2 + b[1]**2) + 1e-9 * (ang(a) - ang(b)));
+  return pts.slice(0, N);
+}
+
+// Model: konumlar (m), eleman hataları, kuplaj, STAP boyutu
+function buildModel(S) {
+  const f0 = S.f0MHz * 1e6, B = S.BMHz * 1e6, lam = CL / f0, N = S.N | 0;
+  const P = arrayPositions(N, S.geom, S.d).map(p => p.map(v => v * lam));
+  const er = makeRng((S.seed | 0) * 7919 + 13);
+  const g = new Float64Array(2 * N), tau = new Float64Array(N);
+  for (let m = 0; m < N; m++) {
+    const amp = Math.pow(10, (S.gainErr || 0) * er.g() / 20), ph = (S.phaseErr || 0) * D2R * er.g();
+    g[2*m] = amp * Math.cos(ph); g[2*m+1] = amp * Math.sin(ph); tau[m] = (S.tauErr || 0) * 1e-9 * er.g();
+  }
+  let Cm = null;
+  if (S.coup > -60) { const kap = Math.pow(10, S.coup / 20); Cm = new Float64Array(2 * N * N);
+    for (let m = 0; m < N; m++) for (let n = 0; n < N; n++) { const k = 2 * (m * N + n);
+      if (m === n) { Cm[k] = 1; continue; }
+      const dd = Math.hypot(P[m][0]-P[n][0], P[m][1]-P[n][1], P[m][2]-P[n][2]), a = kap * 0.5 * lam / dd, ph = -TWO_PI * dd / lam;
+      Cm[k] = a * Math.cos(ph); Cm[k+1] = a * Math.sin(ph); } }
+  const M = Math.max(1, S.M | 0);
+  return { N, P, f0, lam, B, Ts: 1 / B, g, tau, Cm, M, pc: (M - 1) >> 1, D: N * M,
+    q: S.elemPat === 'iso' ? 0 : (S.q || 0), qn: new Float64Array(N) };
+}
+
+// Eleman alan genliği: güç deseni cos^q(θ), θ = 90° − el; −20 dB taban
+function elemAmp(md, el) { if (md.q === 0) return 1; const s = Math.sin(Math.max(el, 0) * D2R);
+  return Math.max(0.1, Math.pow(s, md.q / 2)); }
+
+function dirVec(az, el) { const ce = Math.cos(el * D2R); return [ce * Math.sin(az * D2R), ce * Math.cos(az * D2R), Math.sin(el * D2R)]; }
+
+// Steering vector: a_n(θ,f) = E(θ)·g_n·e^{−j2πfτ_n}·exp(j·2π(f₀+f)/c · r_n·u), ardından kuplaj C·a.
+// ideal = true: hatasız, kuplajsız "varsayılan" (presumed) vektör.
+function steer(md, az, el, f, ideal) {
+  const N = md.N, v = new Float64Array(2 * N), u = dirVec(az, el), k = TWO_PI * (md.f0 + f) / CL, E = elemAmp(md, el);
+  for (let m = 0; m < N; m++) {
+    const p = md.P[m], ph = k * (p[0] * u[0] + p[1] * u[1] + p[2] * u[2]);
+    let re = E * Math.cos(ph), im = E * Math.sin(ph);
+    if (!ideal) { const ph2 = -TWO_PI * f * md.tau[m], cr = Math.cos(ph2), ci = Math.sin(ph2);
+      const er = md.g[2*m] * cr - md.g[2*m+1] * ci, ei = md.g[2*m] * ci + md.g[2*m+1] * cr;
+      const r2 = re * er - im * ei; im = re * ei + im * er; re = r2; }
+    v[2*m] = re; v[2*m+1] = im;
+  }
+  return (!ideal && md.Cm) ? LA.mv(md.Cm, v, N) : v;
+}
+// Uzay-zaman vektörü: v[m·M+p] = a_m(θ,f)·d_p(f),  d_p(f) = e^{−j2πf(p−p_c)T_s}
+function stVec(md, a, f) {
+  const N = md.N, M = md.M; if (M === 1) return a;
+  const v = new Float64Array(2 * N * M);
+  for (let p = 0; p < M; p++) { const ph = -TWO_PI * f * (p - md.pc) * md.Ts, cr = Math.cos(ph), ci = Math.sin(ph);
+    for (let m = 0; m < N; m++) { const k = 2 * (m * M + p); v[k] = a[2*m] * cr - a[2*m+1] * ci; v[k+1] = a[2*m] * ci + a[2*m+1] * cr; } }
+  return v;
+}
+const vAt = (md, az, el, f, ideal) => stVec(md, steer(md, az, el, f, ideal), f);
+
+// ---------------------------- sinyal modeli ----------------------------
+const refSN = md => CN0_REF - db(md.B);               // S_ref/N (dB), eleman başına
+const satPow = (md, s) => lin(s.cn0 - db(md.B));       // P_s / σ²
+const jamPow = (md, j) => lin(j.js + refSN(md));       // P_j / σ²  (tepe)
+const jamAz = (j, t) => j.az + (j.daz || 0) * (t || 0) / 1000;  // daz: derece / 1000 snapshot
+
+// Jammer spektrumu → [frekans (Hz), güç oranı] tonları
+function jamTones(j, B) {
+  const fo = (j.foff || 0) * 1e6;
+  if (j.type === 'cw') return [[fo, 1]];
+  if (j.type === 'pulse') return [[fo, PULSE_DUTY]];
+  const L = j.type === 'nb' ? 12 : 24;
+  const bw = Math.min(B, (j.bw > 0 ? j.bw * 1e6 : (j.type === 'nb' ? 0.1 * B : B)));
+  const out = [];
+  for (let l = 0; l < L; l++) { const f = fo + bw * ((l + 0.5) / L - 0.5); if (Math.abs(f) <= B / 2) out.push([f, 1 / L]); }
+  return out;
+}
+const bandFreqs = (B, Q) => Q <= 1 ? [0] : Array.from({length:Q}, (_, i) => B * ((i + 0.5) / Q - 0.5));
+
+// Analitik kovaryans R (D×D):  σ²(1+q_m)I + Σ_j Σ_l P_j p_l v vᴴ (+ uydular)
+function buildR(md, S, sats, t) {
+  const D = md.D, R = new Float64Array(2 * D * D);
+  for (let m = 0; m < md.N; m++) for (let p = 0; p < md.M; p++) { const i = m * md.M + p; R[2*(i*D+i)] = 1 + md.qn[m]; }
+  for (const j of S.jams) { const Pj = jamPow(md, j), az = jamAz(j, t);
+    for (const [f, pr] of jamTones(j, md.B)) LA.addOuter(R, vAt(md, az, j.el, f, false), Pj * pr, D); }
+  if (sats) for (const s of S.sats) { const Ps = satPow(md, s), fs = bandFreqs(md.B, 5);
+    for (const f of fs) LA.addOuter(R, vAt(md, s.az, s.el, f, false), Ps / fs.length, D); }
+  return R;
+}
+
+// Zaman serisi: X[2(n·N+m)] — n. örnek, m. eleman. Gürültü σ² = 1.
+function genSamples(md, S, nS, rng) {
+  const N = md.N, X = new Float64Array(2 * N * nS), h = Math.SQRT1_2, Ts = md.Ts;
+  for (let i = 0; i < 2 * N * nS; i++) X[i] = rng.g() * h;
+  for (const s of S.sats) { const a = steer(md, s.az, s.el, 0, false), A = Math.sqrt(satPow(md, s));
+    for (let n = 0; n < nS; n++) { const c = (rng.u() < 0.5 ? -A : A), o = 2 * n * N;
+      for (let m = 0; m < N; m++) { X[o+2*m] += c * a[2*m]; X[o+2*m+1] += c * a[2*m+1]; } } }
+  const BLK = 16;
+  for (const j of S.jams) {
+    const Pj = jamPow(md, j), moving = !!j.daz;
+    if (j.type === 'chirp') { // anlık frekans f(n) bant boyunca CHIRP_PER örnekte tarar
+      const fo = (j.foff || 0) * 1e6, bw = Math.min(md.B, j.bw > 0 ? j.bw * 1e6 : md.B), A = Math.sqrt(Pj);
+      let ph = rng.u() * TWO_PI;
+      for (let n = 0; n < nS; n++) { const f = fo - bw / 2 + bw * ((n % CHIRP_PER) / CHIRP_PER); ph += TWO_PI * f * Ts + PHN * rng.g();
+        const a = steer(md, jamAz(j, n), j.el, f, false), cr = A * Math.cos(ph), ci = A * Math.sin(ph), o = 2 * n * N;
+        for (let m = 0; m < N; m++) { X[o+2*m] += cr * a[2*m] - ci * a[2*m+1]; X[o+2*m+1] += cr * a[2*m+1] + ci * a[2*m]; } }
+      continue;
+    }
+    for (const [f, pr] of jamTones(j, md.B)) {
+      const A = Math.sqrt(Pj * (j.type === 'pulse' ? 1 : pr)), rot = TWO_PI * f * Ts;
+      let a = steer(md, j.az, j.el, f, false), ph = rng.u() * TWO_PI;
+      for (let n = 0; n < nS; n++) {
+        if (moving && n % BLK === 0) a = steer(md, jamAz(j, n), j.el, f, false);
+        ph += rot + PHN * rng.g();
+        if (j.type === 'pulse' && (n % PULSE_PER) >= PULSE_DUTY * PULSE_PER) continue;
+        const cr = A * Math.cos(ph), ci = A * Math.sin(ph), o = 2 * n * N;
+        for (let m = 0; m < N; m++) { X[o+2*m] += cr * a[2*m] - ci * a[2*m+1]; X[o+2*m+1] += cr * a[2*m+1] + ci * a[2*m]; }
+      }
+    }
+  }
+  return X;
+}
+
+// ADC: b bit, orta-yükselen kuantalayıcı. Kuantalama gürültüsü q_m (σ² birimi) döner.
+function quantize(md, X, nS, bits, agc) {
+  const N = md.N; md.qn = new Float64Array(N); if (!bits) return 0;
+  let clip = 0;
+  for (let m = 0; m < N; m++) {
+    let P = 0; for (let n = 0; n < nS; n++) { const o = 2 * (n * N + m); P += X[o] * X[o] + X[o+1] * X[o+1]; } P /= nS;
+    const FS = 4 * Math.sqrt((agc ? P : 1) / 2), step = 2 * FS / Math.pow(2, bits), lim = FS - step / 2;
+    for (let n = 0; n < nS; n++) for (let c = 0; c < 2; c++) { const o = 2 * (n * N + m) + c, v = X[o];
+      if (Math.abs(v) > FS) clip++;
+      X[o] = Math.max(-lim, Math.min(lim, (Math.floor(v / step) + 0.5) * step)); }
+    md.qn[m] = step * step / 6;
+  }
+  return clip / (2 * N * nS);
+}
+
+// k. uzay-zaman snapshot'ı (örnek indeksi n ≥ M−1): X_k[m·M+p] = x_m[n − p + ...]
+function snap(md, X, n, buf) {
+  const N = md.N, M = md.M;
+  for (let m = 0; m < N; m++) for (let p = 0; p < M; p++) { const o = 2 * ((n - p) * N + m), k = 2 * (m * M + p); buf[k] = X[o]; buf[k+1] = X[o+1]; }
+  return buf;
+}
+// Örnek kovaryansı R̂ = (1/K) Σ x_k x_kᴴ
+function sampleCov(md, X, K) {
+  const D = md.D, R = new Float64Array(2 * D * D), x = new Float64Array(2 * D);
+  for (let k = 0; k < K; k++) { snap(md, X, k + md.M - 1, x);
+    for (let i = 0; i < D; i++) { const xr = x[2*i], xi = x[2*i+1], row = 2 * i * D;
+      for (let j = i; j < D; j++) { R[row+2*j] += xr * x[2*j] + xi * x[2*j+1]; R[row+2*j+1] += xi * x[2*j] - xr * x[2*j+1]; } } }
+  for (let i = 0; i < D; i++) for (let j = i; j < D; j++) { const a = 2 * (i * D + j), b = 2 * (j * D + i);
+    R[a] /= K; R[a+1] /= K; R[b] = R[a]; R[b+1] = -R[a+1]; }
+  return R;
+}
+
+// ---------------------------- ağırlık çözücüleri ----------------------------
+// Kısıt vektörü c:  PI → e_ref (eleman 1, referans tap);  MVDR → a_s(ideal) ⊗ e_pc
+function constraintVec(md, S, satIdx) {
+  const c = new Float64Array(2 * md.D);
+  if (S.cons === 'pi') { c[2 * md.pc] = 1; return c; }
+  const s = S.sats[satIdx == null ? S.target : satIdx], a = steer(md, s.az, s.el, 0, true);
+  for (let m = 0; m < md.N; m++) { const k = 2 * (m * md.M + md.pc); c[k] = a[2*m]; c[k+1] = a[2*m+1]; }
+  return c;
+}
+function quiescent(c, D) { const n = LA.norm2(c, D), w = new Float64Array(2 * D); for (let i = 0; i < 2 * D; i++) w[i] = c[i] / n; return w; }
+function normalizeByC(z, c, D) { // w = z / (cᴴz)
+  const [dr, di] = LA.dot(c, z, D), den = dr * dr + di * di, w = new Float64Array(2 * D);
+  for (let i = 0; i < D; i++) { const zr = z[2*i], zi = z[2*i+1]; w[2*i] = (zr * dr + zi * di) / den; w[2*i+1] = (zi * dr - zr * di) / den; }
+  return w;
+}
+// SMI / PI / MVDR:  w = (R + δI)⁻¹c / (cᴴ(R + δI)⁻¹c)
+function wFromR(R, c, D, delta) {
+  const A = R.slice(); if (delta) for (let i = 0; i < D; i++) A[2*(i*D+i)] += delta;
+  const z = LA.solve(A, c, D); return z ? normalizeByC(z, c, D) : quiescent(c, D);
+}
+
+// Uyarlamalı çözücü durum makinesi
+//  LMS (Frost):  w ← P[w − μ x y*] + F,  P = I − ccᴴ/(cᴴc),  F = c/(cᴴc),  y = wᴴx
+//  NLMS:         μ_k = μ̃ / (ε + xᴴx)
+//  RLS:          P_k = λ⁻¹[P − P x xᴴ P / (λ + xᴴ P x)],  w = P c / (cᴴ P c)
+//  SMI (kayan):  R̂ = pencere ortalaması,  w = (R̂ + δI)⁻¹c / (…)
+function makeAdapter(kind, md, c, prm) {
+  const D = md.D, cc = LA.norm2(c, D); let w = quiescent(c, D), diverged = false;
+  const proj = () => { const [dr, di] = LA.dot(c, w, D), er = (dr - 1) / cc, ei = di / cc; // w − c(cᴴw − 1)/(cᴴc)
+    for (let i = 0; i < D; i++) { w[2*i] -= c[2*i] * er - c[2*i+1] * ei; w[2*i+1] -= c[2*i] * ei + c[2*i+1] * er; } };
+  if (kind === 'lms' || kind === 'nlms') {
+    return { step(x) { if (diverged) return NaN; const [yr, yi0] = LA.dot(w, x, D), yi = yi0;
+        let mu = prm.muAbs; if (kind === 'nlms') mu = prm.nmu / (1e-9 + LA.norm2(x, D));
+        for (let i = 0; i < D; i++) { const xr = x[2*i], xi = x[2*i+1]; // x·conj(y)
+          w[2*i] -= mu * (xr * yr + xi * yi); w[2*i+1] -= mu * (xi * yr - xr * yi); }
+        proj(); const p = yr * yr + yi * yi;
+        if (!isFinite(p) || LA.norm2(w, D) > 1e24) { diverged = true; return NaN; } return p; },
+      w: () => w, diverged: () => diverged };
+  }
+  if (kind === 'rls') {
+    const lam = prm.lam, P = new Float64Array(2 * D * D); for (let i = 0; i < D; i++) P[2*(i*D+i)] = 100;
+    const upd = () => { const z = LA.mv(P, c, D); w = normalizeByC(z, c, D); };
+    return { step(x) { const [yr, yi] = LA.dot(w, x, D), pi = LA.mv(P, x, D), [dr] = LA.dot(x, pi, D), den = lam + dr;
+        for (let i = 0; i < D; i++) { const kr = pi[2*i] / den, ki = pi[2*i+1] / den, row = 2 * i * D;
+          for (let j = 0; j < D; j++) { const pr = pi[2*j], pim = -pi[2*j+1]; // k πᴴ
+            P[row+2*j] = (P[row+2*j] - (kr * pr - ki * pim)) / lam; P[row+2*j+1] = (P[row+2*j+1] - (kr * pim + ki * pr)) / lam; } }
+        upd(); return yr * yr + yi * yi; },
+      w: () => w, diverged: () => false };
+  }
+  // smi: kayan pencere (win = 0 → büyüyen pencere)
+  const R = new Float64Array(2 * D * D), win = prm.win || 0, q = []; let cnt = 0, dirty = false;
+  return { step(x) { const [yr, yi] = LA.dot(w, x, D);
+      LA.addOuter(R, x, 1, D); cnt++; if (win) { q.push(x.slice()); if (q.length > win) { LA.addOuter(R, q.shift(), -1, D); cnt--; } }
+      dirty = true; return yr * yr + yi * yi; },
+    w() { if (dirty && cnt > 0) { const A = new Float64Array(R.length); for (let i = 0; i < A.length; i++) A[i] = R[i] / cnt;
+        w = wFromR(A, c, D, prm.delta); dirty = false; } return w; },
+    diverged: () => false };
+}
+
+// ---------------------------- metrikler ----------------------------
+const resp = (md, w, az, el, f) => { const [r, i] = LA.dot(w, vAt(md, az, el, f, false), md.D); return r * r + i * i; };
+function satSignal(md, w, s) { const fs = bandFreqs(md.B, 5); let a = 0; for (const f of fs) a += resp(md, w, s.az, s.el, f); return satPow(md, s) * a / fs.length; }
+function jamOut(md, w, j, t) { let a = 0; const Pj = jamPow(md, j), az = jamAz(j, t); for (const [f, pr] of jamTones(j, md.B)) a += Pj * pr * resp(md, w, az, j.el, f); return a; }
+function noiseOut(md, w) { let s = 0; for (let m = 0; m < md.N; m++) for (let p = 0; p < md.M; p++) { const k = 2 * (m * md.M + p); s += (w[k]*w[k] + w[k+1]*w[k+1]) * (1 + md.qn[m]); } return s; }
+function sinrOut(md, w, Rin, s) { return satSignal(md, w, s) / LA.quad(Rin, w, md.D); }
+function sinrIn(md, S, s, t) { // referans eleman (tek anten), merkez tap
+  const e = new Float64Array(2 * md.D); e[2 * md.pc] = 1;
+  let J = 0; for (const j of S.jams) J += jamOut(md, e, j, t);
+  return satSignal(md, e, s) / (1 + md.qn[0] + J);
+}
+
+// Desen fonksiyonu: bant ortalamalı |wᴴa(θ,f)|².  W'_n(f) = Σ_m C_mn Σ_p w*_{mp} d_p(f) · g_n e^{−j2πfτ_n}
+function patternFn(md, w, Q) {
+  const N = md.N, M = md.M, Cm = md.Cm;
+  const F = bandFreqs(md.B, Q).map(f => {
+    const W = new Float64Array(2 * N);
+    for (let m = 0; m < N; m++) { let sr = 0, si = 0;
+      for (let p = 0; p < M; p++) { const ph = -TWO_PI * f * (p - md.pc) * md.Ts, c = Math.cos(ph), s = Math.sin(ph), k = 2 * (m * M + p), wr = w[k], wi = -w[k+1];
+        sr += wr * c - wi * s; si += wr * s + wi * c; }
+      W[2*m] = sr; W[2*m+1] = si; }
+    let Wc = W;
+    if (Cm) { Wc = new Float64Array(2 * N);
+      for (let n = 0; n < N; n++) { let r = 0, i = 0; for (let m = 0; m < N; m++) { const k = 2 * (m * N + n), cr = Cm[k], ci = Cm[k+1];
+        r += W[2*m] * cr - W[2*m+1] * ci; i += W[2*m] * ci + W[2*m+1] * cr; } Wc[2*n] = r; Wc[2*n+1] = i; } }
+    for (let n = 0; n < N; n++) { const ph = -TWO_PI * f * md.tau[n], er0 = Math.cos(ph), ei0 = Math.sin(ph);
+      const er = md.g[2*n] * er0 - md.g[2*n+1] * ei0, ei = md.g[2*n] * ei0 + md.g[2*n+1] * er0, r = Wc[2*n], i = Wc[2*n+1];
+      Wc[2*n] = r * er - i * ei; Wc[2*n+1] = r * ei + i * er; }
+    return { k: TWO_PI * (md.f0 + f) / CL, W: Wc };
+  });
+  return function (az, el) {
+    const u = dirVec(az, el), E = elemAmp(md, el); let acc = 0;
+    for (const fq of F) { let hr = 0, hi = 0;
+      for (let n = 0; n < N; n++) { const p = md.P[n], ph = fq.k * (p[0] * u[0] + p[1] * u[1] + p[2] * u[2]), c = Math.cos(ph), s = Math.sin(ph);
+        hr += fq.W[2*n] * c - fq.W[2*n+1] * s; hi += fq.W[2*n] * s + fq.W[2*n+1] * c; }
+      acc += hr * hr + hi * hi; }
+    return E * E * acc / F.length;
+  };
+}
+
+// ---------------------------- ana simülasyon ----------------------------
+function simulate(S, opt) {
+  opt = opt || {};
+  const md = buildModel(S), rng = makeRng(S.seed | 0 || 1), K = Math.max(2, S.K | 0), nS = K + md.M - 1, D = md.D;
+  const X = genSamples(md, S, nS, rng), clip = quantize(md, X, nS, S.bits | 0, !!S.agc);
+  const tEnd = K;
+  const Rin = buildR(md, S, false, tEnd), Rfull = buildR(md, S, true, tEnd);
+  const c = constraintVec(md, S);
+  const lmax = LA.lamMax(Rfull, D), prm = { muAbs: S.mu * 2 / lmax, nmu: S.nmu, lam: S.lam, delta: S.delta };
+  let w, Rh = null, ad = null, diverged = false;
+  if (S.solver === 'smi') {
+    Rh = S.covIdeal ? Rfull : sampleCov(md, X, K); w = wFromR(Rh, c, D, S.delta);
+  } else {
+    ad = makeAdapter(S.solver, md, c, prm); const x = new Float64Array(2 * D);
+    for (let k = 0; k < K; k++) ad.step(snap(md, X, k + md.M - 1, x)); w = ad.w(); diverged = ad.diverged();
+    if (!opt.noRh) Rh = sampleCov(md, X, K);
+  }
+  const res = { md, S, X, nS, K, Rin, Rfull, Rh, c, w, lmax, prm, clip, diverged, tEnd };
+  if (opt.light) return res;
+  res.met = metrics(res);
+  // çok ışınlı MVDR: her uyduya ayrı ağırlık (yalnız SMI)
+  if (S.cons === 'mvdr' && S.multibeam && S.solver === 'smi') {
+    res.beamW = S.sats.map((s, i) => wFromR(Rh, constraintVec(md, S, i), D, S.delta));
+    res.met.sats.forEach((r, i) => { const wi = res.beamW[i], s = S.sats[i]; r.sinrOut = db(sinrOut(md, wi, Rin, s)); r.gain = db(resp(md, wi, s.az, s.el, 0));
+      r.impr = r.sinrOut - r.sinrIn; r.cn0 = r.sinrOut + db(md.B); r.lock = r.cn0 >= S.cn0Th; });
+  }
+  // STAP karşılaştırması: aynı veriyle yalnız uzay (M = 1)
+  if (md.M > 1 && S.solver === 'smi') {
+    const S1 = Object.assign({}, S, { M: 1 }), md1 = buildModel(S1); md1.qn = md.qn;
+    const X1 = X.subarray(2 * md.N * (md.M - 1)), R1 = S.covIdeal ? buildR(md1, S1, true, tEnd) : sampleCov(md1, X1, K);
+    const c1 = constraintVec(md1, S1), w1 = wFromR(R1, c1, md1.N, S.delta), s = S.sats[S.target];
+    res.cmpM1 = s ? db(sinrOut(md1, w1, buildR(md1, S1, false, tEnd), s)) : null;
+  }
+  return res;
+}
+
+function metrics(r) {
+  const { md, S, w, Rin, c, tEnd } = r, wq = quiescent(c, md.D), nOut = noiseOut(md, w);
+  const sats = S.sats.map(s => { const so = db(sinrOut(md, w, Rin, s)), si = db(sinrIn(md, S, s, tEnd));
+    return { gain: db(resp(md, w, s.az, s.el, 0)), sinrIn: si, sinrOut: so, impr: so - si, cn0: so + db(md.B), lock: so + db(md.B) >= S.cn0Th }; });
+  const jams = S.jams.map(j => { const jo = jamOut(md, w, j, tEnd), jq = jamOut(md, wq, j, tEnd);
+    return { depth: db(jo / jq), jnOut: db(jo / nOut), ok: jo < nOut }; });
+  return { sats, jams, nOut };
+}
+
+// Yakınsama: aynı veri üzerinde LMS, NLMS, RLS ve büyüyen SMI
+function convergence(r, kinds) {
+  const { md, S, X, K, c, prm } = r, D = md.D, moving = S.jams.some(j => j.daz), s = S.sats[S.target];
+  const nEval = D > 40 ? 40 : 120, every = Math.max(1, Math.floor(K / nEval)), out = {};
+  let RinCache = r.Rin; const RinAt = t => moving ? buildR(md, S, false, t) : RinCache;
+  const evals = []; for (let k = every - 1; k < K; k += every) evals.push(k);
+  const RinList = moving ? evals.map(k => RinAt(k + 1)) : null;
+  for (const kind of kinds) {
+    const ad = makeAdapter(kind, md, c, Object.assign({}, prm, { win: 0 })), x = new Float64Array(2 * D);
+    const it = [], sinr = [], pw = []; let acc = 0, na = 0, ei = 0;
+    for (let k = 0; k < K; k++) { const p = ad.step(snap(md, X, k + md.M - 1, x)); acc += p; na++;
+      if (k === evals[ei]) { const w = ad.w(), Ri = moving ? RinList[ei] : RinCache;
+        it.push(k + 1); sinr.push(s && !ad.diverged() ? db(sinrOut(md, w, Ri, s)) : null); pw.push(isFinite(acc) ? db(acc / na) : null); acc = 0; na = 0; ei++; } }
+    out[kind] = { it, sinr, pw, diverged: ad.diverged() };
+  }
+  if (s) out.opt = db(sinrOut(md, wFromR(r.Rfull, c, D, 0), r.Rin, s));
+  return out;
+}
+
+// ---------------------------- self-test ----------------------------
+function baseScenario() {
+  return { band:'L1', f0MHz:1575.42, BMHz:2.046, N:7, geom:'hex', d:0.5, elemPat:'iso', q:1, gainErr:0, phaseErr:0, tauErr:0, coup:-80, seed:1,
+    sats:[{az:30,el:65,cn0:45},{az:110,el:40,cn0:45},{az:200,el:25,cn0:45}], target:0,
+    jams:[{az:120,el:20,js:60,type:'cw',bw:0,foff:0,daz:0}], solver:'smi', cons:'pi', covIdeal:false, K:1000, delta:0,
+    mu:0.05, nmu:0.1, lam:0.999, M:1, bits:0, agc:true, cn0Th:28, multibeam:false, dyn:60, cutEl:20 };
+}
+function selfTests() {
+  const T = [], add = (name, crit, val, pass) => T.push({ name, crit, val, pass });
+  { const S = baseScenario(), r = simulate(S), d = r.met.jams[0].depth;
+    add('T1 · PI null derinliği (N=7, tek CW jammer, J/S=60 dB, K=1000, δ=0)', 'null derinliği < −40 dB', d.toFixed(1) + ' dB', d < -40); }
+  { const S = Object.assign(baseScenario(), { cons:'mvdr', target:1 }), r = simulate(S), s = S.sats[1], g = db(resp(r.md, r.w, s.az, s.el, 0));
+    add('T2 · MVDR distortionless kısıtı (hedef uydu yönü, f₀)', '|wᴴa_s|² = 0 ± 0.1 dB', g.toFixed(3) + ' dB', Math.abs(g) <= 0.1); }
+  const azs = [20, 80, 140, 200, 260, 320, 170], els = [10, 25, 15, 30, 5, 20, 45];
+  const mk = n => Array.from({length:n}, (_, i) => ({ az:azs[i], el:els[i], js:60, type:'cw', bw:0, foff:0, daz:0 }));
+  { const S = Object.assign(baseScenario(), { jams: mk(6) }), r = simulate(S), worst = Math.max(...r.met.jams.map(j => j.jnOut));
+    add('T3a · N−1 = 6 jammer (N=7, PI)', 'tüm jammer J/N_out < 0 dB', 'en kötü ' + worst.toFixed(1) + ' dB', r.met.jams.every(j => j.ok)); }
+  { const S = Object.assign(baseScenario(), { jams: mk(7) }), r = simulate(S), worst = Math.max(...r.met.jams.map(j => j.jnOut));
+    add('T3b · N = 7 jammer (serbestlik derecesi aşıldı)', 'en az bir jammer J/N_out ≥ 0 dB', 'en kötü ' + worst.toFixed(1) + ' dB', r.met.jams.some(j => !j.ok)); }
+  { const S = Object.assign(baseScenario(), { jams: mk(2) }), r = simulate(S), R = r.Rh, n = r.md.D;
+    let herm = 0, mx = 0, tr = 0; for (let i = 0; i < n; i++) { tr += R[2*(i*n+i)]; for (let j = 0; j < n; j++) { const a = 2*(i*n+j), b = 2*(j*n+i);
+      herm = Math.max(herm, Math.hypot(R[a] - R[b], R[a+1] + R[b+1])); mx = Math.max(mx, Math.hypot(R[a], R[a+1])); } }
+    const ev = LA.eigH(R, n), sum = ev.reduce((a, b) => a + b, 0), pd = LA.cholOk(R, n) && ev[n-1] > 0, rel = Math.abs(sum - tr) / tr;
+    add('T4a · R̂ Hermitian', 'max|R̂ − R̂ᴴ| / max|R̂| < 1e−12', (herm / mx).toExponential(1), herm / mx < 1e-12);
+    add('T4b · R̂ pozitif tanımlı', 'Cholesky başarılı, λ_min > 0', 'λ_min = ' + ev[n-1].toFixed(3), pd);
+    add('T4c · Σλ = iz(R̂)', 'bağıl hata < 1e−9', rel.toExponential(1), rel < 1e-9);
+    const big = ev.filter(e => e > 10).length;
+    add('T4d · 2 jammer → 2 büyük özdeğer', 'λ > 10σ² olan özdeğer sayısı = 2', String(big), big === 2); }
+  { const S = Object.assign(baseScenario(), { solver:'lms', mu:0.2, K:3000 }), r = simulate(S), d = r.met.jams[0].depth;
+    add('T5a · LMS, μ = 0.2·(2/λ_max)', 'yakınsar, null < −20 dB', r.diverged ? 'ıraksadı' : d.toFixed(1) + ' dB', !r.diverged && d < -20); }
+  { const S = Object.assign(baseScenario(), { solver:'lms', mu:2.5, K:3000 }), r = simulate(S);
+    add('T5b · LMS, μ = 2.5·(2/λ_max)', 'ıraksar', r.diverged ? 'ıraksadı' : 'yakınsadı', r.diverged); }
+  return T;
+}
+/*CORE-END*/
+if (typeof module !== 'undefined') module.exports = { LA, simulate, selfTests, baseScenario, convergence, patternFn, buildModel, arrayPositions, steer, db, lin };
+</script>
+
+<script>
+"use strict";
+if (typeof window !== 'undefined') (function () {
+// ======================================================================
+// Arayüz katmanı
+// ======================================================================
+const $ = s => document.querySelector(s);
+const hasPlotly = () => typeof window.Plotly !== 'undefined';
+const PCFG = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ['lasso2d', 'select2d', 'toImage'] };
+const tk = () => { const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
+  return { fg: g('--fg'), muted: g('--muted'), line: g('--line'), grid: g('--grid'), accent: g('--accent'), jam: g('--jam'), sat: g('--sat'), warn: g('--warn'), panel: g('--panel'), ok: g('--ok'), bad: g('--bad') }; };
+const ax = (title, extra) => { const t = tk(); return Object.assign({ title: { text: title, font: { size: 11, color: t.muted } }, gridcolor: t.grid, zerolinecolor: t.line, linecolor: t.line, tickfont: { size: 10, color: t.muted } }, extra || {}); };
+const lay = (extra) => { const t = tk(); return Object.assign({ paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: 'IBM Plex Sans, system-ui, sans-serif', size: 11, color: t.fg },
+  margin: { l: 52, r: 14, t: 8, b: 42 }, legend: { orientation: 'h', y: -0.22, font: { size: 10.5 } } }, extra || {}); };
+function plot(id, data, layout) { const el = document.getElementById(id); if (!el) return;
+  if (!hasPlotly()) { el.innerHTML = '<p class="note">Grafik kütüphanesi (Plotly.js) yüklenemedi; ağ bağlantısını kontrol et.</p>'; return; }
+  Plotly.react(el, data, layout, PCFG); }
+function tex(el, s) { if (window.katex) { try { el.innerHTML = katex.renderToString(s, { displayMode: true, throwOnError: false, output: 'mathml' }); return; } catch (e) {} } el.textContent = s; }
+const f1 = v => (v == null || !isFinite(v)) ? '—' : v.toFixed(1);
+const VIRIDIS = [[0,'#440154'],[0.13,'#482878'],[0.25,'#3E4A89'],[0.38,'#31688E'],[0.5,'#26828E'],[0.63,'#1F9E89'],[0.75,'#35B779'],[0.88,'#6DCD59'],[1,'#FDE725']];
+function cmap(t) { t = Math.max(0, Math.min(1, t)); for (let i = 1; i < VIRIDIS.length; i++) if (t <= VIRIDIS[i][0]) {
+  const [t0, c0] = VIRIDIS[i-1], [t1, c1] = VIRIDIS[i], u = (t - t0) / (t1 - t0), h = c => [1,3,5].map(k => parseInt(c.slice(k, k+2), 16)), a = h(c0), b = h(c1);
+  return a.map((x, k) => Math.round(x + (b[k] - x) * u)); } return [253, 231, 37]; }
+
+// ---------------------------- tema ----------------------------
+const THEMES = ['sistem', 'açık', 'koyu'];
+let themeIdx = 0; try { themeIdx = Math.max(0, THEMES.indexOf(localStorage.getItem('crpa-theme') || 'sistem')); } catch (e) {}
+function applyTheme() { const t = THEMES[themeIdx];
+  if (t === 'açık') document.documentElement.setAttribute('data-theme', 'light'); else if (t === 'koyu') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+  $('#themeBtn').textContent = 'Tema: ' + t; }
+$('#themeBtn').addEventListener('click', () => { themeIdx = (themeIdx + 1) % 3; try { localStorage.setItem('crpa-theme', THEMES[themeIdx]); } catch (e) {} applyTheme(); rerenderAll(); });
+applyTheme();
+if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => rerenderAll());
+
+// ---------------------------- sekmeler ----------------------------
+let curTab = 'learn';
+function showTab(t) { curTab = t;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  $('#view-learn').hidden = t !== 'learn'; $('#view-sim').hidden = t !== 'sim'; $('#view-test').hidden = t !== 'test';
+  if (t === 'sim') { if (!lastSim) runNow(); else renderSim(); } if (t === 'learn') renderStep(); }
+document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+function rerenderAll() { if (curTab === 'sim' && lastSim) renderSim(); if (curTab === 'learn') renderStep(); }
+
+// ======================================================================
+// SİMÜLATÖR DURUMU
+// ======================================================================
+const DEFAULT_SATS = [{az:30,el:65,cn0:45},{az:110,el:40,cn0:45},{az:200,el:25,cn0:44},{az:265,el:55,cn0:46},{az:330,el:15,cn0:40},{az:160,el:80,cn0:47}];
+function defaultState() { return Object.assign(baseScenario(), { nmu:0.3, elemPat:'cos', q:1, sats: DEFAULT_SATS.map(s => Object.assign({}, s)), multibeam:true, cutEl:20, dyn:60 }); }
+const PRESETS = {
+  cw1: { note: 'Tek CW jammer, 7 elemanlı altıgen dizi, Power Inversion. Jammer yönünde derin bir null oluşur; uydu yönleri korunur ama hedeflenmez.',
+    apply: S => Object.assign(S, { jams: [{az:120,el:20,js:60,type:'cw',bw:0,foff:0,daz:0}] }) },
+  nm1: { note: '6 jammer, 7 eleman: serbestlik derecesi (N−1 = 6) tam dolu. Hepsi bastırılır, desen çok bozulur ve bazı uydular kaybedilebilir.',
+    apply: S => Object.assign(S, { jams: [20,80,140,200,260,320].map((az, i) => ({az, el:[10,25,15,30,5,20][i], js:60, type:'cw', bw:0, foff:0, daz:0})) }) },
+  n: { note: '7 jammer, 7 eleman: serbestlik derecesi aşıldı. En az bir jammer gürültü tabanının üstünde kalır; tablodaki J/N_out sütununa bak.',
+    apply: S => Object.assign(S, { jams: [20,80,140,200,260,320,170].map((az, i) => ({az, el:[10,25,15,30,5,20,45][i], js:60, type:'cw', bw:0, foff:0, daz:0})) }) },
+  wb: { note: 'GPS L5 (B = 20.46 MHz), 4 geniş bant jammer (J/S = 75 dB), 1 ns kanal gecikme hatası. STAP (M = 5) açık; tablo altındaki satır aynı verinin yalnız uzay (M = 1) sonucunu verir. M\'yi 1 yapıp farkı gör.',
+    apply: S => Object.assign(S, { band:'L5', f0MHz:1176.45, BMHz:20.46, M:5, tauErr:1, gainErr:0.3, phaseErr:3, K:1500,
+      jams: [[70,15],[230,25],[150,10],[310,20]].map(([az, el]) => ({az, el, js:75, type:'wb', bw:20, foff:0, daz:0})) }) },
+  move: { note: 'Jammer 1000 snapshot\'ta 120° döner. RLS (λ = 0.995) null\'u takip eder. "Oynat" ile izle; λ = 1 yapınca takip kaybolur.',
+    apply: S => Object.assign(S, { solver:'rls', lam:0.995, K:3000, jams: [{az:60,el:20,js:50,type:'cw',bw:0,foff:0,daz:120}] }) },
+  near: { note: 'Jammer hedef uydudan (#2) yaklaşık 8° uzakta. MVDR uyduya kazanç vermeye çalışırken null yakında açılır: uydu kazancı ve SINR düşer.',
+    apply: S => Object.assign(S, { cons:'mvdr', target:1, multibeam:true, jams: [{az:118,el:36,js:55,type:'cw',bw:0,foff:0,daz:0}] }) }
+};
+let S = defaultState();
+try { const saved = localStorage.getItem('crpa-state'); if (saved) S = Object.assign(defaultState(), JSON.parse(saved)); } catch (e) {}
+function saveState() { try { localStorage.setItem('crpa-state', JSON.stringify(S)); } catch (e) {} }
+
+// ---------------------------- kontrol bağlama ----------------------------
+function syncControls() {
+  document.querySelectorAll('#rack [data-k]').forEach(el => { const v = S[el.dataset.k];
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = String(v); });
+  $('#cutEl').value = S.cutEl; renderLists();
+}
+document.querySelectorAll('#rack [data-k]').forEach(el => el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => {
+  const k = el.dataset.k, t = el.dataset.t; let v = el.type === 'checkbox' ? el.checked : el.value;
+  if (t === 'int') v = parseInt(v, 10); else if (t === 'num') v = parseFloat(v);
+  if ((t === 'int' || t === 'num') && !isFinite(v)) return;
+  S[k] = v;
+  if (k === 'band' && BANDS[v]) { S.f0MHz = BANDS[v].f; S.BMHz = BANDS[v].B; $('#c_f0').value = S.f0MHz; $('#c_B').value = S.BMHz; }
+  if (k === 'f0MHz') { S.band = 'custom'; $('#c_band').value = 'custom'; }
+  schedule();
+}));
+const JTYPES = [['cw','CW'],['nb','Dar bant'],['wb','Geniş bant'],['chirp','Chirp'],['pulse','Darbeli']];
+function renderLists() {
+  if (S.target >= S.sats.length) S.target = 0;
+  $('#satList').innerHTML = S.sats.map((s, i) => `<div class="item sat"><div class="hd"><b>● Uydu ${i+1}</b><span><label style="flex-direction:row;gap:4px;align-items:center"><input type="radio" name="tgt" data-i="${i}" ${S.target === i ? 'checked' : ''} style="width:auto"> hedef</label></span><button class="x" data-del="sat" data-i="${i}" aria-label="Uydu ${i+1}'i sil">×</button></div>
+    <label>az (°)<input type="number" step="1" data-l="sats" data-i="${i}" data-f="az" value="${s.az}"></label>
+    <label>el (°)<input type="number" step="1" min="0" max="90" data-l="sats" data-i="${i}" data-f="el" value="${s.el}"></label>
+    <label>C/N₀ (dB-Hz)<input type="number" step="1" data-l="sats" data-i="${i}" data-f="cn0" value="${s.cn0}"></label><span></span></div>`).join('');
+  $('#jamList').innerHTML = S.jams.map((j, i) => `<div class="item jam"><div class="hd"><b>▲ Jammer ${i+1}</b><button class="x" data-del="jam" data-i="${i}" aria-label="Jammer ${i+1}'i sil">×</button></div>
+    <label>az (°)<input type="number" step="1" data-l="jams" data-i="${i}" data-f="az" value="${j.az}"></label>
+    <label>el (°)<input type="number" step="1" min="0" max="90" data-l="jams" data-i="${i}" data-f="el" value="${j.el}"></label>
+    <label>J/S (dB)<input type="number" step="1" data-l="jams" data-i="${i}" data-f="js" value="${j.js}"></label>
+    <label>tip<select data-l="jams" data-i="${i}" data-f="type">${JTYPES.map(([v, t]) => `<option value="${v}" ${j.type === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>BW (MHz)<input type="number" step="0.1" min="0" data-l="jams" data-i="${i}" data-f="bw" value="${j.bw}"></label>
+    <label>f ofset (MHz)<input type="number" step="0.1" data-l="jams" data-i="${i}" data-f="foff" value="${j.foff}"></label>
+    <label>hız (°/1000 snp)<input type="number" step="10" data-l="jams" data-i="${i}" data-f="daz" value="${j.daz}"></label><span></span></div>`).join('');
+}
+['#satList', '#jamList'].forEach(sel => {
+  $(sel).addEventListener('input', e => { const el = e.target; if (!el.dataset.l) return; const o = S[el.dataset.l][+el.dataset.i];
+    if (el.dataset.f === 'type') o.type = el.value; else { const v = parseFloat(el.value); if (!isFinite(v)) return; o[el.dataset.f] = v; } schedule(); });
+  $(sel).addEventListener('change', e => { const el = e.target; if (el.name === 'tgt') { S.target = +el.dataset.i; schedule(); } });
+  $(sel).addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; const l = b.dataset.del === 'sat' ? S.sats : S.jams;
+    if (b.dataset.del === 'sat' && l.length <= 1) return; l.splice(+b.dataset.i, 1); renderLists(); schedule(); });
+});
+$('#addSat').addEventListener('click', () => { if (S.sats.length >= 8) return; S.sats.push({ az: Math.round(Math.random() * 360), el: 20 + Math.round(Math.random() * 60), cn0: 45 }); renderLists(); schedule(); });
+$('#addJam').addEventListener('click', () => { if (S.jams.length >= 8) return; S.jams.push({ az: Math.round(Math.random() * 360), el: 5 + Math.round(Math.random() * 30), js: 55, type: 'cw', bw: 0, foff: 0, daz: 0 }); renderLists(); schedule(); });
+$('#btnPreset').addEventListener('click', () => { const p = PRESETS[$('#preset').value]; S = defaultState(); p.apply(S); $('#presetNote').textContent = p.note; syncControls(); runNow(); });
+$('#preset').addEventListener('change', () => { $('#presetNote').textContent = PRESETS[$('#preset').value].note; });
+$('#cutEl').addEventListener('input', () => { S.cutEl = +$('#cutEl').value; if (lastSim) renderPolar(lastSim); saveState(); });
+$('#convY').addEventListener('change', () => lastConv && renderConv(lastSim, lastConv));
+
+// ---------------------------- çalıştırma ----------------------------
+let lastSim = null, lastConv = null, timer = null, busy = false, anim = null;
+function schedule() { saveState(); clearTimeout(timer); timer = setTimeout(runNow, 120); }
+function runNow() {
+  if (anim) stopAnim();
+  try { const t0 = performance.now(); lastSim = simulate(S);
+    const kinds = lastSim.md.D > 60 ? [S.solver === 'smi' ? 'smi' : S.solver] : ['lms', 'nlms', 'rls', 'smi'];
+    lastConv = convergence(lastSim, kinds); lastSim.ms = performance.now() - t0;
+  } catch (e) { console.error(e); $('#flags').innerHTML = `<span class="pill bad">Hata: ${String(e.message || e)}</span>`; return; }
+  if (curTab === 'sim') renderSim();
+}
+function renderSim() { const r = lastSim; if (!r) return;
+  renderKpis(r); renderSky(r); renderTable(r); renderPolar(r); render3D(r); renderEig(r); renderConv(r, lastConv); renderW(r); renderF(r); }
+
+// ---------------------------- KPI ----------------------------
+function renderKpis(r, w) {
+  const m = w ? metricsFor(r, w) : r.met, t = m.sats[r.S.target] || m.sats[0], locked = m.sats.filter(s => s.lock).length;
+  const worst = m.jams.length ? Math.max(...m.jams.map(j => j.depth)) : null, dof = r.md.N - 1;
+  $('#kpis').innerHTML = [
+    ['Hedef uydu SINR<sub>out</sub>', f1(t.sinrOut) + ' dB', 'uydu ' + (r.S.target + 1)],
+    ['SINR iyileşmesi', f1(t.impr) + ' dB', 'tek antene göre'],
+    ['En sığ null', worst == null ? '—' : f1(worst) + ' dB', 'uyarlamasıza göre'],
+    ['Kilitli uydu', locked + ' / ' + m.sats.length, 'eşik ' + r.S.cn0Th + ' dB-Hz'],
+    ['Jammer / uzay DoF', r.S.jams.length + ' / ' + dof, 'N−1 = ' + dof + (r.md.M > 1 ? ', N·M = ' + r.md.D : '')]
+  ].map(([a, b, c]) => `<div class="kpi"><span>${a}</span><b>${b}</b><i>${c}</i></div>`).join('');
+  const fl = [];
+  if (r.S.jams.length > dof && r.md.M === 1) fl.push('<span class="pill bad">Serbestlik derecesi aşıldı</span>');
+  else if (r.S.jams.length) fl.push('<span class="pill ok">Jammer sayısı ≤ N−1</span>');
+  if (r.clip > 0.001) fl.push(`<span class="pill warn">ADC kırpma %${(100 * r.clip).toFixed(1)}</span>`);
+  if (r.diverged) fl.push('<span class="pill bad">LMS ıraksadı (μ çok büyük)</span>');
+  if (r.S.cons === 'mvdr' && r.S.solver === 'smi' && r.S.multibeam) fl.push('<span class="pill ok">Çok ışınlı MVDR: tabloda her uydu kendi ağırlığıyla</span>');
+  if (r.S.d > 1 / (1 + 1)) fl.push('<span class="pill warn">d/λ > 0.5: grating lobe riski</span>');
+  fl.push(`<span class="pill" style="color:var(--muted)">hesap ${r.ms ? r.ms.toFixed(0) : '–'} ms</span>`);
+  $('#flags').innerHTML = fl.join('');
+}
+function metricsFor(r, w) { const rr = Object.assign({}, r, { w }); return metrics(rr); }
+
+// ---------------------------- gökyüzü haritası (canvas) ----------------------------
+const sky = $('#sky'); let skyGeom = null, drag = null, skyImg = null;
+function patQ(md) { return (md.M > 1 || md.B > 5e6 || md.tau.some(t => t !== 0)) ? 5 : 1; }
+function renderSky(r, w) {
+  w = w || r.w; const md = r.md, pf = patternFn(md, w, patQ(md)), RES = 96;
+  const vals = new Float64Array(RES * RES).fill(NaN); let mx = -1e9;
+  for (let py = 0; py < RES; py++) for (let px = 0; px < RES; px++) { const x = (px + 0.5) / RES * 2 - 1, y = 1 - (py + 0.5) / RES * 2, rr = Math.hypot(x, y);
+    if (rr > 1) continue; const el = 90 * (1 - rr), az = Math.atan2(x, y) / D2R, v = db(pf(az, el)); vals[py * RES + px] = v; if (v > mx) mx = v; }
+  const dyn = r.S.dyn || 60, lo = mx - dyn;
+  const off = document.createElement('canvas'); off.width = RES; off.height = RES; const oc = off.getContext('2d'), im = oc.createImageData(RES, RES);
+  for (let i = 0; i < RES * RES; i++) { const v = vals[i]; if (isNaN(v)) { im.data[4*i+3] = 0; continue; } const [R, G, B] = cmap((v - lo) / dyn);
+    im.data[4*i] = R; im.data[4*i+1] = G; im.data[4*i+2] = B; im.data[4*i+3] = 255; }
+  oc.putImageData(im, 0, 0); skyImg = { off, lo, mx };
+  drawSky(r);
+  $('#cbarG').style.background = 'linear-gradient(90deg,' + VIRIDIS.map(([t, c]) => c + ' ' + (t * 100) + '%').join(',') + ')';
+  $('#cbarLo').textContent = lo.toFixed(0); $('#cbarHi').textContent = mx.toFixed(0);
+}
+function drawSky(r) {
+  const t = tk(), dpr = window.devicePixelRatio || 1, W = sky.clientWidth || 400; sky.width = W * dpr; sky.height = W * dpr;
+  const ctx = sky.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, W);
+  const pad = 22, R = W / 2 - pad, cx = W / 2, cy = W / 2; skyGeom = { R, cx, cy };
+  if (skyImg) { ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, TWO_PI); ctx.clip(); ctx.imageSmoothingEnabled = true; ctx.drawImage(skyImg.off, cx - R, cy - R, 2 * R, 2 * R); ctx.restore(); }
+  ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1;
+  [0, 30, 60].forEach(e => { ctx.beginPath(); ctx.arc(cx, cy, R * (1 - e / 90), 0, TWO_PI); ctx.stroke(); });
+  for (let a = 0; a < 360; a += 45) { const x = Math.sin(a * D2R), y = -Math.cos(a * D2R); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * x, cy + R * y); ctx.stroke(); }
+  ctx.fillStyle = t.muted; ctx.font = '11px IBM Plex Mono, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  [['K', 0], ['D', 90], ['G', 180], ['B', 270]].forEach(([s, a]) => ctx.fillText(s, cx + (R + 11) * Math.sin(a * D2R), cy - (R + 11) * Math.cos(a * D2R)));
+  ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '10px IBM Plex Mono, monospace'; ['30°', '60°'].forEach((s, i) => ctx.fillText(s, cx + 4, cy - R * (1 - (i + 1) * 30 / 90) + 8));
+  const pos = (az, el) => { const rr = R * (1 - el / 90); return [cx + rr * Math.sin(az * D2R), cy - rr * Math.cos(az * D2R)]; };
+  const S_ = r.S, tEnd = anim ? anim.k : r.tEnd;
+  S_.sats.forEach((s, i) => { const [x, y] = pos(s.az, s.el); ctx.beginPath(); ctx.arc(x, y, 6.5, 0, TWO_PI); ctx.fillStyle = t.sat; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();
+    if (i === S_.target) { ctx.beginPath(); ctx.arc(x, y, 11, 0, TWO_PI); ctx.strokeStyle = t.sat; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.fillStyle = '#fff'; ctx.font = '600 9px IBM Plex Sans, sans-serif'; ctx.fillText(String(i + 1), x, y + 0.5); });
+  S_.jams.forEach((j, i) => { const [x, y] = pos(((jamAzUI(j, tEnd) % 360) + 360) % 360, j.el); ctx.beginPath(); ctx.moveTo(x, y - 9); ctx.lineTo(x + 8, y + 6); ctx.lineTo(x - 8, y + 6); ctx.closePath();
+    ctx.fillStyle = t.jam; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = '600 9px IBM Plex Sans, sans-serif'; ctx.fillText(String(i + 1), x, y + 1.5); });
+}
+const jamAzUI = (j, t) => j.az + (j.daz || 0) * (t || 0) / 1000;
+function skyHit(ev) { if (!skyGeom || !lastSim) return null; const b = sky.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top, { R, cx, cy } = skyGeom;
+  const all = [...S.jams.map((o, i) => ['jams', i, o]), ...S.sats.map((o, i) => ['sats', i, o])];
+  for (const [l, i, o] of all) { const rr = R * (1 - o.el / 90), px = cx + rr * Math.sin(o.az * D2R), py = cy - rr * Math.cos(o.az * D2R); if (Math.hypot(px - x, py - y) < 13) return { l, i }; }
+  return null; }
+function skyPos(ev) { const b = sky.getBoundingClientRect(), { R, cx, cy } = skyGeom, x = ev.clientX - b.left - cx, y = -(ev.clientY - b.top - cy);
+  const rr = Math.min(1, Math.hypot(x, y) / R); return { az: Math.round(((Math.atan2(x, y) / D2R) + 360) % 360), el: Math.round(Math.max(0, Math.min(90, 90 * (1 - rr)))) }; }
+let dragPending = false;
+sky.addEventListener('pointerdown', ev => { const h = skyHit(ev); if (!h) return; if (anim) stopAnim(); drag = h; sky.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+sky.addEventListener('pointermove', ev => { if (!drag) { sky.style.cursor = skyHit(ev) ? 'grab' : 'crosshair'; return; }
+  const p = skyPos(ev), o = S[drag.l][drag.i]; o.az = p.az; o.el = p.el;
+  if (!dragPending) { dragPending = true; requestAnimationFrame(() => { dragPending = false; runNow(); }); } });
+const endDrag = () => { if (!drag) return; drag = null; renderLists(); saveState(); };
+sky.addEventListener('pointerup', endDrag); sky.addEventListener('pointercancel', endDrag);
+window.addEventListener('resize', () => { if (lastSim && curTab === 'sim') drawSky(lastSim); });
+
+// ---------------------------- tablo ----------------------------
+function renderTable(r, w) {
+  const m = w ? metricsFor(r, w) : r.met, S_ = r.S;
+  let h = '<table><thead><tr><th>Uydu</th><th>az / el (°)</th><th>C/N₀ (dB-Hz)</th><th>|wᴴa|² (dB)</th><th>SINR in (dB)</th><th>SINR out (dB)</th><th>İyileşme (dB)</th><th>C/N₀ eff (dB-Hz)</th><th>Kilit</th></tr></thead><tbody>';
+  S_.sats.forEach((s, i) => { const x = m.sats[i]; h += `<tr><td><span class="dots">●</span> ${i + 1}${i === S_.target ? ' (hedef)' : ''}</td><td>${s.az} / ${s.el}</td><td>${s.cn0}</td><td>${f1(x.gain)}</td><td>${f1(x.sinrIn)}</td><td>${f1(x.sinrOut)}</td><td>${f1(x.impr)}</td><td>${f1(x.cn0)}</td><td class="${x.lock ? 'ok' : 'bad'}">${x.lock ? 'kilitli' : 'kayıp'}</td></tr>`; });
+  h += '</tbody></table>';
+  if (S_.jams.length) { h += '<table style="margin-top:10px"><thead><tr><th>Jammer</th><th>tip</th><th>az / el (°)</th><th>J/S (dB)</th><th>J/N giriş (dB)</th><th>Null derinliği (dB)</th><th>J/N çıkış (dB)</th><th>Durum</th></tr></thead><tbody>';
+    S_.jams.forEach((j, i) => { const x = m.jams[i], jn = j.js + CN0_REF - db(r.md.B);
+      h += `<tr><td><span class="dotj">▲</span> ${i + 1}</td><td>${(JTYPES.find(t => t[0] === j.type) || [0, j.type])[1]}</td><td>${Math.round(jamAzUI(j, anim ? anim.k : r.tEnd)) % 360} / ${j.el}</td><td>${j.js}</td><td>${f1(jn)}</td><td>${f1(x.depth)}</td><td>${f1(x.jnOut)}</td><td class="${x.ok ? 'ok' : 'bad'}">${x.ok ? 'bastırıldı' : 'gürültünün üstünde'}</td></tr>`; });
+    h += '</tbody></table>'; }
+  if (r.cmpM1 != null && !w) h += `<p class="note" style="margin-top:8px">Karşılaştırma: aynı veriyle yalnız uzay işleme (M = 1) hedef uydu SINR<sub>out</sub> = <b>${f1(r.cmpM1)} dB</b>; STAP (M = ${r.md.M}) = <b>${f1(m.sats[S_.target].sinrOut)} dB</b>.</p>`;
+  $('#tbl').innerHTML = h;
+}
+
+// ---------------------------- Plotly grafikleri ----------------------------
+function render3D(r, w) {
+  w = w || r.w; const md = r.md, pf = patternFn(md, w, patQ(md)), t = tk(), dyn = r.S.dyn || 60;
+  const azs = [], els = []; for (let a = 0; a <= 360; a += 6) azs.push(a); for (let e = 0; e <= 90; e += 3) els.push(e);
+  const Z = els.map(e => azs.map(a => db(pf(a, e)))); let mx = -1e9; Z.forEach(row => row.forEach(v => { if (v > mx) mx = v; }));
+  const X = [], Y = [], ZZ = [];
+  els.forEach((e, i) => { const xr = [], yr = [], zr = []; azs.forEach((a, k) => { const rr = Math.max(0, (Z[i][k] - mx + dyn) / dyn) + 0.02;
+    xr.push(rr * Math.cos(e * D2R) * Math.sin(a * D2R)); yr.push(rr * Math.cos(e * D2R) * Math.cos(a * D2R)); zr.push(rr * Math.sin(e * D2R)); }); X.push(xr); Y.push(yr); ZZ.push(zr); });
+  const mk = (list, col, sym, name, tEnd) => ({ type: 'scatter3d', mode: 'markers+text', name, x: list.map(o => 1.1 * Math.cos(o.el * D2R) * Math.sin(jamAzUI(o, tEnd) * D2R)),
+    y: list.map(o => 1.1 * Math.cos(o.el * D2R) * Math.cos(jamAzUI(o, tEnd) * D2R)), z: list.map(o => 1.1 * Math.sin(o.el * D2R)), text: list.map((_, i) => String(i + 1)),
+    textfont: { color: t.fg, size: 10 }, marker: { size: 5, color: col, symbol: sym } });
+  plot('p3d', [{ type: 'surface', x: X, y: Y, z: ZZ, surfacecolor: Z, cmin: mx - dyn, cmax: mx, colorscale: VIRIDIS, showscale: true, colorbar: { title: { text: 'dB', font: { size: 10 } }, len: 0.6, thickness: 10, tickfont: { size: 9, color: t.muted } }, hovertemplate: 'dB=%{surfacecolor:.1f}<extra></extra>' },
+    mk(r.S.sats.map(s => Object.assign({}, s, { daz: 0 })), t.sat, 'circle', 'uydu', 0), mk(r.S.jams, t.jam, 'diamond', 'jammer', anim ? anim.k : r.tEnd)],
+    lay({ margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false, scene: { aspectmode: 'data', xaxis: { visible: false }, yaxis: { visible: false }, zaxis: { visible: false }, camera: { eye: { x: 1.3, y: -1.3, z: 0.9 } } } }));
+}
+function renderPolar(r, w) {
+  w = w || r.w; const md = r.md, pf = patternFn(md, w, patQ(md)), t = tk(), el = S.cutEl, dyn = r.S.dyn || 60, wq = quiescent(r.c, md.D), pq = patternFn(md, wq, patQ(md));
+  const th = [], rr = [], rq = []; let mx = -1e9; for (let a = 0; a <= 360; a += 1) { const v = db(pf(a, el)); th.push(a); rr.push(v); rq.push(db(pq(a, el))); if (v > mx) mx = v; }
+  $('#cutElV').textContent = el + '°'; $('#cutLbl').textContent = 'el = ' + el + '°, uyarlamalı ve uyarlamasız';
+  const lo = mx - dyn, cl = a => a.map(v => Math.max(v, lo));
+  const tEnd = anim ? anim.k : r.tEnd;
+  plot('pPolar', [
+    { type: 'scatterpolar', theta: th, r: cl(rq), name: 'uyarlamasız', line: { color: t.muted, width: 1, dash: 'dot' } },
+    { type: 'scatterpolar', theta: th, r: cl(rr), name: 'uyarlamalı', line: { color: t.accent, width: 2 } },
+    { type: 'scatterpolar', mode: 'markers', theta: r.S.jams.map(j => jamAzUI(j, tEnd)), r: r.S.jams.map(() => mx), name: 'jammer az', marker: { color: t.jam, symbol: 'triangle-up', size: 9 } },
+    { type: 'scatterpolar', mode: 'markers', theta: r.S.sats.map(s => s.az), r: r.S.sats.map(() => mx), name: 'uydu az', marker: { color: t.sat, size: 8 } }],
+    lay({ margin: { l: 30, r: 30, t: 20, b: 30 }, polar: { bgcolor: 'rgba(0,0,0,0)', angularaxis: { rotation: 90, direction: 'clockwise', gridcolor: t.grid, linecolor: t.line, tickfont: { size: 9, color: t.muted } },
+      radialaxis: { range: [lo, mx + 2], gridcolor: t.grid, linecolor: t.line, tickfont: { size: 9, color: t.muted }, angle: 90 } } }));
+}
+function renderEig(r) {
+  const md = r.md, R = r.Rh || r.Rfull, t = tk(); let ev, lbl;
+  if (md.D <= 48) { ev = LA.eigH(R, md.D); lbl = md.M > 1 ? 'uzay-zaman R̂ (' + md.D + '×' + md.D + ')' : 'R̂ (' + md.N + '×' + md.N + ')'; }
+  else { const N = md.N, Rs = new Float64Array(2 * N * N); for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const a = 2 * (i * N + j), b = 2 * ((i * md.M + md.pc) * md.D + j * md.M + md.pc); Rs[a] = R[b]; Rs[a+1] = R[b+1]; }
+    ev = LA.eigH(Rs, N); lbl = 'uzaysal alt blok (N×N)'; }
+  if (r.S.covIdeal || !r.Rh) lbl += ', ideal R';
+  $('#eigLbl').textContent = lbl;
+  const floor = 1 + Math.max(...md.qn); const y = ev.map(e => db(e));
+  plot('pEig', [{ type: 'bar', x: ev.map((_, i) => i + 1), y, marker: { color: ev.map(e => e > 3 * floor ? t.jam : t.muted) }, hovertemplate: 'λ%{x} = %{y:.1f} dB<extra></extra>', name: 'özdeğer' },
+    { type: 'scatter', mode: 'lines', x: [0.5, ev.length + 0.5], y: [db(floor), db(floor)], line: { color: t.accent, dash: 'dash', width: 1 }, name: 'gürültü tabanı σ²' }],
+    lay({ xaxis: ax('özdeğer sırası', { dtick: ev.length > 16 ? 5 : 1 }), yaxis: ax('λ (dB, σ² = 0 dB)'), bargap: 0.25 }));
+}
+function renderConv(r, cv) {
+  if (!cv) return; const t = tk(), yk = $('#convY').value, cols = { lms: t.accent, nlms: t.warn, rls: t.sat, smi: t.jam }, names = { lms: 'LMS (Frost)', nlms: 'NLMS', rls: 'RLS', smi: 'SMI (büyüyen K)' };
+  const data = Object.keys(cols).filter(k => cv[k]).map(k => ({ type: 'scatter', mode: 'lines', name: names[k] + (cv[k].diverged ? ' · ıraksadı' : ''), x: cv[k].it, y: yk === 'sinr' ? cv[k].sinr : cv[k].pw,
+    line: { color: cols[k], width: k === r.S.solver ? 3 : 1.4, dash: (k === 'nlms' || k === 'rls') ? 'dash' : 'solid' } }));
+  if (yk === 'sinr' && cv.opt != null) data.push({ type: 'scatter', mode: 'lines', name: 'optimum (ideal R)', x: [1, r.K], y: [cv.opt, cv.opt], line: { color: t.muted, dash: 'dash', width: 1 } });
+  if (anim) data.push({ type: 'scatter', mode: 'lines', name: 'animasyon', x: [anim.k, anim.k], y: yk === 'sinr' ? [cv.opt - 60, cv.opt + 5] : [-10, 60], line: { color: t.fg, width: 1, dash: 'dot' }, showlegend: false });
+  plot('pConv', data, lay({ xaxis: ax('snapshot k', { type: 'log' }), yaxis: ax(yk === 'sinr' ? 'SINR out (dB)' : 'ortalama |y|² (dB, σ² = 0 dB)') }));
+}
+function renderW(r, w) {
+  w = w || r.w; const md = r.md, t = tk(), N = md.N, mag = [], ph = [];
+  for (let m = 0; m < N; m++) { const k = 2 * (m * md.M + md.pc); mag.push(db(w[k] * w[k] + w[k+1] * w[k+1])); ph.push(Math.atan2(w[k+1], w[k]) / D2R); }
+  const re = [], im = [], lb = []; for (let i = 0; i < md.D; i++) { re.push(w[2*i]); im.push(w[2*i+1]); lb.push('e' + (Math.floor(i / md.M) + 1) + (md.M > 1 ? ' t' + (i % md.M) : '')); }
+  const R0 = Math.max(1e-6, ...re.map((x, i) => Math.hypot(x, im[i]))) * 1.1, circ = Array.from({length: 73}, (_, i) => i * 5 * D2R);
+  plot('pW', [{ type: 'bar', x: mag.map((_, i) => 'e' + (i + 1)), y: mag, name: '|w| (dB)', marker: { color: t.accent }, xaxis: 'x', yaxis: 'y' },
+    { type: 'scatter', mode: 'markers', x: mag.map((_, i) => 'e' + (i + 1)), y: ph, name: '∠w (°)', marker: { color: t.warn, size: 8, symbol: 'diamond' }, xaxis: 'x', yaxis: 'y2' },
+    { type: 'scatter', mode: 'lines', x: circ.map(a => R0 / 1.1 * Math.cos(a)), y: circ.map(a => R0 / 1.1 * Math.sin(a)), line: { color: t.line, width: 1 }, xaxis: 'x3', yaxis: 'y3', showlegend: false, hoverinfo: 'skip' },
+    { type: 'scatter', mode: 'markers', x: re, y: im, text: lb, name: 'w (kompleks)', marker: { color: t.sat, size: 7 }, xaxis: 'x3', yaxis: 'y3', hovertemplate: '%{text}: %{x:.3f} %{y:+.3f}j<extra></extra>' }],
+    lay({ margin: { l: 46, r: 40, t: 8, b: 42 }, xaxis: ax('', { domain: [0, 0.5] }), yaxis: ax('|w| (dB)'), yaxis2: ax('faz (°)', { overlaying: 'y', side: 'right', range: [-180, 180], showgrid: false }),
+      xaxis3: ax('Re', { domain: [0.64, 1], anchor: 'y3', range: [-R0, R0] }), yaxis3: ax('Im', { anchor: 'x3', range: [-R0, R0], scaleanchor: 'x3' }) }));
+}
+function renderF(r, w) {
+  w = w || r.w; const md = r.md, t = tk(), fs = []; for (let i = 0; i <= 100; i++) fs.push(md.B * (i / 100 - 0.5));
+  const tEnd = anim ? anim.k : r.tEnd, dashes = ['solid', 'dash', 'dot', 'dashdot', 'longdash', 'longdashdot', 'solid', 'dash'];
+  const data = r.S.jams.map((j, i) => ({ type: 'scatter', mode: 'lines', name: 'jammer ' + (i + 1), x: fs.map(f => f / 1e6), y: fs.map(f => db(resp(md, w, jamAzUI(j, tEnd), j.el, f))), line: { color: t.jam, dash: dashes[i], width: 1.6 } }));
+  const s = r.S.sats[r.S.target]; if (s) data.push({ type: 'scatter', mode: 'lines', name: 'hedef uydu', x: fs.map(f => f / 1e6), y: fs.map(f => db(resp(md, w, s.az, s.el, f))), line: { color: t.sat, width: 2 } });
+  plot('pF', data, lay({ xaxis: ax('baseband frekans f − f₀ (MHz)'), yaxis: ax('|H(θ,f)|² (dB)') }));
+}
+
+// ---------------------------- animasyon ----------------------------
+function startAnim() {
+  if (!lastSim) runNow(); const r = lastSim, md = r.md;
+  const kind = S.solver, ad = makeAdapter(kind, md, r.c, Object.assign({}, r.prm, { win: kind === 'smi' ? 10 * md.D : 0 }));
+  anim = { r, ad, k: 0, x: new Float64Array(2 * md.D), raf: 0 };
+  $('#btnPlay').disabled = true; $('#btnStop').disabled = false;
+  const per = () => +$('#animSpeed').value;
+  const tick = () => { if (!anim) return; const n = Math.min(per(), r.K - anim.k);
+    for (let i = 0; i < n; i++) { anim.ad.step(snap(md, r.X, anim.k + md.M - 1, anim.x)); anim.k++; }
+    const w = anim.ad.w(), wc = Float64Array.from(w);
+    if (anim.ad.diverged()) { $('#animProg').textContent = 'ıraksadı @ k = ' + anim.k; stopAnim(true); return; }
+    const rr = Object.assign({}, r, { tEnd: anim.k, Rin: S.jams.some(j => j.daz) ? buildR(md, S, false, anim.k) : r.Rin });
+    renderSky(rr, wc); renderPolar(rr, wc); renderKpis(rr, wc); renderTable(rr, wc);
+    if (anim.k % (per() * 6) < per()) { renderW(rr, wc); renderConv(r, lastConv); }
+    $('#animProg').textContent = 'k = ' + anim.k + ' / ' + r.K;
+    if (anim.k >= r.K) { renderW(rr, wc); renderF(rr, wc); render3D(rr, wc); stopAnim(true); return; }
+    anim.raf = requestAnimationFrame(tick); };
+  anim.raf = requestAnimationFrame(tick);
+}
+function stopAnim(keep) { if (anim) cancelAnimationFrame(anim.raf); anim = null; $('#btnPlay').disabled = false; $('#btnStop').disabled = true; if (!keep) $('#animProg').textContent = 'durdu'; }
+$('#btnPlay').addEventListener('click', startAnim);
+$('#btnStop').addEventListener('click', () => { stopAnim(); if (lastSim) renderSim(); });
+
+// ---------------------------- dışa aktarma ----------------------------
+function openModal(title, note, bodyHtml, btns) { $('#mTitle').textContent = title; $('#mNote').textContent = note; $('#mBody').innerHTML = bodyHtml; $('#mBtns').innerHTML = '';
+  (btns || []).forEach(([txt, fn]) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = txt; b.addEventListener('click', fn); $('#mBtns').appendChild(b); });
+  $('#modal').hidden = false; }
+$('#mClose').addEventListener('click', () => { $('#modal').hidden = true; });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').hidden = true; });
+function tryDownload(name, text, mime) { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: mime })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {} }
+function exportText(name, text, mime) {
+  openModal(name, 'Dosya indirmesi denendi. Gömülü görünümde indirme engelliyse metni kopyalayıp kaydet.', `<textarea id="mText" readonly></textarea>`,
+    [['Panoya kopyala', () => { const ta = $('#mText'); navigator.clipboard && navigator.clipboard.writeText(ta.value).catch(() => { ta.select(); }); if (!navigator.clipboard) ta.select(); }], ['Yeniden indir', () => tryDownload(name, text, mime)]]);
+  $('#mText').value = text; tryDownload(name, text, mime); }
+$('#exJson').addEventListener('click', () => exportText('crpa-senaryo.json', JSON.stringify(S, null, 2), 'application/json'));
+$('#imJson').addEventListener('click', () => {
+  openModal('Senaryo yükle', 'JSON dosyası seç ya da metni yapıştır.', `<textarea id="mText" placeholder='{"N":7, ...}'></textarea>`,
+    [['Dosya seç…', () => $('#fileIn').click()], ['Yapıştırılanı yükle', () => loadJson($('#mText').value)]]); });
+$('#fileIn').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => loadJson(String(rd.result)); rd.readAsText(f); e.target.value = ''; });
+function loadJson(txt) { try { const o = JSON.parse(txt); if (!o || !Array.isArray(o.sats) || !Array.isArray(o.jams)) throw new Error('sats ve jams dizileri gerekli');
+    S = Object.assign(defaultState(), o); syncControls(); $('#modal').hidden = true; runNow(); saveState(); }
+  catch (e) { $('#mNote').textContent = 'Yüklenemedi: ' + e.message; } }
+$('#exW').addEventListener('click', () => { if (!lastSim) return; const r = lastSim, md = r.md; let s = 'eleman,tap,re,im,genlik_dB,faz_derece\n';
+  for (let m = 0; m < md.N; m++) for (let p = 0; p < md.M; p++) { const k = 2 * (m * md.M + p), re = r.w[k], im = r.w[k+1]; s += `${m+1},${p},${re.toExponential(6)},${im.toExponential(6)},${db(re*re+im*im).toFixed(3)},${(Math.atan2(im, re) / D2R).toFixed(3)}\n`; }
+  exportText('crpa-agirliklar.csv', s, 'text/csv'); });
+$('#exP').addEventListener('click', () => { if (!lastSim) return; const r = lastSim, pf = patternFn(r.md, r.w, patQ(r.md)); let s = 'az_derece,el_derece,AF_dB\n';
+  for (let e = 0; e <= 90; e += 5) for (let a = 0; a < 360; a += 5) s += `${a},${e},${db(pf(a, e)).toFixed(3)}\n`; exportText('crpa-desen.csv', s, 'text/csv'); });
+$('#exT').addEventListener('click', () => { if (!lastSim) return; const r = lastSim, m = r.met; let s = 'tur,no,az,el,giris,sonuc1,sonuc2,sonuc3,durum\n';
+  r.S.sats.forEach((x, i) => { const q = m.sats[i]; s += `uydu,${i+1},${x.az},${x.el},${x.cn0},SINRout=${q.sinrOut.toFixed(2)},iyilesme=${q.impr.toFixed(2)},CN0eff=${q.cn0.toFixed(2)},${q.lock ? 'kilitli' : 'kayip'}\n`; });
+  r.S.jams.forEach((x, i) => { const q = m.jams[i]; s += `jammer,${i+1},${x.az},${x.el},${x.js},null=${q.depth.toFixed(2)},JNout=${q.jnOut.toFixed(2)},,${q.ok ? 'bastirildi' : 'ustte'}\n`; });
+  exportText('crpa-tablo.csv', s, 'text/csv'); });
+$('#exPng').addEventListener('click', async () => { if (!lastSim) return; const items = [['Gökyüzü haritası', sky.toDataURL('image/png')]];
+  if (hasPlotly()) for (const [id, n] of [['p3d', '3B desen'], ['pPolar', 'Polar kesit'], ['pEig', 'Özdeğerler'], ['pConv', 'Yakınsama'], ['pW', 'Ağırlıklar'], ['pF', 'Frekans yanıtı']]) {
+    try { items.push([n, await Plotly.toImage(document.getElementById(id), { format: 'png', width: 1000, height: 640 })]); } catch (e) {} }
+  openModal('Grafikler (PNG)', 'Görsele sağ tıklayıp (mobilde basılı tutup) kaydet. Yerel dosyada açtıysan "indir" bağlantıları da çalışır.',
+    '<div class="imgs">' + items.map(([n, u], i) => `<figure><img src="${u}" alt="${n}"><figcaption>${n} · <a href="${u}" download="crpa-${i + 1}.png">indir</a></figcaption></figure>`).join('') + '</div>'); });
+
+// ---------------------------- doğrulama sekmesi ----------------------------
+$('#btnTest').addEventListener('click', () => { $('#testProg').textContent = 'çalışıyor…'; setTimeout(() => { const t0 = performance.now(), T = selfTests(), ms = performance.now() - t0;
+  const ok = T.filter(t => t.pass).length;
+  $('#testTbl').innerHTML = '<table><thead><tr><th>Test</th><th>Kriter</th><th>Ölçülen</th><th>Sonuç</th></tr></thead><tbody>' + T.map(t => `<tr><td style="white-space:normal">${t.name}</td><td>${t.crit}</td><td>${t.val}</td><td class="${t.pass ? 'ok' : 'bad'}">${t.pass ? 'GEÇTİ' : 'KALDI'}</td></tr>`).join('') + '</tbody></table>';
+  $('#testProg').textContent = `${ok} / ${T.length} geçti · ${ms.toFixed(0)} ms`; }, 30); });
+
+// ======================================================================
+// ANLATIM: 7 adım
+// ======================================================================
+const STEPS = [
+ { t: 'Problem', h: 'GNSS sinyali gürültünün altında' },
+ { t: 'Geometri', h: 'Dizi geometrisi ve steering vector' },
+ { t: 'Sinyal modeli', h: 'Sinyal modeli ve kovaryans matrisi' },
+ { t: 'Öz-ayrışım', h: 'Öz-ayrışım ve serbestlik derecesi' },
+ { t: 'Ağırlıklar', h: 'Ağırlık hesabı: PI, MVDR, SMI, LMS/RLS, STAP' },
+ { t: 'Çıkış', h: 'Çıkış, dizi faktörü, null derinliği ve SINR' },
+ { t: 'Alıcı', h: 'Alıcıya etkisi: efektif C/N₀ ve kilit' }
+];
+let stepIdx = 0, subIdx = 0;
+try { stepIdx = Math.min(6, Math.max(0, +(localStorage.getItem('crpa-step') || 0))); } catch (e) {}
+function buildNav() { $('#stepNav').innerHTML = STEPS.map((s, i) => `<button data-i="${i}" aria-current="${i === stepIdx}"><b>${i + 1}</b>${s.t}</button>`).join('');
+  $('#stepNav').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { stepIdx = +b.dataset.i; try { localStorage.setItem('crpa-step', stepIdx); } catch (e) {} buildNav(); renderStep(); })); }
+const sl = (id, label, min, max, step, val, unit) => `<label class="field" style="grid-template-columns:1fr"><span>${label}: <b class="mono" id="${id}V">${val}${unit || ''}</b></span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" data-u="${unit || ''}"></label>`;
+function stepShell(i, html) { const s = STEPS[i];
+  return `<div><h4>Adım ${i + 1} / 7</h4><h2>${s.h}</h2></div>${html}
+  <div class="row2">${i > 0 ? `<button class="btn" id="prevS">← ${STEPS[i-1].t}</button>` : ''}${i < 6 ? `<button class="btn primary" id="nextS">${STEPS[i+1].t} →</button>` : `<button class="btn primary" id="toSim">Simülatöre geç →</button>`}</div>
+  <div class="refs panel"><h3>İleri okuma</h3><ol>
+    <li>H. L. Van Trees, <i>Optimum Array Processing</i> (Detection, Estimation, and Modulation Theory, Part IV), Wiley, 2002.</li>
+    <li>R. T. Compton Jr., <i>Adaptive Antennas: Concepts and Performance</i>, Prentice Hall, 1988.</li>
+    <li>I. J. Gupta, T. D. Moore ve ark., GPS anti-jam uzay-zaman uyarlamalı işleme (STAP/SFAP) makaleleri, Ohio State University ElectroScience Laboratory.</li>
+    <li>B. Widrow, S. D. Stearns, <i>Adaptive Signal Processing</i>, Prentice Hall, 1985.</li>
+    <li>O. L. Frost III, "An algorithm for linearly constrained adaptive array processing", <i>Proc. IEEE</i>, 1972.</li>
+    <li>I. S. Reed, J. D. Mallett, L. E. Brennan, "Rapid convergence rate in adaptive arrays", <i>IEEE Trans. AES</i>, 1974.</li></ol></div>`; }
+function bindSliders(fn) { $('#stepBox').querySelectorAll('input[type=range]').forEach(el => el.addEventListener('input', () => { $('#' + el.id + 'V').textContent = el.value + el.dataset.u; fn(); })); }
+const v = id => +$('#' + id).value;
+function mini(scn) { return Object.assign(baseScenario(), scn); }
+
+function renderStep() {
+  buildNav(); const i = stepIdx, box = $('#stepBox'); let html = '', after = () => {};
+  if (i === 0) {
+    html = `<p class="lead">Bir GPS L1 C/A sinyali yere yaklaşık −130 dBm ile ulaşır (ders kitabı değeri). 2.046 MHz bantta termal gürültü kTB ≈ −174 dBm/Hz + 63.1 dB ≈ −110.9 dBm'dir. Yani sinyal gürültünün yaklaşık 20 dB altındadır ve alıcı onu ancak kod korelasyonuyla (işlem kazancı) çıkarabilir.</p>
+    <div class="body"><p>Bir jammer'ın gücü çoğu zaman sinyalin 40–70 dB üstündedir. Korelasyondan sonra kalan gürültü + girişim yoğunluğu, takip döngüsünün gördüğü C/N₀'ı düşürür. Efektif C/N₀ kilit eşiğinin altına inince kod ve taşıyıcı takibi kopar. Tek antenli alıcı jammer'ı uzaysal olarak ayıramaz; CRPA'nın çözdüğü problem budur.</p>
+    <p>Q, jammer spektrumuna bağlı spektral ayrım katsayısıdır (dar bant ≈ 1, geniş bant Gauss gürültüsü ≈ 2), R<sub>c</sub> = 1.023 Mchip/s.</p></div>
+    <div class="formula" id="fx1"></div>
+    <div class="mini"><div class="plot" id="m1"></div><div class="ctrls">${sl('s1cn', 'Açık gökyüzü C/N₀', 35, 50, 1, 45, ' dB-Hz')}${sl('s1th', 'Kilit eşiği', 20, 35, 1, 28, ' dB-Hz')}<div class="readout" id="r1"></div><p class="asm-line"><span class="asm">VARSAYIM</span>Eşik 28 dB-Hz örnek bir takip eşiğidir.</p></div></div>`;
+    after = () => { tex($('#fx1'), String.raw`\left(\tfrac{C}{N_0}\right)_{\text{eff}} = \left[\frac{1}{(C/N_0)} + \frac{J/S}{Q\,R_c}\right]^{-1}`);
+      const draw = () => { const cn = lin(v('s1cn')), th = v('s1th'), t = tk(), js = []; for (let x = 0; x <= 80; x += 0.5) js.push(x);
+        const eff = Q => js.map(x => db(1 / (1 / cn + lin(x) / (Q * 1.023e6))));
+        const e1 = eff(1), e2 = eff(2), lost = Q => { const e = eff(Q); const k = e.findIndex(y => y < th); return k < 0 ? '> 80' : js[k].toFixed(1); };
+        $('#r1').textContent = `Kilit kaybı J/S:\n  Q = 1 (dar bant):  ${lost(1)} dB\n  Q = 2 (geniş bant): ${lost(2)} dB`;
+        plot('m1', [{ x: js, y: e1, name: 'Q = 1', line: { color: t.jam } }, { x: js, y: e2, name: 'Q = 2', line: { color: t.accent } }, { x: [0, 80], y: [th, th], name: 'kilit eşiği', line: { color: t.muted, dash: 'dash', width: 1 } }],
+          lay({ xaxis: ax('J/S (dB)'), yaxis: ax('efektif C/N₀ (dB-Hz)', { range: [0, 52] }) })); };
+      bindSliders(draw); draw(); };
+  }
+  if (i === 1) {
+    html = `<p class="lead">Dizinin her elemanı aynı düzlem dalgayı farklı bir gecikmeyle görür. Bu gecikmeler yönün parmak izidir: steering vector a(θ,φ).</p>
+    <div class="body"><p>r<sub>n</sub> = (x<sub>n</sub>, y<sub>n</sub>, z<sub>n</sub>) eleman konumu, θ zenit açısı (θ = 90° − el), φ azimut. Simülatörde azimut kuzeyden saat yönünde ölçülür. Ağırlıklar w ile toplanan çıkışın yöne bağlı kazancı dizi faktörüdür.</p>
+    <p>Elemanlar arası aralık d &gt; λ/2 olursa faz farkı 2π'yi aşar ve farklı yönler aynı steering vector'ü üretir: grating lobe. Aşağıda N elemanlı doğrusal dizi, θ₀ yönüne yönlendirilmiş düzgün ağırlıkla çiziliyor. d/λ'yı 0.5'in üstüne çıkarınca ikinci ana lobun belirdiğini gör.</p></div>
+    <div class="formula" id="fx2a"></div><div class="formula" id="fx2b"></div>
+    <div class="mini"><div class="plot" id="m2"></div><div class="ctrls">${sl('s2n', 'Eleman sayısı N', 2, 16, 1, 8)}${sl('s2d', 'd/λ', 0.2, 1.5, 0.05, 0.5)}${sl('s2t', 'Yönlendirme θ₀', -60, 60, 1, 30, '°')}<div class="readout" id="r2"></div></div></div>`;
+    after = () => { tex($('#fx2a'), String.raw`\mathbf a(\theta,\phi)=\Big[e^{\,j\frac{2\pi}{\lambda}\left(x_n\sin\theta\cos\phi+y_n\sin\theta\sin\phi+z_n\cos\theta\right)}\Big]_{n=1}^{N}`);
+      tex($('#fx2b'), String.raw`AF(\theta)=\mathbf w^H\mathbf a(\theta),\qquad \text{grating lobe yok} \iff \frac{d}{\lambda}<\frac{1}{1+|\sin\theta_0|}`);
+      const draw = () => { const N = v('s2n'), d = v('s2d'), t0 = v('s2t') * D2R, t = tk(), th = [], y = [];
+        for (let a = -90; a <= 90; a += 0.25) { const s = Math.sin(a * D2R) - Math.sin(t0); let re = 0, im = 0; for (let n = 0; n < N; n++) { re += Math.cos(TWO_PI * d * n * s); im += Math.sin(TWO_PI * d * n * s); }
+          th.push(a); y.push(Math.max(-40, db((re * re + im * im) / (N * N)))); }
+        const lim = 1 / (1 + Math.abs(Math.sin(t0)));
+        $('#r2').textContent = `sınır d/λ = ${lim.toFixed(3)}\n${d < lim ? 'grating lobe yok' : 'GRATING LOBE görünür alanda'}\nyarı güç hüzme genişliği ≈ ${(0.886 / (N * d * Math.max(0.2, Math.cos(t0))) / D2R).toFixed(1)}°`;
+        plot('m2', [{ x: th, y, name: '|AF|² (dB)', line: { color: d < lim ? t.accent : t.jam, width: 2 } }], lay({ showlegend: false, xaxis: ax('θ (°), broadside = 0'), yaxis: ax('|AF|² / N² (dB)', { range: [-40, 2] }) })); };
+      bindSliders(draw); draw(); };
+  }
+  if (i === 2) {
+    html = `<p class="lead">Her elemandaki örnek, uydu sinyali, jammer'lar ve termal gürültünün toplamıdır. Uyarlamalı işlem bu toplamın istatistiğini, yani kovaryans matrisini kullanır.</p>
+    <div class="body"><p>R'nin (m, n) elemanı, m ve n elemanlarındaki örneklerin korelasyonudur. Güçlü bir jammer R'ye P<sub>j</sub> a<sub>j</sub>a<sub>j</sub><sup>H</sup> şeklinde rank-1 bir katkı yapar; gürültü ise köşegene σ² ekler. GNSS sinyali gürültünün altında olduğu için R'de neredeyse görünmez.</p>
+    <p>Gerçek sistem R'yi bilmez; K snapshot'tan R̂'yi tahmin eder. K küçükken R̂ gürültülüdür. Aşağıda 7 elemanlı dizi ve 2 jammer için |R| ve |R̂| ısı haritaları var; K'yı değiştirip tahmin hatasını izle.</p></div>
+    <div class="formula" id="fx3a"></div><div class="formula" id="fx3b"></div>
+    <div class="mini"><div class="plot" id="m3"></div><div class="ctrls">${sl('s3k', 'log₁₀ K', 0.85, 3.7, 0.05, 1.5)}<div class="readout" id="r3"></div><p class="asm-line"><span class="asm">VARSAYIM</span>Dar bant model: jammer'lar CW, J/S = 50 dB.</p></div></div>`;
+    after = () => { tex($('#fx3a'), String.raw`\mathbf x(t)=\mathbf a_s\,s(t)+\sum_{k=1}^{J}\mathbf a_{j,k}\,j_k(t)+\mathbf n(t)`);
+      tex($('#fx3b'), String.raw`\mathbf R=E\!\left[\mathbf x\mathbf x^H\right]=\sigma^2\mathbf I+\sum_k P_{j,k}\,\mathbf a_{j,k}\mathbf a_{j,k}^H+P_s\mathbf a_s\mathbf a_s^H,\qquad \hat{\mathbf R}=\frac1K\sum_{k=1}^{K}\mathbf x_k\mathbf x_k^H`);
+      const draw = () => { const K = Math.round(Math.pow(10, v('s3k'))), t = tk();
+        const r = simulate(mini({ K, jams: [{az:120,el:20,js:50,type:'cw',bw:0,foff:0,daz:0},{az:250,el:35,js:50,type:'cw',bw:0,foff:0,daz:0}] }), { light: true });
+        const N = r.md.N, Rh = sampleCovPublic(r), A = [], B = []; let err = 0, nrm = 0;
+        for (let a = 0; a < N; a++) { const ra = [], rb = []; for (let b = 0; b < N; b++) { const k = 2 * (a * N + b), x = Math.hypot(r.Rfull[k], r.Rfull[k+1]), y = Math.hypot(Rh[k], Rh[k+1]);
+          ra.push(db(x)); rb.push(db(y)); err += (r.Rfull[k] - Rh[k]) ** 2 + (r.Rfull[k+1] - Rh[k+1]) ** 2; nrm += r.Rfull[k] ** 2 + r.Rfull[k+1] ** 2; } A.push(ra); B.push(rb); }
+        $('#s3kV').textContent = v('s3k') + '  (K = ' + K + ')';
+        $('#r3').textContent = `K = ${K} snapshot\n‖R̂ − R‖F / ‖R‖F = ${Math.sqrt(err / nrm).toFixed(3)}\nRMB kuralı: K ≈ 2N = ${2 * N} → ort. 3 dB SINR kaybı`;
+        const hm = (z, xa, ya) => ({ type: 'heatmap', z, x: z.map((_, i) => i + 1), y: z.map((_, i) => i + 1), xaxis: xa, yaxis: ya, colorscale: VIRIDIS, zmin: 0, zmax: 60, showscale: xa === 'x2', colorbar: { title: { text: 'dB', font: { size: 10 } }, thickness: 10, tickfont: { size: 9, color: t.muted } } });
+        plot('m3', [hm(A, 'x', 'y'), hm(B, 'x2', 'y2')], lay({ margin: { l: 34, r: 10, t: 24, b: 34 }, xaxis: ax('R (ideal)', { domain: [0, 0.44] }), yaxis: ax('', { autorange: 'reversed', scaleanchor: 'x' }), xaxis2: ax('R̂ (K snapshot)', { domain: [0.52, 0.96] }), yaxis2: ax('', { anchor: 'x2', autorange: 'reversed', scaleanchor: 'x2' }) })); };
+      bindSliders(draw); draw(); };
+  }
+  if (i === 3) {
+    html = `<p class="lead">R Hermitian ve pozitif tanımlıdır; özvektörleri dik bir taban oluşturur. Her güçlü jammer bir büyük özdeğer üretir, geri kalan özdeğerler gürültü tabanında (σ²) kalır.</p>
+    <div class="body"><p>Büyük özdeğerlerin özvektörleri "girişim alt uzayını" gerer. Bir ağırlık vektörü bu alt uzaya dik olursa tüm jammer'ları aynı anda null'lar. N elemanlı dizide w'nin N serbest bileşeni var; kısıt (w₁ = 1 ya da wᴴa<sub>s</sub> = 1) birini kullanır. Bu yüzden en fazla <b>N − 1</b> bağımsız dar bant jammer bastırılabilir.</p>
+    <p>Jammer sayısını N'ye çıkarınca gürültü alt uzayı tükenir: hiçbir özdeğer tabanda kalmaz ve bastırma çöker.</p></div>
+    <div class="formula" id="fx4"></div>
+    <div class="mini"><div class="plot" id="m4"></div><div class="ctrls">${sl('s4j', 'Jammer sayısı J', 0, 8, 1, 2)}${sl('s4js', 'J/S', 20, 70, 1, 50, ' dB')}<div class="readout" id="r4"></div></div></div>`;
+    after = () => { tex($('#fx4'), String.raw`\mathbf R=\sum_{i=1}^{N}\lambda_i\,\mathbf u_i\mathbf u_i^H,\qquad \lambda_1\ge\dots\ge\lambda_J\gg\lambda_{J+1}=\dots=\lambda_N=\sigma^2\quad (J<N)`);
+      const azs = [20, 80, 140, 200, 260, 320, 170, 290], els = [10, 25, 15, 30, 5, 20, 45, 12];
+      const draw = () => { const J = v('s4j'), js = v('s4js'), t = tk();
+        const S_ = mini({ covIdeal: true, jams: Array.from({length: J}, (_, k) => ({ az: azs[k], el: els[k], js, type: 'cw', bw: 0, foff: 0, daz: 0 })) }), r = simulate(S_);
+        const ev = LA.eigH(r.Rfull, r.md.N), big = ev.filter(e => e > 3).length, worst = r.met.jams.length ? Math.max(...r.met.jams.map(j => j.jnOut)) : null;
+        $('#r4').textContent = `N = 7, DoF = N − 1 = 6\nbüyük özdeğer: ${big}\ngürültü tabanında: ${7 - big}\n${J === 0 ? 'jammer yok' : 'en kötü J/N_out = ' + worst.toFixed(1) + ' dB ' + (worst < 0 ? '(hepsi bastırıldı)' : '(BASTIRILAMADI)')}`;
+        plot('m4', [{ type: 'bar', x: ev.map((_, k) => 'λ' + (k + 1)), y: ev.map(db), marker: { color: ev.map(e => e > 3 ? t.jam : t.muted) }, name: 'özdeğer' },
+          { type: 'scatter', mode: 'lines', x: ['λ1', 'λ7'], y: [0, 0], line: { color: t.accent, dash: 'dash' }, name: 'σ²' }], lay({ xaxis: ax(''), yaxis: ax('λ (dB, σ² = 0 dB)', { range: [-3, 80] }) })); };
+      bindSliders(draw); draw(); };
+  }
+  if (i === 4) {
+    const subs = ['a · Power Inversion', 'b · MVDR / Capon', 'c · SMI ve loading', 'd · LMS / NLMS / RLS', 'e · STAP / SFAP'];
+    const SUBTXT = [
+      `<p>Power Inversion uydu yönünü bilmez. Tek isteği referans elemanın ağırlığını 1'de tutup toplam çıkış gücünü en aza indirmektir. GNSS sinyalleri gürültünün altında olduğu için çıkış gücü neredeyse tamamen jammer + gürültüdür. Gücü en aza indirmek, jammer yönlerine null koymak demektir. Bedeli: uydu yönlerine kazanç verilmez, desen jammer'dan uzak yönlerde yaklaşık tek eleman seviyesinde kalır.</p>`,
+      `<p>MVDR, hedef uydu yönünde kazancı 1'e sabitler (distortionless) ve geri kalan gücü en aza indirir. Sonuç hem bir ışın (beamforming) hem null'lardır. Uydu yönünü (efemeris + platform yönelimi) ve kalibre edilmiş steering vector'ü bilmek gerekir. Çok ışınlı CRPA'larda her uydu için ayrı w hesaplanır. Aşağıda aynı jammer'lar için PI ve MVDR desenlerinin azimut kesiti üst üste çiziliyor.</p>`,
+      `<p>Pratikte R yerine K snapshot'lık R̂ kullanılır (SMI, Sample Matrix Inversion). Reed–Mallett–Brennan sonucuna göre ortalama SINR kaybı ρ = (K + 2 − N)/(K + 1)'dir; K ≈ 2N snapshot'ta kayıp yaklaşık 3 dB olur. Diagonal loading (R̂ + δI) küçük özdeğerlerin tahmin gürültüsünü bastırır, az snapshot'la yakınsamayı hızlandırır ve kalibrasyon hatalarına karşı dayanıklılık kazandırır. Bedeli null derinliğinin bir miktar azalmasıdır.</p>`,
+      `<p>Donanımda matris tersi yerine örnek örnek güncellenen algoritmalar da kullanılır. LMS (Frost'un kısıtlı LMS'i) basit ama yavaştır: her özmodun zaman sabiti ≈ 1/(μλ<sub>i</sub>). Güçlü jammer modları hızlı, gürültü modları çok yavaş yakınsar. μ &gt; 2/λ<sub>max</sub> olursa ıraksar. NLMS adımı giriş gücüne böler ve güç değişimine karşı daha kararlıdır. RLS, R⁻¹'i özyinelemeli günceller; yaklaşık 2N snapshot'ta SMI hızına ulaşır. Unutma faktörü λ &lt; 1 ise hareketli jammer'ı izler.</p>`,
+      `<p>Tek bir kompleks ağırlık yalnız bir frekansta doğru faz farkını iptal eder. Geniş bant bir jammer'da faz farkı frekansla değişir (Δφ = 2πf r·u/c). Buna kanallar arası filtre uyumsuzluğu da eklenir. Sonuç: null bant kenarlarında sığlaşır. STAP her elemana M tap'lı bir FIR koyar ve frekansa bağlı ağırlık sağlar. Uzay-zaman serbestlik derecesi N·M olur. SFAP aynı fikri FFT kutularında uygular. Aşağıda N = 7, L5 bandı (20.46 MHz), 0.5 ns kanal gecikme hatası için null derinliği, jammer bant genişliği ve M'ye göre çiziliyor.</p>`
+    ];
+    html = `<p class="lead">Kovaryans biliniyorsa (ya da tahmin edildiyse) ağırlık vektörü bir kısıtlı optimizasyonun çözümüdür: bir doğrusal kısıt altında çıkış gücü wᴴRw en aza indirilir. Algoritmalar kısıt seçiminde ve R⁻¹'in nasıl elde edildiğinde ayrılır.</p>
+      <div class="subtabs" role="tablist">${subs.map((s, k) => `<button data-k="${k}" aria-selected="${k === subIdx}">${s}</button>`).join('')}</div>
+      <div class="body">${SUBTXT[subIdx]}</div><div class="formula" id="fx5a"></div><div class="formula" id="fx5b"></div>
+      <div class="mini"><div class="plot" id="m5"></div><div class="ctrls" id="c5"></div></div>`;
+    after = () => {
+      $('#stepBox').querySelectorAll('.subtabs button').forEach(b => b.addEventListener('click', () => { subIdx = +b.dataset.k; renderStep(); }));
+      const F = [
+        [String.raw`\min_{\mathbf w}\ \mathbf w^H\mathbf R\mathbf w\quad \text{öyle ki}\quad \mathbf e_1^H\mathbf w=1`, String.raw`\mathbf w_{PI}=\frac{\mathbf R^{-1}\mathbf e_1}{\mathbf e_1^H\mathbf R^{-1}\mathbf e_1}`],
+        [String.raw`\min_{\mathbf w}\ \mathbf w^H\mathbf R\mathbf w\quad \text{öyle ki}\quad \mathbf w^H\mathbf a_s=1`, String.raw`\mathbf w_{MVDR}=\frac{\mathbf R^{-1}\mathbf a_s}{\mathbf a_s^H\mathbf R^{-1}\mathbf a_s}`],
+        [String.raw`\mathbf w_{SMI}=\frac{(\hat{\mathbf R}+\delta\mathbf I)^{-1}\mathbf c}{\mathbf c^H(\hat{\mathbf R}+\delta\mathbf I)^{-1}\mathbf c}`, String.raw`E[\rho]=\frac{\text{SINR}(\hat{\mathbf w})}{\text{SINR}_{opt}}=\frac{K+2-N}{K+1}`],
+        [String.raw`\text{LMS: }\ \mathbf w_{k+1}=\mathbf P\big[\mathbf w_k-\mu\,\mathbf x_k y_k^*\big]+\mathbf F,\quad \mathbf P=\mathbf I-\frac{\mathbf c\mathbf c^H}{\mathbf c^H\mathbf c},\ \mathbf F=\frac{\mathbf c}{\mathbf c^H\mathbf c},\quad 0<\mu<\frac{2}{\lambda_{max}}`,
+         String.raw`\text{NLMS: }\mu_k=\frac{\tilde\mu}{\epsilon+\mathbf x_k^H\mathbf x_k}\qquad \text{RLS: }\ \mathbf P_k=\lambda^{-1}\Big[\mathbf P_{k-1}-\frac{\mathbf P_{k-1}\mathbf x_k\mathbf x_k^H\mathbf P_{k-1}}{\lambda+\mathbf x_k^H\mathbf P_{k-1}\mathbf x_k}\Big],\ \ \mathbf w_k=\frac{\mathbf P_k\mathbf c}{\mathbf c^H\mathbf P_k\mathbf c}`],
+        [String.raw`\mathbf X_k=\big[\mathbf x_k^T,\ \mathbf x_{k-1}^T,\ \dots,\ \mathbf x_{k-M+1}^T\big]^T\in\mathbb C^{NM}`, String.raw`H(\theta,f)=\mathbf w^H\big(\mathbf a(\theta,f)\otimes\mathbf d(f)\big),\quad d_p(f)=e^{-j2\pi f pT_s},\quad \Delta\phi_n(f)=2\pi\frac{f}{c}\,\mathbf r_n\!\cdot\!\mathbf u`]
+      ][subIdx];
+      tex($('#fx5a'), F[0]); tex($('#fx5b'), F[1]);
+      const c5 = $('#c5'), t = tk();
+      if (subIdx <= 1) {
+        c5.innerHTML = sl('s5az', 'Jammer 2 azimutu', 0, 359, 1, 250, '°') + sl('s5tg', 'Hedef uydu azimutu (MVDR)', 0, 359, 1, 110, '°') + '<div class="readout" id="r5"></div>';
+        const draw = () => { const jams = [{az:120,el:20,js:55,type:'cw',bw:0,foff:0,daz:0},{az:v('s5az'),el:20,js:55,type:'cw',bw:0,foff:0,daz:0}], sats = [{az:v('s5tg'),el:20,cn0:45}];
+          const rp = simulate(mini({ covIdeal: true, jams, sats })), rm = simulate(mini({ covIdeal: true, cons: 'mvdr', jams, sats }));
+          const cut = rr => { const pf = patternFn(rr.md, rr.w, 1), out = []; for (let a = 0; a <= 360; a += 1) out.push(Math.max(-60, db(pf(a, 20)))); return out; }, az = Array.from({length: 361}, (_, k) => k);
+          $('#r5').textContent = `el = 20° kesiti\nPI   : uydu yönü ${f1(rp.met.sats[0].gain)} dB, SINR ${f1(rp.met.sats[0].sinrOut)} dB\nMVDR : uydu yönü ${f1(rm.met.sats[0].gain)} dB, SINR ${f1(rm.met.sats[0].sinrOut)} dB`;
+          plot('m5', [{ x: az, y: cut(rp), name: 'PI', line: { color: t.accent, width: 2 } }, { x: az, y: cut(rm), name: 'MVDR', line: { color: t.sat, width: 2 } },
+            { x: jams.map(j => j.az), y: [0, 0], mode: 'markers', name: 'jammer', marker: { color: t.jam, symbol: 'triangle-up', size: 10 } }, { x: [v('s5tg')], y: [0], mode: 'markers', name: 'uydu', marker: { color: t.sat, size: 10 } }],
+            lay({ xaxis: ax('azimut (°)', { range: [0, 360], dtick: 45 }), yaxis: ax('|AF|² (dB)', { range: [-60, 15] }) })); };
+        bindSliders(draw); draw();
+      } else if (subIdx === 2) {
+        c5.innerHTML = sl('s5dl', 'Loading δ/σ²', 0, 10, 0.5, 1) + '<button class="btn" id="b5">Yeniden örnekle</button><div class="readout" id="r5"></div><p class="asm-line"><span class="asm">VARSAYIM</span>MVDR, 2 CW jammer, her K için 12 deneme ortalaması.</p>';
+        const draw = (seed0) => { const Ks = [7, 9, 11, 14, 20, 30, 50, 80, 140, 250, 500], dl = v('s5dl'), jams = [{az:120,el:20,js:50,type:'cw',bw:0,foff:0,daz:0},{az:250,el:35,js:50,type:'cw',bw:0,foff:0,daz:0}], sats = [{az:110,el:40,cn0:35}];
+          const ref = simulate(mini({ covIdeal: true, cons: 'mvdr', jams, sats })), opt = lin(ref.met.sats[0].sinrOut), mean = d => Ks.map(K => { let a = 0; for (let tr = 0; tr < 12; tr++) { const r = simulate(mini({ K, delta: d, cons: 'mvdr', jams, sats, seed: (seed0 || 1) * 100 + tr }), { light: true }); a += sinrOutPublic(r) / opt; } return db(a / 12); });
+          const m0 = mean(0), m1 = mean(dl), rmb = Ks.map(K => db(Math.max(1e-3, (K + 2 - 7) / (K + 1))));
+          $('#r5').textContent = `N = 7\nK = 14 (2N):\n  δ = 0      : ${f1(m0[3])} dB\n  δ = ${dl}σ² : ${f1(m1[3])} dB\n  RMB teorisi: ${f1(rmb[3])} dB`;
+          plot('m5', [{ x: Ks, y: rmb, name: 'RMB teorisi', line: { color: t.muted, dash: 'dash' } }, { x: Ks, y: m0, name: 'SMI, δ = 0', mode: 'lines+markers', line: { color: t.jam } }, { x: Ks, y: m1, name: 'SMI, δ = ' + dl + 'σ²', mode: 'lines+markers', line: { color: t.accent } }],
+            lay({ xaxis: ax('snapshot sayısı K', { type: 'log' }), yaxis: ax('SINR kaybı ρ (dB)', { range: [-15, 1] }) })); };
+        bindSliders(() => draw(1)); $('#b5').addEventListener('click', () => draw(Math.floor(Math.random() * 1000) + 2)); draw(1);
+      } else if (subIdx === 3) {
+        c5.innerHTML = sl('s5mu', 'LMS μ (× 2/λmax)', 0.01, 1.2, 0.01, 0.1) + sl('s5lam', 'RLS λ', 0.95, 1, 0.001, 1) + '<div class="readout" id="r5"></div>';
+        const draw = () => { const S_ = mini({ mu: v('s5mu'), lam: v('s5lam'), K: 2000, jams: [{az:120,el:20,js:50,type:'cw',bw:0,foff:0,daz:0},{az:250,el:35,js:40,type:'cw',bw:0,foff:0,daz:0}] }), r = simulate(S_, { light: true, noRh: true }), cv = convergence(r, ['lms', 'nlms', 'rls', 'smi']);
+          const last = k => { const a = cv[k].sinr.filter(x => x != null); return a.length ? a[a.length - 1] : null; };
+          $('#r5').textContent = `son SINR (dB), K = 2000\n  LMS : ${cv.lms.diverged ? 'ıraksadı' : f1(last('lms'))}\n  NLMS: ${f1(last('nlms'))}\n  RLS : ${f1(last('rls'))}\n  SMI : ${f1(last('smi'))}\n  opt : ${f1(cv.opt)}`;
+          const cols = { lms: t.accent, nlms: t.warn, rls: t.sat, smi: t.jam };
+          plot('m5', [...Object.keys(cols).map(k => ({ x: cv[k].it, y: cv[k].sinr, name: k.toUpperCase(), line: { color: cols[k], dash: (k === 'nlms' || k === 'rls') ? 'dash' : 'solid' } })), { x: [1, 2000], y: [cv.opt, cv.opt], name: 'optimum', line: { color: t.muted, dash: 'dash', width: 1 } }],
+            lay({ xaxis: ax('snapshot k', { type: 'log' }), yaxis: ax('SINR out (dB)') })); };
+        bindSliders(draw); draw();
+      } else {
+        c5.innerHTML = sl('s5te', 'Kanal gecikme hatası', 0, 2, 0.1, 0.5, ' ns') + '<div class="readout" id="r5"></div><p class="asm-line"><span class="asm">VARSAYIM</span>İdeal R, PI kısıtı, tek geniş bant jammer J/S = 60 dB, 24 ton.</p>';
+        const draw = () => { const bws = [0.2, 0.5, 1, 2, 4, 8, 12, 16, 20], Ms = [1, 3, 5], cols = [t.jam, t.warn, t.sat];
+          const res = Ms.map(M => bws.map(bw => simulate(mini({ band: 'L5', f0MHz: 1176.45, BMHz: 20.46, M, tauErr: v('s5te'), covIdeal: true, seed: 3, jams: [{az:70,el:15,js:60,type:'wb',bw,foff:0,daz:0}] })).met.jams[0].depth));
+          $('#r5').textContent = `BW = 20 MHz null derinliği\n` + Ms.map((M, k) => `  M = ${M}: ${f1(res[k][bws.length - 1])} dB`).join('\n');
+          plot('m5', Ms.map((M, k) => ({ x: bws, y: res[k], name: 'M = ' + M + (M === 1 ? ' (yalnız uzay)' : ''), mode: 'lines+markers', line: { color: cols[k] } })),
+            lay({ xaxis: ax('jammer bant genişliği (MHz)', { type: 'log' }), yaxis: ax('null derinliği (dB)') })); };
+        bindSliders(draw); draw();
+      }
+    };
+  }
+  if (i === 5) {
+    html = `<p class="lead">Ağırlıklar uygulandıktan sonra dizinin çıkışı tek bir sinyaldir: y = wᴴx. Dizi faktörü AF yönün fonksiyonu olarak bu kombinasyonun kazancını verir.</p>
+    <div class="body"><p>Null derinliği, uyarlamalı ağırlıkla jammer'dan gelen gücün uyarlamasız (quiescent) ağırlığa oranıdır. PI'da uyarlamasız durum tek referans elemandır. Asıl performans ölçüsü SINR'dır: hedef uydu sinyalinin, çıkıştaki girişim + gürültü gücüne oranı. Aşağıda jammer'ı gezdirerek uyarlamalı ve uyarlamasız kesitleri karşılaştır.</p></div>
+    <div class="formula" id="fx6a"></div><div class="formula" id="fx6b"></div>
+    <div class="mini"><div class="plot" id="m6"></div><div class="ctrls">${sl('s6az', 'Jammer azimutu', 0, 359, 1, 120, '°')}${sl('s6js', 'J/S', 20, 80, 1, 60, ' dB')}<div class="readout" id="r6"></div></div></div>`;
+    after = () => { tex($('#fx6a'), String.raw`y_k=\mathbf w^H\mathbf x_k,\qquad AF(\theta,\phi)=\mathbf w^H\mathbf a(\theta,\phi),\qquad \text{null derinliği}=\frac{|\mathbf w^H\mathbf a_j|^2}{|\mathbf w_q^H\mathbf a_j|^2}`);
+      tex($('#fx6b'), String.raw`\text{SINR}_{out}=\frac{P_s\,|\mathbf w^H\mathbf a_s|^2}{\mathbf w^H\mathbf R_{i+n}\,\mathbf w}`);
+      const draw = () => { const t = tk(), r = simulate(mini({ jams: [{az:v('s6az'),el:20,js:v('s6js'),type:'cw',bw:0,foff:0,daz:0}], sats: [{az:30,el:20,cn0:45}] }));
+        const pf = patternFn(r.md, r.w, 1), pq = patternFn(r.md, quiescent(r.c, r.md.D), 1), az = [], ya = [], yq = [];
+        for (let a = 0; a <= 360; a++) { az.push(a); ya.push(Math.max(-80, db(pf(a, 20)))); yq.push(Math.max(-80, db(pq(a, 20)))); }
+        const m = r.met; $('#r6').textContent = `null derinliği : ${f1(m.jams[0].depth)} dB\nJ/N_out        : ${f1(m.jams[0].jnOut)} dB\nSINR_in (tek)  : ${f1(m.sats[0].sinrIn)} dB\nSINR_out       : ${f1(m.sats[0].sinrOut)} dB\niyileşme       : ${f1(m.sats[0].impr)} dB`;
+        plot('m6', [{ x: az, y: yq, name: 'uyarlamasız (tek eleman)', line: { color: t.muted, dash: 'dot' } }, { x: az, y: ya, name: 'uyarlamalı (PI, K = 1000)', line: { color: t.accent, width: 2 } },
+          { x: [v('s6az')], y: [5], mode: 'markers', name: 'jammer', marker: { color: t.jam, symbol: 'triangle-down', size: 11 } }, { x: [30], y: [5], mode: 'markers', name: 'uydu', marker: { color: t.sat, size: 10 } }],
+          lay({ xaxis: ax('azimut (°) — el = 20° kesiti', { range: [0, 360], dtick: 45 }), yaxis: ax('|AF|² (dB)', { range: [-80, 12] }) })); };
+      bindSliders(draw); draw(); };
+  }
+  if (i === 6) {
+    html = `<p class="lead">Alıcının takip döngüleri SINR'ı değil, korelasyondan sonraki C/N₀'ı görür. CRPA'nın kazandırdığı SINR iyileşmesi doğrudan efektif C/N₀'a eklenir ve kilidin korunup korunmadığını belirler.</p>
+    <div class="body"><p>Aşağıda 6 uydulu bir gökyüzünde iki jammer var. Her uydu için üç durum çiziliyor: jammer yokken, jammer varken tek antenle ve jammer varken CRPA (PI) ile. J/S'yi artırınca tek antenli alıcının bütün uyduları kaybettiğini, CRPA'nın ise jammer'lardan uzak uyduları koruduğunu gör.</p></div>
+    <div class="formula" id="fx7"></div>
+    <div class="mini"><div class="plot" id="m7"></div><div class="ctrls">${sl('s7js', 'J/S', 20, 80, 1, 55, ' dB')}${sl('s7th', 'Kilit eşiği', 20, 35, 1, 28, ' dB-Hz')}<div class="readout" id="r7"></div><p class="asm-line"><span class="asm">VARSAYIM</span>Efektif C/N₀ ≈ SINR·B, B = 2.046 MHz.</p></div></div>`;
+    after = () => { tex($('#fx7'), String.raw`\left(\tfrac{C}{N_0}\right)_{\text{eff}}\approx \text{SINR}_{out}\cdot B\quad[\text{dB-Hz}]=\text{SINR}_{out}[\text{dB}]+10\log_{10}B`);
+      const draw = () => { const t = tk(), th = v('s7th'), sats = DEFAULT_SATS.map(s => Object.assign({}, s)), js = v('s7js');
+        const r = simulate(mini({ sats, cn0Th: th, elemPat: 'cos', jams: [{az:120,el:20,js,type:'cw',bw:0,foff:0,daz:0},{az:300,el:10,js:js-5,type:'wb',bw:0,foff:0,daz:0}] })), m = r.met, B = db(r.md.B);
+        const x = sats.map((_, k) => 'uydu ' + (k + 1)), clear = sats.map(s => s.cn0), single = m.sats.map(q => q.sinrIn + B), crpa = m.sats.map(q => q.cn0);
+        $('#r7').textContent = `kilitli uydu (eşik ${th} dB-Hz)\n  tek anten: ${single.filter(c => c >= th).length} / 6\n  CRPA (PI): ${crpa.filter(c => c >= th).length} / 6`;
+        plot('m7', [{ type: 'bar', x, y: clear, name: 'jammer yok', marker: { color: t.muted } }, { type: 'bar', x, y: single, name: 'tek anten + jammer', marker: { color: t.jam } }, { type: 'bar', x, y: crpa, name: 'CRPA + jammer', marker: { color: t.sat } },
+          { type: 'scatter', mode: 'lines', x: [x[0], x[5]], y: [th, th], name: 'kilit eşiği', line: { color: t.fg, dash: 'dash', width: 1 } }],
+          lay({ barmode: 'group', xaxis: ax(''), yaxis: ax('C/N₀ (dB-Hz)', { range: [-10, 55] }) })); };
+      bindSliders(draw); draw(); };
+  }
+  box.innerHTML = stepShell(i, html);
+  const p = $('#prevS'), n = $('#nextS'), ts = $('#toSim');
+  if (p) p.addEventListener('click', () => { stepIdx--; subIdx = 0; buildNav(); renderStep(); window.scrollTo({ top: 0 }); });
+  if (n) n.addEventListener('click', () => { stepIdx++; subIdx = 0; buildNav(); renderStep(); window.scrollTo({ top: 0 }); });
+  if (ts) ts.addEventListener('click', () => showTab('sim'));
+  try { after(); } catch (e) { console.error(e); }
+}
+// yardımcılar (anlatım için)
+function sampleCovPublic(r) { return sampleCovFromSim(r); }
+function sampleCovFromSim(r) { return r.Rh || (r.Rh = sampleCov(r.md, r.X, r.K)); }
+function sinrOutPublic(r) { return sinrOut(r.md, r.w, r.Rin, r.S.sats[r.S.target]); }
+
+// ---------------------------- başlat ----------------------------
+syncControls();
+$('#presetNote').textContent = PRESETS.cw1.note;
+let initTab = 'learn'; try { const h = (location.hash || '').slice(1); if (['learn', 'sim', 'test'].includes(h)) initTab = h; } catch (e) {}
+showTab(initTab);
+})();
+</script>
+
+</body></html>
