@@ -25,7 +25,7 @@ COURSES = [
 ]
 
 CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin kaynak kitabını (Razavi, <i>Fundamentals of Microelectronics</i>) esas alın.",
-          "These are my own study notes written while watching Prof. Behzad Razavi's (UCLA) lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video and the course textbook (Razavi, <i>Fundamentals of Microelectronics</i>). The notes are written in Turkish.")
+          "These are my own study notes written while watching Prof. Behzad Razavi's (UCLA) lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video and the course textbook (Razavi, <i>Fundamentals of Microelectronics</i>).")
 
 
 def parse(path):
@@ -42,15 +42,16 @@ IMG = SRC.parent.parent / "ders-notlari"
 FIGN = [0]
 
 
-def figure(m, course):
+def figure(m, course, lang="tr"):
     """'::sekil dosya.svg | açıklama' satırını satır içi SVG şekle çevirir."""
     FIGN[0] += 1
+    word = "Figure" if lang == "en" else "Şekil"
     svg = (IMG / course / "img" / m.group(1).strip()).read_text(encoding="utf-8")
     cap = m.group(2).strip()
-    return f'\n<figure>{svg}<figcaption>Şekil {FIGN[0]}. {cap}</figcaption></figure>\n'
+    return f'\n<figure>{svg}<figcaption>{word} {FIGN[0]}. {cap}</figcaption></figure>\n'
 
 
-def md_to_html(body, course="razavi"):
+def md_to_html(body, course="razavi", lang="tr"):
     """Matematiği Markdown'dan koruyarak HTML'e çevirir."""
     store = []
     FIGN[0] = 0
@@ -66,7 +67,7 @@ def md_to_html(body, course="razavi"):
         return f"\n\n\x01{len(raw) - 1}\x01\n\n"
 
     body = re.sub(r"\$\$.+?\$\$|\\\(.+?\\\)", keep, body, flags=re.S)
-    body = re.sub(r"^::sekil\s+([^|\n]+)\|(.*)$", lambda m: keep_raw(figure(m, course)), body, flags=re.M)
+    body = re.sub(r"^::sekil\s+([^|\n]+)\|(.*)$", lambda m: keep_raw(figure(m, course, lang)), body, flags=re.M)
     out = markdown.markdown(body, extensions=["tables", "sane_lists"])
     out = re.sub(r"(?:<p>)?\x01(\d+)\x01(?:</p>)?", lambda m: raw[int(m.group(1))], out)
     out = re.sub(r"\x00(\d+)\x00", lambda m: html.escape(store[int(m.group(1))], quote=False), out)
@@ -78,13 +79,13 @@ def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
-def add_ids(h):
+def add_ids(h, pre=""):
     """h2'lere kimlik ekler, içindekiler listesini döndürür."""
     toc, seen = [], set()
 
     def rep(m):
         txt = re.sub(r"<[^>]+>", "", m.group(1))
-        i = slugify(txt) or "b"
+        i = pre + (slugify(txt) or "b")
         while i in seen:
             i += "-2"
         seen.add(i)
@@ -105,34 +106,51 @@ def build(page, t, b, katex):
             f = d / f"{kod}.md"
             if f.exists():
                 meta, body = parse(f)
-                lectures.append(dict(vid=vid, kod=kod, en=en_title, meta=meta, body=body,
+                fe = d / f"{kod}.en.md"
+                meta_en, body_en = parse(fe) if fe.exists() else ({}, None)
+                lectures.append(dict(vid=vid, kod=kod, en=en_title, meta=meta, body=body, meta_en=meta_en, body_en=body_en,
                                      url=f"{kod.lower()}.html"))
         for i, L in enumerate(lectures):
             part, no = L["kod"].split("-")
             ptr, pen = c["parts"][part]
-            h, toc = add_ids(md_to_html(L["body"]))
+            def TT(L, key):
+                return t(L["meta"].get(key, ""), L["meta_en"].get(key) or L["meta"].get(key, ""))
+
+            def plain(L, lang):
+                return html.escape((L["meta_en"].get("baslik") if lang == "en" else None) or L["meta"]["baslik"])
+
+            h, toc = add_ids(md_to_html(L["body"], c["slug"], "tr"))
             toc_html = "".join(f'<li><a href="#{a}">{x}</a></li>' for a, x in toc)
+            if L["body_en"]:
+                he, toce = add_ids(md_to_html(L["body_en"], c["slug"], "en"), "en-")
+                toce_html = "".join(f'<li><a href="#{a}">{x}</a></li>' for a, x in toce)
+                tocs = (f'<nav class="toc tr"><strong>Başlıklar</strong><ol>{toc_html}</ol></nav>\n'
+                        f'<nav class="toc en"><strong>Contents</strong><ol>{toce_html}</ol></nav>')
+                prose = f'<div class="prose tr">{h}</div>\n<div class="prose en">{he}</div>'
+            else:
+                tocs = f'<nav class="toc"><strong>{t("Başlıklar", "Contents")}</strong><ol>{toc_html}</ol></nav>'
+                prose = f'<div class="prose">{h}</div>'
             prev = lectures[i - 1] if i else None
             nxt = lectures[i + 1] if i + 1 < len(lectures) else None
-            nav = (f'<a href="{prev["url"]}">← {html.escape(prev["meta"]["baslik"])}</a>' if prev else '<span></span>') + \
-                  (f'<a href="{nxt["url"]}">{html.escape(nxt["meta"]["baslik"])} →</a>' if nxt else '<a href="index.html">' + t("Ders listesi", "Lecture list") + '</a>')
+            nav = (f'<a href="{prev["url"]}">← {t(plain(prev, "tr"), plain(prev, "en"))}</a>' if prev else '<span></span>') + \
+                  (f'<a href="{nxt["url"]}">{t(plain(nxt, "tr"), plain(nxt, "en"))} →</a>' if nxt else '<a href="index.html">' + t("Ders listesi", "Lecture list") + '</a>')
             yt = f'https://www.youtube.com/watch?v={L["vid"]}'
             body = f"""<article>
 <header class="post-header">
-  <div class="meta"><a href="index.html">{t(*c["title"])}</a> · {t(ptr, pen)} · {t("Ders", "Lecture")} {int(no)}{(" · " + L["meta"]["sure"]) if L["meta"].get("sure") else ""}</div>
-  <h1>{html.escape(L["meta"]["baslik"])}</h1>
-  <p class="lead">{L["meta"].get("ozet", "")}</p>
+  <div class="meta"><a href="index.html">{t(*c["title"])}</a> · {t(ptr, pen)} · {t("Ders", "Lecture")} {int(no)}{(" · " + TT(L, "sure")) if L["meta"].get("sure") else ""}</div>
+  <h1>{t(plain(L, "tr"), plain(L, "en"))}</h1>
+  <p class="lead">{TT(L, "ozet")}</p>
   <div class="tags"><a href="{yt}">▶ {t("Videoyu YouTube'da izle", "Watch on YouTube")}</a><a href="{c["playlist"]}">{t("Oynatma listesi", "Playlist")}</a></div>
 </header>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{L["vid"]}" title="{html.escape(L["en"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <p class="meta">{t("Orijinal başlık", "Original title")}: <i>{html.escape(L["en"])}</i></p>
-<nav class="toc"><strong>{t("Başlıklar", "Contents")}</strong><ol>{toc_html}</ol></nav>
-<div class="prose">{h}</div>
+{tocs}
+{prose}
 <p class="meta credit">{t(*CREDIT)}</p>
 <div class="post-nav">{nav}</div>
 </article>"""
             page(f"ders-notlari/{c['slug']}/{L['url']}",
-                 (f"{L['meta']['baslik']} · Ders Notları", f"{L['en']} · Lecture Notes"),
+                 (f"{L['meta']['baslik']} · Ders Notları", f"{L['meta_en'].get('baslik') or L['en']} · Lecture Notes"),
                  L["meta"].get("ozet", "")[:150].replace('"', "'"), body, "ders", katex2)
 
         groups = []
@@ -144,8 +162,8 @@ def build(page, t, b, katex):
                 L = next((x for x in lectures if x["kod"] == kod), None)
                 no = int(kod.split("-")[1])
                 if L:
-                    items.append(f'<li><span class="no">{no:02d}</span><div><a class="title" href="{L["url"]}">{html.escape(L["meta"]["baslik"])}</a>'
-                                 f'<p>{L["meta"].get("ozet", "")}</p></div></li>')
+                    items.append(f'<li><span class="no">{no:02d}</span><div><a class="title" href="{L["url"]}">{t(html.escape(L["meta"]["baslik"]), html.escape(L["meta_en"].get("baslik") or L["meta"]["baslik"]))}</a>'
+                                 f'<p>{t(L["meta"].get("ozet", ""), L["meta_en"].get("ozet") or L["meta"].get("ozet", ""))}</p></div></li>')
                 else:
                     items.append(f'<li class="soon"><span class="no">{no:02d}</span><div><span class="title">{html.escape(en_title)}</span>'
                                  f'<p>{t("Notlar hazırlanıyor.", "Notes in progress.")}</p></div></li>')
