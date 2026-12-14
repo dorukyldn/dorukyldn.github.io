@@ -759,7 +759,7 @@ for P in POSTS:
 # ---------------------------------------------------------------- araçlar
 TOOLS = [
     ("araclar/rf-kampi/", t("Etkileşimli · Türkçe", "Interactive · Turkish"),
-     ("RF Mülakat ve Ölçüm Kampı", "RF Interview and Measurement Camp"),
+     ("RF Ölçüm Kampı", "RF Measurement Camp"),
      ("P1dB, IP3, gürültü figürü, dinamik aralık, VNA, Smith abağı, PLL ve kalifikasyon üzerine cevaplı soru kartları; rastgele sayılarla adım adım çözülen hesap pratikleri; VNA ve spektrum analizörü blok şemaları ve Smith abağında empedans eşleme aracı. İlerleme tarayıcıda saklanır.",
       "Question cards with worked answers on P1dB, IP3, noise figure, dynamic range, VNA, Smith chart, PLL and qualification; calculation drills with random numbers and step-by-step solutions; VNA and spectrum analyser block diagrams and a Smith-chart matching tool. Progress is kept in your browser.")),
     ("araclar/ate-rehber/", t("Görsel rehber · Türkçe", "Visual guide · Turkish"),
