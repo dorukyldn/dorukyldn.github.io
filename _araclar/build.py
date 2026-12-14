@@ -8,7 +8,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EMAIL = "dorukyldn@gmail.com"
-LINKEDIN = None  # profil linki gelince: "https://www.linkedin.com/in/..."
+LINKEDIN = "https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">')
 
