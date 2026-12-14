@@ -11,7 +11,7 @@ document.documentElement.setAttribute('data-lang',l);document.documentElement.la
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <meta name="theme-color" content="#06080b">
-<link rel="stylesheet" href="../assets/site.css?v=20261214b">
+<link rel="stylesheet" href="../assets/site.css?v=20261214c">
 </head>
 <body>
 <header class="site-header">
@@ -75,7 +75,7 @@ document.documentElement.setAttribute('data-lang',l);document.documentElement.la
 
 </section>
 <h2 class="area-title" id="anten"><span class="tr">Anten ve faz dizisi</span><span class="en">Antennas & phased arrays</span></h2>
-<section class="project noimg" id="bfic">
+<section class="project" id="bfic">
 <div>
 <div class="tag"><span class="tr">Faz dizisi · gizli</span><span class="en">Phased array · confidential</span></div>
 <h3><span class="tr">Faz dizili anten için beamformer IC ve alt sistem</span><span class="en">Beamformer IC and subsystem for a phased array</span></h3>
@@ -83,7 +83,43 @@ document.documentElement.setAttribute('data-lang',l);document.documentElement.la
 <ul><li><span class="tr">Kanal line-up'ı: LNA, faz kaydırıcı, VGA, T/R anahtarı, çip üstü bölücü/birleştirici</span><span class="en">Channel line-up: LNA, phase shifter, VGA, T/R switch, on-chip splitter/combiner</span></li><li><span class="tr">SPI arayüzü ve register haritası (Verilog RTL, iverilog/yosys), FPGA SPI çekirdeği</span><span class="en">SPI interface and register map (Verilog RTL, iverilog/yosys), FPGA SPI core</span></li><li><span class="tr">STM32 firmware: ışın yönlendirme hesabı, kalibrasyon tabloları, ALC, CRC'li komut protokolü</span><span class="en">STM32 firmware: beam-steering maths, calibration tables, ALC, CRC-protected command protocol</span></li><li><span class="tr">Pad ring, güç ızgarası, DRC/LVS/PEX akışı ve MPW kalıp montajı</span><span class="en">Pad ring, power grid, DRC/LVS/PEX flow and MPW die assembly</span></li></ul>
 
 </div>
-
+<div class="scope" role="img" aria-label="Canlı faz dizisi ışın örüntüsü / Live phased-array beam pattern">
+  <div class="label"><span class="tr">16 ELEMAN · d = λ/2 · CANLI</span><span class="en">16 ELEMENTS · d = λ/2 · LIVE</span></div>
+  <canvas id="beam"></canvas>
+  <div class="readout"><div><span class="tr">Tarama açısı</span><span class="en">Scan angle</span><b class="c" id="r-theta">0.0°</b></div><div><span class="tr">Faz adımı</span><span class="en">Phase step</span><b id="r-phase">0.0°</b></div><div><span class="tr">Örüntü</span><span class="en">Pattern</span><b>10 dB/<span class="tr">halka</span><span class="en">ring</span></b></div></div>
+</div><script>{
+const cv=document.getElementById('beam');const ctx=cv.getContext('2d');
+const N=16,d=0.5;const rd=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const oT=document.getElementById('r-theta'),oP=document.getElementById('r-phase');
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+const ro=new ResizeObserver(()=>{size();if(rd)draw(0.35)});ro.observe(cv);
+function af(th,t0){const psi=2*Math.PI*d*(Math.sin(th)-Math.sin(t0));const den=N*Math.sin(psi/2);
+ if(Math.abs(den)<1e-9)return 1;return Math.abs(Math.sin(N*psi/2)/den)}
+function draw(t0){
+ ctx.clearRect(0,0,W,H);
+ const cx=W/2,cy=H*0.80,R=Math.min(W*0.40,H*0.70);
+ ctx.lineWidth=1;
+ for(let k=1;k<=4;k++){ctx.strokeStyle='rgba(53,240,210,'+(k==4?.28:.12)+')';ctx.beginPath();ctx.arc(cx,cy,R*k/4,Math.PI,2*Math.PI);ctx.stroke()}
+ ctx.font='11px "JetBrains Mono",monospace';ctx.fillStyle='rgba(139,152,167,.9)';ctx.textAlign='center';
+ for(let a=-90;a<=90;a+=30){const r=a*Math.PI/180;ctx.strokeStyle='rgba(53,240,210,.10)';ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.lineTo(cx+R*Math.sin(r),cy-R*Math.cos(r));ctx.stroke();ctx.fillText(a+'°',cx+(R+16)*Math.sin(r),cy-(R+16)*Math.cos(r)+4)}
+ 
+ ctx.beginPath();
+ for(let i=0;i<=360;i++){const th=-Math.PI/2+Math.PI*i/360;let g=20*Math.log10(Math.max(af(th,t0),1e-4));g=Math.max(g,-40);
+  const r=R*(1+g/40);const x=cx+r*Math.sin(th),y=cy-r*Math.cos(th);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ ctx.closePath();ctx.fillStyle='rgba(53,240,210,.10)';ctx.fill();
+ ctx.shadowColor='rgba(53,240,210,.9)';ctx.shadowBlur=14;ctx.strokeStyle='#35f0d2';ctx.lineWidth=2;ctx.stroke();ctx.shadowBlur=0;
+ ctx.strokeStyle='rgba(255,138,42,.85)';ctx.setLineDash([4,5]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,cy);
+ ctx.lineTo(cx+R*1.02*Math.sin(t0),cy-R*1.02*Math.cos(t0));ctx.stroke();ctx.setLineDash([]);
+ const step=2*Math.PI*d*Math.sin(t0);const ew=Math.min(18,(W*0.8)/N-4);const x0=cx-(N*(ew+4))/2;
+ for(let n=0;n<N;n++){let ph=((-n*step)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const h=6+18*ph/(2*Math.PI);
+  ctx.fillStyle='hsl('+(170+ph/(2*Math.PI)*40)+',90%,'+(40+20*ph/(2*Math.PI))+'%)';ctx.fillRect(x0+n*(ew+4),cy+22,ew,h)}
+ if(oT){oT.textContent=(t0*180/Math.PI).toFixed(1)+'°';oP.textContent=(step*180/Math.PI).toFixed(1)+'°'}
+}
+size();
+if(rd){draw(0.35)}else{const t1=performance.now();(function loop(now){draw(Math.sin((now-t1)/2600)*0.95);requestAnimationFrame(loop)})(t1)}
+}</script>
 </section>
 <h2 class="area-title" id="pcb"><span class="tr">PCB tasarımı</span><span class="en">PCB design</span></h2>
 <section class="project noimg" id="lnb">

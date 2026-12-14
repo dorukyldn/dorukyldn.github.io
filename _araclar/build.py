@@ -63,7 +63,7 @@ def page(path, title, desc, body, current="", extra_head=""):
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#06080b">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261214b">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261214c">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -182,7 +182,7 @@ PROJECTS = [
                  "Brokaw bandgap 1.02 V, 18.9 ppm/K; LO-leakage calibration with a 9-bit offset DAC"),
                 ("Kalıp planı 1.60 × 1.60 mm, 30 ped; hücreler DRC temiz",
                  "Floorplan 1.60 × 1.60 mm, 30 pads; cells DRC clean")]),
-    dict(id="bfic", area="anten",
+    dict(id="bfic", area="anten", scope=True,
          tag=t("Faz dizisi · gizli", "Phased array · confidential"),
          h=("Faz dizili anten için beamformer IC ve alt sistem", "Beamformer IC and subsystem for a phased array"),
          p=("Çok kanallı bir beamformer IC ve onu kullanan faz dizili anten alt sistemi üzerinde uçtan uca çalışma. Ayrıntılar ve frekans bilgisi gizlidir.",
@@ -263,6 +263,36 @@ def post_item(r=""):
 </li>"""
 
 
+SCOPE_HTML = f"""<div class="scope" role="img" aria-label="Canlı faz dizisi ışın örüntüsü / Live phased-array beam pattern">
+  <div class="label">{t("16 ELEMAN · d = λ/2 · CANLI", "16 ELEMENTS · d = λ/2 · LIVE")}</div>
+  <canvas id="beam"></canvas>
+  <div class="readout"><div>{t("Tarama açısı", "Scan angle")}<b class="c" id="r-theta">0.0°</b></div><div>{t("Faz adımı", "Phase step")}<b id="r-phase">0.0°</b></div><div>{t("Örüntü", "Pattern")}<b>10 dB/{t("halka", "ring")}</b></div></div>
+</div>"""
+
+
+# IEEE yayınları (Crossref ile doğrulandı, 2026-12-14)
+PUBS = [
+    ("A 3.3–3.8 GHz High-Efficiency Doherty Power Amplifier for Sub-6 GHz Air and Space Communication Transmitters",
+     "S. Aksoy, <b>S. D. Yıldön</b>, İ. Şişman, T. Haykır Ergin",
+     "11th Int. Conf. on Recent Advances in Air and Space Technologies (RAST), 2026", "10.1109/RAST69551.2026.11672551"),
+    ("Designing of Harmonics Filter for Radio Systems at 30–49 MHz",
+     "E. Erden, M. Tekbaş, <b>S. D. Yıldön</b>, S. Topaloğlu",
+     "10th Int. Conf. on Recent Advances in Air and Space Technologies (RAST), 2023", "10.1109/RAST57548.2023.10197917"),
+    ("High Attenuation Lumped Element Band-Stop Filter Design Using Resonator Tuning Method",
+     "<b>S. D. Yıldön</b>, C. T. Kaygısız, M. Tekbaş, E. Erden, S. Topaloğlu",
+     "IEEE 2nd Ukrainian Microwave Week (UkrMW), 2022", "10.1109/UkrMW58013.2022.10037173"),
+    ("A 24 GHz RFIC Power Amplifier Design in 0.25-µm GaAs pHEMT Process",
+     "<b>S. D. Yıldön</b>, U. Tuncel, S. Topaloğlu",
+     "30th Signal Processing and Communications Applications Conf. (SIU), 2022", "10.1109/SIU55565.2022.9864767"),
+]
+
+
+def pubs_html():
+    return '<ul class="pubs">' + "".join(
+        f'<li><div class="pv">{v}</div><div class="pt"><a href="https://doi.org/{d}">{ti}</a></div><div class="pa">{a}</div></li>'
+        for ti, a, v, d in PUBS) + "</ul>"
+
+
 def project_block(p, r=""):
     items = "".join(f"<li>{t(a, e)}</li>" for a, e in p["items"])
     fig = ""
@@ -272,6 +302,8 @@ def project_block(p, r=""):
     link = ""
     if p.get("link"):
         link = f'<p style="margin-top:14px"><a class="btn ghost" href="{p["link"]}">{t("Portala git →", "Open the portal →")}</a></p>'
+    if p.get("scope"):
+        fig = SCOPE_HTML + SCOPE_JS
     cls = "project" if fig else "project noimg"
     return f"""<section class="{cls}" id="{p["id"]}">
 <div>
@@ -337,10 +369,11 @@ home = f"""<section class="hero">
   <div class="cta"><a class="btn" href="projeler/index.html">{t("Projeleri gör", "See the work")} →</a><a class="btn ghost" href="mailto:{EMAIL}">{t("İletişime geç", "Get in touch")}</a></div>
   <ul class="chips"><li>SiGe BiCMOS</li><li>GaAs pHEMT</li><li>openEMS</li><li>ngspice · Xyce</li><li>KLayout</li><li>KiCad</li><li>pyvisa</li></ul>
 </div>
-<div class="scope" role="img" aria-label="Canlı faz dizisi ışın örüntüsü / Live phased-array beam pattern">
-  <div class="label">{t("16 ELEMAN · d = λ/2 · CANLI", "16 ELEMENTS · d = λ/2 · LIVE")}</div>
-  <canvas id="beam"></canvas>
-  <div class="readout"><div>{t("Tarama açısı", "Scan angle")}<b class="c" id="r-theta">0.0°</b></div><div>{t("Faz adımı", "Phase step")}<b id="r-phase">0.0°</b></div><div>{t("Örüntü", "Pattern")}<b>10 dB/{t("halka", "ring")}</b></div></div>
+<div class="scope die">
+  <div class="label">PA24 · {t("4-YOLLU SiGe PA", "4-WAY SiGe PA")} · 2.95 mm²</div>
+  <img src="assets/img/pa24-layout.webp" alt="PA24 layout">
+  <div class="readout"><div>{t("Kazanç", "Gain")}<b class="c">10.4 dB</b></div><div>OP1dB<b>22.2 dBm</b></div><div>PAE<b>{t("%19", "19 %")}</b></div></div>
+</div>
 </div>
 </section>
 
@@ -364,12 +397,17 @@ home = f"""<section class="hero">
 </section>
 
 <section class="band">
+<h2 class="section-title">{t("IEEE yayınları", "IEEE publications")}</h2>
+<p class="section-sub">{t("Güç yükselteçleri, filtreler ve RFIC üzerine konferans bildirileri.", "Conference papers on power amplifiers, filters and RFICs.")}</p>
+{pubs_html()}
+</section>
+
+<section class="band">
 <h2 class="section-title">{t("Yazılar", "Writing")}</h2>
 <ul class="post-list">
 {post_item()}
 </ul>
 </section>
-{SCOPE_JS}
 """
 page("index.html", ("Doruk Yıldön · RF ve RFIC tasarımı", "Doruk Yıldön · RF and RFIC design"),
      "RF, mikrodalga, RFIC, faz dizisi, PCB, ölçüm otomasyonu ve kuantum RF / RF, RFIC, phased arrays, PCB, test automation and quantum RF.",
@@ -424,11 +462,13 @@ about = f"""<div class="page-head">
 {t("Tez", "Thesis")}: <i>A 24 GHz RFIC Power Amplifier Design in 0.25-µm GaAs pHEMT Process</i></p>
 <h2>{t("Yetkinlikler ve araçlar", "Skills & tools")}</h2>
 <table class="skills">{skills}</table>
-<h2>{t("Yayınlar ve taslaklar", "Publications & drafts")}</h2>
+<h2>{t("IEEE yayınları", "IEEE publications")}</h2>
+{pubs_html()}
+<h2>{t("Hazırlanan makaleler", "Papers in preparation")}</h2>
 <ul>
-<li>{t("24 GHz SiGe HBT güç yükselteci, açık PDK ile (IEEE formatında taslak)", "24 GHz SiGe HBT power amplifier in an open PDK (IEEE-format draft)")}</li>
-<li>{t("DC–50 GHz 6-bit dijital adımlı zayıflatıcı (IEEE formatında taslak)", "DC–50 GHz 6-bit digital step attenuator (IEEE-format draft)")}</li>
-<li>{t("165 GHz SPDT anahtarının açık kaynak akışla yeniden üretimi (taslak)", "Open-source reproduction of a 165 GHz SPDT switch (draft)")}</li>
+<li>{t("24 GHz SiGe HBT güç yükselteci, açık PDK ile", "24 GHz SiGe HBT power amplifier in an open PDK")}</li>
+<li>{t("DC–50 GHz 6-bit dijital adımlı zayıflatıcı", "DC–50 GHz 6-bit digital step attenuator")}</li>
+<li>{t("165 GHz SPDT anahtarının açık kaynak akışla yeniden üretimi", "Open-source reproduction of a 165 GHz SPDT switch")}</li>
 </ul>
 </div>
 </div>"""

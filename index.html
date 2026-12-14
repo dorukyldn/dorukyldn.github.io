@@ -11,7 +11,7 @@ document.documentElement.setAttribute('data-lang',l);document.documentElement.la
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <meta name="theme-color" content="#06080b">
-<link rel="stylesheet" href="assets/site.css?v=20261214b">
+<link rel="stylesheet" href="assets/site.css?v=20261214c">
 </head>
 <body>
 <header class="site-header">
@@ -37,10 +37,11 @@ document.documentElement.setAttribute('data-lang',l);document.documentElement.la
   <div class="cta"><a class="btn" href="projeler/index.html"><span class="tr">Projeleri gör</span><span class="en">See the work</span> →</a><a class="btn ghost" href="mailto:dorukyldn@gmail.com"><span class="tr">İletişime geç</span><span class="en">Get in touch</span></a></div>
   <ul class="chips"><li>SiGe BiCMOS</li><li>GaAs pHEMT</li><li>openEMS</li><li>ngspice · Xyce</li><li>KLayout</li><li>KiCad</li><li>pyvisa</li></ul>
 </div>
-<div class="scope" role="img" aria-label="Canlı faz dizisi ışın örüntüsü / Live phased-array beam pattern">
-  <div class="label"><span class="tr">16 ELEMAN · d = λ/2 · CANLI</span><span class="en">16 ELEMENTS · d = λ/2 · LIVE</span></div>
-  <canvas id="beam"></canvas>
-  <div class="readout"><div><span class="tr">Tarama açısı</span><span class="en">Scan angle</span><b class="c" id="r-theta">0.0°</b></div><div><span class="tr">Faz adımı</span><span class="en">Phase step</span><b id="r-phase">0.0°</b></div><div><span class="tr">Örüntü</span><span class="en">Pattern</span><b>10 dB/<span class="tr">halka</span><span class="en">ring</span></b></div></div>
+<div class="scope die">
+  <div class="label">PA24 · <span class="tr">4-YOLLU SiGe PA</span><span class="en">4-WAY SiGe PA</span> · 2.95 mm²</div>
+  <img src="assets/img/pa24-layout.webp" alt="PA24 layout">
+  <div class="readout"><div><span class="tr">Kazanç</span><span class="en">Gain</span><b class="c">10.4 dB</b></div><div>OP1dB<b>22.2 dBm</b></div><div>PAE<b><span class="tr">%19</span><span class="en">19 %</span></b></div></div>
+</div>
 </div>
 </section>
 
@@ -72,6 +73,12 @@ document.documentElement.setAttribute('data-lang',l);document.documentElement.la
 </section>
 
 <section class="band">
+<h2 class="section-title"><span class="tr">IEEE yayınları</span><span class="en">IEEE publications</span></h2>
+<p class="section-sub"><span class="tr">Güç yükselteçleri, filtreler ve RFIC üzerine konferans bildirileri.</span><span class="en">Conference papers on power amplifiers, filters and RFICs.</span></p>
+<ul class="pubs"><li><div class="pv">11th Int. Conf. on Recent Advances in Air and Space Technologies (RAST), 2026</div><div class="pt"><a href="https://doi.org/10.1109/RAST69551.2026.11672551">A 3.3–3.8 GHz High-Efficiency Doherty Power Amplifier for Sub-6 GHz Air and Space Communication Transmitters</a></div><div class="pa">S. Aksoy, <b>S. D. Yıldön</b>, İ. Şişman, T. Haykır Ergin</div></li><li><div class="pv">10th Int. Conf. on Recent Advances in Air and Space Technologies (RAST), 2023</div><div class="pt"><a href="https://doi.org/10.1109/RAST57548.2023.10197917">Designing of Harmonics Filter for Radio Systems at 30–49 MHz</a></div><div class="pa">E. Erden, M. Tekbaş, <b>S. D. Yıldön</b>, S. Topaloğlu</div></li><li><div class="pv">IEEE 2nd Ukrainian Microwave Week (UkrMW), 2022</div><div class="pt"><a href="https://doi.org/10.1109/UkrMW58013.2022.10037173">High Attenuation Lumped Element Band-Stop Filter Design Using Resonator Tuning Method</a></div><div class="pa"><b>S. D. Yıldön</b>, C. T. Kaygısız, M. Tekbaş, E. Erden, S. Topaloğlu</div></li><li><div class="pv">30th Signal Processing and Communications Applications Conf. (SIU), 2022</div><div class="pt"><a href="https://doi.org/10.1109/SIU55565.2022.9864767">A 24 GHz RFIC Power Amplifier Design in 0.25-µm GaAs pHEMT Process</a></div><div class="pa"><b>S. D. Yıldön</b>, U. Tuncel, S. Topaloğlu</div></li></ul>
+</section>
+
+<section class="band">
 <h2 class="section-title"><span class="tr">Yazılar</span><span class="en">Writing</span></h2>
 <ul class="post-list">
 <li>
@@ -81,39 +88,6 @@ document.documentElement.setAttribute('data-lang',l);document.documentElement.la
 </li>
 </ul>
 </section>
-<script>{
-const cv=document.getElementById('beam');const ctx=cv.getContext('2d');
-const N=16,d=0.5;const rd=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const oT=document.getElementById('r-theta'),oP=document.getElementById('r-phase');
-let W=0,H=0,dpr=1;
-function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-const ro=new ResizeObserver(()=>{size();if(rd)draw(0.35)});ro.observe(cv);
-function af(th,t0){const psi=2*Math.PI*d*(Math.sin(th)-Math.sin(t0));const den=N*Math.sin(psi/2);
- if(Math.abs(den)<1e-9)return 1;return Math.abs(Math.sin(N*psi/2)/den)}
-function draw(t0){
- ctx.clearRect(0,0,W,H);
- const cx=W/2,cy=H*0.80,R=Math.min(W*0.40,H*0.70);
- ctx.lineWidth=1;
- for(let k=1;k<=4;k++){ctx.strokeStyle='rgba(53,240,210,'+(k==4?.28:.12)+')';ctx.beginPath();ctx.arc(cx,cy,R*k/4,Math.PI,2*Math.PI);ctx.stroke()}
- ctx.font='11px "JetBrains Mono",monospace';ctx.fillStyle='rgba(139,152,167,.9)';ctx.textAlign='center';
- for(let a=-90;a<=90;a+=30){const r=a*Math.PI/180;ctx.strokeStyle='rgba(53,240,210,.10)';ctx.beginPath();ctx.moveTo(cx,cy);
-  ctx.lineTo(cx+R*Math.sin(r),cy-R*Math.cos(r));ctx.stroke();ctx.fillText(a+'°',cx+(R+16)*Math.sin(r),cy-(R+16)*Math.cos(r)+4)}
- 
- ctx.beginPath();
- for(let i=0;i<=360;i++){const th=-Math.PI/2+Math.PI*i/360;let g=20*Math.log10(Math.max(af(th,t0),1e-4));g=Math.max(g,-40);
-  const r=R*(1+g/40);const x=cx+r*Math.sin(th),y=cy-r*Math.cos(th);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
- ctx.closePath();ctx.fillStyle='rgba(53,240,210,.10)';ctx.fill();
- ctx.shadowColor='rgba(53,240,210,.9)';ctx.shadowBlur=14;ctx.strokeStyle='#35f0d2';ctx.lineWidth=2;ctx.stroke();ctx.shadowBlur=0;
- ctx.strokeStyle='rgba(255,138,42,.85)';ctx.setLineDash([4,5]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,cy);
- ctx.lineTo(cx+R*1.02*Math.sin(t0),cy-R*1.02*Math.cos(t0));ctx.stroke();ctx.setLineDash([]);
- const step=2*Math.PI*d*Math.sin(t0);const ew=Math.min(18,(W*0.8)/N-4);const x0=cx-(N*(ew+4))/2;
- for(let n=0;n<N;n++){let ph=((-n*step)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const h=6+18*ph/(2*Math.PI);
-  ctx.fillStyle='hsl('+(170+ph/(2*Math.PI)*40)+',90%,'+(40+20*ph/(2*Math.PI))+'%)';ctx.fillRect(x0+n*(ew+4),cy+22,ew,h)}
- if(oT){oT.textContent=(t0*180/Math.PI).toFixed(1)+'°';oP.textContent=(step*180/Math.PI).toFixed(1)+'°'}
-}
-size();
-if(rd){draw(0.35)}else{const t1=performance.now();(function loop(now){draw(Math.sin((now-t1)/2600)*0.95);requestAnimationFrame(loop)})(t1)}
-}</script>
 
 </div>
 </main>
