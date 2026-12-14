@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="24 GHz sınıf-AB güç yükselteci · Doruk Yıldön" data-title-en="24 GHz class-AB power amplifier · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 GHz sınıf-AB güç yükselteci · Doruk Yıldön</title>
+<meta name="description" content="Lisans tezimdeki GaAs pHEMT güç yükseltecinin, IHP SG13G2 açık PDK ile ve yalnız açık kaynak araçlarla (ngspice, Xyce, openEMS, KLayout) SiGe HBT'ye taşınması. Dört kaskod hücre, toplu elemanlı Wilkinson ağıyla 4-yollu birleştirme.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="24 GHz sınıf-AB güç yükselteci · Doruk Yıldön">
+<meta property="og:description" content="Lisans tezimdeki GaAs pHEMT güç yükseltecinin, IHP SG13G2 açık PDK ile ve yalnız açık kaynak araçlarla (ngspice, Xyce, openEMS, KLayout) SiGe HBT'ye taşınması. Dört kaskod hücre, toplu elemanlı Wilkinson ağıyla 4-yollu birleştirme.">
+<meta property="og:url" content="https://dorukyldn.github.io/projeler/pa24.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/proje-pa24.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/projeler/pa24.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html" aria-current="page"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">← Projeler</span><span class="en">← Projects</span></a> · RFIC · GaAs → SiGe</div>
+  <h1><span class="tr">24 GHz sınıf-AB güç yükselteci</span><span class="en">24 GHz class-AB power amplifier</span></h1>
+  <p class="lead"><span class="tr">Lisans tezimdeki GaAs pHEMT güç yükseltecinin, IHP SG13G2 açık PDK ile ve yalnız açık kaynak araçlarla (ngspice, Xyce, openEMS, KLayout) SiGe HBT'ye taşınması. Dört kaskod hücre, toplu elemanlı Wilkinson ağıyla 4-yollu birleştirme.</span><span class="en">Porting the GaAs pHEMT power amplifier from my BSc thesis to SiGe HBTs in the IHP SG13G2 open PDK, using only open-source tools (ngspice, Xyce, openEMS, KLayout). Four cascode cells, four-way combining with a lumped Wilkinson network.</span></p>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#ozet">Ne yapıldı</a></li><li><a href="#mimari">Mimari</a></li><li><a href="#sonuc">Sonuçlar</a></li><li><a href="#dogrulama">Bağımsız doğrulama</a></li><li><a href="#ogrendiklerim">Ne öğrendim</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#ozet">What was done</a></li><li><a href="#mimari">Architecture</a></li><li><a href="#sonuc">Results</a></li><li><a href="#dogrulama">Independent verification</a></li><li><a href="#ogrendiklerim">What I learned</a></li></ol></nav>
+<div class="prose tr">
+<h2 id="ozet">Ne yapıldı</h2>
+<p>Lisans tezimde 0.25 µm GaAs pHEMT süreciyle tasarladığım 24 GHz güç yükseltecini, herkese açık IHP SG13G2 SiGe BiCMOS PDK'sına taşıdım. Amaç yalnız "aynı devreyi başka süreçte çizmek" değildi: şematikten layout'a, EM'den harmonik denge doğrulamasına kadar bütün akışı yalnız açık kaynak araçlarla (ngspice, Xyce, openEMS, KLayout) kurup tekrar üretilebilir kılmaktı. Açık bir GaAs ya da GaN PDK olmadığı için hedef süreç SiGe oldu.</p>
+<figure><img src="../assets/img/proje/pa24-sema.webp" alt="(a) Four-cell PA: lumped L-section Wilkinson splitters/combiners, output combiner with 2f0/3f0 traps. (b) Cascode PA cell." loading="lazy" style="max-width:640px"><figcaption><span class="tr">(a) Dört hücreli PA: toplu elemanlı L-kesitli Wilkinson bölücü/birleştiriciler, çıkışta 2f0/3f0 tuzaklı birleştirici. (b) Kaskod PA hücresi.</span><span class="en">(a) Four-cell PA: lumped L-section Wilkinson splitters/combiners, output combiner with 2f0/3f0 traps. (b) Cascode PA cell.</span></figcaption></figure>
+<h2 id="mimari">Mimari</h2>
+<p>SiGe HBT'nin kırılma gerilimi GaAs pHEMT'ninkinden çok düşük; tezdeki 8 V besleme burada mümkün değil. Bu yüzden her hücre kaskod (ortak emetör + ortak baz) kuruldu ve V<sub>CC</sub> 2.5 V'ta tutuldu. Düşük gerilimde aynı gücü almak için akımı artırmak gerekir; bu da yük empedansını düşürür. Gücü dört hücreye bölüp tekrar birleştirmek, her hücrenin göreceği yükü makul bir seviyede tutuyor. Tezdeki tek hücre, 2-yollu ve 4-yollu ara adımları da aynı mantıkla ilerlemişti.</p>
+<figure><img src="../assets/img/pa24-layout.webp" alt="Layout: (a) single cell 395 × 655 µm, (b) four-way PA 1815 × 1627 µm." loading="lazy"><figcaption><span class="tr">Layout: (a) tek hücre 395 × 655 µm, (b) 4-yollu PA 1815 × 1627 µm.</span><span class="en">Layout: (a) single cell 395 × 655 µm, (b) four-way PA 1815 × 1627 µm.</span></figcaption></figure>
+<h2 id="sonuc">Sonuçlar</h2>
+<p>Bütün sayılar benzetimdir; pasifler (endüktörler, hatlar, giriş ağı) openEMS ile çıkarılmış EM modelleriyle devreye girdi.</p>
+<div class="tbl"><table class="data"><thead><tr><th></th><th>Lisans tezi (GaAs pHEMT)</th><th>SG13G2 hedefi</th><th>SG13G2 sonucu</th></tr></thead><tbody><tr><td>Kazanç</td><td>8.1 dB</td><td>≥ 10 dB</td><td>10.4 dB</td></tr><tr><td>OP1dB</td><td>24.8 dBm</td><td>≥ 22 dBm</td><td>22.2 dBm</td></tr><tr><td>Psat</td><td>28.1 dBm</td><td>—</td><td>25.0 dBm</td></tr><tr><td>PAE</td><td>%37.3</td><td>≥ %18</td><td>%19.0</td></tr><tr><td>Kararlılık</td><td>—</td><td>K, μ > 1 (0.1–100 GHz)</td><td>K<sub>min</sub> 4.8, μ<sub>min</sub> 1.11</td></tr><tr><td>Besleme</td><td>V<sub>DS</sub> 8 V</td><td>—</td><td>V<sub>CC</sub> 2.5 V, kaskod</td></tr><tr><td>Alan</td><td>3.36 mm²</td><td>≈ 3.1 mm²</td><td>2.95 mm²</td></tr></tbody></table></div>
+<figure><img src="../assets/img/proje/pa24-pinpout.webp" alt="Pin–Pout, gain and PAE with post-layout passives (22/24/26 GHz)." loading="lazy" style="max-width:560px"><figcaption><span class="tr">Layout sonrası pasiflerle Pin–Pout, kazanç ve PAE (22/24/26 GHz).</span><span class="en">Pin–Pout, gain and PAE with post-layout passives (22/24/26 GHz).</span></figcaption></figure>
+<figure><img src="../assets/img/proje/pa24-sparam.webp" alt="Small-signal S-parameters and 0.1–100 GHz stability (μ, μ′)." loading="lazy"><figcaption><span class="tr">Küçük işaret S-parametreleri ve 0.1–100 GHz kararlılık (μ, μ′).</span><span class="en">Small-signal S-parameters and 0.1–100 GHz stability (μ, μ′).</span></figcaption></figure>
+<h2 id="dogrulama">Bağımsız doğrulama</h2>
+<p>Büyük işaret sonuçlarını ngspice transient ile aldıktan sonra aynı devreyi Xyce harmonik dengeyle (N = 5…11 harmonik taraması) yeniden koştum. Kazanç, OP1dB ve PAE iki yöntemde aynı çıktı; nokta nokta fark |ΔPout| ≤ 0.03 dB, |ΔPAE| ≤ 0.28 puan.</p>
+<figure><img src="../assets/img/proje/pa24-hb.webp" alt="Xyce harmonic balance vs transient." loading="lazy" style="max-width:520px"><figcaption><span class="tr">Xyce harmonik denge ve transient karşılaştırması.</span><span class="en">Xyce harmonic balance vs transient.</span></figcaption></figure>
+<h2 id="ogrendiklerim">Ne öğrendim</h2>
+<ul>
+<li><b>Birkaç pikohenri her şeyi değiştiriyor.</b> İlk layout'ta kolektör endüktörü ve besleme şeridi toplamda ≈ 91 pH çıktı; kazanç 9.8 dB'de, PAE %16.6'da kaldı. Endüktörü 188.8 µm'den 155.3 µm'ye kısaltmak (≈ 76 pH) üç hedefi birden sağladı. Dersi: layout'taki "küçük" bağlantı şeritlerini baştan devreye koymak.</li>
+<li><b>EM modeli fiziksel olmalı.</b> Giriş ağının EM 2-port modeli 37–72 GHz'te pasif değildi (σ<sub>max</sub> 1.125). 24 GHz'te etkisiz görünse de geniş bant kararlılık taramasını bozabilirdi; pasiflik zorlanarak düzeltildi.</li>
+<li><b>Self-heating transient'i yanıltabilir.</b> 3 ns'lik transient ile HB arasında kalan küçük fark, termal zaman sabitinden (≈ 5–7 ns) geliyordu; 30 ns'lik transient HB ile örtüştü.</li>
+<li><b>İki simülatör aynı modeli farklı okuyabilir.</b> Xyce'taki HBT kartında aşırı faz (td) açık, ngspice'ta kapalıydı; karşılaştırmayı adil yapmak için ikisini eşitlemek gerekti.</li>
+</ul>
+<p>Açık PDK ile mm-dalga tasarım akışının genel resmi için: <a href="../blog/acik-pdk-mm-dalga.html">Açık PDK ile mm-dalga RFIC tasarımı</a>.</p>
+</div>
+<div class="prose en">
+<h2 id="ozet">What was done</h2>
+<p>I ported the 24 GHz power amplifier from my BSc thesis, originally designed in a 0.25 µm GaAs pHEMT process, to the public IHP SG13G2 SiGe BiCMOS PDK. The point was not only to redraw the same circuit in another process: it was to build the whole flow, from schematic to layout and from EM to harmonic-balance verification, with open-source tools only (ngspice, Xyce, openEMS, KLayout) so that it can be reproduced. There is no open GaAs or GaN PDK, so the target process became SiGe.</p>
+<figure><img src="../assets/img/proje/pa24-sema.webp" alt="(a) Four-cell PA: lumped L-section Wilkinson splitters/combiners, output combiner with 2f0/3f0 traps. (b) Cascode PA cell." loading="lazy" style="max-width:640px"><figcaption><span class="tr">(a) Dört hücreli PA. (b) Kaskod PA hücresi.</span><span class="en">(a) Four-cell PA: lumped L-section Wilkinson splitters/combiners, output combiner with 2f0/3f0 traps. (b) Cascode PA cell.</span></figcaption></figure>
+<h2 id="mimari">Architecture</h2>
+<p>SiGe HBTs break down at much lower voltages than GaAs pHEMTs, so the 8 V supply of the thesis is not an option. Each cell is therefore a cascode (common emitter + common base) running from V<sub>CC</sub> = 2.5 V. Getting the same power at a lower voltage means more current and a lower load impedance; splitting the power across four cells and combining it again keeps the load each cell sees at a sensible level. The single-cell, two-way and four-way steps in the thesis followed the same logic.</p>
+<figure><img src="../assets/img/pa24-layout.webp" alt="Layout: (a) single cell 395 × 655 µm, (b) four-way PA 1815 × 1627 µm." loading="lazy"><figcaption><span class="tr">Layout.</span><span class="en">Layout: (a) single cell 395 × 655 µm, (b) four-way PA 1815 × 1627 µm.</span></figcaption></figure>
+<h2 id="sonuc">Results</h2>
+<p>All numbers are from simulation; the passives (inductors, lines, input network) enter the circuit as EM models extracted with openEMS.</p>
+<div class="tbl"><table class="data"><thead><tr><th></th><th>BSc thesis (GaAs pHEMT)</th><th>SG13G2 target</th><th>SG13G2 result</th></tr></thead><tbody><tr><td>Gain</td><td>8.1 dB</td><td>≥ 10 dB</td><td>10.4 dB</td></tr><tr><td>OP1dB</td><td>24.8 dBm</td><td>≥ 22 dBm</td><td>22.2 dBm</td></tr><tr><td>Psat</td><td>28.1 dBm</td><td>—</td><td>25.0 dBm</td></tr><tr><td>PAE</td><td>37.3 %</td><td>≥ 18 %</td><td>19.0 %</td></tr><tr><td>Stability</td><td>—</td><td>K, μ > 1 (0.1–100 GHz)</td><td>K<sub>min</sub> 4.8, μ<sub>min</sub> 1.11</td></tr><tr><td>Supply</td><td>V<sub>DS</sub> 8 V</td><td>—</td><td>V<sub>CC</sub> 2.5 V, cascode</td></tr><tr><td>Area</td><td>3.36 mm²</td><td>≈ 3.1 mm²</td><td>2.95 mm²</td></tr></tbody></table></div>
+<figure><img src="../assets/img/proje/pa24-pinpout.webp" alt="Pin–Pout, gain and PAE with post-layout passives (22/24/26 GHz)." loading="lazy" style="max-width:560px"><figcaption><span class="tr">Pin–Pout.</span><span class="en">Pin–Pout, gain and PAE with post-layout passives (22/24/26 GHz).</span></figcaption></figure>
+<figure><img src="../assets/img/proje/pa24-sparam.webp" alt="Small-signal S-parameters and 0.1–100 GHz stability (μ, μ′)." loading="lazy"><figcaption><span class="tr">S-parametreler.</span><span class="en">Small-signal S-parameters and 0.1–100 GHz stability (μ, μ′).</span></figcaption></figure>
+<h2 id="dogrulama">Independent verification</h2>
+<p>After getting the large-signal results with ngspice transient runs, I re-ran the same circuit with Xyce harmonic balance (sweeping N = 5…11 harmonics). Gain, OP1dB and PAE agree between the two methods; point by point |ΔPout| ≤ 0.03 dB and |ΔPAE| ≤ 0.28 points.</p>
+<figure><img src="../assets/img/proje/pa24-hb.webp" alt="Xyce harmonic balance vs transient." loading="lazy" style="max-width:520px"><figcaption><span class="tr">HB.</span><span class="en">Xyce harmonic balance vs transient.</span></figcaption></figure>
+<h2 id="ogrendiklerim">What I learned</h2>
+<ul>
+<li><b>A few picohenries change everything.</b> In the first layout, the collector inductor plus its supply strip came to ≈ 91 pH; gain stuck at 9.8 dB and PAE at 16.6 %. Shortening the inductor from 188.8 µm to 155.3 µm (≈ 76 pH) met all three targets. Lesson: put the "small" connection strips of the layout into the circuit from day one.</li>
+<li><b>EM models must be physical.</b> The EM two-port of the input network was not passive at 37–72 GHz (σ<sub>max</sub> 1.125). Harmless at 24 GHz, but it could corrupt a wideband stability sweep; passivity was enforced.</li>
+<li><b>Self-heating can fool a transient run.</b> The small remaining gap between a 3 ns transient and HB came from the thermal time constant (≈ 5–7 ns); a 30 ns transient matched HB.</li>
+<li><b>Two simulators can read the same model differently.</b> The HBT card had excess phase (td) on in Xyce and off in ngspice; a fair comparison needed them aligned.</li>
+</ul>
+<p>For the general picture of an open-PDK mm-wave flow, see: <a href="../blog/acik-pdk-mm-dalga.html">mm-wave RFIC design with an open PDK</a>.</p>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm projeler</span><span class="en">← All projects</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

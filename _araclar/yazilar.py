@@ -184,18 +184,18 @@ $$\mathrm{PAE}_{\mathrm{sys}} = \frac{P_{\mathrm{out}} - P_{\mathrm{in}}}{P_{\ma
 
 # ------------------------------------------------------------------ Açık PDK
 PDK_TR = r"""<p>Son bir yılda dört mm-dalga ve RF IC bloğunu yalnız açık araçlarla, IHP'nin açık SG13G2 SiGe BiCMOS PDK'sıyla tasarladım: 24 GHz güç yükselteci, DC–50 GHz dijital adımlı zayıflatıcı, 165 GHz SPDT anahtar ve 24–44 GHz I/Q upconverter. Ticari ADS/Cadence/Momentum yok; ngspice, Xyce, openEMS ve KLayout var. Bu yazı o akıştan çıkardığım notlar.</p>
-<figure><img src="../assets/img/pa24-layout.webp" alt="PA24 layout: tek hücre ve 4-yollu PA" loading="lazy"><figcaption>Şekil 1. PA24 layout: (a) tek hücre, (b) transformatörle 4-yollu birleştirilmiş PA.</figcaption></figure>
+<figure><img src="../assets/img/pa24-layout.webp" alt="PA24 layout: tek hücre ve 4-yollu PA" loading="lazy"><figcaption>Şekil 1. PA24 layout: (a) tek hücre, (b) toplu elemanlı Wilkinson ağıyla 4-yollu birleştirilmiş PA.</figcaption></figure>
 <h2 id="akis">Akış</h2>
 <table><thead><tr><th>Adım</th><th>Araç</th></tr></thead><tbody>
 <tr><td>Şematik ve DC/AC/geçici benzetim</td><td>ngspice (PDK'nın HBT modelleriyle)</td></tr>
 <tr><td>Harmonik denge, bağımsız doğrulama</td><td>Xyce</td></tr>
-<tr><td>Pasif yapılar: transformatör, hat, ped</td><td>openEMS (FDTD)</td></tr>
+<tr><td>Pasif yapılar: endüktör, hat, ped</td><td>openEMS (FDTD)</td></tr>
 <tr><td>Layout, DRC, LVS</td><td>KLayout</td></tr>
 <tr><td>Son işleme, S-parametre, grafik</td><td>Python (scikit-rf, numpy)</td></tr></tbody></table>
 <h2 id="ders1">1. Her pasif yapıyı EM'e sokun, pedler dahil</h2>
-<p>mm-dalgada transformatörün kaybı ve pedlerin parazitik kapasitesi bloğun performansını belirler. DSA50'de pedler dahil EM-kalibreli modelle 50 GHz'te referans kayıp 6.0 dB, RMS genlik hatası 0.35 dB ve RMS faz hatası 5.3° çıktı. Pedsiz bir şematik bu sayıları göstermez.</p>
+<p>mm-dalgada endüktör ve birleştirici kaybı ve pedlerin parazitik kapasitesi bloğun performansını belirler. DSA50'de pedler dahil EM-kalibreli modelle 50 GHz'te referans kayıp 6.0 dB, RMS genlik hatası 0.35 dB ve RMS faz hatası 5.3° çıktı. Pedsiz bir şematik bu sayıları göstermez.</p>
 <h2 id="ders2">2. Teknoloji değişince hedef de değişir</h2>
-<p>PA24, lisans tezimdeki 0.25 µm GaAs pHEMT güç yükseltecinin SiGe HBT'ye taşınması. GaAs tasarım (AWR benzetimi) 8.1 dB kazanç, 24.8 dBm P1dB ve %37.3 PAE veriyordu. SG13G2'de EM'li benzetim 10.4 dB kazanç, 22.2 dBm OP1dB, 25.0 dBm Psat ve %19.0 PAE verdi. Fark tasarım hatası değil, teknoloji farkı: HBT'nin düşük kırılma gerilimi kat başına çıkış gücünü sınırlar; gücü dört hücreyi transformatörle birleştirerek toplamak gerekir, birleştirici kaybı da PAE'den yer.</p>
+<p>PA24, lisans tezimdeki 0.25 µm GaAs pHEMT güç yükseltecinin SiGe HBT'ye taşınması. GaAs tasarım (AWR benzetimi) 8.1 dB kazanç, 24.8 dBm P1dB ve %37.3 PAE veriyordu. SG13G2'de EM'li benzetim 10.4 dB kazanç, 22.2 dBm OP1dB, 25.0 dBm Psat ve %19.0 PAE verdi. Fark tasarım hatası değil, teknoloji farkı: HBT'nin düşük kırılma gerilimi kat başına çıkış gücünü sınırlar; gücü dört hücreyi toplu elemanlı bir Wilkinson ağıyla birleştirerek toplamak gerekir, birleştirici kaybı da PAE'den yer.</p>
 <h2 id="ders3">3. Sonucu iki bağımsız çözücüyle sağlayın</h2>
 <p>Açık araçlarda "simülatör doğru mu?" sorusunu siz yanıtlarsınız. PA24'te ngspice geçici analiz sonucunu Xyce harmonik dengeyle karşılaştırdım; fark ≤ 0.03 dB kaldı. SPDT165'te önce HBT'yi karakterize edip yayımlanmış makaleyle karşılaştırdım: Ron 3.45 Ω / Coff 32.9 fF, makalede 3.47 Ω / 32.7 fF.</p>
 <h2 id="ders4">4. Yeniden üretmek en iyi öğretmen</h2>
@@ -211,18 +211,18 @@ PDK_TR = r"""<p>Son bir yılda dört mm-dalga ve RF IC bloğunu yalnız açık a
 <blockquote>Ayrıntılı sayılar ve görseller <a href="../projeler/index.html#rfic">Projeler</a> sayfasında.</blockquote>"""
 
 PDK_EN = r"""<p>Over the last year I designed four mm-wave and RF IC blocks with open tools only, using IHP's open SG13G2 SiGe BiCMOS PDK: a 24 GHz power amplifier, a DC–50 GHz digital step attenuator, a 165 GHz SPDT switch and a 24–44 GHz I/Q upconverter. No commercial ADS, Cadence or Momentum; just ngspice, Xyce, openEMS and KLayout. These are my notes from that flow.</p>
-<figure><img src="../assets/img/pa24-layout.webp" alt="PA24 layout: single cell and four-way PA" loading="lazy"><figcaption>Figure 1. PA24 layout: (a) single cell, (b) four-way transformer-combined PA.</figcaption></figure>
+<figure><img src="../assets/img/pa24-layout.webp" alt="PA24 layout: single cell and four-way PA" loading="lazy"><figcaption>Figure 1. PA24 layout: (a) single cell, (b) four-way PA combined with a lumped Wilkinson network.</figcaption></figure>
 <h2 id="akis-en">The flow</h2>
 <table><thead><tr><th>Step</th><th>Tool</th></tr></thead><tbody>
 <tr><td>Schematic and DC/AC/transient simulation</td><td>ngspice (with the PDK's HBT models)</td></tr>
 <tr><td>Harmonic balance, independent check</td><td>Xyce</td></tr>
-<tr><td>Passives: transformers, lines, pads</td><td>openEMS (FDTD)</td></tr>
+<tr><td>Passives: inductors, lines, pads</td><td>openEMS (FDTD)</td></tr>
 <tr><td>Layout, DRC, LVS</td><td>KLayout</td></tr>
 <tr><td>Post-processing, S-parameters, plots</td><td>Python (scikit-rf, numpy)</td></tr></tbody></table>
 <h2 id="ders1-en">1. Put every passive through EM, pads included</h2>
-<p>At mm-wave, transformer loss and pad parasitic capacitance set the block's performance. For DSA50 the EM-calibrated model with pads gave a 6.0 dB reference loss at 50 GHz, 0.35 dB RMS amplitude error and 5.3° RMS phase error. A schematic without pads does not show these numbers.</p>
+<p>At mm-wave, inductor and combiner loss and pad parasitic capacitance set the block's performance. For DSA50 the EM-calibrated model with pads gave a 6.0 dB reference loss at 50 GHz, 0.35 dB RMS amplitude error and 5.3° RMS phase error. A schematic without pads does not show these numbers.</p>
 <h2 id="ders2-en">2. A new technology means a new target</h2>
-<p>PA24 ports the 0.25 µm GaAs pHEMT power amplifier from my BSc thesis to SiGe HBTs. The GaAs design (AWR simulation) gave 8.1 dB gain, 24.8 dBm P1dB and 37.3 % PAE. In SG13G2 the EM-backed simulation gave 10.4 dB gain, 22.2 dBm OP1dB, 25.0 dBm Psat and 19.0 % PAE. The gap is technology, not a design mistake: the HBT's low breakdown voltage limits output power per stage, so power has to be combined from four cells through transformers, and combiner loss eats into PAE.</p>
+<p>PA24 ports the 0.25 µm GaAs pHEMT power amplifier from my BSc thesis to SiGe HBTs. The GaAs design (AWR simulation) gave 8.1 dB gain, 24.8 dBm P1dB and 37.3 % PAE. In SG13G2 the EM-backed simulation gave 10.4 dB gain, 22.2 dBm OP1dB, 25.0 dBm Psat and 19.0 % PAE. The gap is technology, not a design mistake: the HBT's low breakdown voltage limits output power per stage, so power has to be combined from four cells through a lumped Wilkinson network, and combiner loss eats into PAE.</p>
 <h2 id="ders3-en">3. Check results with two independent solvers</h2>
 <p>With open tools, you answer "is the simulator right?" yourself. For PA24 I compared the ngspice transient result with Xyce harmonic balance; they agreed within 0.03 dB. For SPDT165 I first characterised the HBT against the published paper: Ron 3.45 Ω / Coff 32.9 fF versus 3.47 Ω / 32.7 fF in the paper.</p>
 <h2 id="ders4-en">4. Reproducing is the best teacher</h2>
@@ -289,3 +289,8 @@ POSTS = [
 ]
 for p in POSTS:
     p["date"] = DATE
+
+from yazilar2 import POSTS2  # noqa: E402
+for p in POSTS2:
+    p["date"] = DATE
+POSTS = POSTS2 + POSTS

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Tezgâhtan üretime 3: güç sensörü ölçüm belirsizliği · Doruk Yıldön" data-title-en="From bench to production 3: power-sensor measurement uncertainty · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tezgâhtan üretime 3: güç sensörü ölçüm belirsizliği · Doruk Yıldön</title>
+<meta name="description" content="Güç ölçerdeki tek sayının ± kısmı: uyumsuzluk belirsizliği, GUM ile bütçe kurmak ve RSS ile en kötü durum arasındaki fark.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Tezgâhtan üretime 3: güç sensörü ölçüm belirsizliği · Doruk Yıldön">
+<meta property="og:description" content="Güç ölçerdeki tek sayının ± kısmı: uyumsuzluk belirsizliği, GUM ile bütçe kurmak ve RSS ile en kötü durum arasındaki fark.">
+<meta property="og:url" content="https://dorukyldn.github.io/blog/guc-sensoru-belirsizligi.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/guc-sensoru-belirsizligi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/blog/guc-sensoru-belirsizligi.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">14 Aralık 2026</span><span class="en">14 December 2026</span> · <span class="tr">6 dk okuma</span><span class="en">6 min read</span></div>
+  <h1><span class="tr">Tezgâhtan üretime 3: güç sensörü ölçüm belirsizliği</span><span class="en">From bench to production 3: power-sensor measurement uncertainty</span></h1>
+  <p class="lead"><span class="tr">Güç ölçerdeki tek sayının ± kısmı: uyumsuzluk belirsizliği, GUM ile bütçe kurmak ve RSS ile en kötü durum arasındaki fark.</span><span class="en">The ± part of the single number on a power meter: mismatch uncertainty, building a budget with GUM, and RSS versus worst case.</span></p>
+  <div class="tags"><a href="etiket/measurement.html">#measurement</a> <a href="etiket/power-meter.html">#power-meter</a> <a href="etiket/uncertainty.html">#uncertainty</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#uyumsuzluk">Uyumsuzluk</a></li><li><a href="#butce">Bütçe</a></li><li><a href="#pratik">Pratik</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#uyumsuzluk-en">Mismatch</a></li><li><a href="#butce-en">Budget</a></li><li><a href="#pratik-en">In practice</a></li></ol></nav>
+<div class="prose tr"><p class="series"><b>Tezgâhtan üretime</b> serisi: <a href="vna-kalibrasyonu.html">1. VNA kalibrasyonu</a> · <a href="y-faktor-gurultu-figuru.html">2. Y-faktör NF</a> · <a href="guc-sensoru-belirsizligi.html">3. Güç sensörü belirsizliği</a></p>
+<p>Bir PA'nın çıkış gücü, bir verici modülün kabul testinde çoğu zaman güç ölçer ve sensörle tek bir sayı olarak okunur. O sayının yanında hiç yazılmayan ± kısmı ise çoğu zaman sensörün kendisinden değil, kaynakla sensör arasındaki uyumsuzluktan gelir.</p>
+<h2 id="uyumsuzluk">En büyük kalem: uyumsuzluk</h2>
+<p>Kaynağın yansıması \(\Gamma_s\), sensörünki \(\Gamma_l\) ise ikisi arasında gidip gelen dalgalar sensöre ulaşan gücü fazlarına bağlı olarak artırır ya da azaltır. Fazlar bilinmediği için yalnız sınırlar bilinir:</p>
+$$\mathrm{MU} = 20\log_{10}\left(1 \pm |\Gamma_s||\Gamma_l|\right)\ \text{dB}$$
+<p>Örnek: VSWR 1.5 olan bir kaynak (\(|\Gamma_s| = 0.2\)) ve VSWR 1.15 olan bir sensör (\(|\Gamma_l| \approx 0.07\)): çarpım 0.014, belirsizlik <b>+0.12 / −0.12 dB</b>. Kaynak VSWR'ı 2.0 olsa (0.33) bu ±0.2 dB'e yaklaşır. Kaynağın uyumunu iyileştirmek (ör. iyi uyumlu bir zayıflatıcı eklemek) çoğu zaman daha pahalı bir sensör almaktan daha etkilidir.</p>
+<h2 id="butce">Bütçe: kalemleri doğru toplamak</h2>
+<p>Her kalemin sınırı aynı türden değildir. GUM yaklaşımında her katkı önce standart belirsizliğe çevrilir, sonra karelerin toplamının karekökü (RSS) alınır. Uyumsuzluk faz bilinmediği için U-biçimli dağılım kabul edilir (sınır ÷ √2); datasheet'te k = 2 ile verilen değerler 2'ye, yalnız sınırı bilinen değerler dikdörtgen dağılımla √3'e bölünür.</p>
+<p>Aşağıdaki tablo <b>örnek değerlerle</b> kurulmuştur; gerçek bir bütçe, kullanılan sensörün ve kaynağın datasheet'inden ve kalibrasyon sertifikasından alınan değerlerle yapılır.</p>
+<div class="tbl"><table class="data"><thead><tr><th>Katkı</th><th>Sınır</th><th>Dağılım</th><th>Standart belirsizlik</th></tr></thead><tbody>
+<tr><td>Uyumsuzluk (|Γ<sub>s</sub>| 0.2, |Γ<sub>l</sub>| 0.07)</td><td>±%2.81</td><td>U (÷√2)</td><td>%1.99</td></tr>
+<tr><td>Kalibrasyon faktörü</td><td>±%1.6 (k = 2)</td><td>normal (÷2)</td><td>%0.80</td></tr>
+<tr><td>Doğrusallık</td><td>±%1.0</td><td>dikdörtgen (÷√3)</td><td>%0.58</td></tr>
+<tr><td>Sıfır ve gürültü</td><td>±%0.5</td><td>dikdörtgen (÷√3)</td><td>%0.29</td></tr>
+<tr><td>Referans osilatörü</td><td>±%0.6 (k = 2)</td><td>normal (÷2)</td><td>%0.30</td></tr>
+<tr><td><b>Birleşik (RSS)</b></td><td></td><td></td><td><b>%2.26</b></td></tr>
+<tr><td><b>Genişletilmiş (k = 2)</b></td><td></td><td></td><td><b>±%4.5 ≈ +0.19 / −0.20 dB</b></td></tr>
+</tbody></table></div>
+<p>Aynı kalemleri en kötü durum olarak doğrudan toplasaydık ±%6.5 (≈ ±0.28 dB) bulurduk. RSS, kalemlerin aynı anda en kötü değerlerini almasının olası olmadığını hesaba katar; ama hangisinin kullanıldığı rapora yazılmalıdır. Bütçede açıkça görülen şey de şu: uyumsuzluk tek başına birleşik belirsizliğin büyük kısmını oluşturuyor.</p>
+<h2 id="pratik">Pratik</h2>
+<ul>
+<li>Sensörü kullanmadan önce sıfırlayın ve 1 mW referansla (sensör destekliyorsa) kalibre edin; sıcaklık değişince tekrarlayın.</li>
+<li>Kalibrasyon faktörünü ölçülen frekansa göre girin; geniş bantlı sinyalde orta frekansı kullanmanın getirdiği hatayı not edin.</li>
+<li>Darbeli ya da modülasyonlu sinyalde sensör tipinin (termal, diyot, tepe güç) ölçtüğü şeyin "ortalama güç" mü yoksa "tepe/zarf" mı olduğuna dikkat edin.</li>
+<li>Yüksek gücü zayıflatıcıyla düşürüyorsanız zayıflatıcının kaybını VNA ile aynı frekansta ölçün ve onun belirsizliğini bütçeye ekleyin.</li>
+</ul>
+<p>Serinin başı: <a href="vna-kalibrasyonu.html">VNA kalibrasyonu</a>. Bu hesapların bir kısmı <a href="../araclar/hesap/index.html">RF hesap makinesi</a>nde de var.</p>
+</div>
+<div class="prose en"><p class="series"><b>From bench to production</b> series: <a href="vna-kalibrasyonu.html">1. VNA calibration</a> · <a href="y-faktor-gurultu-figuru.html">2. Y-factor NF</a> · <a href="guc-sensoru-belirsizligi.html">3. Power-sensor uncertainty</a></p>
+<p>A PA's output power, in the acceptance test of a transmitter module, is often read as a single number from a power meter and sensor. The ± part never written next to that number usually comes not from the sensor itself but from the mismatch between source and sensor.</p>
+<h2 id="uyumsuzluk-en">The biggest item: mismatch</h2>
+<p>With source reflection \(\Gamma_s\) and sensor reflection \(\Gamma_l\), waves bouncing between the two raise or lower the power reaching the sensor depending on their phases. The phases are unknown, so only the limits are known:</p>
+$$\mathrm{MU} = 20\log_{10}\left(1 \pm |\Gamma_s||\Gamma_l|\right)\ \text{dB}$$
+<p>Example: a source with VSWR 1.5 (\(|\Gamma_s| = 0.2\)) and a sensor with VSWR 1.15 (\(|\Gamma_l| \approx 0.07\)): the product is 0.014 and the uncertainty <b>+0.12 / −0.12 dB</b>. With a source VSWR of 2.0 (0.33) it approaches ±0.2 dB. Improving the source match (for example with a well-matched attenuator) is often more effective than buying a more expensive sensor.</p>
+<h2 id="butce-en">Budget: adding items correctly</h2>
+<p>Not every limit is of the same kind. In the GUM approach each contribution is first converted to a standard uncertainty, then combined as the root sum of squares (RSS). Mismatch is taken as U-shaped because the phase is unknown (limit ÷ √2); datasheet values given at k = 2 are divided by 2; values with only a known limit are divided by √3 as rectangular.</p>
+<p>The table below is built with <b>example values</b>; a real budget uses the values from the datasheets and calibration certificates of the sensor and source in use.</p>
+<div class="tbl"><table class="data"><thead><tr><th>Contribution</th><th>Limit</th><th>Distribution</th><th>Standard uncertainty</th></tr></thead><tbody>
+<tr><td>Mismatch (|Γ<sub>s</sub>| 0.2, |Γ<sub>l</sub>| 0.07)</td><td>±2.81 %</td><td>U (÷√2)</td><td>1.99 %</td></tr>
+<tr><td>Calibration factor</td><td>±1.6 % (k = 2)</td><td>normal (÷2)</td><td>0.80 %</td></tr>
+<tr><td>Linearity</td><td>±1.0 %</td><td>rectangular (÷√3)</td><td>0.58 %</td></tr>
+<tr><td>Zero and noise</td><td>±0.5 %</td><td>rectangular (÷√3)</td><td>0.29 %</td></tr>
+<tr><td>Reference oscillator</td><td>±0.6 % (k = 2)</td><td>normal (÷2)</td><td>0.30 %</td></tr>
+<tr><td><b>Combined (RSS)</b></td><td></td><td></td><td><b>2.26 %</b></td></tr>
+<tr><td><b>Expanded (k = 2)</b></td><td></td><td></td><td><b>±4.5 % ≈ +0.19 / −0.20 dB</b></td></tr>
+</tbody></table></div>
+<p>Adding the same items as a worst case would give ±6.5 % (≈ ±0.28 dB). RSS accounts for how unlikely it is that all items hit their worst value at once, but the report should say which one was used. What the budget also shows clearly: mismatch alone makes up most of the combined uncertainty.</p>
+<h2 id="pratik-en">In practice</h2>
+<ul>
+<li>Zero the sensor before use and calibrate it against the 1 mW reference (if the sensor supports it); repeat when the temperature changes.</li>
+<li>Enter the calibration factor for the measured frequency; note the error from using the centre frequency on a wideband signal.</li>
+<li>For pulsed or modulated signals, check whether the sensor type (thermal, diode, peak power) measures "average power" or "peak/envelope".</li>
+<li>If you bring high power down with an attenuator, measure its loss with a VNA at the same frequency and add its uncertainty to the budget.</li>
+</ul>
+<p>Start of the series: <a href="vna-kalibrasyonu.html">VNA calibration</a>. Some of these calculations are also in the <a href="../araclar/hesap/index.html">RF calculator</a>.</p>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

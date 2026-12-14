@@ -82,7 +82,7 @@ def page(path, title, desc, body, current="", extra_head="", og="assets/og/site.
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261214z">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261214p">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -158,8 +158,8 @@ PROJECTS = [
     dict(id="pa24", area="rfic",
          tag="RFIC · GaAs → SiGe",
          h=("24 GHz sınıf-AB güç yükselteci", "24 GHz class-AB power amplifier"),
-         p=("Lisans tezimdeki GaAs pHEMT güç yükseltecinin, IHP SG13G2 açık PDK ile ve yalnız açık kaynak araçlarla (ngspice, Xyce, openEMS, KLayout) SiGe HBT'ye taşınması. Dört hücre, transformatör tabanlı 4-yollu birleştirme.",
-            "Porting the GaAs pHEMT power amplifier from my BSc thesis to SiGe HBTs in the IHP SG13G2 open PDK, using only open-source tools (ngspice, Xyce, openEMS, KLayout). Four cells, transformer-based four-way combining."),
+         p=("Lisans tezimdeki GaAs pHEMT güç yükseltecinin, IHP SG13G2 açık PDK ile ve yalnız açık kaynak araçlarla (ngspice, Xyce, openEMS, KLayout) SiGe HBT'ye taşınması. Dört kaskod hücre, toplu elemanlı Wilkinson ağıyla 4-yollu birleştirme.",
+            "Porting the GaAs pHEMT power amplifier from my BSc thesis to SiGe HBTs in the IHP SG13G2 open PDK, using only open-source tools (ngspice, Xyce, openEMS, KLayout). Four cascode cells, four-way combining with a lumped Wilkinson network."),
          items=[("Tez (GaAs, AWR benzetimi): G 8.1 dB, P1dB 24.8 dBm, PAE %37.3",
                  "Thesis (GaAs, AWR simulation): G 8.1 dB, P1dB 24.8 dBm, PAE 37.3 %"),
                 ("SG13G2 (EM'li benzetim): G 10.4 dB, OP1dB 22.2 dBm, Psat 25.0 dBm, PAE %19.0, K/μ > 1",
@@ -423,6 +423,8 @@ def project_block(p, r=""):
         fig = (f'<figure><img src="{r}assets/img/{p["img"]}" alt="{p["h"][1]}" loading="lazy">'
                f'<figcaption>{t(*p["cap"])}</figcaption></figure>')
     link = ""
+    if p["id"] in ("pa24", "dsa50", "spdt165"):
+        link = f'<p class="detail-link"><a class="btn ghost" href="{p["id"]}.html">{t("Ayrıntılar, grafikler ve öğrendiklerim →", "Details, plots and lessons →")}</a></p>'
     if p.get("link"):
         link = f'<p style="margin-top:14px"><a class="btn ghost" href="{p["link"]}">{t("Portala git →", "Open the portal →")}</a></p>'
     if p.get("scope"):
@@ -847,6 +849,32 @@ page("araclar/faz-dizisi/index.html", ("Faz dizisi oyun alanı · Doruk Yıldön
 _css = (ROOT / "assets/site.css").read_text()
 if "/* etkileşimli araçlar */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + EK.CSS)
+
+# ---------------------------------------------------------------- proje detay sayfaları
+import proje_detay as PD  # noqa: E402
+_css = (ROOT / "assets/site.css").read_text()
+if "/* proje detay v2 */" not in _css:
+    (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + PD.CSS)
+for P in PROJECTS:
+    if P["id"] not in PD.IDS:
+        continue
+    _tr, _en = PD.BODY[P["id"]]
+    toc_tr = "".join(f'<li><a href="#{a}">{x}</a></li>' for a, x, _ in PD.TOC[P["id"]])
+    toc_en = "".join(f'<li><a href="#{a}">{y}</a></li>' for a, _, y in PD.TOC[P["id"]])
+    art = f"""<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html">{t("← Projeler", "← Projects")}</a> · {P["tag"]}</div>
+  <h1>{t(*P["h"])}</h1>
+  <p class="lead">{t(*P["p"])}</p>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol>{toc_tr}</ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol>{toc_en}</ol></nav>
+<div class="prose tr">{_tr}</div>
+<div class="prose en">{_en}</div>
+<div class="post-nav"><a href="index.html">{t("← Tüm projeler", "← All projects")}</a><a href="#">{t("Başa dön ↑", "Back to top ↑")}</a></div>
+</article>"""
+    page(f"projeler/{P['id']}.html", (P["h"][0] + " · Doruk Yıldön", P["h"][1] + " · Doruk Yıldön"), P["p"][0], art, "projeler",
+         og=OG.make(f"assets/og/proje-{P['id']}.png", P["h"][0], "Proje · " + P["tag"].replace("<span class=\"tr\">", "").split("<")[0]), og_type="article")
 
 nf = f"""<h1 class="page-title">{t("Sayfa bulunamadı", "Page not found")}</h1>
 <p>{t("Aradığın sayfa yok ya da taşınmış.", "The page you are looking for does not exist or has moved.")} <a href="/">{t("Ana sayfa", "Home")}</a></p>"""

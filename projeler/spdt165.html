@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="165 GHz SPDT anahtarının açık araçlarla yeniden üretimi · Doruk Yıldön" data-title-en="Reproducing a 165 GHz SPDT switch with open tools · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>165 GHz SPDT anahtarının açık araçlarla yeniden üretimi · Doruk Yıldön</title>
+<meta name="description" content="Ters-doymuş SiGe HBT'lerle yapılmış, yayımlanmış bir 140–200 GHz SPDT anahtarını (Bozkurt vd., SIU 2026) ticari ADS/Momentum yerine ngspice + openEMS + KLayout akışıyla yeniden kurmak ve farkların nedenlerini ayrıştırmak.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="165 GHz SPDT anahtarının açık araçlarla yeniden üretimi · Doruk Yıldön">
+<meta property="og:description" content="Ters-doymuş SiGe HBT'lerle yapılmış, yayımlanmış bir 140–200 GHz SPDT anahtarını (Bozkurt vd., SIU 2026) ticari ADS/Momentum yerine ngspice + openEMS + KLayout akışıyla yeniden kurmak ve farkların nedenlerini ayrıştırmak.">
+<meta property="og:url" content="https://dorukyldn.github.io/projeler/spdt165.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/proje-spdt165.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/projeler/spdt165.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html" aria-current="page"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">← Projeler</span><span class="en">← Projects</span></a> · RFIC · <span class="tr">D-bant</span><span class="en">D-band</span></div>
+  <h1><span class="tr">165 GHz SPDT anahtarının açık araçlarla yeniden üretimi</span><span class="en">Reproducing a 165 GHz SPDT switch with open tools</span></h1>
+  <p class="lead"><span class="tr">Ters-doymuş SiGe HBT'lerle yapılmış, yayımlanmış bir 140–200 GHz SPDT anahtarını (Bozkurt vd., SIU 2026) ticari ADS/Momentum yerine ngspice + openEMS + KLayout akışıyla yeniden kurmak ve farkların nedenlerini ayrıştırmak.</span><span class="en">Rebuilding a published 140–200 GHz SPDT switch based on reverse-saturated SiGe HBTs (Bozkurt et al., SIU 2026) with an ngspice + openEMS + KLayout flow instead of commercial ADS/Momentum, and explaining where the results differ.</span></p>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#ozet">Ne yapıldı</a></li><li><a href="#mimari">Devre</a></li><li><a href="#sonuc">Sonuçlar</a></li><li><a href="#duyarlilik">Farklar nereden geliyor</a></li><li><a href="#ogrendiklerim">Ne öğrendim</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#ozet">What was done</a></li><li><a href="#mimari">Circuit</a></li><li><a href="#sonuc">Results</a></li><li><a href="#duyarlilik">Where the differences come from</a></li><li><a href="#ogrendiklerim">What I learned</a></li></ol></nav>
+<div class="prose tr">
+<h2 id="ozet">Ne yapıldı</h2>
+<p>Yayımlanmış bir 140–200 GHz SPDT anahtarını (Bozkurt vd., SIU 2026, <a href="https://doi.org/10.1109/SIU71813.2026.11636749">doi:10.1109/SIU71813.2026.11636749</a>) ticari ADS/Momentum yerine tamamen açık bir akışla (ngspice + openEMS + KLayout, IHP SG13G2) yeniden kurdum. Orijinal devre tasarımı makalenin yazarlarına aittir; bu çalışmanın sorusu "açık araçlarla aynı sonuca ne kadar yaklaşılır, fark nereden gelir?".</p>
+<h2 id="mimari">Devre</h2>
+<p>Her kolda çeyrek dalga hatlar ve tek bir şönt eleman olarak ters yönde doyurulmuş SiGe HBT (2 × 8 emetör) var: emetör hatta, kolektör toprağa. Kol açıkken HBT kapalıdır ve küçük bir C<sub>off</sub> gibi davranır; kol kapalıyken HBT doyar, hattı R<sub>on</sub> ile toprağa çeker ve çeyrek dalga hat bu kısayı ortak düğümde açık devreye çevirir.</p>
+<figure><img src="../assets/img/proje/spdt165-sema.webp" alt="SPDT165 schematic: line values, HBTs and control voltages." loading="lazy"><figcaption><span class="tr">SPDT165 şeması: hat değerleri, HBT'ler ve kontrol gerilimleri.</span><span class="en">SPDT165 schematic: line values, HBTs and control voltages.</span></figcaption></figure>
+<figure><img src="../assets/img/proje/spdt165-roncoff.webp" alt="R<sub>on</sub> and C<sub>off</sub> versus emitter count: this work and the paper's Table I." loading="lazy" style="max-width:560px"><figcaption><span class="tr">Emetör sayısına göre R<sub>on</sub> ve C<sub>off</sub>: bu çalışma ve makale Tablo I.</span><span class="en">R<sub>on</sub> and C<sub>off</sub> versus emitter count: this work and the paper's Table I.</span></figcaption></figure>
+<figure><img src="../assets/img/spdt165-layout.webp" alt="Layout with pads, 500 × 400 µm." loading="lazy"><figcaption><span class="tr">Pedli layout, 500 × 400 µm.</span><span class="en">Layout with pads, 500 × 400 µm.</span></figcaption></figure>
+<h2 id="sonuc">Sonuçlar</h2>
+<p>Pasif ağın tamamı (hatlar, MIM kapasitörler, baypas, pedler) openEMS'te 9 portlu tek bir yapı olarak benzetildi: 5.45 milyon hücre, ≈ 61 dakika. 1 µm ve 2 µm örgü arasındaki fark ≤ 0.018. Sonra HBT'lerin PDK modeliyle birleştirildi.</p>
+<div class="tbl"><table class="data"><thead><tr><th></th><th>Makale (ADS/Momentum)</th><th>Bu çalışma (ngspice + openEMS)</th></tr></thead><tbody><tr><td>R<sub>on</sub> / C<sub>off</sub> (2×8 emetör)</td><td>3.47 Ω / 32.7 fF</td><td>3.45 Ω / 32.9 fF</td></tr><tr><td>S21 @ 165 GHz, pedsiz</td><td>≈ −2.3 dB</td><td>−2.09 dB</td></tr><tr><td>S21 @ 165 GHz, pedli</td><td>≈ −2.8 dB</td><td>−1.67 dB</td></tr><tr><td>Yalıtım (S31), 140–200 GHz</td><td>21.7–22.7 dB</td><td>17.7–19.7 dB</td></tr><tr><td>S11, en kötü</td><td>≈ −15 dB</td><td>−7.0 dB</td></tr><tr><td>Boyut / DC güç</td><td>0.3 × 0.4 mm / 1.1 mW</td><td>aynı topoloji</td></tr></tbody></table></div>
+<figure><img src="../assets/img/proje/spdt165-sparam.webp" alt="openEMS passive network + HBT model compared with the paper's simulation." loading="lazy"><figcaption><span class="tr">openEMS pasif ağı + HBT modeli ile makale benzetiminin karşılaştırması.</span><span class="en">openEMS passive network + HBT model compared with the paper's simulation.</span></figcaption></figure>
+<h2 id="duyarlilik">Farklar nereden geliyor</h2>
+<p>Ekleme kaybı makaleye yakın, ama giriş uyumu ve yalıtım geride. Bunu ayarla kapatmak yerine nedenlerini ayrıştırdım:</p>
+<ul>
+<li>Layout'taki kare köşeler TL1'i ≈ 8° kısaltıyor (80° yerine ≈ 72° etkin). TL1'i +10° uzatmak S11'i −7.0'dan −10.0 dB'e taşıyor, S21'i 0.17 dB iyileştiriyor.</li>
+<li>S22'yi 50 fF MIM kapasitörün seri endüktansı (≈ 9.9 pH) sınırlıyor; bu endüktans sıfır olsa S22 −15.1 dB olurdu.</li>
+<li>Yalıtımı HBT bazının sonlandırması sınırlıyor; ideal bazla 3–4 dB artıyor.</li>
+</ul>
+<figure><img src="../assets/img/proje/spdt165-duyarlilik.webp" alt="TL1 extension sweep and the effect of a base-bypassed EM network." loading="lazy"><figcaption><span class="tr">TL1 uzatma taraması ve bazda baypaslı EM ağının etkisi.</span><span class="en">TL1 extension sweep and the effect of a base-bypassed EM network.</span></figcaption></figure>
+<h2 id="ogrendiklerim">Ne öğrendim</h2>
+<ul>
+<li><b>Yeniden üretim ile ayar farklı işlerdir.</b> Makalede verilmeyen ayrıntıları (MIM boyutu, baypas konumu) makaleye uyacak şekilde seçmek, "yeniden üretim"i sessizce "uydurma"ya çevirirdi. Farkları açıkça raporlamayı seçtim.</li>
+<li><b>EM'de port tanımı her şey.</b> Port kenarlarındaki bir tanım hatası 9 portun 17 kenarını etkiliyordu; düzeltince sonuçlar ≤ 0.3 dB değişti. Pasiflik ve karşılıklılık zorlaması da ±0.3 dB belirsizlik getiriyor.</li>
+<li><b>Bilinen iyimserlikleri yazmak gerekiyor.</b> Deri etkisi bu EM'de düzeltilmedi; S21 ≈ 0.1 dB iyimser.</li>
+</ul>
+</div>
+<div class="prose en">
+<h2 id="ozet">What was done</h2>
+<p>I rebuilt a published 140–200 GHz SPDT switch (Bozkurt et al., SIU 2026, <a href="https://doi.org/10.1109/SIU71813.2026.11636749">doi:10.1109/SIU71813.2026.11636749</a>) with a fully open flow (ngspice + openEMS + KLayout, IHP SG13G2) instead of commercial ADS/Momentum. The original circuit design belongs to the paper's authors; the question here is "how close do open tools get, and where does the gap come from?".</p>
+<h2 id="mimari">Circuit</h2>
+<p>Each arm has quarter-wave lines and a single shunt element: a reverse-saturated SiGe HBT (2 × 8 emitters), emitter to the line and collector to ground. In the on arm the HBT is off and behaves like a small C<sub>off</sub>; in the off arm the HBT saturates, pulls the line to ground through R<sub>on</sub>, and the quarter-wave line turns that short into an open at the common node.</p>
+<figure><img src="../assets/img/proje/spdt165-sema.webp" alt="SPDT165 schematic: line values, HBTs and control voltages." loading="lazy"><figcaption><span class="tr">Şema.</span><span class="en">SPDT165 schematic: line values, HBTs and control voltages.</span></figcaption></figure>
+<figure><img src="../assets/img/proje/spdt165-roncoff.webp" alt="R<sub>on</sub> and C<sub>off</sub> versus emitter count: this work and the paper's Table I." loading="lazy" style="max-width:560px"><figcaption><span class="tr">Ron/Coff.</span><span class="en">R<sub>on</sub> and C<sub>off</sub> versus emitter count: this work and the paper's Table I.</span></figcaption></figure>
+<figure><img src="../assets/img/spdt165-layout.webp" alt="Layout with pads, 500 × 400 µm." loading="lazy"><figcaption><span class="tr">Layout.</span><span class="en">Layout with pads, 500 × 400 µm.</span></figcaption></figure>
+<h2 id="sonuc">Results</h2>
+<p>The whole passive network (lines, MIM capacitors, bypass, pads) was simulated in openEMS as one 9-port structure: 5.45 million cells, ≈ 61 minutes. The difference between 1 µm and 2 µm meshes is ≤ 0.018. It was then combined with the PDK model of the HBTs.</p>
+<div class="tbl"><table class="data"><thead><tr><th></th><th>Paper (ADS/Momentum)</th><th>This work (ngspice + openEMS)</th></tr></thead><tbody><tr><td>R<sub>on</sub> / C<sub>off</sub> (2×8 emitters)</td><td>3.47 Ω / 32.7 fF</td><td>3.45 Ω / 32.9 fF</td></tr><tr><td>S21 @ 165 GHz, no pads</td><td>≈ −2.3 dB</td><td>−2.09 dB</td></tr><tr><td>S21 @ 165 GHz, with pads</td><td>≈ −2.8 dB</td><td>−1.67 dB</td></tr><tr><td>Isolation (S31), 140–200 GHz</td><td>21.7–22.7 dB</td><td>17.7–19.7 dB</td></tr><tr><td>S11, worst</td><td>≈ −15 dB</td><td>−7.0 dB</td></tr><tr><td>Size / DC power</td><td>0.3 × 0.4 mm / 1.1 mW</td><td>same topology</td></tr></tbody></table></div>
+<figure><img src="../assets/img/proje/spdt165-sparam.webp" alt="openEMS passive network + HBT model compared with the paper's simulation." loading="lazy"><figcaption><span class="tr">Karşılaştırma.</span><span class="en">openEMS passive network + HBT model compared with the paper's simulation.</span></figcaption></figure>
+<h2 id="duyarlilik">Where the differences come from</h2>
+<p>Insertion loss is close to the paper, but input match and isolation fall behind. Rather than closing that gap by tuning, I separated out the causes:</p>
+<ul>
+<li>Square corners in the layout shorten TL1 by ≈ 8° (≈ 72° effective instead of 80°). Lengthening TL1 by +10° moves S11 from −7.0 to −10.0 dB and improves S21 by 0.17 dB.</li>
+<li>S22 is limited by the series inductance of the 50 fF MIM capacitor (≈ 9.9 pH); with zero inductance S22 would be −15.1 dB.</li>
+<li>Isolation is limited by the termination of the HBT base; an ideal base adds 3–4 dB.</li>
+</ul>
+<figure><img src="../assets/img/proje/spdt165-duyarlilik.webp" alt="TL1 extension sweep and the effect of a base-bypassed EM network." loading="lazy"><figcaption><span class="tr">Duyarlılık.</span><span class="en">TL1 extension sweep and the effect of a base-bypassed EM network.</span></figcaption></figure>
+<h2 id="ogrendiklerim">What I learned</h2>
+<ul>
+<li><b>Reproducing and tuning are different jobs.</b> Choosing details the paper does not give (MIM size, bypass position) so that the results match the paper would quietly turn "reproduction" into "fitting". I chose to report the differences openly.</li>
+<li><b>In EM, port definition is everything.</b> One port-edge definition error affected 17 edges across the 9 ports; fixing it changed the results by ≤ 0.3 dB. Enforcing passivity and reciprocity also brings a ±0.3 dB uncertainty.</li>
+<li><b>Write down the known optimism.</b> Skin effect was not corrected in this EM run; S21 is ≈ 0.1 dB optimistic.</li>
+</ul>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm projeler</span><span class="en">← All projects</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

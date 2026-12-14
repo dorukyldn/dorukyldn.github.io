@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="DC–50 GHz 6-bit dijital adımlı zayıflatıcı · Doruk Yıldön" data-title-en="DC–50 GHz 6-bit digital step attenuator · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC–50 GHz 6-bit dijital adımlı zayıflatıcı · Doruk Yıldön</title>
+<meta name="description" content="Beamformer kanalının genlik kontrol bloğu olarak tasarlanan, 0.5 dB adımlı 31.5 dB aralıklı DSA. Köprülü-T / Pi bit hücreleri, faz telafisi, bit başına dağıtık sürücü ve glitch bastırma.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="DC–50 GHz 6-bit dijital adımlı zayıflatıcı · Doruk Yıldön">
+<meta property="og:description" content="Beamformer kanalının genlik kontrol bloğu olarak tasarlanan, 0.5 dB adımlı 31.5 dB aralıklı DSA. Köprülü-T / Pi bit hücreleri, faz telafisi, bit başına dağıtık sürücü ve glitch bastırma.">
+<meta property="og:url" content="https://dorukyldn.github.io/projeler/dsa50.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/proje-dsa50.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/projeler/dsa50.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html" aria-current="page"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">← Projeler</span><span class="en">← Projects</span></a> · RFIC · SiGe BiCMOS</div>
+  <h1><span class="tr">DC–50 GHz 6-bit dijital adımlı zayıflatıcı</span><span class="en">DC–50 GHz 6-bit digital step attenuator</span></h1>
+  <p class="lead"><span class="tr">Beamformer kanalının genlik kontrol bloğu olarak tasarlanan, 0.5 dB adımlı 31.5 dB aralıklı DSA. Köprülü-T / Pi bit hücreleri, faz telafisi, bit başına dağıtık sürücü ve glitch bastırma.</span><span class="en">A 31.5 dB range, 0.5 dB step DSA intended as the amplitude-control block of a beamformer channel. Bridged-T / Pi bit cells, phase compensation, a distributed per-bit driver and glitch suppression.</span></p>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#ozet">Ne yapıldı</a></li><li><a href="#mimari">Mimari</a></li><li><a href="#sonuc">Sonuçlar</a></li><li><a href="#surucu">Sürücü ve glitch</a></li><li><a href="#ogrendiklerim">Ne öğrendim</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#ozet">What was done</a></li><li><a href="#mimari">Architecture</a></li><li><a href="#sonuc">Results</a></li><li><a href="#surucu">Driver and glitch</a></li><li><a href="#ogrendiklerim">What I learned</a></li></ol></nav>
+<div class="prose tr">
+<h2 id="ozet">Ne yapıldı</h2>
+<p>DC'den 50 GHz'e çalışan, 0.5 dB adımlı ve 31.5 dB aralıklı 6-bit dijital adımlı zayıflatıcı (DSA). Bir beamformer kanalında genlik kontrolünü yapan bloğun açık PDK (IHP SG13G2) karşılığı. 64 durumun hepsi tek tek benzetildi; altı paralel CMOS girişi, bit başına dağıtık bir sürücü üzerinden seri ve şönt FET'lerin kapılarını sürüyor.</p>
+<figure><img src="../assets/img/proje/dsa50-3d.webp" alt="3D visual assembly of the die (visual pre-release; layer thicknesses scaled 5× vertically)." loading="lazy"><figcaption><span class="tr">Kalıbın 3B görsel montajı (görsel amaçlı ön sürüm; katman kalınlıkları dikeyde 5 kat büyütülmüş).</span><span class="en">3D visual assembly of the die (visual pre-release; layer thicknesses scaled 5× vertically).</span></figcaption></figure>
+<h2 id="mimari">Mimari</h2>
+<p>Bitler 2-8-1-4-0.5-16a-16b sırasıyla dizildi: büyük ve küçük bitleri araya karıştırmak, uç uca bağlı hücrelerin birbirini yükleyip faz hatasını biriktirmesini azaltıyor. Küçük bitler basit-T, 2 dB köprülü-T, 4 ve 8 dB Pi hücre; 16 dB iki adet 8 dB Pi hücreden oluşuyor. Girişte ve çıkışta GSG pedlerinin kapasitesini telafi eden kısa hat parçaları var.</p>
+<figure><img src="../assets/img/proje/dsa50-sema.webp" alt="Top-level block diagram: bit order, pad compensation lines and driver." loading="lazy"><figcaption><span class="tr">Üst seviye blok şeması: bit sırası, ped telafi hatları ve sürücü.</span><span class="en">Top-level block diagram: bit order, pad compensation lines and driver.</span></figcaption></figure>
+<figure><img src="../assets/img/dsa50-layout.webp" alt="Full-die assembly and bit cells." loading="lazy"><figcaption><span class="tr">Tam kalıp montajı ve bit hücreleri.</span><span class="en">Full-die assembly and bit cells.</span></figcaption></figure>
+<h2 id="sonuc">Sonuçlar</h2>
+<p>Sayılar benzetimdir. Tablo, tasarımın nasıl evrildiğini de gösteriyor: kayıpsız hatlarla iyi görünen şematik, EM ile kontrol edilince faz hatasında hedeften uzak kaldı; EM'e kalibre edilmiş modelle yeniden ayarlandı.</p>
+<div class="tbl"><table class="data"><thead><tr><th></th><th>Hedef</th><th>Şematik (kayıpsız hat)</th><th>EM'li (1. tur, pedsiz)</th><th>EM-kalibreli model (pedli)</th></tr></thead><tbody><tr><td>Referans kayıp @ 50 GHz</td><td>≤ 6 dB</td><td>—</td><td>6.63 dB</td><td>6.03 dB</td></tr><tr><td>RMS genlik hatası</td><td>≤ 0.5 dB</td><td>—</td><td>0.38 dB</td><td>0.345 dB</td></tr><tr><td>RMS faz hatası</td><td>≤ 5°</td><td>—</td><td>14.7°</td><td>5.31°</td></tr><tr><td>S11 / S22</td><td>≤ −10 dB</td><td>—</td><td>−12.0 / −11.1 dB</td><td>−12.0 / −10.7 dB</td></tr><tr><td>Monotonluk</td><td>monoton</td><td>—</td><td>—</td><td>monoton (en küçük adım +0.05 dB)</td></tr></tbody></table></div>
+<p>Son durumda kayıp ve faz hatası hedefin hemen dışında kaldı (6.03 dB / 5.31°). Kalan farkı kapatacak son EM turu yarıda bırakıldı; sayılar bu yüzden "son" değil, olduğu gibi yazılı.</p>
+<h2 id="surucu">Sürücü ve glitch</h2>
+<p>Bir DSA'da en sinsi problem, bir durumdan diğerine geçerken anlık olarak çok daha düşük zayıflatmaya uğramak (glitch). 31↔32 gibi çok bitin aynı anda değiştiği geçişlerde ilk tasarımda +8.9 dB'lik bir sıçrama vardı. Zayıflatmayı azaltan kenara bir gecikme zinciri eklemek ve kapı dirençlerini bit başına ölçeklemekle glitch ≤ +0.34 dB'e indi; 0.1 dB'e oturma süresi tipik köşede ≤ 8.5 ns, en kötü köşede (ss, 125 °C) ≤ 12.6 ns.</p>
+<figure><img src="../assets/img/proje/dsa50-kapi.webp" alt="Series and shunt FET gate voltages per bit for the 0 → 63 transition." loading="lazy"><figcaption><span class="tr">0 → 63 geçişinde seri ve şönt FET kapı gerilimleri (bit başına).</span><span class="en">Series and shunt FET gate voltages per bit for the 0 → 63 transition.</span></figcaption></figure>
+<h2 id="ogrendiklerim">Ne öğrendim</h2>
+<ul>
+<li><b>Kayıpsız hat varsayımı 50 GHz'te sizi kandırır.</b> Şematikte bağlantı hatları ve baralar kayıpsızdı; EM bunların faz hatasını 14.7° RMS'e çıkardığını gösterdi. Çözüm, EM'i 0.16 dB ve 0.94° içinde izleyen kayıplı bir model kurup ayarı onunla yapmaktı.</li>
+<li><b>Monotonluk pazarlıksız.</b> Monoton olmayan ama sayılarda daha iyi görünen bir çözüm reddedildi: bir zayıflatıcıda kod artarken zayıflatmanın azalması, sistemde kalibrasyonu bozar.</li>
+<li><b>PDK'nın sınırlarını okumak gerekiyor.</b> Dirençteki AC akım, PDK'nın yalnız DC için verdiği kontak akım sınırını aşabiliyordu; direnç uçlarında çift sıra kontakla güvene alındı (el hesabı, VARSAYIM olarak işaretli).</li>
+</ul>
+</div>
+<div class="prose en">
+<h2 id="ozet">What was done</h2>
+<p>A 6-bit digital step attenuator (DSA) from DC to 50 GHz with a 0.5 dB step and a 31.5 dB range: an open-PDK (IHP SG13G2) counterpart of the block that does amplitude control in a beamformer channel. All 64 states were simulated one by one; six parallel CMOS inputs drive the gates of the series and shunt FETs through a distributed per-bit driver.</p>
+<figure><img src="../assets/img/proje/dsa50-3d.webp" alt="3D visual assembly of the die (visual pre-release; layer thicknesses scaled 5× vertically)." loading="lazy"><figcaption><span class="tr">3B görsel.</span><span class="en">3D visual assembly of the die (visual pre-release; layer thicknesses scaled 5× vertically).</span></figcaption></figure>
+<h2 id="mimari">Architecture</h2>
+<p>The bits are ordered 2-8-1-4-0.5-16a-16b: interleaving large and small bits reduces how much cascaded cells load each other and accumulate phase error. The small bits are simple-T, the 2 dB bit is a bridged-T, the 4 and 8 dB bits are Pi cells, and 16 dB is made of two 8 dB Pi cells. Short line sections at the input and output compensate the capacitance of the GSG pads.</p>
+<figure><img src="../assets/img/proje/dsa50-sema.webp" alt="Top-level block diagram: bit order, pad compensation lines and driver." loading="lazy"><figcaption><span class="tr">Blok şema.</span><span class="en">Top-level block diagram: bit order, pad compensation lines and driver.</span></figcaption></figure>
+<figure><img src="../assets/img/dsa50-layout.webp" alt="Full-die assembly and bit cells." loading="lazy"><figcaption><span class="tr">Kalıp.</span><span class="en">Full-die assembly and bit cells.</span></figcaption></figure>
+<h2 id="sonuc">Results</h2>
+<p>The numbers are from simulation. The table also shows how the design evolved: the schematic looked fine with lossless lines, fell well short on phase error once checked with EM, and was re-tuned with an EM-calibrated model.</p>
+<div class="tbl"><table class="data"><thead><tr><th></th><th>Target</th><th>Schematic (lossless lines)</th><th>With EM (1st round, no pads)</th><th>EM-calibrated model (with pads)</th></tr></thead><tbody><tr><td>Reference loss @ 50 GHz</td><td>≤ 6 dB</td><td>—</td><td>6.63 dB</td><td>6.03 dB</td></tr><tr><td>RMS amplitude error</td><td>≤ 0.5 dB</td><td>—</td><td>0.38 dB</td><td>0.345 dB</td></tr><tr><td>RMS phase error</td><td>≤ 5°</td><td>—</td><td>14.7°</td><td>5.31°</td></tr><tr><td>S11 / S22</td><td>≤ −10 dB</td><td>—</td><td>−12.0 / −11.1 dB</td><td>−12.0 / −10.7 dB</td></tr><tr><td>Monotonicity</td><td>monotonic</td><td>—</td><td>—</td><td>monotonic (smallest step +0.05 dB)</td></tr></tbody></table></div>
+<p>In the final state, loss and phase error sit just outside the target (6.03 dB / 5.31°). The last EM round that would have closed the gap was stopped part-way, so the numbers are reported as they stand, not as "final".</p>
+<h2 id="surucu">Driver and glitch</h2>
+<p>The sneakiest problem in a DSA is passing through a much lower attenuation for an instant while switching between states (a glitch). In transitions where many bits change at once, such as 31↔32, the first design jumped by +8.9 dB. Adding a delay chain on the edge that reduces attenuation and scaling the gate resistors per bit brought the glitch down to ≤ +0.34 dB; settling to 0.1 dB takes ≤ 8.5 ns at the typical corner and ≤ 12.6 ns at the worst corner (ss, 125 °C).</p>
+<figure><img src="../assets/img/proje/dsa50-kapi.webp" alt="Series and shunt FET gate voltages per bit for the 0 → 63 transition." loading="lazy"><figcaption><span class="tr">Kapı gerilimleri.</span><span class="en">Series and shunt FET gate voltages per bit for the 0 → 63 transition.</span></figcaption></figure>
+<h2 id="ogrendiklerim">What I learned</h2>
+<ul>
+<li><b>The lossless-line assumption lies to you at 50 GHz.</b> Interconnect lines and busbars were lossless in the schematic; EM showed they pushed the RMS phase error to 14.7°. The fix was a lossy model that tracks EM within 0.16 dB and 0.94°, and tuning against that.</li>
+<li><b>Monotonicity is not negotiable.</b> A non-monotonic solution with better-looking numbers was rejected: if attenuation drops while the code goes up, system calibration breaks.</li>
+<li><b>Read the limits of the PDK.</b> The AC current in a resistor could exceed the contact current limit the PDK gives only for DC; it was made safe with double rows of contacts at the resistor heads (hand calculation, marked as an ASSUMPTION).</li>
+</ul>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm projeler</span><span class="en">← All projects</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

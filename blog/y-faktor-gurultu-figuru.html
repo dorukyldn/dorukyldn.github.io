@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Tezgâhtan üretime 2: Y-faktör yöntemiyle gürültü figürü · Doruk Yıldön" data-title-en="From bench to production 2: noise figure with the Y-factor method · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tezgâhtan üretime 2: Y-faktör yöntemiyle gürültü figürü · Doruk Yıldön</title>
+<meta name="description" content="ENR, Y oranı, ikinci kat düzeltmesi ve NF ölçümünü sessizce bozan hatalar; örnek bir hesapla.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Tezgâhtan üretime 2: Y-faktör yöntemiyle gürültü figürü · Doruk Yıldön">
+<meta property="og:description" content="ENR, Y oranı, ikinci kat düzeltmesi ve NF ölçümünü sessizce bozan hatalar; örnek bir hesapla.">
+<meta property="og:url" content="https://dorukyldn.github.io/blog/y-faktor-gurultu-figuru.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/y-faktor-gurultu-figuru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/blog/y-faktor-gurultu-figuru.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">14 Aralık 2026</span><span class="en">14 December 2026</span> · <span class="tr">6 dk okuma</span><span class="en">6 min read</span></div>
+  <h1><span class="tr">Tezgâhtan üretime 2: Y-faktör yöntemiyle gürültü figürü</span><span class="en">From bench to production 2: noise figure with the Y-factor method</span></h1>
+  <p class="lead"><span class="tr">ENR, Y oranı, ikinci kat düzeltmesi ve NF ölçümünü sessizce bozan hatalar; örnek bir hesapla.</span><span class="en">ENR, the Y ratio, second-stage correction and the errors that quietly ruin an NF measurement, with a worked example.</span></p>
+  <div class="tags"><a href="etiket/measurement.html">#measurement</a> <a href="etiket/noise-figure.html">#noise-figure</a> <a href="etiket/lna.html">#lna</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#fikir">Fikir</a></li><li><a href="#ornek">Örnek hesap</a></li><li><a href="#hatalar">Belirsizlik</a></li><li><a href="#pratik">Pratik</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#fikir-en">The idea</a></li><li><a href="#ornek-en">Worked example</a></li><li><a href="#hatalar-en">Uncertainty</a></li><li><a href="#pratik-en">In practice</a></li></ol></nav>
+<div class="prose tr"><p class="series"><b>Tezgâhtan üretime</b> serisi: <a href="vna-kalibrasyonu.html">1. VNA kalibrasyonu</a> · <a href="y-faktor-gurultu-figuru.html">2. Y-faktör NF</a> · <a href="guc-sensoru-belirsizligi.html">3. Güç sensörü belirsizliği</a></p>
+<p>Gürültü figürü (NF), LNA ve alıcı zincirlerinde şartnamenin en sık sorulan satırıdır ve ölçmesi en kolay yanlış yapılan sayılardan biridir. Bu yazıda en yaygın yöntemi, Y-faktör yöntemini ve hatanın nereden geldiğini örnek bir hesapla anlatıyorum.</p>
+<h2 id="fikir">Fikir</h2>
+<p>DUT'un girişine kalibre bir gürültü kaynağı bağlanır. Kaynak kapalıyken \(T_0 = 290\) K'deki bir yük gibi davranır; açıkken eşdeğer gürültü sıcaklığı yükselir. Bu farkı ENR (excess noise ratio) tanımlar:</p>
+$$\mathrm{ENR} = \frac{T_{\text{sıcak}} - T_0}{T_0}$$
+<p>Ölçüm cihazı çıkıştaki gürültü gücünü iki durumda ölçer ve oranlar: \(Y = N_{\text{açık}}/N_{\text{kapalı}}\). Soğuk sıcaklık \(T_0\) ise gürültü faktörü doğrudan çıkar:</p>
+$$F = \frac{\mathrm{ENR}}{Y - 1}, \qquad \mathrm{NF} = 10\log_{10}F$$
+<h2 id="ornek">Örnek hesap</h2>
+<p>Örnek sayılar (ölçüm değil, hesap): ENR = 15 dB (31.6), ölçülen Y = 13.2 dB (20.9). Buradan sistem gürültü faktörü \(F_{\text{sis}} = 31.6/19.9 = 1.59\), yani <b>2.01 dB</b>. Bu, DUT ile ölçüm cihazının birlikte gürültüsüdür. Friis bağıntısıyla ikinci kat düzeltilir:</p>
+$$F_1 = F_{\text{sis}} - \frac{F_2 - 1}{G_1}$$
+<p>Ölçüm cihazının kendi NF'i 10 dB (\(F_2 = 10\)) ve DUT kazancı 20 dB (\(G_1 = 100\)) ise düzeltme 0.09'dur: DUT'un NF'i <b>1.76 dB</b> çıkar. Çeyrek dB'lik bu fark, ikinci kat düzeltmesini unutmanın bedelidir.</p>
+<h2 id="hatalar">Belirsizlik nereden gelir?</h2>
+<ul>
+<li><b>ENR belirsizliği</b> neredeyse bire bir NF'e geçer: yukarıdaki örnekte ENR 0.2 dB yüksek alınırsa sonuç 2.21 dB olur. Kaynağın kalibrasyon tablosunu frekansa göre doğru girmek şarttır.</li>
+<li><b>Düşük kazançlı DUT</b> ikinci kat hatasını büyütür. Kazancı 10 dB olan bir DUT'ta kazançtaki 0.5 dB'lik bir hata, aynı örnekte sonucu 1.76 dB'den 1.43 dB'e kaydırır (0.33 dB). Düşük kazançlı ya da kayıplı DUT'ta önüne düşük gürültülü bir ön yükselteç konur ve kazanç ayrıca dikkatle ölçülür.</li>
+<li><b>Soğuk sıcaklık 290 K değilse</b> düzeltme gerekir. Kaynak 300 K'deyse ve düzeltme yapılmazsa örnekte fark yaklaşık 0.1 dB'dir:
+$$F = \frac{\mathrm{ENR} - Y\left(\frac{T_c}{T_0} - 1\right)}{Y - 1}$$</li>
+<li><b>Uyumsuzluk</b>: gürültü kaynağının yansıması açık ve kapalı durumda biraz değişir; DUT'un girişi de 50 Ω değildir. Düşük NF ölçümünde kaynakla DUT arasına izolatör ya da düşük ENR'li (iyi uyumlu) kaynak tercih edilir.</li>
+<li><b>Doğrusallık ve istatistik</b>: Sıcak durumda gürültü artı DUT kazancı, ölçüm cihazını sıkıştırmamalı. Gürültü ölçümü istatistiksel olduğu için bant genişliği ve ortalama sayısı tekrarlanabilirliği belirler.</li>
+</ul>
+<h2 id="pratik">Pratik</h2>
+<p>Ölçümden önce sistemi DUT'suz kalibre edin (ikinci kat düzeltmesi için), kabloları ve adaptörleri kayıp olarak hesaba katın ve parazit sinyallere karşı ortamı kontrol edin (Wi-Fi ya da mobil bantlar düşük NF ölçümünü bozar). Bilinen bir yükselteçle periyodik doğrulama, kaynak ya da cihaz bozulduğunda bunu ilk fark ettirecek şeydir.</p>
+<p>Serinin devamı: <a href="guc-sensoru-belirsizligi.html">Güç sensörü belirsizliği</a>.</p>
+</div>
+<div class="prose en"><p class="series"><b>From bench to production</b> series: <a href="vna-kalibrasyonu.html">1. VNA calibration</a> · <a href="y-faktor-gurultu-figuru.html">2. Y-factor NF</a> · <a href="guc-sensoru-belirsizligi.html">3. Power-sensor uncertainty</a></p>
+<p>Noise figure (NF) is the most asked-about line of an LNA or receiver specification, and one of the easiest numbers to measure wrongly. This post covers the most common method, the Y-factor method, and where its errors come from, with a worked example.</p>
+<h2 id="fikir-en">The idea</h2>
+<p>A calibrated noise source is connected to the DUT input. Off, it looks like a load at \(T_0 = 290\) K; on, its equivalent noise temperature rises. The excess noise ratio (ENR) defines the difference:</p>
+$$\mathrm{ENR} = \frac{T_{\text{hot}} - T_0}{T_0}$$
+<p>The instrument measures the output noise power in both states and takes the ratio \(Y = N_{\text{on}}/N_{\text{off}}\). With the cold temperature at \(T_0\), the noise factor follows directly:</p>
+$$F = \frac{\mathrm{ENR}}{Y - 1}, \qquad \mathrm{NF} = 10\log_{10}F$$
+<h2 id="ornek-en">Worked example</h2>
+<p>Example numbers (calculated, not measured): ENR = 15 dB (31.6), measured Y = 13.2 dB (20.9). The system noise factor is then \(F_{\text{sys}} = 31.6/19.9 = 1.59\), i.e. <b>2.01 dB</b>. That is the noise of the DUT and the instrument together. The second stage is removed with Friis:</p>
+$$F_1 = F_{\text{sys}} - \frac{F_2 - 1}{G_1}$$
+<p>If the instrument's own NF is 10 dB (\(F_2 = 10\)) and the DUT gain is 20 dB (\(G_1 = 100\)), the correction is 0.09 and the DUT NF comes out at <b>1.76 dB</b>. That quarter of a dB is the cost of forgetting second-stage correction.</p>
+<h2 id="hatalar-en">Where does the uncertainty come from?</h2>
+<ul>
+<li><b>ENR uncertainty</b> passes almost one-to-one into NF: in the example, an ENR taken 0.2 dB too high gives 2.21 dB. Entering the source's calibration table correctly versus frequency is essential.</li>
+<li><b>A low-gain DUT</b> magnifies second-stage error. For a DUT with 10 dB gain, a 0.5 dB gain error moves the same example's result from 1.76 dB to 1.43 dB (0.33 dB). Low-gain or lossy DUTs get a low-noise preamplifier in front, and their gain is measured carefully on its own.</li>
+<li><b>A cold temperature other than 290 K</b> needs correcting. If the source sits at 300 K and no correction is made, the example is off by about 0.1 dB:
+$$F = \frac{\mathrm{ENR} - Y\left(\frac{T_c}{T_0} - 1\right)}{Y - 1}$$</li>
+<li><b>Mismatch</b>: the noise source's reflection changes slightly between on and off, and the DUT input is not 50 Ω. For low-NF measurements, an isolator between source and DUT or a low-ENR (well-matched) source is preferred.</li>
+<li><b>Linearity and statistics</b>: in the hot state, noise plus DUT gain must not compress the instrument. Noise measurement is statistical, so bandwidth and averaging set the repeatability.</li>
+</ul>
+<h2 id="pratik-en">In practice</h2>
+<p>Calibrate the system without the DUT before measuring (for second-stage correction), account for cables and adapters as losses, and control the environment against interferers (Wi-Fi or mobile bands ruin low-NF measurements). Periodic verification with a known amplifier is what tells you first when the source or the instrument has drifted.</p>
+<p>Next in the series: <a href="guc-sensoru-belirsizligi.html">power-sensor uncertainty</a>.</p>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

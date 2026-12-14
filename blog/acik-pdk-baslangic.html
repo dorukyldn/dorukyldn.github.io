@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Açık PDK'ya başlangıç: IHP SG13G2 ile ilk RF devresi · Doruk Yıldön" data-title-en="Getting started with an open PDK: a first RF circuit in IHP SG13G2 · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Açık PDK'ya başlangıç: IHP SG13G2 ile ilk RF devresi · Doruk Yıldön</title>
+<meta name="description" content="RF bilen ama çip tasarlamamış biri için: SG13G2'yi kurmak, araç setini hazırlamak ve ilk kaskod yükselteci şematikten layout'a götürmek, adım adım.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Açık PDK'ya başlangıç: IHP SG13G2 ile ilk RF devresi · Doruk Yıldön">
+<meta property="og:description" content="RF bilen ama çip tasarlamamış biri için: SG13G2'yi kurmak, araç setini hazırlamak ve ilk kaskod yükselteci şematikten layout'a götürmek, adım adım.">
+<meta property="og:url" content="https://dorukyldn.github.io/blog/acik-pdk-baslangic.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/acik-pdk-baslangic.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/blog/acik-pdk-baslangic.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">14 Aralık 2026</span><span class="en">14 December 2026</span> · <span class="tr">8 dk okuma</span><span class="en">8 min read</span></div>
+  <h1><span class="tr">Açık PDK'ya başlangıç: IHP SG13G2 ile ilk RF devresi</span><span class="en">Getting started with an open PDK: a first RF circuit in IHP SG13G2</span></h1>
+  <p class="lead"><span class="tr">RF bilen ama çip tasarlamamış biri için: SG13G2'yi kurmak, araç setini hazırlamak ve ilk kaskod yükselteci şematikten layout'a götürmek, adım adım.</span><span class="en">For someone who knows RF but has never designed a chip: installing SG13G2, setting up the tools and taking a first cascode amplifier from schematic to layout, step by step.</span></p>
+  <div class="tags"><a href="etiket/open-pdk.html">#open-pdk</a> <a href="etiket/rfic.html">#rfic</a> <a href="etiket/guide.html">#guide</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#neden">Neden SG13G2?</a></li><li><a href="#araclar">Araç seti</a></li><li><a href="#kurulum">Kurulum</a></li><li><a href="#ilk-devre">İlk RF devresi</a></li><li><a href="#tuzaklar">Tuzaklar</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#neden-en">Why SG13G2?</a></li><li><a href="#araclar-en">Tool set</a></li><li><a href="#kurulum-en">Installation</a></li><li><a href="#ilk-devre-en">First RF circuit</a></li><li><a href="#tuzaklar-en">Traps</a></li></ol></nav>
+<div class="prose tr">
+<p>Bu rehber, hiç çip tasarlamamış ama RF bilen biri için yazıldı: IHP SG13G2 açık PDK'sını kurup ilk RF devresini şematikten layout'a götürmenin adımları. Kendi projelerimde (24 GHz PA, 50 GHz zayıflatıcı, 165 GHz anahtar) kullandığım akışın sadeleştirilmiş hâli. Komutlar PDK'nın <a href="https://ihp-open-pdk-docs.readthedocs.io/en/latest/install/installation.html">kurulum belgesinden</a> alındı; sürüm ayrıntıları değişebileceği için her adımda o belgeye bakın.</p>
+<h2 id="neden">Neden SG13G2?</h2>
+<p>SG13G2, 130 nm SiGe BiCMOS bir süreç: f<sub>T</sub>/f<sub>max</sub> yüzlerce GHz mertebesinde HBT'ler, CMOS, MIM kapasitörler ve kalın üst metaller. Tasarım kuralları, modeller ve hücre kütüphaneleri açık; IHP'nin ücretsiz MPW koşularıyla çip üretmek de mümkün. Kısacası, mm-dalga devreyi gerçekten öğrenmek için kâğıt üstünde değil gerçek bir süreçte çalışmanın en kolay yolu.</p>
+<h2 id="araclar">Araç seti</h2>
+<div class="tbl"><table class="data"><thead><tr><th>İş</th><th>Araç</th></tr></thead><tbody>
+<tr><td>Şematik</td><td>xschem</td></tr>
+<tr><td>Devre benzetimi</td><td>ngspice (AC, transient, S-parametre), Xyce (harmonik denge)</td></tr>
+<tr><td>Layout, DRC, LVS</td><td>KLayout</td></tr>
+<tr><td>EM (endüktör, hat, ped)</td><td>openEMS</td></tr>
+<tr><td>Son işleme</td><td>Python: numpy, scikit-rf, matplotlib</td></tr>
+</tbody></table></div>
+<h2 id="kurulum">Kurulum</h2>
+<p>PDK'yı alt modülleriyle birlikte klonlayın. Belge, ngspice örneklerinin çalışması için <code>dev</code> dalını öneriyor:</p>
+<pre><code>git clone --branch dev --recurse-submodules https://github.com/IHP-GmbH/IHP-Open-PDK.git
+cd IHP-Open-PDK</code></pre>
+<p>Ortam değişkenlerini tanımlayın (yolu kendinize göre düzeltin):</p>
+<pre><code>export PDK_ROOT=$HOME/IHP-Open-PDK
+export PDK=ihp-sg13g2
+export KLAYOUT_PATH="$HOME/.klayout:$PDK_ROOT/$PDK/libs.tech/klayout"
+export KLAYOUT_HOME=$HOME/.klayout</code></pre>
+<p>Verilog-A modellerini bir kez derleyin. <code>openvaf</code> ngspice için OSDI dosyalarını, <code>adms</code> Xyce için eklentileri üretir:</p>
+<pre><code>cd $PDK_ROOT/$PDK/libs.tech/verilog-a
+source openvaf-compile-va.sh
+source adms-compile-va.sh</code></pre>
+<p>Her aracı tek tek kurmak istemiyorsanız açık kaynak IC araçlarını hazır paketleyen konteyner imajları da var; ilk deneme için bu çoğu zaman en hızlı yoldur.</p>
+<h2 id="ilk-devre">İlk RF devresi: tek katlı kaskod yükselteç</h2>
+<ol>
+<li><b>Tranzistörü tanıyın.</b> Bir npn13G2 HBT için kolektör akımına karşı f<sub>T</sub> eğrisini çıkarın (AC benzetimi, h21'in 0 dB'i kestiği frekans). Akım yoğunluğunu f<sub>T</sub> tepesinin biraz altında seçmek iyi bir başlangıçtır.</li>
+<li><b>Bias.</b> Bazı bir akım aynasıyla, kolektörü bir RF şok endüktörüyle besleyin. Kaskodun üst tranzistörü çıkışta gerilim salınımını paylaşır ve kararlılığa yardım eder.</li>
+<li><b>Kararlılık.</b> S-parametre benzetiminde K ve μ'yü yalnız çalışma bandında değil, düşük frekanstan f<sub>max</sub>'a kadar tarayın. Girişte küçük seri direnç ya da RC ağı çoğu kararsızlığı çözer.</li>
+<li><b>Eşleme.</b> Giriş ve çıkış için L-ağları kurun (değerleri sitedeki <a href="../araclar/smith/index.html">Smith abağı aracı</a>yla da bulabilirsiniz). mm-dalgada endüktörler birkaç yüz pH, kapasitörler birkaç yüz fF mertebesindedir.</li>
+<li><b>Pasifleri EM ile değiştirin.</b> İdeal endüktör ve hatların yerine openEMS'ten çıkan S-parametre modellerini koyun. Bu adımda kazanç ve uyum genelde birkaç dB kayar; bu normaldir ve tasarımın gerçek hâlidir.</li>
+<li><b>Layout.</b> KLayout'ta HBT'yi PDK hücresinden yerleştirin, en kısa yoldan bağlayın, GSG pedlerini ekleyin. DRC'yi temiz çalıştırın, LVS ile şematikle eşleştiğini doğrulayın.</li>
+<li><b>Layout sonrası benzetim.</b> Bağlantı hatlarını ve pedleri modele ekleyip benzetimi tekrarlayın. Hedefi sağlamıyorsa geri dönün: genellikle sorun birkaç pikohenrilik bir bağlantıdadır.</li>
+</ol>
+<h2 id="tuzaklar">Sık düşülen tuzaklar</h2>
+<ul>
+<li><b>Pedler devrenin parçasıdır.</b> 50 GHz üstünde bir GSG pedinin kapasitesi eşlemeyi tek başına bozabilir; baştan modele koyun.</li>
+<li><b>EM modeli pasif olmalı.</b> Pasif olmayan bir S-parametre dosyası kararlılık analizini yanıltır; pasifliği kontrol edin.</li>
+<li><b>İki simülatör, iki model okuması.</b> ngspice ve Xyce aynı model kartındaki bayrakları farklı yorumlayabilir; karşılaştırma yaparken eşitleyin.</li>
+<li><b>Yoğunluk kuralları.</b> DRC'de en son kalan hata genellikle metal yoğunluğudur; dolgu en sonda eklenir ama RF hatların yakınına dikkatle.</li>
+</ul>
+<p>Bu akışla yaptığım projelerin ayrıntıları: <a href="../projeler/pa24.html">PA24</a>, <a href="../projeler/dsa50.html">DSA50</a>, <a href="../projeler/spdt165.html">SPDT165</a>. Genel dersler için: <a href="acik-pdk-mm-dalga.html">Açık PDK ile mm-dalga IC tasarımı</a>.</p>
+</div>
+<div class="prose en">
+<p>This guide is for someone who knows RF but has never designed a chip: the steps to install the IHP SG13G2 open PDK and take a first RF circuit from schematic to layout. It is a simplified version of the flow I used in my own projects (24 GHz PA, 50 GHz attenuator, 165 GHz switch). The commands come from the PDK's <a href="https://ihp-open-pdk-docs.readthedocs.io/en/latest/install/installation.html">installation guide</a>; version details can change, so check that guide at every step.</p>
+<h2 id="neden-en">Why SG13G2?</h2>
+<p>SG13G2 is a 130 nm SiGe BiCMOS process: HBTs with f<sub>T</sub>/f<sub>max</sub> in the hundreds of GHz, CMOS, MIM capacitors and thick top metals. Design rules, models and cell libraries are open, and chips can be made through IHP's free MPW runs. In short, it is the easiest way to learn mm-wave circuits in a real process rather than on paper.</p>
+<h2 id="araclar-en">Tool set</h2>
+<div class="tbl"><table class="data"><thead><tr><th>Job</th><th>Tool</th></tr></thead><tbody>
+<tr><td>Schematic</td><td>xschem</td></tr>
+<tr><td>Circuit simulation</td><td>ngspice (AC, transient, S-parameters), Xyce (harmonic balance)</td></tr>
+<tr><td>Layout, DRC, LVS</td><td>KLayout</td></tr>
+<tr><td>EM (inductors, lines, pads)</td><td>openEMS</td></tr>
+<tr><td>Post-processing</td><td>Python: numpy, scikit-rf, matplotlib</td></tr>
+</tbody></table></div>
+<h2 id="kurulum-en">Installation</h2>
+<p>Clone the PDK with its submodules. The guide recommends the <code>dev</code> branch for the ngspice examples to work:</p>
+<pre><code>git clone --branch dev --recurse-submodules https://github.com/IHP-GmbH/IHP-Open-PDK.git
+cd IHP-Open-PDK</code></pre>
+<p>Set the environment variables (adjust the path):</p>
+<pre><code>export PDK_ROOT=$HOME/IHP-Open-PDK
+export PDK=ihp-sg13g2
+export KLAYOUT_PATH="$HOME/.klayout:$PDK_ROOT/$PDK/libs.tech/klayout"
+export KLAYOUT_HOME=$HOME/.klayout</code></pre>
+<p>Compile the Verilog-A models once. <code>openvaf</code> produces OSDI files for ngspice and <code>adms</code> produces plugins for Xyce:</p>
+<pre><code>cd $PDK_ROOT/$PDK/libs.tech/verilog-a
+source openvaf-compile-va.sh
+source adms-compile-va.sh</code></pre>
+<p>If you would rather not install every tool one by one, there are container images that package the open-source IC tools; for a first try that is often the fastest route.</p>
+<h2 id="ilk-devre-en">First RF circuit: a single-stage cascode amplifier</h2>
+<ol>
+<li><b>Get to know the transistor.</b> For an npn13G2 HBT, plot f<sub>T</sub> versus collector current (AC simulation, the frequency where h21 crosses 0 dB). A current density a little below the f<sub>T</sub> peak is a good start.</li>
+<li><b>Bias.</b> Feed the base from a current mirror and the collector through an RF choke inductor. The top transistor of the cascode shares the output voltage swing and helps stability.</li>
+<li><b>Stability.</b> In S-parameter simulation sweep K and μ not only in band but from low frequency up to f<sub>max</sub>. A small series resistor or RC network at the input fixes most instabilities.</li>
+<li><b>Matching.</b> Build L-networks at the input and output (the site's <a href="../araclar/smith/index.html">Smith chart tool</a> can find the values). At mm-wave, inductors are a few hundred pH and capacitors a few hundred fF.</li>
+<li><b>Replace the passives with EM.</b> Swap ideal inductors and lines for S-parameter models from openEMS. Gain and match usually shift by a few dB here; that is normal and it is the real design.</li>
+<li><b>Layout.</b> In KLayout place the HBT from the PDK cell, connect it along the shortest path and add GSG pads. Run DRC clean and confirm with LVS that it matches the schematic.</li>
+<li><b>Post-layout simulation.</b> Add interconnect lines and pads to the model and re-simulate. If it misses the target, go back: usually the problem is a connection of a few picohenries.</li>
+</ol>
+<h2 id="tuzaklar-en">Common traps</h2>
+<ul>
+<li><b>Pads are part of the circuit.</b> Above 50 GHz the capacitance of a GSG pad can break the match on its own; put it in the model from the start.</li>
+<li><b>An EM model must be passive.</b> A non-passive S-parameter file misleads stability analysis; check passivity.</li>
+<li><b>Two simulators, two readings of a model.</b> ngspice and Xyce can interpret flags in the same model card differently; align them when comparing.</li>
+<li><b>Density rules.</b> The last DRC error left is usually metal density; fill goes in at the end, but carefully near RF lines.</li>
+</ul>
+<p>Details of the projects I built with this flow: <a href="../projeler/pa24.html">PA24</a>, <a href="../projeler/dsa50.html">DSA50</a>, <a href="../projeler/spdt165.html">SPDT165</a>. For the general lessons: <a href="acik-pdk-mm-dalga.html">mm-wave IC design with an open PDK</a>.</p>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
