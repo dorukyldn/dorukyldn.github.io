@@ -140,9 +140,9 @@ d.add(elm.Resistor().at((x, Y)).right(2.0).label('$R_G$', loc='top')); d.add(elm
 G = (x + 2.0, Y); d.add(elm.Dot().at(G)); cg(d, G, Y - 2.4, '$C_{GS1}$', side='top')
 d.add(elm.Line().at(G).up(1.0).color(ACC)); d.add(elm.Capacitor().right(2.6).label('$C_{GD1}$', loc='top', color=ACC).color(ACC)); d.add(elm.Line().toy(Y).color(ACC))
 O = (x + 4.6, Y); d.add(elm.Dot().at(O)); d.add(elm.SourceControlledI().at(O).down(2.4).label('$g_{m1} v_1$', loc='bottom')); d.add(elm.Ground())
-d.add(elm.Line().at(O).right(1.6)); d.add(elm.Dot()); d.add(elm.Resistor().down(2.4).label('$r_{o1} \\| r_{o2}$', loc='bottom', color=GRN).color(GRN)); d.add(elm.Ground())
-d.add(elm.Line().at((O[0] + 1.6, Y)).right(2.0)); cg(d, (O[0] + 3.6, Y), Y - 2.4, '$C_{DB1} + C_{DB2} + C_{GD2}$', c=GRN)
-d.add(elm.Line().at((O[0] + 3.6, Y)).right(.8)); d.add(elm.Dot(open=True)); lab(d, (O[0] + 4.6, Y), '$V_{out}$', fs=11)
+d.add(elm.Line().at(O).right(2.4)); d.add(elm.Dot()); d.add(elm.Resistor().down(2.4).label('$r_{o1} \\| r_{o2}$', loc='bottom', color=GRN).color(GRN)); d.add(elm.Ground())
+d.add(elm.Line().at((O[0] + 2.4, Y)).right(2.0)); cg(d, (O[0] + 4.4, Y), Y - 2.4, '$C_{DB1} + C_{DB2} + C_{GD2}$', c=GRN)
+d.add(elm.Line().at((O[0] + 4.4, Y)).right(.8)); d.add(elm.Dot(open=True)); lab(d, (O[0] + 5.4, Y), '$V_{out}$', fs=11)
 lab(d, (x + 4.6, -1.9), T('(b) $M_2$ yalnız $r_{o2}$ olarak kalır; $C_{SB1}$, $C_{GS2}$, $C_{SB2}$ gider', '(b) $M_2$ remains only as $r_{o2}$; $C_{SB1}$, $C_{GS2}$, $C_{SB2}$ drop out'), 'center', c=GRY, fs=10)
 save_sd(d, str(OUT / f"e2-26-csakim{SUF}.svg"))
 
