@@ -920,4 +920,14 @@ page("ara/index.html", ("Ara · Doruk Yıldön", "Search · Doruk Yıldön"), "A
 import re as _re  # noqa: E402
 import arama  # noqa: E402
 print("arama dizini:", arama.build(ROOT, PROJECTS, lambda x: _re.sub(r"<[^>]+>", " ", x)))
+# ---------------------------------------------------------------- GoatCounter (çerezsiz ziyaretçi sayacı)
+GC = '<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+for _h in ROOT.rglob("*.html"):
+    if any(x in _h.parts for x in ("_araclar", "node_modules", ".git")):
+        continue
+    _s = _h.read_text(encoding="utf-8")
+    if "data-goatcounter" in _s or "</head>" not in _s or "http-equiv=\"refresh\"" in _s:
+        continue
+    _h.write_text(_s.replace("</head>", GC + "\n</head>", 1), encoding="utf-8")
+
 print("ok")
