@@ -153,7 +153,7 @@ DSA_EN = f"""
 
 # ------------------------------------------------------------------ SPDT165
 SP_TAB_TR = table(
-    ["", 'Makale (<a href="https://doi.org/10.1109/SIU71813.2026.11636749">Bozkurt vd., SIU 2026</a>)', "Bu çalışma (ngspice + openEMS)"],
+    ["", "Referans tasarım", "Bu çalışma (ngspice + openEMS)"],
     [["R<sub>on</sub> / C<sub>off</sub> (2×8 emetör)", "3.47 Ω / 32.7 fF", "3.45 Ω / 32.9 fF"],
      ["S21 @ 165 GHz, pedsiz", "≈ −2.3 dB", "−2.09 dB"],
      ["S21 @ 165 GHz, pedli", "≈ −2.8 dB", "−1.67 dB"],
@@ -161,7 +161,7 @@ SP_TAB_TR = table(
      ["S11, en kötü", "≈ −15 dB", "−7.0 dB"],
      ["Boyut / DC güç", "0.3 × 0.4 mm / 1.1 mW", "aynı topoloji"]])
 SP_TAB_EN = table(
-    ["", 'Paper (<a href="https://doi.org/10.1109/SIU71813.2026.11636749">Bozkurt et al., SIU 2026</a>)', "This work (ngspice + openEMS)"],
+    ["", "Reference design", "This work (ngspice + openEMS)"],
     [["R<sub>on</sub> / C<sub>off</sub> (2×8 emitters)", "3.47 Ω / 32.7 fF", "3.45 Ω / 32.9 fF"],
      ["S21 @ 165 GHz, no pads", "≈ −2.3 dB", "−2.09 dB"],
      ["S21 @ 165 GHz, with pads", "≈ −2.8 dB", "−1.67 dB"],
