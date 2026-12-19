@@ -15,17 +15,18 @@ G = lambda z: (z - 1)/(z + 1)
 RS = [0, 0.2, 0.5, 1, 2, 5]
 XS = [0.2, 0.5, 1, 2, 5]
 
-def smith_grid(ax, lw=0.6):
+def smith_grid(ax, lw=0.6, cr=None, cx=None):
+    cr = cr or COB; cx = cx or ACC
     t = np.linspace(0, 2*np.pi, 400)
     ax.plot(np.cos(t), np.sin(t), color='#444444', lw=1.0)
     for r in RS:
         x = np.concatenate([-np.logspace(3, -3, 300), [0], np.logspace(-3, 3, 300)])
-        g = G(r + 1j*x); ax.plot(g.real, g.imag, color=COB, lw=lw, alpha=0.8)
+        g = G(r + 1j*x); ax.plot(g.real, g.imag, color=cr, lw=lw, alpha=0.8)
     for xv in XS:
         rr = np.concatenate([[0], np.logspace(-3, 3, 400)])
         for s in (1, -1):
-            g = G(rr + 1j*s*xv); ax.plot(g.real, g.imag, color=ACC, lw=lw, alpha=0.8)
-    ax.plot([-1, 1], [0, 0], color=ACC, lw=lw, alpha=0.8)
+            g = G(rr + 1j*s*xv); ax.plot(g.real, g.imag, color=cx, lw=lw, alpha=0.8)
+    ax.plot([-1, 1], [0, 0], color=cx, lw=lw, alpha=0.8)
     ax.set_aspect('equal'); ax.axis('off')
 
 # 1) z düzlemi ve Γ düzlemi
