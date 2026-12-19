@@ -153,7 +153,7 @@ DSA_EN = f"""
 
 # ------------------------------------------------------------------ SPDT165
 SP_TAB_TR = table(
-    ["", "Makale (ADS/Momentum)", "Bu çalışma (ngspice + openEMS)"],
+    ["", 'Makale (<a href="https://doi.org/10.1109/SIU71813.2026.11636749">Bozkurt vd., SIU 2026</a>)', "Bu çalışma (ngspice + openEMS)"],
     [["R<sub>on</sub> / C<sub>off</sub> (2×8 emetör)", "3.47 Ω / 32.7 fF", "3.45 Ω / 32.9 fF"],
      ["S21 @ 165 GHz, pedsiz", "≈ −2.3 dB", "−2.09 dB"],
      ["S21 @ 165 GHz, pedli", "≈ −2.8 dB", "−1.67 dB"],
@@ -161,7 +161,7 @@ SP_TAB_TR = table(
      ["S11, en kötü", "≈ −15 dB", "−7.0 dB"],
      ["Boyut / DC güç", "0.3 × 0.4 mm / 1.1 mW", "aynı topoloji"]])
 SP_TAB_EN = table(
-    ["", "Paper (ADS/Momentum)", "This work (ngspice + openEMS)"],
+    ["", 'Paper (<a href="https://doi.org/10.1109/SIU71813.2026.11636749">Bozkurt et al., SIU 2026</a>)', "This work (ngspice + openEMS)"],
     [["R<sub>on</sub> / C<sub>off</sub> (2×8 emitters)", "3.47 Ω / 32.7 fF", "3.45 Ω / 32.9 fF"],
      ["S21 @ 165 GHz, no pads", "≈ −2.3 dB", "−2.09 dB"],
      ["S21 @ 165 GHz, with pads", "≈ −2.8 dB", "−1.67 dB"],
@@ -170,8 +170,6 @@ SP_TAB_EN = table(
      ["Size / DC power", "0.3 × 0.4 mm / 1.1 mW", "same topology"]])
 
 SP_TR = f"""
-<h2 id="ozet">Ne yapıldı</h2>
-<p>Yayımlanmış bir 140–200 GHz SPDT anahtarını (Bozkurt vd., SIU 2026, <a href="https://doi.org/10.1109/SIU71813.2026.11636749">doi:10.1109/SIU71813.2026.11636749</a>) ticari ADS/Momentum yerine tamamen açık bir akışla (ngspice + openEMS + KLayout, IHP SG13G2) yeniden kurdum. Orijinal devre tasarımı makalenin yazarlarına aittir; bu çalışmanın sorusu "açık araçlarla aynı sonuca ne kadar yaklaşılır, fark nereden gelir?".</p>
 <h2 id="mimari">Devre</h2>
 <p>Her kolda çeyrek dalga hatlar ve tek bir şönt eleman olarak ters yönde doyurulmuş SiGe HBT (2 × 8 emetör) var: emetör hatta, kolektör toprağa. Kol açıkken HBT kapalıdır ve küçük bir C<sub>off</sub> gibi davranır; kol kapalıyken HBT doyar, hattı R<sub>on</sub> ile toprağa çeker ve çeyrek dalga hat bu kısayı ortak düğümde açık devreye çevirir.</p>
 {fig("proje/spdt165-sema.webp", "SPDT165 şeması: hat değerleri, HBT'ler ve kontrol gerilimleri.", "SPDT165 schematic: line values, HBTs and control voltages.")}
@@ -198,8 +196,6 @@ SP_TR = f"""
 """
 
 SP_EN = f"""
-<h2 id="ozet">What was done</h2>
-<p>I rebuilt a published 140–200 GHz SPDT switch (Bozkurt et al., SIU 2026, <a href="https://doi.org/10.1109/SIU71813.2026.11636749">doi:10.1109/SIU71813.2026.11636749</a>) with a fully open flow (ngspice + openEMS + KLayout, IHP SG13G2) instead of commercial ADS/Momentum. The original circuit design belongs to the paper's authors; the question here is "how close do open tools get, and where does the gap come from?".</p>
 <h2 id="mimari">Circuit</h2>
 <p>Each arm has quarter-wave lines and a single shunt element: a reverse-saturated SiGe HBT (2 × 8 emitters), emitter to the line and collector to ground. In the on arm the HBT is off and behaves like a small C<sub>off</sub>; in the off arm the HBT saturates, pulls the line to ground through R<sub>on</sub>, and the quarter-wave line turns that short into an open at the common node.</p>
 {fig("proje/spdt165-sema.webp", "Şema.", "SPDT165 schematic: line values, HBTs and control voltages.")}
@@ -230,7 +226,7 @@ TOC = {
              ("dogrulama", "Bağımsız doğrulama", "Independent verification"), ("ogrendiklerim", "Ne öğrendim", "What I learned")],
     "dsa50": [("ozet", "Ne yapıldı", "What was done"), ("mimari", "Mimari", "Architecture"), ("sonuc", "Sonuçlar", "Results"),
               ("surucu", "Sürücü ve glitch", "Driver and glitch"), ("ogrendiklerim", "Ne öğrendim", "What I learned")],
-    "spdt165": [("ozet", "Ne yapıldı", "What was done"), ("mimari", "Devre", "Circuit"), ("sonuc", "Sonuçlar", "Results"),
+    "spdt165": [("mimari", "Devre", "Circuit"), ("sonuc", "Sonuçlar", "Results"),
                 ("duyarlilik", "Farklar nereden geliyor", "Where the differences come from"), ("ogrendiklerim", "Ne öğrendim", "What I learned")],
 }
 BODY = {"pa24": (PA24_TR, PA24_EN), "dsa50": (DSA_TR, DSA_EN), "spdt165": (SP_TR, SP_EN)}
