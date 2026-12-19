@@ -391,21 +391,22 @@ SCOPE_HTML = f"""<div class="scope" role="img" aria-label="Canlı faz dizisi ı�
 
 
 # IEEE yayınları (Crossref ile doğrulandı, 2026-12-14)
+CO = '<b>S. D. Yıldön</b> ' + t("ve ortak yazarlar", "and co-authors")
 PUBS = [
     ("A 3.3–3.8 GHz High-Efficiency Doherty Power Amplifier for Sub-6 GHz Air and Space Communication Transmitters",
-     "S. Aksoy, <b>S. D. Yıldön</b>, İ. Şişman, T. Haykır Ergin",
+     CO,
      "11th Int. Conf. on Recent Advances in Air and Space Technologies (RAST), 2026", "10.1109/RAST69551.2026.11672551"),
     ("Designing and Realization of Switched Filterbank for Transmit Systems at UHF/VHF",
-     "<b>S. D. Yıldön</b> et al.",
+     CO,
      "International Symposium ELMAR, Zadar, 2024", ""),
     ("Designing of Harmonics Filter for Radio Systems at 30–49 MHz",
-     "E. Erden, M. Tekbaş, <b>S. D. Yıldön</b>, S. Topaloğlu",
+     CO,
      "10th Int. Conf. on Recent Advances in Air and Space Technologies (RAST), 2023", "10.1109/RAST57548.2023.10197917"),
     ("High Attenuation Lumped Element Band-Stop Filter Design Using Resonator Tuning Method",
-     "<b>S. D. Yıldön</b>, C. T. Kaygısız, M. Tekbaş, E. Erden, S. Topaloğlu",
+     CO,
      "IEEE 2nd Ukrainian Microwave Week (UkrMW), 2022", "10.1109/UkrMW58013.2022.10037173"),
     ("A 24 GHz RFIC Power Amplifier Design in 0.25-µm GaAs pHEMT Process",
-     "<b>S. D. Yıldön</b>, U. Tuncel, S. Topaloğlu",
+     CO,
      "30th Signal Processing and Communications Applications Conf. (SIU), 2022", "10.1109/SIU55565.2022.9864767"),
 ]
 
