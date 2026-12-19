@@ -83,7 +83,7 @@ def page(path, title, desc, body, current="", extra_head="", og="assets/og/site.
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261219b">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261219c">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -808,6 +808,10 @@ TOOLS = [
      ("Analog Tezgâhı", "Analog Bench"),
      ("Razavi Elektronik 1–2 derslerine bağlı dokuz modül: diyot, tek transistörlü katlar, kaskod, ayna ve diferansiyel çift, frekans cevabı, geri besleme, kararlılık, op-amp uygulamaları ve iki katlı op-amp.",
       "Nine modules tied to Razavi's Electronics 1–2 lectures: diodes, single-transistor stages, cascode, mirror and differential pair, frequency response, feedback, stability, op-amp applications and a two-stage op-amp.")),
+    ("araclar/rfic/", t("Ders eşlikçisi", "Lecture companion"),
+     ("RFIC Tezgâhı", "RFIC Bench"),
+     ("CMOS RF Entegre Devreler dersinin 40 bölümüne bağlı on iki modül: iletim hattı, empedans uydurma, RLC tankı, spiral endüktör, f<sub>T</sub> ve geniş bant, LNA, mikser, LC VCO, PLL, fractional-N, güç kuvvetlendiricisi ve alıcı bütçesi.",
+      "Twelve modules tied to all 40 lectures of the CMOS RF Integrated Circuits course: transmission lines, matching, RLC tank, spiral inductor, f<sub>T</sub> and wideband, LNA, mixer, LC VCO, PLL, fractional-N, power amplifier and receiver budget.")),
     ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
      ("Faz dizisi oyun alanı", "Phased-array playground"),
      ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
@@ -847,6 +851,12 @@ page("araclar/faz-dizisi/index.html", ("Faz dizisi oyun alanı · Doruk Yıldön
 import analog as AN  # noqa: E402
 page("araclar/analog/index.html", ("Analog Tezgâhı · Doruk Yıldön", "Analog Bench · Doruk Yıldön"),
      "Razavi Elektronik 1-2 derslerine bağlı etkileşimli analog devre modülleri: tek transistörlü katlar, akım aynası, diferansiyel çift, frekans cevabı, geri besleme, kararlılık, iki katlı op-amp.", AN.tezgah(t, b), "araclar")
+import rfic_tezgah as RT  # noqa: E402
+page("araclar/rfic/index.html", ("RFIC Tezgâhı · Doruk Yıldön", "RFIC Bench · Doruk Yıldön"),
+     "CMOS RF Entegre Devreler derslerine bağlı etkileşimli modüller: iletim hattı, empedans uydurma, RLC tankı, spiral endüktör, fT ve geniş bant, LNA, mikser, LC VCO, PLL, fractional-N, güç kuvvetlendiricisi, alıcı bütçesi.", RT.tezgah(t, b), "araclar")
+_css = (ROOT / "assets/site.css").read_text()
+if "/* rfic tezgahı */" not in _css:
+    (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + RT.CSS)
 _css = (ROOT / "assets/site.css").read_text()
 if "/* analog tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + AN.CSS)
