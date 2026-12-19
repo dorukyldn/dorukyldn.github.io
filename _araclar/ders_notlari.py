@@ -32,6 +32,24 @@ COURSES = [
         credit=("Bu notlar Dr. Shouribrata Chatterjee'nin (IIT Delhi) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
                 "These are my own study notes written while watching Dr. Shouribrata Chatterjee's (IIT Delhi) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video."),
     ),
+    dict(
+        slug="mikrodalga",
+        title=("Rumpf · Mikrodalga Mühendisliği", "Rumpf · Microwave Engineering"),
+        lead=("Prof. Raymond C. Rumpf'un (UTEP, EMPossible) mikrodalga mühendisliği dersinden ders ders çalışma notları: elektromanyetik temeller, iletim hatları ve sayısal analizi, Smith abağı, dalga kılavuzları, ağ parametreleri ve S-matrisi, rezonatörler, güç bölücüler ve yönlü kuplörler, anten ve telsiz sistem bakışı.",
+              "Lecture-by-lecture study notes from Prof. Raymond C. Rumpf's (UTEP, EMPossible) microwave engineering course: electromagnetic fundamentals, transmission lines and their numerical analysis, Smith charts, waveguides, network parameters and the S-matrix, resonators, power dividers and directional couplers, antennas and wireless systems."),
+        playlist="https://empossible.net/academics/emp4301_5302/",
+        playlist_lbl=("Ders sayfası (EMPossible)", "Course page (EMPossible)"),
+        parts={"M1": ("1 · Elektromanyetik temeller", "1 · Review of electromagnetics"),
+               "M2": ("2 · İletim hatları", "2 · Transmission lines"),
+               "M3": ("3 · İletim hatlarının sayısal analizi", "3 · Numerical analysis of transmission lines"),
+               "M4": ("4 · Smith abağı", "4 · Smith charts"),
+               "M5": ("5 · Dalga kılavuzları", "5 · Waveguides"),
+               "M6": ("6 · Ağ analizi", "6 · Network analysis"),
+               "M7": ("7 · Mikrodalga tasarımı", "7 · Microwave design"),
+               "M8": ("8 · Mikrodalga haberleşme", "8 · Microwave communications")},
+        credit=("Bu notlar Prof. Raymond C. Rumpf'un (UTEP, EMPossible) YouTube'da ve empossible.net'te yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin PDF notlarını esas alın.",
+                "These are my own study notes written while watching Prof. Raymond C. Rumpf's (UTEP, EMPossible) lectures on YouTube and empossible.net; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video and the course PDF notes."),
+    ),
 ]
 
 CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin kaynak kitabını (Razavi, <i>Fundamentals of Microelectronics</i>) esas alın.",
@@ -155,7 +173,7 @@ def build(page, t, b, katex):
   <div class="meta"><a href="index.html">{t(*c["title"])}</a> · {t(ptr, pen)} · {t("Ders", "Lecture")} {int(no)}{(" · " + TT(L, "sure")) if L["meta"].get("sure") else ""}</div>
   <h1>{t(plain(L, "tr"), plain(L, "en"))}</h1>
   <p class="lead">{TT(L, "ozet")}</p>
-  <div class="tags"><a href="{yt}">▶ {t("Videoyu YouTube'da izle", "Watch on YouTube")}</a><a href="{c["playlist"]}">{t("Oynatma listesi", "Playlist")}</a></div>
+  <div class="tags"><a href="{yt}">▶ {t("Videoyu YouTube'da izle", "Watch on YouTube")}</a><a href="{c["playlist"]}">{t(*c.get("playlist_lbl", ("Oynatma listesi", "Playlist")))}</a></div>
 </header>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{L["vid"]}" title="{html.escape(L["en"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <p class="meta">{t("Orijinal başlık", "Original title")}: <i>{html.escape(L["en"])}</i></p>
@@ -187,7 +205,7 @@ def build(page, t, b, katex):
             groups.append(f'<h2 class="area-title" id="{part.lower()}">{t(ptr, pen)} <small>{done}/{total}</small></h2>\n<ol class="lecture-list">{"".join(items)}</ol>')
         idx = f"""<div class="page-head"><h1 class="page-title">{t(*c["title"])}</h1>
 {b("p", c["lead"][0], c["lead"][1], 'class="intro"')}</div>
-<nav class="jump">{"".join(f'<a href="#{p.lower()}">{t(*n)}</a>' for p, n in c["parts"].items())}<a href="{c["playlist"]}">{t("YouTube oynatma listesi", "YouTube playlist")}</a></nav>
+<nav class="jump">{"".join(f'<a href="#{p.lower()}">{t(*n)}</a>' for p, n in c["parts"].items())}<a href="{c["playlist"]}">{t(*c.get("playlist_lbl", ("YouTube oynatma listesi", "YouTube playlist")))}</a></nav>
 {"".join(groups)}
 <p class="meta credit">{t(*c.get("credit", CREDIT))}</p>"""
         page(f"ders-notlari/{c['slug']}/index.html", (c["title"][0] + " · Ders Notları", c["title"][1] + " · Lecture Notes"),
