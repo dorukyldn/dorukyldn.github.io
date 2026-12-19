@@ -22,6 +22,16 @@ COURSES = [
         playlist="https://www.youtube.com/playlist?list=PLyYrySVqmyVPzvVlPW-TTzHhNWg1J_0LU",
         parts={"E1": ("Elektronik 1", "Electronics 1"), "E2": ("Elektronik 2", "Electronics 2")},
     ),
+    dict(
+        slug="rfic",
+        title=("Chatterjee · CMOS RF Entegre Devreler", "Chatterjee · CMOS RF Integrated Circuits"),
+        lead=("Dr. Shouribrata Chatterjee'nin (IIT Delhi, NPTEL) RF entegre devreler dersinden ders ders çalışma notları: alıcı-verici mimarileri, yansıma ve uydurma, RLC tankları, çip üstü pasifler, iletim hatları, MOS kapasiteleri, bant genişliği, gürültü ve LNA, mikser, osilatör ve faz gürültüsü, PLL ve frekans sentezi, güç kuvvetlendiricileri.",
+              "Lecture-by-lecture study notes from Dr. Shouribrata Chatterjee's (IIT Delhi, NPTEL) RF integrated circuits course: transceiver architectures, reflection and matching, RLC tanks, on-chip passives, transmission lines, MOS capacitances, bandwidth, noise and LNAs, mixers, oscillators and phase noise, PLLs and frequency synthesis, power amplifiers."),
+        playlist="https://www.youtube.com/playlist?list=PLbMVogVj5nJQdGDSx243YPnNeLMBrhNE8",
+        parts={"RF": ("CMOS RF entegre devreler", "CMOS RF integrated circuits")},
+        credit=("Bu notlar Dr. Shouribrata Chatterjee'nin (IIT Delhi) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
+                "These are my own study notes written while watching Dr. Shouribrata Chatterjee's (IIT Delhi) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video."),
+    ),
 ]
 
 CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin kaynak kitabını (Razavi, <i>Fundamentals of Microelectronics</i>) esas alın.",
@@ -151,7 +161,7 @@ def build(page, t, b, katex):
 <p class="meta">{t("Orijinal başlık", "Original title")}: <i>{html.escape(L["en"])}</i></p>
 {tocs}
 {prose}
-<p class="meta credit">{t(*CREDIT)}</p>
+<p class="meta credit">{t(*c.get("credit", CREDIT))}</p>
 <div class="post-nav">{nav}</div>
 </article>"""
             page(f"ders-notlari/{c['slug']}/{L['url']}",
@@ -179,7 +189,7 @@ def build(page, t, b, katex):
 {b("p", c["lead"][0], c["lead"][1], 'class="intro"')}</div>
 <nav class="jump">{"".join(f'<a href="#{p.lower()}">{t(*n)}</a>' for p, n in c["parts"].items())}<a href="{c["playlist"]}">{t("YouTube oynatma listesi", "YouTube playlist")}</a></nav>
 {"".join(groups)}
-<p class="meta credit">{t(*CREDIT)}</p>"""
+<p class="meta credit">{t(*c.get("credit", CREDIT))}</p>"""
         page(f"ders-notlari/{c['slug']}/index.html", (c["title"][0] + " · Ders Notları", c["title"][1] + " · Lecture Notes"),
              c["lead"][1][:150], idx, "ders", og=OGI.get(c["slug"], "assets/og/site.png"))
         n = len(lectures)
