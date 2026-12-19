@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Aynı GaN katı, üç birleştirme: balanced, push-pull, Wilkinson · Doruk Yıldön" data-title-en="One GaN stage, three combiners: balanced, push-pull, Wilkinson · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aynı GaN katı, üç birleştirme: balanced, push-pull, Wilkinson · Doruk Yıldön</title>
+<meta name="description" content="XPA3'ün üç kartı aynı güç katını kullanıyor; güç ve verim neredeyse aynı, uyum ve kayıp değil. Hangi topoloji ne zaman?">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Aynı GaN katı, üç birleştirme: balanced, push-pull, Wilkinson · Doruk Yıldön">
+<meta property="og:description" content="XPA3'ün üç kartı aynı güç katını kullanıyor; güç ve verim neredeyse aynı, uyum ve kayıp değil. Hangi topoloji ne zaman?">
+<meta property="og:url" content="https://dorukyldn.github.io/blog/xpa3-uc-birlestirme.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/xpa3-uc-birlestirme.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/blog/xpa3-uc-birlestirme.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">19 Aralık 2026</span><span class="en">19 December 2026</span> · <span class="tr">6 dk okuma</span><span class="en">6 min read</span></div>
+  <h1><span class="tr">Aynı GaN katı, üç birleştirme: balanced, push-pull, Wilkinson</span><span class="en">One GaN stage, three combiners: balanced, push-pull, Wilkinson</span></h1>
+  <p class="lead"><span class="tr">XPA3'ün üç kartı aynı güç katını kullanıyor; güç ve verim neredeyse aynı, uyum ve kayıp değil. Hangi topoloji ne zaman?</span><span class="en">XPA3's three boards share one power stage; power and efficiency are almost identical, match and loss are not. Which topology when?</span></p>
+  <div class="tags"><a href="etiket/power-amplifier.html">#power-amplifier</a> <a href="etiket/gan.html">#gan</a> <a href="etiket/x-band.html">#x-band</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#uc">Üç yol</a></li><li><a href="#sonuc">Sonuçlar</a></li><li><a href="#uyum">Giriş uyumu</a></li><li><a href="#denge">Dengesizlik</a></li><li><a href="#hangisi">Hangisi ne zaman?</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#uc-en">Three ways</a></li><li><a href="#sonuc-en">Results</a></li><li><a href="#uyum-en">Input match</a></li><li><a href="#denge-en">Imbalance</a></li><li><a href="#hangisi-en">Which when?</a></li></ol></nav>
+<div class="prose tr">
+<p>XPA3'te soru basitti: aynı iki kollu GaN güç katını alıp gücü üç farklı yolla bölüp birleştirirsek ne değişir? Üç kart da 9–10 GHz'te, darbeli çalışmada, 0.254 mm RO4350B üzerinde tasarlandı ve üretim paketine kadar götürüldü. Aşağıdaki sayılar benzetimdir (GaN için vekil model + openEMS); ölçüm değildir.</p>
+<figure><img src="../assets/img/pcb-xpa3.webp" alt="Üç kart: PA-B balanced, PA-P push-pull, PA-W Wilkinson (KiCad 3B)." loading="lazy"><figcaption>Üç kart: PA-B balanced, PA-P push-pull, PA-W Wilkinson (KiCad 3B).</figcaption></figure>
+<h2 id="uc">Üç yol</h2>
+<ul>
+<li><b>Balanced:</b> girişte ve çıkışta 90° branch-line hibrit. Kollardan dönen yansımalar giriş portunda birbirini götürür, izole porttaki yüke gider.</li>
+<li><b>Push-pull:</b> girişte ve çıkışta 180° rat-race (70.7 Ω halka). İki kol ters fazda sürülür; çift harmonikler çıkışta birbirini götürür.</li>
+<li><b>Wilkinson:</b> eş fazlı bölme ve birleştirme, 100 Ω izolasyon direnci. En basit ve en kayıpsız olanı.</li>
+</ul>
+<p>İki eleme de öğreticiydi. İki kademeli branch-line daha geniş bant verirdi ama 120 Ω'luk kolu ≈ 0.08 mm genişliğe iniyordu; üreticinin 0.15 mm sınırının altında. Push-pull için kenar kuplajlı düz Marchand balun tek katmanda gereken çift/tek mod empedanslarını veremedi (kayıp ≥ 4.6 dB); rat-race aynı işi tek katmanda yaptı.</p>
+<h2 id="sonuc">Sonuçlar yan yana</h2>
+<div class="tbl"><table class="data"><thead><tr><th>9–10 GHz, Pin 40.5 dBm</th><th>Balanced (PA-B)</th><th>Push-pull (PA-P)</th><th>Wilkinson (PA-W)</th></tr></thead><tbody><tr><td>Pout</td><td>47.3–48.5 dBm</td><td>47.4–48.5 dBm</td><td>47.5–48.6 dBm</td></tr><tr><td>η<sub>D</sub></td><td>%46.0–49.7</td><td>%46.1–49.1</td><td>%47.6–50.2</td></tr><tr><td>PAE</td><td>%36.4–41.5</td><td>%36.6–41.0</td><td>%38.0–42.0</td></tr><tr><td>Giriş S11 (küçük işaret)</td><td>−19.7 dB</td><td>−5.0 dB</td><td>−4.8 dB</td></tr><tr><td>Çıkış S22</td><td>−20.6 dB</td><td>−9.2 dB</td><td>−9.1 dB</td></tr><tr><td>Bölücü / birleştirici kaybı (EM)</td><td>0.34 / 0.41 dB</td><td>0.27 / 0.32 dB</td><td>0.28 / 0.30 dB</td></tr></tbody></table></div>
+<p>Güç ve verimde üçü arasında fark neredeyse yok: aynı transistör, aynı çıkış ağı. Ayrışma uyumda ve kayıpta.</p>
+<h2 id="uyum">Asıl fark: giriş uyumu</h2>
+<p>Tek uçlu kolların girişindeki empedans, ideal kaynak empedansından uzakta ve kayıpsız bir ağla geniş bantta eşlenemiyor (Bode–Fano sınırı). Push-pull ve Wilkinson'da bu kol yansıması doğrudan girişe çıkıyor: S11 ≈ −5 dB. Balanced'da ise iki kolun yansıması hibritte 90° + 90° fark görüp izole porta gidiyor: S11 −19.7 dB.</p>
+<p>Push-pull ve Wilkinson'da girişi kayıplı bir ağla zorla eşlemeyi de denedik. Sonuç net: S11'deki her ≈ 1 dB iyileşme ≈ 1 dB büyük işaret kazancına mal oluyor; −10 dB'e inmek ≈ 5 dB kazanç kaybı demek. Bu yüzden o iki kartta S11 ≈ −5 dB bırakıldı ve sistemde girişe bir izolatör ya da dengeli sürücü önerildi.</p>
+<h2 id="denge">Birleştiricide dengesizlik ne kadar önemli?</h2>
+<p>Balanced kartın birleştiricisi EM'de bant kenarında 1.46 dB genlik ve 6° faz hatası gösterdi. Kulağa büyük geliyor ama iki kolun birleşme verimi</p>
+$$\eta = \frac{1 + a^2 + 2a\cos\varphi}{2\left(1 + a^2\right)}$$
+<p>ile hesaplanınca \(a = 0.845\), \(\varphi = 6^\circ\) için \(\eta \approx 0.990\), yani yalnız ≈ 0.04 dB çıkıyor. Kalan güç izole porttaki yüke gider; o yükün güç sınıfı buna göre seçilmeli.</p>
+<h2 id="hangisi">Hangisi ne zaman?</h2>
+<ul>
+<li>Sürücü katla arada izolatör yoksa ve uyum önemliyse: <b>balanced</b>. Bir kol bozulursa da çıkış yarı güçte devam eder.</li>
+<li>Çift harmonik bastırma ve geniş bant önemliyse: <b>push-pull</b>. Bu tasarımda ikinci harmonik hedefi bu yüzden diğerlerinden 10 dB sıkıydı (≤ −30 dBc).</li>
+<li>Alan ve kayıp öncelikliyse, sistem uyumu başka yerde çözülüyorsa: <b>Wilkinson</b>.</li>
+</ul>
+<p>Proje kartı: <a href="../projeler/index.html#xpa3">XPA3</a>.</p>
+</div>
+<div class="prose en">
+<p>The question in XPA3 was simple: take the same two-arm GaN power stage and split and combine its power three different ways; what changes? All three boards were designed for 9–10 GHz pulsed operation on 0.254 mm RO4350B and taken through to a production package. The numbers below are simulation (a proxy GaN model + openEMS), not measurement.</p>
+<figure><img src="../assets/img/pcb-xpa3.webp" alt="The three boards: PA-B balanced, PA-P push-pull, PA-W Wilkinson (KiCad 3D)." loading="lazy"><figcaption>The three boards: PA-B balanced, PA-P push-pull, PA-W Wilkinson (KiCad 3D).</figcaption></figure>
+<h2 id="uc-en">Three ways</h2>
+<ul>
+<li><b>Balanced:</b> a 90° branch-line hybrid at input and output. Reflections from the arms cancel at the input port and go to the load on the isolated port.</li>
+<li><b>Push-pull:</b> a 180° rat-race (70.7 Ω ring) at input and output. The arms are driven in antiphase; even harmonics cancel at the output.</li>
+<li><b>Wilkinson:</b> in-phase splitting and combining with a 100 Ω isolation resistor. The simplest and lowest-loss of the three.</li>
+</ul>
+<p>Two rejections were instructive. A two-section branch-line would have given more bandwidth, but its 120 Ω arm came down to ≈ 0.08 mm, below the fab's 0.15 mm limit. For push-pull, an edge-coupled planar Marchand balun could not reach the even/odd-mode impedances it needs on one layer (loss ≥ 4.6 dB); a rat-race did the same job on one layer.</p>
+<h2 id="sonuc-en">Results side by side</h2>
+<div class="tbl"><table class="data"><thead><tr><th>9–10 GHz, Pin 40.5 dBm</th><th>Balanced (PA-B)</th><th>Push-pull (PA-P)</th><th>Wilkinson (PA-W)</th></tr></thead><tbody><tr><td>Pout</td><td>47.3–48.5 dBm</td><td>47.4–48.5 dBm</td><td>47.5–48.6 dBm</td></tr><tr><td>η<sub>D</sub></td><td>46.0–49.7 %</td><td>46.1–49.1 %</td><td>47.6–50.2 %</td></tr><tr><td>PAE</td><td>36.4–41.5 %</td><td>36.6–41.0 %</td><td>38.0–42.0 %</td></tr><tr><td>Input S11 (small signal)</td><td>−19.7 dB</td><td>−5.0 dB</td><td>−4.8 dB</td></tr><tr><td>Output S22</td><td>−20.6 dB</td><td>−9.2 dB</td><td>−9.1 dB</td></tr><tr><td>Splitter / combiner loss (EM)</td><td>0.34 / 0.41 dB</td><td>0.27 / 0.32 dB</td><td>0.28 / 0.30 dB</td></tr></tbody></table></div>
+<p>There is almost no difference in power and efficiency: same transistor, same output network. They differ in match and loss.</p>
+<h2 id="uyum-en">The real difference: input match</h2>
+<p>The impedance at the input of a single-ended arm is far from the ideal source impedance and cannot be matched over a wide band with a lossless network (the Bode–Fano limit). In push-pull and Wilkinson, that arm reflection comes straight back to the input: S11 ≈ −5 dB. In balanced, the two arm reflections see 90° + 90° in the hybrid and go to the isolated port: S11 −19.7 dB.</p>
+<p>We also tried forcing a match on push-pull and Wilkinson with a lossy network. The result is clear: each ≈ 1 dB of S11 improvement costs ≈ 1 dB of large-signal gain; getting to −10 dB means losing ≈ 5 dB of gain. So those two boards keep S11 ≈ −5 dB, and an isolator or a balanced driver is recommended at the system input.</p>
+<h2 id="denge-en">How much does combiner imbalance matter?</h2>
+<p>The balanced board's combiner showed 1.46 dB amplitude and 6° phase error at the band edge in EM. That sounds large, but the combining efficiency of two arms,</p>
+$$\eta = \frac{1 + a^2 + 2a\cos\varphi}{2\left(1 + a^2\right)}$$
+<p>gives \(\eta \approx 0.990\) for \(a = 0.845\), \(\varphi = 6^\circ\): only ≈ 0.04 dB. The rest goes to the load on the isolated port, whose power rating has to be chosen accordingly.</p>
+<h2 id="hangisi-en">Which one when?</h2>
+<ul>
+<li>No isolator between driver and PA, and match matters: <b>balanced</b>. If one arm fails, the output keeps going at half power.</li>
+<li>Even-harmonic suppression and bandwidth matter: <b>push-pull</b>. That is why its second-harmonic target in this design was 10 dB tighter than the others (≤ −30 dBc).</li>
+<li>Area and loss come first and system match is solved elsewhere: <b>Wilkinson</b>.</li>
+</ul>
+<p>Project card: <a href="../projeler/index.html#xpa3">XPA3</a>.</p>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

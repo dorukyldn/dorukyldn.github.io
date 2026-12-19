@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="RF mühendisi gözüyle süperiletken qubit okuması · Doruk Yıldön" data-title-en="Superconducting qubit readout through an RF engineer's eyes · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF mühendisi gözüyle süperiletken qubit okuması · Doruk Yıldön</title>
+<meta name="description" content="Dispersif okumayı bir alıcı zinciri gibi okumak: rezonatör, zayıflatıcılar, sirkülatörler, kuantum sınırlı yükselteç ve IQ bulutları.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="RF mühendisi gözüyle süperiletken qubit okuması · Doruk Yıldön">
+<meta property="og:description" content="Dispersif okumayı bir alıcı zinciri gibi okumak: rezonatör, zayıflatıcılar, sirkülatörler, kuantum sınırlı yükselteç ve IQ bulutları.">
+<meta property="og:url" content="https://dorukyldn.github.io/blog/qubit-okuma-rf.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/qubit-okuma-rf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/blog/qubit-okuma-rf.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">19 Aralık 2026</span><span class="en">19 December 2026</span> · <span class="tr">5 dk okuma</span><span class="en">5 min read</span></div>
+  <h1><span class="tr">RF mühendisi gözüyle süperiletken qubit okuması</span><span class="en">Superconducting qubit readout through an RF engineer's eyes</span></h1>
+  <p class="lead"><span class="tr">Dispersif okumayı bir alıcı zinciri gibi okumak: rezonatör, zayıflatıcılar, sirkülatörler, kuantum sınırlı yükselteç ve IQ bulutları.</span><span class="en">Reading dispersive readout as a receive chain: resonator, attenuators, circulators, quantum-limited amplifier and IQ clouds.</span></p>
+  <div class="tags"><a href="etiket/quantum.html">#quantum</a> <a href="etiket/lna.html">#lna</a> <a href="etiket/receiver.html">#receiver</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#dispersif">Dispersif okuma</a></li><li><a href="#zincir">Alıcı zinciri</a></li><li><a href="#snr">SNR</a></li><li><a href="#rf">RF katkısı</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#dispersif-en">Dispersive readout</a></li><li><a href="#zincir-en">Receive chain</a></li><li><a href="#snr-en">SNR</a></li><li><a href="#rf-en">RF's share</a></li></ol></nav>
+<div class="prose tr">
+<p>Süperiletken bir kuantum bilgisayarın içine bakan bir RF mühendisi tanıdık şeyler görür: 4–8 GHz sinyaller, rezonatörler, sirkülatörler, düşük gürültülü yükselteçler, IQ demodülasyonu. Fark, sinyalin birkaç fotonluk olması ve her şeyin 10 mK'de çalışması. Bu yazı, qubit okumayı (readout) bir alıcı zinciri gibi anlatıyor. Daha ayrıntılısı <a href="https://dorukyldn.github.io/quantum/">Kuantum Tezgâhı</a> portalında.</p>
+<h2 id="dispersif">Dispersif okuma</h2>
+<p>Qubit, bir mikrodalga rezonatörüne zayıf bağlanır. Qubit doğrudan ölçülmez; rezonatörün frekansı qubitin durumuna göre biraz kayar (dispersif kayma, \(\chi\)):</p>
+$$\omega_r \rightarrow \omega_r \pm \chi$$
+<p>Rezonatöre kısa bir mikrodalga darbesi gönderilir ve yansıyan ya da geçen sinyalin fazı ölçülür. Qubit |0⟩'daysa faz bir yöne, |1⟩'deyse öbür yöne döner. RF diliyle: durumla değişen bir yük empedansının S11 fazını okuyoruz.</p>
+<h2 id="zincir">Alıcı zinciri</h2>
+<ul>
+<li><b>Sürme hattı:</b> oda sıcaklığından inen hatta her soğuk katta zayıflatıcılar vardır (toplam ≈ 60 dB mertebesinde). Amaç sinyali değil, oda sıcaklığının ısıl gürültüsünü bastırmak: 300 K gürültü qubite ulaşırsa durumu bozar.</li>
+<li><b>Sirkülatör / izolatör:</b> yükselteçlerden geri yansıyan gürültüyü qubitten uzak tutar.</li>
+<li><b>Kuantum sınırlı yükselteç (JPA, TWPA):</b> en soğuk katta, ilk kazanç. Friis burada da geçerli: zincirin gürültüsünü ilk katın gürültüsü belirler.</li>
+<li><b>HEMT (≈ 4 K):</b> ikinci kat; gürültü sıcaklığı birkaç kelvin.</li>
+<li><b>Oda sıcaklığı:</b> ek yükselteçler, IQ demodülasyon, ADC ve tümleşik (integrate) karar.</li>
+</ul>
+<h2 id="snr">Okuma SNR'ı</h2>
+<p>Ölçüm, IQ düzleminde iki bulut olarak görünür: biri |0⟩, biri |1⟩ için. Bulutların merkezleri arasındaki uzaklık sinyalle, genişlikleri zincirin gürültüsüyle belirlenir. Okuma doğruluğu bulutların ne kadar ayrıldığına bağlıdır. SNR'ı artırmanın üç yolu var: daha fazla foton (ama çok foton qubiti bozar), daha uzun integrasyon (ama qubit bu sürede kendiliğinden bozunabilir) ve daha düşük gürültülü bir ilk kat. Bu yüzden kuantum sınırlı yükselteçler okumanın kilit parçasıdır.</p>
+<h2 id="rf">RF mühendisinin katkısı</h2>
+<p>Bu zincirdeki sorunların çoğu klasik RF sorunlarıdır: hat zayıflatma bütçesi, ısıl yük, sirkülatör izolasyonu, kablo ve konnektör kayıpları, empedans uyumsuzluğundan doğan dalgalanma, LO kaçağı ve IQ dengesizliği. Kuantum tarafını bilmeden de bu zincire çok şey katmak mümkün.</p>
+</div>
+<div class="prose en">
+<p>An RF engineer looking inside a superconducting quantum computer sees familiar things: 4–8 GHz signals, resonators, circulators, low-noise amplifiers, IQ demodulation. The difference is that the signal is a few photons and everything runs at 10 mK. This post describes qubit readout as a receiver chain. More detail is on the <a href="https://dorukyldn.github.io/quantum/">Quantum Bench</a> portal.</p>
+<h2 id="dispersif-en">Dispersive readout</h2>
+<p>The qubit is weakly coupled to a microwave resonator. The qubit is not measured directly; the resonator frequency shifts slightly depending on the qubit state (the dispersive shift, \(\chi\)):</p>
+$$\omega_r \rightarrow \omega_r \pm \chi$$
+<p>A short microwave pulse is sent to the resonator and the phase of the reflected or transmitted signal is measured. If the qubit is in |0⟩ the phase turns one way, in |1⟩ the other. In RF terms: we are reading the S11 phase of a load whose impedance depends on the state.</p>
+<h2 id="zincir-en">The receive chain</h2>
+<ul>
+<li><b>Drive line:</b> the line coming down from room temperature has attenuators at each cold stage (on the order of 60 dB in total). The goal is not to attenuate the signal but the thermal noise of room temperature: 300 K noise reaching the qubit would disturb its state.</li>
+<li><b>Circulator / isolator:</b> keeps noise reflected back from the amplifiers away from the qubit.</li>
+<li><b>Quantum-limited amplifier (JPA, TWPA):</b> the first gain, at the coldest stage. Friis applies here too: the first stage sets the chain's noise.</li>
+<li><b>HEMT (≈ 4 K):</b> the second stage, with a noise temperature of a few kelvin.</li>
+<li><b>Room temperature:</b> more amplifiers, IQ demodulation, ADC and an integrate-and-decide step.</li>
+</ul>
+<h2 id="snr-en">Readout SNR</h2>
+<p>The measurement shows up as two clouds in the IQ plane: one for |0⟩, one for |1⟩. The distance between their centres is set by the signal, their width by the chain's noise. Readout fidelity depends on how well the clouds separate. There are three ways to raise SNR: more photons (but too many disturb the qubit), longer integration (but the qubit may decay meanwhile), and a lower-noise first stage. That is why quantum-limited amplifiers are a key part of readout.</p>
+<h2 id="rf-en">What an RF engineer brings</h2>
+<p>Most problems in this chain are classic RF problems: line attenuation budget, heat load, circulator isolation, cable and connector loss, ripple from impedance mismatch, LO leakage and IQ imbalance. You can add a lot to this chain without knowing the quantum side.</p>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

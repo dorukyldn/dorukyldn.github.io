@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Aktif GNSS bölücü: dört çıkışı aynı tutmak · Doruk Yıldön" data-title-en="An active GNSS splitter: keeping four outputs identical · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktif GNSS bölücü: dört çıkışı aynı tutmak · Doruk Yıldön</title>
+<meta name="description" content="GAS-4'ten notlar: 0 dB kazançta NF sınırı, tek kademe Wilkinson'ın yetmesi, simetrik RF ağacı ve antene DC'yi kimin vereceği.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Aktif GNSS bölücü: dört çıkışı aynı tutmak · Doruk Yıldön">
+<meta property="og:description" content="GAS-4'ten notlar: 0 dB kazançta NF sınırı, tek kademe Wilkinson'ın yetmesi, simetrik RF ağacı ve antene DC'yi kimin vereceği.">
+<meta property="og:url" content="https://dorukyldn.github.io/blog/gnss-bolucu-denge.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/gnss-bolucu-denge.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/blog/gnss-bolucu-denge.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">19 Aralık 2026</span><span class="en">19 December 2026</span> · <span class="tr">6 dk okuma</span><span class="en">6 min read</span></div>
+  <h1><span class="tr">Aktif GNSS bölücü: dört çıkışı aynı tutmak</span><span class="en">An active GNSS splitter: keeping four outputs identical</span></h1>
+  <p class="lead"><span class="tr">GAS-4'ten notlar: 0 dB kazançta NF sınırı, tek kademe Wilkinson'ın yetmesi, simetrik RF ağacı ve antene DC'yi kimin vereceği.</span><span class="en">Notes from GAS-4: the NF limit at 0 dB gain, why one Wilkinson section is enough, a symmetric RF tree and who powers the antenna.</span></p>
+  <div class="tags"><a href="etiket/gnss.html">#gnss</a> <a href="etiket/wilkinson.html">#wilkinson</a> <a href="etiket/lna.html">#lna</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#mimari">Mimari</a></li><li><a href="#nf">NF sınırı</a></li><li><a href="#izolasyon">İzolasyon</a></li><li><a href="#denge">Denge</a></li><li><a href="#dc">Antene DC</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#mimari-en">Architecture</a></li><li><a href="#nf-en">NF limit</a></li><li><a href="#izolasyon-en">Isolation</a></li><li><a href="#denge-en">Balance</a></li><li><a href="#dc-en">Antenna DC</a></li></ol></nav>
+<div class="prose tr">
+<p>GAS-4, tek bir GNSS antenini dört alıcıya dağıtan aktif bir bölücü: 1.1–1.7 GHz (GPS L1/L2/L5, GLONASS, Galileo). Kâğıt üstünde basit bir kart; ama dört çıkışın birbirinin aynısı olması, gürültü figürünün korunması ve antene giden DC beslemesinin güvenli seçilmesi ayrı ayrı dikkat istiyor. Sayılar ön tahmin ve benzetimdir.</p>
+<figure><img src="../assets/img/pcb-gas4.webp" alt="GAS-4 kartı" loading="lazy"><figcaption>GAS-4, KiCad 3B görünüm.</figcaption></figure>
+<h2 id="mimari">Mimari</h2>
+<p>Anten → bias-T ve ESD koruması → iki LNA → ortak Π zayıflatıcı → Wilkinson 1:2 → iki Wilkinson 1:2 → her çıkışta 10 dB Π zayıflatıcı → DC blok. Kartın iki sürümü yalnız ortak zayıflatıcıda ayrılıyor: 18 dB ile net 0 dB kazanç, 8 dB ile net 10 dB kazanç. Aynı PCB, farklı BOM.</p>
+<h2 id="nf">0 dB kazançta NF neden 2 dB olamaz?</h2>
+<p>Referans alınan ürün sayfasında "0 dB kazanç, NF ≤ 2 dB" gibi bir satır vardı. Hesap bunun 1:4 bölücüde mümkün olmadığını gösteriyor. Ön kat (kazanç \(G_f\), gürültü faktörü \(F_f\)) ve ardından kaybı \(L\) olan pasif bir ağ için Friis:</p>
+$$F_{\text{sis}} = F_f + \frac{L - 1}{G_f} = F_f + \frac{1 - 1/L}{G_{\text{sis}}}$$
+<p>Net kazanç \(G_{\text{sis}} = 1\) ve 1:4 bölme ile \(L\) büyükken ikinci terim 1'e yaklaşır: ideal bir LNA ile bile NF ≥ 3 dB. Tasarım bu sınıra yakın (0 dB sürümde 3.2–3.6 dB); 10 dB sürümde ise 1.63–1.72 dB. Şartnameyi sürüme göre yazmak gerekiyor.</p>
+<h2 id="izolasyon">Tek kademe Wilkinson yeter mi?</h2>
+<p>1.4 GHz'te λ/4, 70.71 Ω kollar ve 100 Ω dirençli tek kademe Wilkinson, 1.1–1.7 GHz'te en kötü S11 −18.7 dB ve 18.5 dB izolasyon veriyor. Çıkışlar arası izolasyon hedefi 30 dB'di; ama her çıkıştaki 10 dB zayıflatıcı yansıyan sinyalin yolunda iki kez yer alıyor: 18.5 + 2 × 10 = 38.5 dB. İkinci kademeye gerek kalmadı. Π zayıflatıcılar standart bağıntıyla:</p>
+$$R_{\text{şönt}} = Z_0\frac{K + 1}{K - 1}, \qquad R_{\text{seri}} = Z_0\frac{K^2 - 1}{2K}, \qquad K = 10^{A/20}$$
+<p>10 dB için 96.25 Ω şönt ve 71.15 Ω seri.</p>
+<h2 id="denge">Dört çıkışın aynı olması</h2>
+<p>RF ağacı ayna simetrik çizildi; dört çıkış yolu birebir aynı uzunlukta (103.196 mm). 50 Ω GCPW (W 0.31 / G 0.20 mm, FR-4) EM'de 49.3 ± 1.2 Ω çıktı. Via çiti 1.5 mm aralıklı; 1.7 GHz'te λg/10 ≈ 10.2 mm, yani bol pay.</p>
+<p>En öğretici an EM'de geldi: ilk koşuda Wilkinson kademesinde 3.45° faz dengesizliği çıktı ve tasarım durduruldu. Tanı, sorunun kartta değil modelde olduğunu gösterdi: port kesimi bir kolun bir bacağını sıfır genişliğe indiriyordu. Düzeltilmiş modelde aynı geometri 0.011° verdi. Ders: EM'de beklenmedik bir asimetri gördüğünüzde önce modeli sorgulayın.</p>
+<h2 id="dc">Antene DC: hangi alıcı besleyecek?</h2>
+<p>Aktif antenin beslemesi dört alıcıdan herhangi birinden gelebilir. Üç güç yolu seçici bir ağaç kuruyor (J1/J2 → A, J3/J4 → B, A/B → C) ve sabit bir öncelik sırasıyla kesintisiz geçiş yapıyor. Her portta TVS ve ters akım koruması var. Akım sınırlama için önce ayrık bir devre denendi; benzetimde kısa devrede fazla ısınınca yerine bir eFuse kondu (250 mA).</p>
+<p>Proje kartı: <a href="../projeler/index.html#gas4">GAS-4</a>.</p>
+</div>
+<div class="prose en">
+<p>GAS-4 is an active splitter that feeds one GNSS antenna to four receivers over 1.1–1.7 GHz (GPS L1/L2/L5, GLONASS, Galileo). On paper it is a simple board, but making the four outputs identical, preserving noise figure and safely choosing which receiver powers the antenna each need care. The numbers are estimates and simulation.</p>
+<figure><img src="../assets/img/pcb-gas4.webp" alt="GAS-4 board" loading="lazy"><figcaption>GAS-4, KiCad 3D view.</figcaption></figure>
+<h2 id="mimari-en">Architecture</h2>
+<p>Antenna → bias-T and ESD protection → two LNAs → common Π attenuator → Wilkinson 1:2 → two Wilkinson 1:2 → a 10 dB Π attenuator on each output → DC block. The two versions of the board differ only in the common attenuator: 18 dB for 0 dB net gain, 8 dB for 10 dB net gain. Same PCB, different BOM.</p>
+<h2 id="nf-en">Why can't NF be 2 dB at 0 dB gain?</h2>
+<p>The reference product page had a line like "0 dB gain, NF ≤ 2 dB". The arithmetic shows this is not possible in a 1:4 splitter. For a front stage (gain \(G_f\), noise factor \(F_f\)) followed by a passive network with loss \(L\), Friis gives</p>
+$$F_{\text{sys}} = F_f + \frac{L - 1}{G_f} = F_f + \frac{1 - 1/L}{G_{\text{sys}}}$$
+<p>With net gain \(G_{\text{sys}} = 1\) and a large \(L\) from the 1:4 split, the second term approaches 1: NF ≥ 3 dB even with an ideal LNA. The design sits close to that limit (3.2–3.6 dB in the 0 dB version) and reaches 1.63–1.72 dB in the 10 dB version. The specification has to be written per version.</p>
+<h2 id="izolasyon-en">Is one Wilkinson section enough?</h2>
+<p>A single-section Wilkinson with λ/4 at 1.4 GHz, 70.71 Ω arms and a 100 Ω resistor gives a worst S11 of −18.7 dB and 18.5 dB isolation over 1.1–1.7 GHz. The output-to-output isolation target was 30 dB, but the 10 dB attenuator on each output sits twice in the path of a reflected signal: 18.5 + 2 × 10 = 38.5 dB. No second section needed. The Π attenuators follow the standard relations:</p>
+$$R_{\text{shunt}} = Z_0\frac{K + 1}{K - 1}, \qquad R_{\text{series}} = Z_0\frac{K^2 - 1}{2K}, \qquad K = 10^{A/20}$$
+<p>For 10 dB: 96.25 Ω shunt and 71.15 Ω series.</p>
+<h2 id="denge-en">Making four outputs identical</h2>
+<p>The RF tree is drawn mirror-symmetric; the four output paths are exactly the same length (103.196 mm). The 50 Ω GCPW (W 0.31 / G 0.20 mm, FR-4) came out at 49.3 ± 1.2 Ω in EM. The via fence pitch is 1.5 mm; λg/10 at 1.7 GHz is ≈ 10.2 mm, so plenty of margin.</p>
+<p>The most instructive moment came in EM: the first run showed a 3.45° phase imbalance in a Wilkinson stage and the design was stopped. Diagnosis showed the problem was in the model, not the board: the port cut reduced one leg of an arm to zero width. With the corrected model the same geometry gave 0.011°. Lesson: when EM shows an unexpected asymmetry, question the model first.</p>
+<h2 id="dc-en">DC to the antenna: which receiver powers it?</h2>
+<p>The active antenna can be powered from any of the four receivers. Three power-path selectors form a tree (J1/J2 → A, J3/J4 → B, A/B → C) and switch seamlessly in a fixed priority order. Every port has TVS and reverse-current protection. A discrete current limiter was tried first; it overheated in a short-circuit simulation and was replaced by an eFuse (250 mA).</p>
+<p>Project card: <a href="../projeler/index.html#gas4">GAS-4</a>.</p>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

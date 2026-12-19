@@ -294,3 +294,6 @@ from yazilar2 import POSTS2  # noqa: E402
 for p in POSTS2:
     p["date"] = DATE
 POSTS = POSTS2 + POSTS
+
+from yazilar3 import POSTS3
+POSTS = POSTS3 + POSTS

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="RF mühendisi için openEMS: ilk haftaların notları · Doruk Yıldön" data-title-en="openEMS for RF engineers: notes from the first weeks · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF mühendisi için openEMS: ilk haftaların notları · Doruk Yıldön</title>
+<meta name="description" content="Açık kaynak FDTD çözücüyle çalışırken ağ, port, sınır ve iletken modeli hakkında kendi hatalarımdan derlediğim kurallar.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="RF mühendisi için openEMS: ilk haftaların notları · Doruk Yıldön">
+<meta property="og:description" content="Açık kaynak FDTD çözücüyle çalışırken ağ, port, sınır ve iletken modeli hakkında kendi hatalarımdan derlediğim kurallar.">
+<meta property="og:url" content="https://dorukyldn.github.io/blog/openems-rf-muhendisi.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/openems-rf-muhendisi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/blog/openems-rf-muhendisi.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">19 Aralık 2026</span><span class="en">19 December 2026</span> · <span class="tr">6 dk okuma</span><span class="en">6 min read</span></div>
+  <h1><span class="tr">RF mühendisi için openEMS: ilk haftaların notları</span><span class="en">openEMS for RF engineers: notes from the first weeks</span></h1>
+  <p class="lead"><span class="tr">Açık kaynak FDTD çözücüyle çalışırken ağ, port, sınır ve iletken modeli hakkında kendi hatalarımdan derlediğim kurallar.</span><span class="en">Rules on mesh, ports, boundaries and conductor models for the open-source FDTD solver, collected from my own mistakes.</span></p>
+  <div class="tags"><a href="etiket/em.html">#em</a> <a href="etiket/openems.html">#openems</a> <a href="etiket/simulation.html">#simulation</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#fdtd">FDTD</a></li><li><a href="#ag">Ağ</a></li><li><a href="#port">Portlar</a></li><li><a href="#sinir">Sınırlar</a></li><li><a href="#iletken">İletken</a></li><li><a href="#son">Son kontrol</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#fdtd-en">FDTD</a></li><li><a href="#ag-en">Mesh</a></li><li><a href="#port-en">Ports</a></li><li><a href="#sinir-en">Boundaries</a></li><li><a href="#iletken-en">Conductors</a></li><li><a href="#son-en">Final check</a></li></ol></nav>
+<div class="prose tr">
+<p>openEMS, açık kaynak bir FDTD (zaman uzayında sonlu farklar) EM çözücüsü. Son projelerimde endüktörleri, hatları, pedleri, Wilkinson bölücüleri ve 165 GHz'te 9 portlu bir anahtar ağını onunla benzettim. Ticari bir araçtan gelen biri için ilk haftalarda bilinmesi gerekenleri, kendi hatalarımdan derledim.</p>
+<h2 id="fdtd">FDTD'yi kısaca bilmek</h2>
+<p>FDTD alanı bir ızgara üzerinde zamanda adım adım ilerletir. Bundan üç pratik sonuç çıkar: (1) ağ inceldikçe zaman adımı da küçülür, koşu süresi hızla uzar; (2) geniş bant tek koşuda gelir (Gauss darbe); (3) koşunun ne zaman durduğu sonucu doğrudan etkiler.</p>
+<h2 id="ag">Ağ (mesh)</h2>
+<ul>
+<li><b>Üçte bir kuralı:</b> metal kenarında ızgara çizgisini kenara koymak yerine, kenarın üçte biri içeride ve üçte ikisi dışarıda kalacak biçimde iki çizgi koymak, kenar akımının yığılmasını daha doğru yakalar.</li>
+<li><b>Yakınsama:</b> her yapıyı en az iki ağ yoğunluğunda koşun. GAS-4'te üç ağda GCPW empedansı 48.5–50.7 Ω arasında dağıldı (±1.2 Ω); 165 GHz SPDT'de 1 µm ve 2 µm ağ arasındaki fark ≤ 0.018 kaldı.</li>
+<li><b>Simetri:</b> simetrik bir yapıda ağ da simetrik olmalı; yoksa ağ kendi başına dengesizlik üretir.</li>
+</ul>
+<h2 id="port">Portlar: hataların çoğu burada</h2>
+<p>İki projede en büyük hatayı port tanımı yaptı:</p>
+<ul>
+<li>GAS-4'te Wilkinson kademesinde 3.45° faz dengesizliği çıktı. Neden kart değil, modeldi: port kesimi bir kolun bacağını sıfır genişliğe indiriyordu. Düzeltilince 0.011°.</li>
+<li>165 GHz SPDT'de bir port kenarı tanım hatası 9 portun 17 kenarını etkiliyordu. Düzeltince sonuçlar ≤ 0.3 dB değişti.</li>
+</ul>
+<p>Kural: her yeni kurulumda önce düz bir 50 Ω hat koşun. İki farklı boyda hat koşmak, port parazitiğini (seri L, şönt C) hattan ayırmayı sağlar. GAS-4'te bu kontrolle port parazitiği 1.7 GHz'te ≈ 0.55 Ω reaktans çıktı, yani ihmal edilebilir.</p>
+<h2 id="sinir">Sınırlar ve bitiş</h2>
+<ul>
+<li>Açık uzaya bakan yüzeyde PML, kutu içindeki yapılarda PEC duvar. PML'nin yapıya uzaklığını değiştirip sonucun değişmediğini görün (GAS-4'te hava 5 → 8 mm: |ΔS| ≤ 0.0002).</li>
+<li>Bitiş ölçütü olarak enerjinin −50 dB'e düşmesi iyi bir başlangıç. Erken kesilen koşu pasif olmayan sonuç üretebilir.</li>
+</ul>
+<h2 id="iletken">İletken kalınlığı ve kayıp</h2>
+<p>Sıfır kalınlıklı levha hızlıdır ama empedansı yanıltabilir: GAS-4'te Z0 %6–8, εeff %6 yüksek çıktı. Kalın PEC iletken (35 µm) ölçülen yapıya çok daha yakın. Kaybı ayrı ele almak gerekir: iletken ve dielektrik kaybını devre tarafında eklemek pratik bir yol, ama deri etkisi düzeltilmezse sonuç iyimser kalır (SPDT'de ≈ 0.1 dB).</p>
+<h2 id="son">Son kontrol</h2>
+<p>EM çıktısını devreye koymadan önce pasifliğini ve karşılıklılığını kontrol edin: <a href="em-modeli-pasiflik.html">EM modeli pasif değilse ne olur?</a></p>
+</div>
+<div class="prose en">
+<p>openEMS is an open-source FDTD (finite-difference time-domain) EM solver. In my recent projects I used it to simulate inductors, lines, pads, Wilkinson dividers and a 9-port switch network at 165 GHz. Here is what someone coming from a commercial tool should know in the first weeks, collected from my own mistakes.</p>
+<h2 id="fdtd-en">FDTD in brief</h2>
+<p>FDTD advances the fields on a grid step by step in time. Three practical consequences: (1) a finer mesh also means a smaller time step, so run time grows quickly; (2) a wide band comes from one run (Gaussian pulse); (3) when the run stops directly affects the result.</p>
+<h2 id="ag-en">Mesh</h2>
+<ul>
+<li><b>The one-third rule:</b> instead of putting a grid line on a metal edge, put two lines with one third of the cell inside and two thirds outside; this captures edge current crowding more accurately.</li>
+<li><b>Convergence:</b> run every structure at least at two mesh densities. In GAS-4 the GCPW impedance spread between 48.5 and 50.7 Ω across three meshes (±1.2 Ω); in the 165 GHz SPDT the difference between 1 µm and 2 µm meshes stayed ≤ 0.018.</li>
+<li><b>Symmetry:</b> a symmetric structure needs a symmetric mesh, or the mesh creates imbalance on its own.</li>
+</ul>
+<h2 id="port-en">Ports: where most errors live</h2>
+<p>In two projects the biggest error came from port definition:</p>
+<ul>
+<li>In GAS-4 a Wilkinson stage showed 3.45° phase imbalance. The cause was the model, not the board: the port cut reduced one leg of an arm to zero width. Fixed: 0.011°.</li>
+<li>In the 165 GHz SPDT a port-edge definition error affected 17 edges across 9 ports. Fixing it changed the results by ≤ 0.3 dB.</li>
+</ul>
+<p>Rule: in every new setup, first run a plain 50 Ω line. Running two line lengths separates the port parasitics (series L, shunt C) from the line. In GAS-4 this check put the port parasitic at ≈ 0.55 Ω of reactance at 1.7 GHz, negligible.</p>
+<h2 id="sinir-en">Boundaries and stopping</h2>
+<ul>
+<li>PML on surfaces facing open space, PEC walls for structures inside a box. Move the PML further from the structure and confirm the result does not change (GAS-4, air 5 → 8 mm: |ΔS| ≤ 0.0002).</li>
+<li>An end criterion of energy down to −50 dB is a good start. A run cut too early can produce a non-passive result.</li>
+</ul>
+<h2 id="iletken-en">Conductor thickness and loss</h2>
+<p>A zero-thickness sheet is fast but can mislead on impedance: in GAS-4 it gave Z0 6–8 % and εeff 6 % high. A thick PEC conductor (35 µm) is much closer to the real structure. Loss needs separate treatment: adding conductor and dielectric loss on the circuit side is practical, but without skin-effect correction the result stays optimistic (≈ 0.1 dB in the SPDT).</p>
+<h2 id="son-en">Final check</h2>
+<p>Before putting an EM output into a circuit, check its passivity and reciprocity: <a href="em-modeli-pasiflik.html">What if an EM model is not passive?</a></p>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

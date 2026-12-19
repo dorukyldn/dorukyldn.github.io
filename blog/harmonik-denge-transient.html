@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Harmonik denge mi, transient mı? · Doruk Yıldön" data-title-en="Harmonic balance or transient? · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonik denge mi, transient mı? · Doruk Yıldön</title>
+<meta name="description" content="PA24'ü Xyce harmonik denge ve transient ile koşmak: sonuçlar örtüştü, ama önce self-heating ve bir model bayrağı tuzağı çıktı.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Harmonik denge mi, transient mı? · Doruk Yıldön">
+<meta property="og:description" content="PA24'ü Xyce harmonik denge ve transient ile koşmak: sonuçlar örtüştü, ama önce self-heating ve bir model bayrağı tuzağı çıktı.">
+<meta property="og:url" content="https://dorukyldn.github.io/blog/harmonik-denge-transient.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/harmonik-denge-transient.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/blog/harmonik-denge-transient.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../assets/site.css?v=20261214p">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../blog/index.html" aria-current="page"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><span class="tr">19 Aralık 2026</span><span class="en">19 December 2026</span> · <span class="tr">5 dk okuma</span><span class="en">5 min read</span></div>
+  <h1><span class="tr">Harmonik denge mi, transient mı?</span><span class="en">Harmonic balance or transient?</span></h1>
+  <p class="lead"><span class="tr">PA24'ü Xyce harmonik denge ve transient ile koşmak: sonuçlar örtüştü, ama önce self-heating ve bir model bayrağı tuzağı çıktı.</span><span class="en">Running PA24 with Xyce harmonic balance and transient: the results agreed, but a self-heating trap and a model-flag trap came first.</span></p>
+  <div class="tags"><a href="etiket/power-amplifier.html">#power-amplifier</a> <a href="etiket/simulation.html">#simulation</a> <a href="etiket/open-pdk.html">#open-pdk</a></div>
+</header>
+<nav class="toc tr"><strong>İçindekiler</strong><ol><li><a href="#fark">İki yöntem</a></li><li><a href="#sonuc">Sonuç</a></li><li><a href="#tuzak1">Self-heating</a></li><li><a href="#tuzak2">Model bayrağı</a></li><li><a href="#ne-zaman">Ne zaman?</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#fark-en">Two methods</a></li><li><a href="#sonuc-en">Result</a></li><li><a href="#tuzak1-en">Self-heating</a></li><li><a href="#tuzak2-en">Model flag</a></li><li><a href="#ne-zaman-en">When?</a></li></ol></nav>
+<div class="prose tr">
+<p>Bir güç yükseltecinin büyük işaret davranışını benzetmenin iki yolu var: zaman uzayında transient ve frekans uzayında harmonik denge (HB). Ticari araçlarda HB varsayılandır; açık kaynakta ngspice'ta HB yok, Xyce'ta var. 24 GHz PA'mı (PA24) ikisiyle de koştum. Sonuçlar örtüştü, ama örtüşmeden önce iki tuzak çıktı.</p>
+<h2 id="fark">İki yöntem</h2>
+<ul>
+<li><b>Transient:</b> devreyi zamanda adım adım çözer, kararlı duruma gelmesini bekler, son periyotlardan FFT ile harmonikleri çıkarır. Her şeyi doğal olarak içerir (ısınma, bias ağının oturması), ama yavaştır ve oturmayı beklemek gerekir.</li>
+<li><b>Harmonik denge:</b> çözümün N harmonikli bir Fourier serisi olduğunu varsayar ve doğrudan kararlı durumu bulur. Hızlıdır; yüksek Q'lu ağlar ve dağıtık elemanlar için uygundur. Ama N yeterli olmalı ve yavaş süreçleri (ısıl zaman sabitleri) kendiliğinden görmez.</li>
+</ul>
+<h2 id="sonuc">Sonuç: aynı sayılar</h2>
+<div class="tbl"><table class="data"><thead><tr><th>PA24, 24 GHz</th><th>Xyce HB (N = 9)</th><th>Transient</th></tr></thead><tbody><tr><td>Kazanç / Gain</td><td>10.43 dB</td><td>10.43 dB</td></tr><tr><td>OP1dB</td><td>22.19 dBm</td><td>22.19 dBm</td></tr><tr><td>Psat</td><td>25.04 dBm</td><td>25.01 dBm</td></tr><tr><td>PAE @ P1dB</td><td>18.99</td><td>18.98</td></tr><tr><td>2f0 / 3f0 @ P1dB</td><td>−54.2 / −66.9 dBc</td><td>−54.3 / −67.3 dBc</td></tr></tbody></table></div>
+<p>N = 5, 7, 9, 11 tarandı; 9'dan sonra sonuç değişmiyor. Nokta nokta fark |ΔPout| ≤ 0.03 dB, |ΔPAE| ≤ 0.28 puan. Küçük işarette Xyce ve ngspice AC çözümleri arasındaki fark ≤ 0.0013 dB.</p>
+<figure><img src="../assets/img/proje/pa24-hb.webp" alt="PA24: Xyce harmonik denge ve transient karşılaştırması." loading="lazy" style="max-width:520px"><figcaption>PA24: Xyce harmonik denge ve transient karşılaştırması.</figcaption></figure>
+<h2 id="tuzak1">Tuzak 1: self-heating</h2>
+<p>İlk karşılaştırmada küçük ama sistematik bir fark vardı. Kaynağı transient'in süresiydi: 3 ns'lik benzetim, HBT'nin ısıl zaman sabitine (≈ 5–7 ns) göre kısa; transistör ısınmasını tamamlamadan ölçüm alınıyordu. 30 ns'lik transient HB ile örtüştü. Kural: transient süresini en yavaş zaman sabitinin birkaç katı seçin, yalnız RF periyoduna bakmayın.</p>
+<h2 id="tuzak2">Tuzak 2: aynı model, farklı okuma</h2>
+<p>PDK'nın HBT model kartında aşırı faz (excess phase, td) parametresi Xyce'ta açık, ngspice'ta kapalı çalışıyordu. Açıkken kazanç +0.29 dB, OP1dB −0.19 dBm değişiyor; bu da OP1dB'yi hedefin tam sınırına getiriyordu. Karşılaştırmayı adil yapmak için iki simülatörü aynı ayara çekmek gerekti. Kural: iki simülatörü karşılaştırmadan önce model bayraklarını eşitleyin.</p>
+<h2 id="ne-zaman">Hangisini ne zaman?</h2>
+<ul>
+<li>Tasarım döngüsü, load-pull ve tarama: <b>HB</b> (hızlı).</li>
+<li>Bias ağının oturması, ısınma, darbeli çalışma, başlangıç davranışı: <b>transient</b>.</li>
+<li>Kritik sayılar: ikisiyle de, farkı açıklayarak.</li>
+</ul>
+<p>Projenin tamamı: <a href="../projeler/pa24.html">PA24</a>.</p>
+</div>
+<div class="prose en">
+<p>There are two ways to simulate a power amplifier's large-signal behaviour: transient in the time domain and harmonic balance (HB) in the frequency domain. HB is the default in commercial tools; in open source, ngspice has no HB but Xyce does. I ran my 24 GHz PA (PA24) with both. The results agreed, but two traps came up before they did.</p>
+<h2 id="fark-en">Two methods</h2>
+<ul>
+<li><b>Transient:</b> solves the circuit step by step in time, waits for steady state and extracts harmonics from the last periods with an FFT. It naturally includes everything (heating, bias network settling) but is slow and needs settling time.</li>
+<li><b>Harmonic balance:</b> assumes the solution is a Fourier series with N harmonics and finds the steady state directly. Fast, and good with high-Q networks and distributed elements. But N must be large enough, and it does not see slow processes (thermal time constants) on its own.</li>
+</ul>
+<h2 id="sonuc-en">Result: the same numbers</h2>
+<div class="tbl"><table class="data"><thead><tr><th>PA24, 24 GHz</th><th>Xyce HB (N = 9)</th><th>Transient</th></tr></thead><tbody><tr><td>Kazanç / Gain</td><td>10.43 dB</td><td>10.43 dB</td></tr><tr><td>OP1dB</td><td>22.19 dBm</td><td>22.19 dBm</td></tr><tr><td>Psat</td><td>25.04 dBm</td><td>25.01 dBm</td></tr><tr><td>PAE @ P1dB</td><td>18.99</td><td>18.98</td></tr><tr><td>2f0 / 3f0 @ P1dB</td><td>−54.2 / −66.9 dBc</td><td>−54.3 / −67.3 dBc</td></tr></tbody></table></div>
+<p>N = 5, 7, 9, 11 were swept; the result does not change beyond 9. Point by point |ΔPout| ≤ 0.03 dB and |ΔPAE| ≤ 0.28 points. In small signal, Xyce and ngspice AC solutions differ by ≤ 0.0013 dB.</p>
+<figure><img src="../assets/img/proje/pa24-hb.webp" alt="PA24: Xyce harmonic balance vs transient." loading="lazy" style="max-width:520px"><figcaption>PA24: Xyce harmonic balance vs transient.</figcaption></figure>
+<h2 id="tuzak1-en">Trap 1: self-heating</h2>
+<p>The first comparison had a small but systematic gap. Its source was the transient length: a 3 ns run is short compared with the HBT's thermal time constant (≈ 5–7 ns), so the measurement was taken before the transistor finished heating up. A 30 ns transient matched HB. Rule: choose the transient length as several times the slowest time constant, not only the RF period.</p>
+<h2 id="tuzak2-en">Trap 2: same model, different reading</h2>
+<p>The excess phase (td) parameter in the PDK's HBT model card was active in Xyce and inactive in ngspice. With it on, gain changes by +0.29 dB and OP1dB by −0.19 dBm, which put OP1dB right at the target limit. A fair comparison needed both simulators on the same setting. Rule: align model flags before comparing two simulators.</p>
+<h2 id="ne-zaman-en">Which one when?</h2>
+<ul>
+<li>Design iterations, load-pull and sweeps: <b>HB</b> (fast).</li>
+<li>Bias network settling, heating, pulsed operation, start-up behaviour: <b>transient</b>.</li>
+<li>Critical numbers: both, with the difference explained.</li>
+</ul>
+<p>The whole project: <a href="../projeler/pa24.html">PA24</a>.</p>
+</div>
+<div class="post-nav"><a href="index.html"><span class="tr">← Tüm yazılar</span><span class="en">← All posts</span></a><a href="#"><span class="tr">Başa dön ↑</span><span class="en">Back to top ↑</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
