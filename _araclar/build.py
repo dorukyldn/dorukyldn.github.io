@@ -624,12 +624,12 @@ about = f"""<div class="page-head">
 <li>{t("Faz dizili anten sistemlerinin donanım entegrasyonu, teslim ve müşteri kabulüne kadar", "Hardware integration of phased-array antenna systems through delivery and customer acceptance")}</li>
 <li>{t("VNA ile otomatik dizi faz kalibrasyonu ve dizi seviyesinde RF doğrulama", "Automated array phase calibration with a VNA and array-level RF validation")}</li>
 </ul>
-<h3>{t("Kıdemli RF Tasarım Mühendisi", "Senior RF Design Engineer")} <span>· Telsan · {t("Tem – Eyl 2025", "Jul – Sep 2025")}</span></h3>
+<h3>{t("Kıdemli RF Tasarım Mühendisi", "Senior RF Design Engineer")} <span>· {t("Tem – Eyl 2025", "Jul – Sep 2025")}</span></h3>
 <ul>
 <li>{t("Sıkı elektriksel ve mekanik şartnamelere uyan multikuplörler, kavite ve helisel filtreler", "Multicouplers, cavity and helical filters to strict electrical and mechanical specifications")}</li>
 <li>{t("AR-GE ile üretim arasında köprü (DFM): verim ve tekrarlanabilirlik için layout incelemesi, montaj hattı geri bildirimiyle tasarım değişiklikleri", "R&D-to-production bridge (DFM): layout review for yield and repeatability, design changes from assembly-line feedback")}</li>
 </ul>
-<h3>{t("RF Tasarım Mühendisi", "RF Design Engineer")} <span>· Tron Elektronik · {t("Oca 2022 – Oca 2025 (2021'de stajyer)", "Jan 2022 – Jan 2025 (intern in 2021)")}</span></h3>
+<h3>{t("RF Tasarım Mühendisi", "RF Design Engineer")} <span>· {t("Oca 2022 – Oca 2025 (2021'de stajyer)", "Jan 2022 – Jan 2025 (intern in 2021)")}</span></h3>
 <ul>
 <li>{t("18–40 GHz MMIC sürücü yükselteç (2.92 mm): kazanç 20 ±1.5 dB, OP1dB 21 dBm, VSWR < 1.5:1, NF 4 dB", "18–40 GHz MMIC driver amplifier (2.92 mm): gain 20 ±1.5 dB, OP1dB 21 dBm, VSWR < 1.5:1, NF 4 dB")}</li>
 <li>{t("10–40 GHz çok kademeli 2 yollu Wilkinson bölücü: araya girme kaybı < 0.8 dB, izolasyon > 25 dB", "10–40 GHz multisection 2-way Wilkinson divider: insertion loss < 0.8 dB, isolation > 25 dB")}</li>
