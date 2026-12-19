@@ -28,6 +28,8 @@ CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan dersl
           "These are my own study notes written while watching Prof. Behzad Razavi's (UCLA) lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video and the course textbook (Razavi, <i>Fundamentals of Microelectronics</i>).")
 
 
+OGI = {"razavi": "assets/og/razavi.png"}  # kursa özel önizleme görseli (statik)
+
 def parse(path):
     text = path.read_text(encoding="utf-8")
     head, _, body = text.partition("\n\n")
@@ -154,7 +156,7 @@ def build(page, t, b, katex):
 </article>"""
             page(f"ders-notlari/{c['slug']}/{L['url']}",
                  (f"{L['meta']['baslik']} · Ders Notları", f"{L['meta_en'].get('baslik') or L['en']} · Lecture Notes"),
-                 L["meta"].get("ozet", "")[:150].replace('"', "'"), body, "ders", katex2)
+                 L["meta"].get("ozet", "")[:150].replace('"', "'"), body, "ders", katex2, og=OGI.get(c["slug"], "assets/og/site.png"))
 
         groups = []
         for part, (ptr, pen) in c["parts"].items():
@@ -179,7 +181,7 @@ def build(page, t, b, katex):
 {"".join(groups)}
 <p class="meta credit">{t(*CREDIT)}</p>"""
         page(f"ders-notlari/{c['slug']}/index.html", (c["title"][0] + " · Ders Notları", c["title"][1] + " · Lecture Notes"),
-             c["lead"][1][:150], idx, "ders")
+             c["lead"][1][:150], idx, "ders", og=OGI.get(c["slug"], "assets/og/site.png"))
         n = len(lectures)
         course_cards.append(f'<article class="card"><span class="tag">{t(f"{n} ders notu", f"{n} lecture notes")}</span>'
                             f'<h3><a href="{c["slug"]}/index.html">{t(*c["title"])}</a></h3><p>{t(*c["lead"])}</p></article>')
