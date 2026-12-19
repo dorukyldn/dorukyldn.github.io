@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="İletim Hattı Örnekleri · Ders Notları" data-title-en="Transmission Line Examples · Lecture Notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletim Hattı Örnekleri · Ders Notları</title>
+<meta name="description" content="Yeni konu yok, iki örnek: 2 GHz'de bir 75 Ω'luk koaksiyel kablonun RLGC değerlerinden Z₀, γ, α ve β'nın hesabı ve hattın kayıpsız, zayıf kayıplı ya da">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="İletim Hattı Örnekleri · Ders Notları">
+<meta property="og:description" content="Yeni konu yok, iki örnek: 2 GHz'de bir 75 Ω'luk koaksiyel kablonun RLGC değerlerinden Z₀, γ, α ve β'nın hesabı ve hattın kayıpsız, zayıf kayıplı ya da">
+<meta property="og:url" content="https://dorukyldn.github.io/ders-notlari/mikrodalga/m2-03.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/ders-notlari/mikrodalga/m2-03.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261219c">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html" aria-current="page"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">Rumpf · Mikrodalga Mühendisliği</span><span class="en">Rumpf · Microwave Engineering</span></a> · <span class="tr">2 · İletim hatları</span><span class="en">2 · Transmission lines</span> · <span class="tr">Ders</span><span class="en">Lecture</span> 3 · <span class="tr">12 dk</span><span class="en">12 min</span></div>
+  <h1><span class="tr">İletim Hattı Örnekleri</span><span class="en">Transmission Line Examples</span></h1>
+  <p class="lead"><span class="tr">Yeni konu yok, iki örnek: 2 GHz'de bir 75 Ω'luk koaksiyel kablonun RLGC değerlerinden Z₀, γ, α ve β'nın hesabı ve hattın kayıpsız, zayıf kayıplı ya da bozulmasız olup olmadığının sınanması; FR-4 üzerinde 50 Ω'luk mikroşerit hat tasarımı (W/h = 1,88, h = 0,5 mm için W = 0,94 mm) ve faz sabiti. Kendi notumuzda koaksiyel formülünün geçerliliği, mikroşeritte toleranslar ve kayıplar.</span><span class="en">No new theory, two examples: computing Z₀, γ, α and β of a 75 Ω coaxial cable at 2 GHz from its RLGC values, and testing whether the line is lossless, weakly lossy or distortionless; designing a 50 Ω microstrip on FR-4 (W/h = 1.88, W = 0.94 mm for h = 0.5 mm) and its phase constant. Our own note covers the validity of the coax formula, microstrip tolerances and losses.</span></p>
+  <div class="tags"><a href="https://www.youtube.com/watch?v=5YYz-r49YO0">▶ <span class="tr">Videoyu YouTube'da izle</span><span class="en">Watch on YouTube</span></a><a href="https://empossible.net/academics/emp4301_5302/"><span class="tr">Ders sayfası (EMPossible)</span><span class="en">Course page (EMPossible)</span></a></div>
+</header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/5YYz-r49YO0" title="Lecture 2c — Transmission Line Examples" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="meta"><span class="tr">Orijinal başlık</span><span class="en">Original title</span>: <i>Lecture 2c — Transmission Line Examples</i></p>
+<nav class="toc tr"><strong>Başlıklar</strong><ol><li><a href="#koaksiyel-kablo-ornegi">Koaksiyel kablo örneği</a></li><li><a href="#mikroserit-hat-tasarimi">Mikroşerit hat tasarımı</a></li><li><a href="#kendi-notumuz">Kendi notumuz</a></li><li><a href="#ozet">Özet</a></li><li><a href="#kendini-sina">Kendini sına</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#en-coaxial-cable-example">Coaxial cable example</a></li><li><a href="#en-microstrip-design">Microstrip design</a></li><li><a href="#en-our-own-note">Our own note</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-check-yourself">Check yourself</a></li></ol></nav>
+<div class="prose tr"><h2 id="koaksiyel-kablo-ornegi">Koaksiyel kablo örneği</h2>
+<p>Elektrostatik ve manyetostatik derslerinde koaksiyel hattın dağıtılmış kapasitansını ve endüktansını elektromanyetik analizle hesaplamıştık. Kayıpsız varsayımla \(\alpha = 0\), \(\beta = \omega\sqrt{\mu\varepsilon}\) ve
+$$Z_0 = \sqrt{\frac{L}{C}} = \frac{\eta}{2\pi}\ln\frac{b}{a} = \frac{60}{\sqrt{\varepsilon_r}}\ln\frac{b}{a}\ \Omega$$
+bulunur (a iç iletkenin, b dış iletkenin yarıçapı).</p>
+<p>Şimdi bir televizyon koaksiyel kablosunun tipik değerleriyle (R = 36 mΩ/m, L = 430 nH/m, G = 10 µS/m, C = 69 pF/m; bu değerlerin geometriden nasıl hesaplandığı sonraki bir dersin konusu) 2 GHz'de bütün parametreleri hesaplayalım.</p>
+<p><strong>Açısal frekans.</strong> Formüllerde ω vardır: \(\omega = 2\pi f = 1{,}257\times10^{10}\) rad/s.</p>
+<p><strong>Karakteristik empedans.</strong>
+$$Z_0 = \sqrt{\frac{R + j\omega L}{G + j\omega C}} = 78{,}9 + j1{,}9\times10^{-4}\ \Omega .$$
+Kablonun etiket değeri 75 Ω'dur; oldukça yakın. Sanal kısım çok küçük: kayıp düşük, muhtemelen zayıf kayıplı bir hat.</p>
+<p><strong>Yayılma sabiti.</strong>
+$$\gamma = \sqrt{(R + j\omega L)(G + j\omega C)} = 6{,}2\times10^{-4} + j68{,}4\ \mathrm{m^{-1}} .$$
+Buradan doğrudan \(\alpha = 6{,}2\times10^{-4}\) Np/m ve \(\beta = 68{,}4\) rad/m okunur. Neper ve radyan gerçek birimler değildir, ama ne olduğunu hatırlamaya yardım eder; çoğu zaman yalnız m⁻¹ yazılır.</p>
+<p><strong>Sınıflandırma.</strong></p>
+<ul>
+<li><strong>Kayıpsız mı?</strong> Hayır: R ve G sıfır değil, α sıfır değil.</li>
+<li><strong>Zayıf kayıplı mı?</strong> Evet: \(R = 0{,}036 \ll \omega L = 5{,}4\ \Omega\)/m ve \(G = 10^{-5} \ll \omega C = 8{,}7\times10^{-1}\) S/m.</li>
+<li><strong>Bozulmasız mı?</strong> Koşul \(R/L = G/C\), yani \(RC = GL\). \(RC = 2{,}5\times10^{-12}\), \(GL = 4{,}3\times10^{-12}\). Eşit değil, ama hoca "oldukça yakın" diyor.</li>
+</ul>
+<h2 id="mikroserit-hat-tasarimi">Mikroşerit hat tasarımı</h2>
+<p>Kayıpsız mikroşerit hat için yaygın kullanılan yaklaşık formüller vardır. Hat, şerit genişliği W, dielektrik kalınlığı h ve bağıl geçirgenlik εr ile tanımlanır.</p>
+
+<figure><svg style="max-width:85%;margin:0 auto" fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 506.88 197.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="m2-03-mikroserit-figure_1">
+  <g id="m2-03-mikroserit-patch_1">
+   <path d="M 0 197.04 
+L 506.88 197.04 
+L 506.88 0 
+L 0 0 
+L 0 197.04 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m2-03-mikroserit-axes_1">
+   <g id="m2-03-mikroserit-patch_2">
+    <path d="M 13.11413 100.637582 
+L 131.396739 100.637582 
+L 131.396739 97.089103 
+L 13.11413 97.089103 
+z
+" clip-path="url(#m2-03-mikroserit-p20b73881c4)" style="fill: #888888; stroke: #888888; stroke-linejoin: miter"/>
+   </g>
+   <g id="m2-03-mikroserit-patch_3">
+    <path d="M 13.11413 97.089103 
+L 131.396739 97.089103 
+L 131.396739 67.518451 
+L 13.11413 67.518451 
+z
+" clip-path="url(#m2-03-mikroserit-p20b73881c4)" style="fill: #2f62ff; opacity: 0.25"/>
+   </g>
+   <g id="m2-03-mikroserit-patch_4">
+    <path d="M 57.470109 67.518451 
+L 87.040761 67.518451 
+L 87.040761 63.969973 
+L 57.470109 63.969973 
+z
+" clip-path="url(#m2-03-mikroserit-p20b73881c4)" style="fill: #ff4a1c; stroke: #ff4a1c; stroke-linejoin: miter"/>
+   </g>
+   <g id="m2-03-mikroserit-patch_5">
+    <path d="M 83.919344 57.760136 
+Q 72.254874 57.760136 60.590404 57.760136 
+" style="fill: none; stroke: #ff4a1c; stroke-linecap: round"/>
+    <path d="M 79.119344 55.360136 
+L 83.919344 57.760136 
+L 79.119344 60.160136 
+" style="fill: none; stroke: #ff4a1c; stroke-linecap: round"/>
+    <path d="M 65.390404 60.160136 
+L 60.590404 57.760136 
+L 65.390404 55.360136 
+" style="fill: none; stroke: #ff4a1c; stroke-linecap: round"/>
+   </g>
+   <g id="m2-03-mikroserit-text_1">
+    <!-- W -->
+    <g style="fill: #ff4a1c" transform="translate(67.311685 54.803071) scale(0.1 -0.1)">
+     <defs>
+      <path id="m2-03-mikroserit-DejaVuSans-3a" d="M 213 4666 
+L 850 4666 
+L 1831 722 
+L 2809 4666 
+L 3519 4666 
+L 4500 722 
+L 5478 4666 
+L 6119 4666 
+L 4947 0 
+L 4153 0 
+L 3169 4050 
+L 2175 0 
+L 1381 0 
+L 213 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-3a"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-patch_6">
+    <path d="M 119.568478 70.639868 
+Q 119.568478 82.304338 119.568478 93.968808 
+" style="fill: none; stroke: #2f62ff; stroke-linecap: round"/>
+    <path d="M 117.168478 75.439868 
+L 119.568478 70.639868 
+L 121.968478 75.439868 
+" style="fill: none; stroke: #2f62ff; stroke-linecap: round"/>
+    <path d="M 121.968478 89.168808 
+L 119.568478 93.968808 
+L 117.168478 89.168808 
+" style="fill: none; stroke: #2f62ff; stroke-linecap: round"/>
+   </g>
+   <g id="m2-03-mikroserit-text_2">
+    <!-- h -->
+    <g style="fill: #2f62ff" transform="translate(122.525543 84.373723) scale(0.1 -0.1)">
+     <defs>
+      <path id="m2-03-mikroserit-DejaVuSans-4b" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-4b"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-text_3">
+    <!-- εr -->
+    <g style="fill: #2f62ff" transform="translate(17.549728 84.373723) scale(0.1 -0.1)">
+     <defs>
+      <path id="m2-03-mikroserit-DejaVuSans-349" d="M 1234 1888 
+Q 884 1963 697 2166 
+Q 509 2366 509 2656 
+Q 509 3097 866 3344 
+Q 1219 3588 1831 3588 
+Q 2069 3588 2334 3550 
+Q 2600 3513 2906 3438 
+L 2906 2916 
+Q 2603 3006 2353 3047 
+Q 2100 3088 1878 3088 
+Q 1506 3088 1291 2944 
+Q 1072 2800 1072 2600 
+Q 1072 2381 1284 2241 
+Q 1494 2103 1856 2103 
+L 2341 2103 
+L 2341 1628 
+L 1878 1628 
+Q 1450 1628 1225 1469 
+Q 981 1294 981 1019 
+Q 981 738 1244 563 
+Q 1509 388 1981 388 
+Q 2272 388 2538 444 
+Q 2803 503 3025 619 
+L 3025 84 
+Q 2744 -3 2481 -47 
+Q 2216 -91 1966 -91 
+Q 1222 -91 819 194 
+Q 416 478 416 1019 
+Q 416 1356 631 1584 
+Q 847 1813 1234 1888 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-349"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-55" transform="translate(54.046875 0)"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-text_4">
+    <!-- toprak düzlemi -->
+    <g style="fill: #888888" transform="translate(42.26356 109.508777) scale(0.08 -0.08)">
+     <defs>
+      <path id="m2-03-mikroserit-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-3" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-be" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+M 2278 4850 
+L 2912 4850 
+L 2912 4219 
+L 2278 4219 
+L 2278 4850 
+z
+M 1056 4850 
+L 1690 4850 
+L 1690 4219 
+L 1056 4219 
+L 1056 4850 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-57"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-52" transform="translate(39.203125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-53" transform="translate(100.390625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-55" transform="translate(163.875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-44" transform="translate(204.984375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-4e" transform="translate(266.265625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(324.171875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-47" transform="translate(355.953125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-be" transform="translate(419.4375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-5d" transform="translate(482.8125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-4f" transform="translate(535.296875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-48" transform="translate(563.078125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-50" transform="translate(624.609375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-4c" transform="translate(722.015625 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="m2-03-mikroserit-axes_2">
+   <g id="m2-03-mikroserit-patch_7">
+    <path d="M 200.425 152.67625 
+L 499.68 152.67625 
+L 499.68 7.2 
+L 200.425 7.2 
+L 200.425 152.67625 
+z
+" style="fill: none"/>
+   </g>
+   <g id="m2-03-mikroserit-matplotlib.axis_1">
+    <g id="m2-03-mikroserit-xtick_1">
+     <g id="m2-03-mikroserit-line2d_1">
+      <defs>
+       <path id="m2-03-mikroserit-m83bf44fa58" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m83bf44fa58" x="214.0275" y="152.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-text_5">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g transform="translate(199.9275 170.83625) scale(0.12 -0.12)">
+       <defs>
+        <path id="m2-03-mikroserit-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+        <path id="m2-03-mikroserit-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+        <path id="m2-03-mikroserit-DejaVuSans-c9c" d="M 678 2272 
+L 4684 2272 
+L 4684 1741 
+L 678 1741 
+L 678 2272 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-c9c" transform="translate(128.203125 41.965625) scale(0.7)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(186.855469 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_2">
+     <g id="m2-03-mikroserit-line2d_2">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m83bf44fa58" x="332.310109" y="152.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-text_6">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g transform="translate(321.750109 170.95625) scale(0.12 -0.12)">
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-13" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_3">
+     <g id="m2-03-mikroserit-line2d_3">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m83bf44fa58" x="450.592717" y="152.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-text_7">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g transform="translate(440.032717 170.83625) scale(0.12 -0.12)">
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(128.203125 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_4">
+     <g id="m2-03-mikroserit-line2d_4">
+      <defs>
+       <path id="m2-03-mikroserit-m0cc11f4fed" d="M 0 0 
+L 0 2 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="202.564731" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_5">
+     <g id="m2-03-mikroserit-line2d_5">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="208.615185" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_6">
+     <g id="m2-03-mikroserit-line2d_6">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="249.634113" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_7">
+     <g id="m2-03-mikroserit-line2d_7">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="270.462647" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_8">
+     <g id="m2-03-mikroserit-line2d_8">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="285.240726" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_9">
+     <g id="m2-03-mikroserit-line2d_9">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="296.703496" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_10">
+     <g id="m2-03-mikroserit-line2d_10">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="306.06926" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_11">
+     <g id="m2-03-mikroserit-line2d_11">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="313.987901" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_12">
+     <g id="m2-03-mikroserit-line2d_12">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="320.84734" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_13">
+     <g id="m2-03-mikroserit-line2d_13">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="326.897793" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_14">
+     <g id="m2-03-mikroserit-line2d_14">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="367.916722" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_15">
+     <g id="m2-03-mikroserit-line2d_15">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="388.745255" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_16">
+     <g id="m2-03-mikroserit-line2d_16">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="403.523335" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_17">
+     <g id="m2-03-mikroserit-line2d_17">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="414.986104" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_18">
+     <g id="m2-03-mikroserit-line2d_18">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="424.351869" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_19">
+     <g id="m2-03-mikroserit-line2d_19">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="432.270509" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_20">
+     <g id="m2-03-mikroserit-line2d_20">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="439.129948" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_21">
+     <g id="m2-03-mikroserit-line2d_21">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="445.180402" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-xtick_22">
+     <g id="m2-03-mikroserit-line2d_22">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-m0cc11f4fed" x="486.199331" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-text_8">
+     <!-- W / h -->
+     <g transform="translate(334.4825 186.957187) scale(0.12 -0.12)">
+      <defs>
+       <path id="m2-03-mikroserit-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3a"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(98.875 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-12" transform="translate(130.65625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(164.34375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-4b" transform="translate(196.125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-matplotlib.axis_2">
+    <g id="m2-03-mikroserit-ytick_1">
+     <g id="m2-03-mikroserit-line2d_23">
+      <defs>
+       <path id="m2-03-mikroserit-mdba44ee535" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mdba44ee535" x="200.425" y="152.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-text_9">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g transform="translate(172.305 158.25625) scale(0.12 -0.12)">
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(128.203125 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_2">
+     <g id="m2-03-mikroserit-line2d_24">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mdba44ee535" x="200.425" y="48.61152" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-text_10">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g transform="translate(172.305 54.25152) scale(0.12 -0.12)">
+       <defs>
+        <path id="m2-03-mikroserit-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#m2-03-mikroserit-DejaVuSans-15" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_3">
+     <g id="m2-03-mikroserit-line2d_25">
+      <defs>
+       <path id="m2-03-mikroserit-mefaf05137d" d="M 0 0 
+L -2 0 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mefaf05137d" x="200.425" y="121.349645" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_4">
+     <g id="m2-03-mikroserit-line2d_26">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mefaf05137d" x="200.425" y="103.024755" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_5">
+     <g id="m2-03-mikroserit-line2d_27">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mefaf05137d" x="200.425" y="90.023039" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_6">
+     <g id="m2-03-mikroserit-line2d_28">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mefaf05137d" x="200.425" y="79.938125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_7">
+     <g id="m2-03-mikroserit-line2d_29">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mefaf05137d" x="200.425" y="71.69815" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_8">
+     <g id="m2-03-mikroserit-line2d_30">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mefaf05137d" x="200.425" y="64.73135" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_9">
+     <g id="m2-03-mikroserit-line2d_31">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mefaf05137d" x="200.425" y="58.696434" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_10">
+     <g id="m2-03-mikroserit-line2d_32">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mefaf05137d" x="200.425" y="53.373261" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-ytick_11">
+     <g id="m2-03-mikroserit-line2d_33">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-mefaf05137d" x="200.425" y="17.284914" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-text_11">
+     <!-- Z₀ (Ω) -->
+     <g transform="translate(165.422187 97.627812) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="m2-03-mikroserit-DejaVuSans-3d" d="M 359 4666 
+L 4025 4666 
+L 4025 4184 
+L 1075 531 
+L 4097 531 
+L 4097 0 
+L 288 0 
+L 288 481 
+L 3238 4134 
+L 359 4134 
+L 359 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="m2-03-mikroserit-DejaVuSans-b5b" d="M 1781 2115 
+Q 1625 2384 1309 2384 
+Q 994 2384 838 2115 
+Q 678 1846 678 1309 
+Q 678 768 838 500 
+Q 994 231 1309 231 
+Q 1625 231 1781 500 
+Q 1941 768 1941 1309 
+Q 1941 1846 1781 2115 
+z
+M 1309 2662 
+Q 1813 2662 2078 2315 
+Q 2344 1968 2344 1309 
+Q 2344 646 2078 299 
+Q 1813 -47 1309 -47 
+Q 803 -47 537 299 
+Q 272 646 272 1309 
+Q 272 1968 537 2315 
+Q 803 2662 1309 2662 
+z
+" transform="scale(0.015625)"/>
+       <path id="m2-03-mikroserit-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="m2-03-mikroserit-DejaVuSans-33d" d="M 4647 556 
+L 4647 0 
+L 2772 0 
+L 2772 556 
+Q 3325 859 3634 1378 
+Q 3944 1897 3944 2528 
+Q 3944 3278 3531 3731 
+Q 3119 4184 2444 4184 
+Q 1769 4184 1355 3729 
+Q 941 3275 941 2528 
+Q 941 1897 1250 1378 
+Q 1563 859 2119 556 
+L 2119 0 
+L 244 0 
+L 244 556 
+L 1241 556 
+Q 747 991 519 1456 
+Q 294 1922 294 2497 
+Q 294 3491 894 4106 
+Q 1491 4722 2444 4722 
+Q 3391 4722 3994 4106 
+Q 4594 3494 4594 2528 
+Q 4594 1922 4372 1459 
+Q 4150 997 3647 556 
+L 4647 556 
+z
+" transform="scale(0.015625)"/>
+       <path id="m2-03-mikroserit-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3d"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-b5b" transform="translate(68.5 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(108.59375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-b" transform="translate(140.375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-33d" transform="translate(179.390625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-c" transform="translate(255.8125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-line2d_34">
+    <path d="M 214.0275 29.049579 
+L 229.027751 32.354765 
+L 242.664342 35.579991 
+L 255.619104 38.86455 
+L 267.892036 42.20007 
+L 279.483139 45.575131 
+L 290.392412 48.97467 
+L 301.301685 52.614403 
+L 311.529129 56.266562 
+L 321.074743 59.902227 
+L 330.620357 63.770199 
+L 331.984016 64.342207 
+L 332.665846 64.798942 
+L 340.847801 68.24948 
+L 349.029756 71.948769 
+L 357.211711 75.893403 
+L 365.393665 80.077887 
+L 374.25745 84.873278 
+L 383.121234 89.930473 
+L 391.985019 95.236824 
+L 401.530633 101.214219 
+L 411.076247 107.446526 
+L 421.30369 114.385646 
+L 432.212964 122.060071 
+L 443.804066 130.491822 
+L 456.076999 139.6956 
+L 469.71359 150.210742 
+L 484.713841 162.074283 
+L 486.0775 163.166314 
+L 486.0775 163.166314 
+" clip-path="url(#m2-03-mikroserit-pe462afd4a9)" style="fill: none; stroke: #2f62ff; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="m2-03-mikroserit-line2d_35">
+    <path d="M 214.0275 16.297561 
+L 229.027751 19.5269 
+L 243.346172 22.837472 
+L 256.300934 26.051197 
+L 268.573866 29.312773 
+L 280.164969 32.611606 
+L 291.074242 35.933542 
+L 301.983515 39.489847 
+L 312.210959 43.058384 
+L 322.438402 46.873487 
+L 331.984016 50.670157 
+L 332.665846 51.119166 
+L 340.847801 54.474845 
+L 349.029756 58.075477 
+L 357.211711 61.917933 
+L 365.393665 65.997081 
+L 374.25745 70.675317 
+L 383.121234 75.612865 
+L 391.985019 80.797881 
+L 401.530633 86.643764 
+L 411.076247 92.744897 
+L 421.30369 99.545346 
+L 432.212964 107.075801 
+L 443.804066 115.361142 
+L 456.076999 124.419499 
+L 469.031761 134.261697 
+L 483.350182 145.429234 
+L 486.0775 147.58695 
+L 486.0775 147.58695 
+" clip-path="url(#m2-03-mikroserit-pe462afd4a9)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.6"/>
+   </g>
+   <g id="m2-03-mikroserit-line2d_36">
+    <path d="M 214.0275 45.476614 
+L 228.345921 48.675336 
+L 241.982513 51.941674 
+L 254.937274 55.26932 
+L 267.210207 58.64939 
+L 278.80131 62.069896 
+L 289.710583 65.515191 
+L 299.938026 68.965436 
+L 310.16547 72.649459 
+L 319.711084 76.316067 
+L 329.256698 80.216644 
+L 331.984016 81.375301 
+L 332.665846 81.836955 
+L 340.847801 85.347662 
+L 349.029756 89.109095 
+L 357.211711 93.117625 
+L 365.393665 97.367492 
+L 374.25745 102.235025 
+L 383.121234 107.365276 
+L 391.985019 112.745081 
+L 401.530633 118.801381 
+L 411.758076 125.571605 
+L 421.98552 132.609467 
+L 432.894793 140.384284 
+L 444.485896 148.916045 
+L 457.440658 158.741254 
+L 471.077249 169.366832 
+L 486.0775 181.335187 
+L 486.0775 181.335187 
+" clip-path="url(#m2-03-mikroserit-pe462afd4a9)" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.6"/>
+   </g>
+   <g id="m2-03-mikroserit-line2d_37">
+    <path d="M 200.425 79.938125 
+L 499.68 79.938125 
+" clip-path="url(#m2-03-mikroserit-pe462afd4a9)" style="fill: none; stroke: #888888; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="m2-03-mikroserit-line2d_38">
+    <defs>
+     <path id="m2-03-mikroserit-mcf82be24f3" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #ff4a1c"/>
+    </defs>
+    <g clip-path="url(#m2-03-mikroserit-pe462afd4a9)">
+     <use xlink:href="#m2-03-mikroserit-mcf82be24f3" x="364.738214" y="79.938125" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-patch_8">
+    <path d="M 200.425 152.67625 
+L 200.425 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="m2-03-mikroserit-patch_9">
+    <path d="M 200.425 152.67625 
+L 499.68 152.67625 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="m2-03-mikroserit-patch_10">
+    <path d="M 284.480878 102.641306 
+Q 323.648212 91.561657 361.954891 80.725471 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 358.440202 80.056921 
+L 361.954891 80.725471 
+L 359.311237 83.136092 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="m2-03-mikroserit-text_12">
+    <!-- W/h = 1,88 → 50 Ω -->
+    <g style="fill: #ff4a1c" transform="translate(223.393264 111.26473) scale(0.08 -0.08)">
+     <defs>
+      <path id="m2-03-mikroserit-DejaVuSans-20" d="M 678 2906 
+L 4684 2906 
+L 4684 2381 
+L 678 2381 
+L 678 2906 
+z
+M 678 1631 
+L 4684 1631 
+L 4684 1100 
+L 678 1100 
+L 678 1631 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-f" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-c1c" d="M 5050 2147 
+L 5050 1866 
+L 3822 638 
+L 3447 1013 
+L 4175 1741 
+L 366 1741 
+L 366 2272 
+L 4175 2272 
+L 3447 3000 
+L 3822 3375 
+L 5050 2147 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-3a"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-12" transform="translate(98.875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-4b" transform="translate(132.5625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(195.9375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-20" transform="translate(227.71875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(311.515625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(343.296875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-f" transform="translate(406.921875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-1b" transform="translate(438.703125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-1b" transform="translate(502.328125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(565.953125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-c1c" transform="translate(597.734375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(681.53125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-18" transform="translate(713.3125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-13" transform="translate(776.9375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(840.5625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-DejaVuSans-33d" transform="translate(872.34375 0)"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-legend_1">
+    <g id="m2-03-mikroserit-line2d_39">
+     <path d="M 432.86625 17.67875 
+L 440.86625 17.67875 
+L 448.86625 17.67875 
+" style="fill: none; stroke: #2f62ff; stroke-width: 1.6; stroke-linecap: square"/>
+    </g>
+    <g id="m2-03-mikroserit-text_13">
+     <!-- εr = 4,5 -->
+     <g transform="translate(455.26625 20.47875) scale(0.08 -0.08)">
+      <defs>
+       <path id="m2-03-mikroserit-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-349"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-55" transform="translate(54.046875 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(95.15625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-20" transform="translate(126.9375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(210.734375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-17" transform="translate(242.515625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-f" transform="translate(306.140625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-18" transform="translate(337.921875 0)"/>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-line2d_40">
+     <path d="M 432.86625 29.679375 
+L 440.86625 29.679375 
+L 448.86625 29.679375 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.6"/>
+    </g>
+    <g id="m2-03-mikroserit-text_14">
+     <!-- εr = 2,2 -->
+     <g transform="translate(455.26625 32.479375) scale(0.08 -0.08)">
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-349"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-55" transform="translate(54.046875 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(95.15625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-20" transform="translate(126.9375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(210.734375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-15" transform="translate(242.515625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-f" transform="translate(306.140625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-15" transform="translate(337.921875 0)"/>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-line2d_41">
+     <path d="M 432.86625 41.68 
+L 440.86625 41.68 
+L 448.86625 41.68 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.6"/>
+    </g>
+    <g id="m2-03-mikroserit-text_15">
+     <!-- εr = 10,2 -->
+     <g transform="translate(455.26625 44.48) scale(0.08 -0.08)">
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-349"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-55" transform="translate(54.046875 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(95.15625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-20" transform="translate(126.9375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-3" transform="translate(210.734375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-14" transform="translate(242.515625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-13" transform="translate(306.140625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-f" transform="translate(369.765625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-DejaVuSans-15" transform="translate(401.546875 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m2-03-mikroserit-p20b73881c4">
+   <rect x="7.2" y="44.453342" width="136.025" height="70.969565"/>
+  </clipPath>
+  <clipPath id="m2-03-mikroserit-pe462afd4a9">
+   <rect x="200.425" y="7.2" width="299.255" height="145.47625"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 1. Mikroşerit hattın kesiti ve karakteristik empedansın W/h ile değişimi (Hammerstad–Wheeler yaklaşık formülleri, kendi çizimimiz). εr = 4,5'ta 50 Ω için W/h ≈ 1,88.</figcaption></figure>
+
+<p><strong>Etkin geçirgenlik.</strong> Alanın bir kısmı dielektrikte, bir kısmı havadadır. Etkin geçirgenlik, dalganın bu hattaki hızıyla aynı hızda ilerleyeceği sonsuz homojen bir ortamın geçirgenliğidir:
+$$\varepsilon_{\text{eff}} = \frac{\varepsilon_r + 1}{2} + \frac{\varepsilon_r - 1}{2}\frac{1}{\sqrt{1 + 12h/W}}, \qquad \beta = k_0\sqrt{\varepsilon_{\text{eff}}} .$$</p>
+<p><strong>Karakteristik empedans</strong> (ince ve geniş şerit için iki ayrı formül):
+$$Z_0 = \begin{cases} \dfrac{60}{\sqrt{\varepsilon_{\text{eff}}}}\ln\left(\dfrac{8h}{W} + \dfrac{W}{4h}\right), &amp; W/h \le 1 \\[2ex] \dfrac{120\pi}{\sqrt{\varepsilon_{\text{eff}}}\left[W/h + 1{,}393 + 0{,}667\ln(W/h + 1{,}444)\right]}, &amp; W/h \ge 1 \end{cases}$$</p>
+<p><strong>Tasarım problemi.</strong> Üretimde malzeme genellikle seçilmiştir (örneğin FR-4) ve εr sabittir. Empedansı W/h oranı belirler. FR-4'te (2,4 GHz'de εr ≈ 4,5) 50 Ω için gereken W/h nedir? Formülü tersine çevirmek için fiziksel anlamı olmayan iki yardımcı büyüklük tanımlanır:
+$$A = \frac{Z_0}{60}\sqrt{\frac{\varepsilon_r + 1}{2}} + \frac{\varepsilon_r - 1}{\varepsilon_r + 1}\left(0{,}23 + \frac{0{,}11}{\varepsilon_r}\right), \qquad B = \frac{377\pi}{2Z_0\sqrt{\varepsilon_r}}$$
+$$\frac{W}{h} = \frac{8e^A}{e^{2A} - 2}\ \ (\text{ince}), \qquad \frac{W}{h} = \frac{2}{\pi}\left[B - 1 - \ln(2B - 1) + \frac{\varepsilon_r - 1}{2\varepsilon_r}\left(\ln(B - 1) + 0{,}39 - \frac{0{,}61}{\varepsilon_r}\right)\right]\ \ (\text{geniş})$$
+Sayılarla \(A = 1{,}54\), \(B = 5{,}58\); iki formül de neredeyse aynı sonucu verir (1,880 ve 1,881). Yani W/h = 1,88.</p>
+<p>Üretimde dielektrik kalınlığı da çoğu zaman sabittir (standart katman kalınlıkları). Üretici "kalınlık 0,5 mm olacak, başka bir değer çok pahalı" derse empedansı yalnız şerit genişliğiyle ayarlarız:
+$$W = 1{,}88 \times 0{,}5\ \text{mm} \approx 0{,}94\ \text{mm} .$$
+Gerçek tasarımlar tam da böyle yapılır.</p>
+<p><strong>Faz sabiti.</strong> \(\varepsilon_{\text{eff}} = 3{,}39\), \(k_0 = 2\pi f/c_0 = 50{,}3\ \mathrm{m^{-1}}\) ve
+$$\beta = k_0\sqrt{\varepsilon_{\text{eff}}} = 92{,}7\ \mathrm{rad/m} .$$
+Bu parametreler, sonraki derslerde iletim hatlarıyla devre tasarlarken gerekecek.</p>
+<h2 id="kendi-notumuz">Kendi notumuz</h2>
+<blockquote>
+<p><strong>Koaksiyel formülü her oran için kesindir.</strong> \(Z_0 = (60/\sqrt{\varepsilon_r})\ln(b/a)\) bir yaklaşım değildir: TEM modu için her \(a &lt; b\) için kesindir (iki iletken arasındaki alan tam olarak \(1/\rho\) ile değişir). Kesinliği bozan, yüksek frekansta üst modların ortaya çıkması ve düşük frekansta iletkenlerin iç endüktansıdır; oranla ilgisi yoktur.</p>
+<p><strong>"Oldukça yakın" ne kadar yakın?</strong> \(GL/RC = 1{,}7\): bozulmasızlık koşulundan 1,7 kat uzak. Üstelik bu değerler sabit varsayıldığı için hesap yanıltıcıdır: M2-01'deki notta gördüğümüz gibi R 2 GHz'de deri etkisiyle çok daha büyüktür, dolayısıyla \(RC \gg GL\) olur ve hat bozulmasızlıktan uzaktır. Pratikte bu çok önemli değildir: yüksek frekansta zayıf kayıplı bir hatta α frekansla yavaş değişir ve dar bantlı sinyallerde bozulma küçüktür.</p>
+<p><strong>Toleranslar (Python ile, aynı formüllerle).</strong> Önce sağlama: W/h = 1,88 analiz formülüne konunca \(Z_0 = 50{,}2\ \Omega\) çıkıyor. Duyarlılık (h = 0,5 mm, εr = 4,5):</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Değişiklik</th>
+<th>Z₀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W = 0,89 mm (−0,05 mm)</td>
+<td>51,9 Ω</td>
+</tr>
+<tr>
+<td>W = 0,94 mm</td>
+<td>50,2 Ω</td>
+</tr>
+<tr>
+<td>W = 0,99 mm (+0,05 mm)</td>
+<td>48,7 Ω</td>
+</tr>
+<tr>
+<td>εr = 4,4 (W = 0,94 mm)</td>
+<td>50,7 Ω</td>
+</tr>
+<tr>
+<td>εr = 4,2 (W = 0,94 mm)</td>
+<td>51,8 Ω</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>FR-4'ün εr'si üreticiye, cam–reçine oranına ve frekansa göre 4,0–4,7 arasında değişebilir (VARSAYIM: tipik veri sayfası aralığı); hassas tasarımlarda üreticinin o frekanstaki değeri kullanılmalıdır. Bakır kalınlığı, lehim maskesi ve frekansla değişen εeff (dağılım) da bu yaklaşık formüllerin dışında kalır.</p>
+<p><strong>Kayıp.</strong> Hesap kayıpsız. FR-4'ün kayıp tanjantı yüksektir (VARSAYIM: tanδ = 0,02). 2,4 GHz'de bu hat için Python ile dielektrik kaybı yaklaşık 7,3 dB/m, iletken kaybı (düz bakır, VARSAYIM) yaklaşık 2,4 dB/m çıkıyor. Bir kart üzerindeki birkaç santimetrelik hatlarda bu küçüktür (10 cm'de ~1 dB), ama frekans arttıkça FR-4 hızla kötüleşir; bu yüzden mikrodalgada düşük kayıplı laminatlar kullanılır.</p>
+</blockquote>
+<h2 id="ozet">Özet</h2>
+<ul>
+<li>Verilen RLGC değerleriyle \(Z_0 = \sqrt{(R + j\omega L)/(G + j\omega C)}\) ve \(\gamma = \sqrt{(R + j\omega L)(G + j\omega C)}\) doğrudan hesaplanır; α ve β, γ'dan okunur.</li>
+<li>Zayıf kayıp koşulu: \(R \ll \omega L\), \(G \ll \omega C\); bozulmasızlık koşulu: \(RC = GL\).</li>
+<li>Mikroşerit hatta empedansı W/h belirler; εeff dalganın hızını verir.</li>
+<li>Pratikte εr ve h sabittir, empedans şerit genişliğiyle ayarlanır: FR-4, h = 0,5 mm'de 50 Ω için W ≈ 0,94 mm.</li>
+</ul>
+<h2 id="kendini-sina">Kendini sına</h2>
+<ol>
+<li>
+<p>Bir hattın Z₀'ının sanal kısmı çok küçükse ne söylenebilir?
+<em>Cevap:</em> Kayıp düşüktür; hat büyük olasılıkla zayıf kayıplıdır (kayıpsız hatta Z₀ tamamen gerçeldir).</p>
+</li>
+<li>
+<p>εeff neden εr'den küçüktür?
+<em>Cevap:</em> Alanın bir kısmı dielektrikte değil havadadır; etkin değer ikisinin arasında kalır.</p>
+</li>
+<li>
+<p>h = 1,6 mm FR-4 üzerinde (εr = 4,5) 50 Ω'luk hat yaklaşık ne genişliktedir?
+<em>Cevap:</em> \(W = 1{,}88 \times 1{,}6 \approx 3{,}0\) mm.</p>
+</li>
+<li>
+<p>Aynı kart üzerinde 2,4 GHz'de bu hattın dalga boyu nedir?
+<em>Cevap:</em> \(\lambda_g = 2\pi/\beta = 2\pi/92{,}7 \approx 67{,}8\) mm (εeff W/h'ye bağlıdır, h değişse de W/h aynı kaldığı için aynı).</p>
+</li>
+<li>
+<p>W'yi büyütmek Z₀'ı nasıl değiştirir?
+<em>Cevap:</em> Azaltır: geniş şerit, birim uzunluk başına daha büyük kapasitans demektir.</p>
+</li>
+</ol></div>
+<div class="prose en"><h2 id="en-coaxial-cable-example">Coaxial cable example</h2>
+<p>In the electrostatics and magnetostatics lectures we found the distributed capacitance and inductance of a coaxial line by electromagnetic analysis. Assuming no loss, \(\alpha = 0\), \(\beta = \omega\sqrt{\mu\varepsilon}\) and
+$$Z_0 = \sqrt{\frac{L}{C}} = \frac{\eta}{2\pi}\ln\frac{b}{a} = \frac{60}{\sqrt{\varepsilon_r}}\ln\frac{b}{a}\ \Omega$$
+(a is the inner conductor radius, b the outer conductor radius).</p>
+<p>Now take typical values for a television coaxial cable (R = 36 mΩ/m, L = 430 nH/m, G = 10 µS/m, C = 69 pF/m; how these follow from the geometry is a later lecture) and compute every parameter at 2 GHz.</p>
+<p><strong>Angular frequency.</strong> The formulas use ω: \(\omega = 2\pi f = 1.257\times10^{10}\) rad/s.</p>
+<p><strong>Characteristic impedance.</strong>
+$$Z_0 = \sqrt{\frac{R + j\omega L}{G + j\omega C}} = 78.9 + j1.9\times10^{-4}\ \Omega .$$
+The cable is rated 75 Ω, so this is quite close. The imaginary part is tiny: loss is low, probably a weakly lossy line.</p>
+<p><strong>Propagation constant.</strong>
+$$\gamma = \sqrt{(R + j\omega L)(G + j\omega C)} = 6.2\times10^{-4} + j68.4\ \mathrm{m^{-1}} .$$
+From this we read \(\alpha = 6.2\times10^{-4}\) Np/m and \(\beta = 68.4\) rad/m directly. Nepers and radians are not real units, but they help you remember what the number is; often only m⁻¹ is written.</p>
+<p><strong>Classification.</strong></p>
+<ul>
+<li><strong>Lossless?</strong> No: R and G are not zero, and α is not zero.</li>
+<li><strong>Weakly lossy?</strong> Yes: \(R = 0.036 \ll \omega L = 5.4\ \Omega\)/m and \(G = 10^{-5} \ll \omega C = 8.7\times10^{-1}\) S/m.</li>
+<li><strong>Distortionless?</strong> The condition is \(R/L = G/C\), i.e. \(RC = GL\). \(RC = 2.5\times10^{-12}\), \(GL = 4.3\times10^{-12}\). Not equal, though the lecturer calls them "pretty close".</li>
+</ul>
+<h2 id="en-microstrip-design">Microstrip design</h2>
+<p>There are widely used approximate formulas for a lossless microstrip. The line is described by the strip width W, the dielectric thickness h and the relative permittivity εr.</p>
+
+<figure><svg style="max-width:85%;margin:0 auto" fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 506.88 197.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="m2-03-mikroserit-en-figure_1">
+  <g id="m2-03-mikroserit-en-patch_1">
+   <path d="M 0 197.04 
+L 506.88 197.04 
+L 506.88 0 
+L 0 0 
+L 0 197.04 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m2-03-mikroserit-en-axes_1">
+   <g id="m2-03-mikroserit-en-patch_2">
+    <path d="M 13.11413 100.637582 
+L 131.396739 100.637582 
+L 131.396739 97.089103 
+L 13.11413 97.089103 
+z
+" clip-path="url(#m2-03-mikroserit-en-p68526f1c8c)" style="fill: #888888; stroke: #888888; stroke-linejoin: miter"/>
+   </g>
+   <g id="m2-03-mikroserit-en-patch_3">
+    <path d="M 13.11413 97.089103 
+L 131.396739 97.089103 
+L 131.396739 67.518451 
+L 13.11413 67.518451 
+z
+" clip-path="url(#m2-03-mikroserit-en-p68526f1c8c)" style="fill: #2f62ff; opacity: 0.25"/>
+   </g>
+   <g id="m2-03-mikroserit-en-patch_4">
+    <path d="M 57.470109 67.518451 
+L 87.040761 67.518451 
+L 87.040761 63.969973 
+L 57.470109 63.969973 
+z
+" clip-path="url(#m2-03-mikroserit-en-p68526f1c8c)" style="fill: #ff4a1c; stroke: #ff4a1c; stroke-linejoin: miter"/>
+   </g>
+   <g id="m2-03-mikroserit-en-patch_5">
+    <path d="M 83.919344 57.760136 
+Q 72.254874 57.760136 60.590404 57.760136 
+" style="fill: none; stroke: #ff4a1c; stroke-linecap: round"/>
+    <path d="M 79.119344 55.360136 
+L 83.919344 57.760136 
+L 79.119344 60.160136 
+" style="fill: none; stroke: #ff4a1c; stroke-linecap: round"/>
+    <path d="M 65.390404 60.160136 
+L 60.590404 57.760136 
+L 65.390404 55.360136 
+" style="fill: none; stroke: #ff4a1c; stroke-linecap: round"/>
+   </g>
+   <g id="m2-03-mikroserit-en-text_1">
+    <!-- W -->
+    <g style="fill: #ff4a1c" transform="translate(67.311685 54.803071) scale(0.1 -0.1)">
+     <defs>
+      <path id="m2-03-mikroserit-en-DejaVuSans-3a" d="M 213 4666 
+L 850 4666 
+L 1831 722 
+L 2809 4666 
+L 3519 4666 
+L 4500 722 
+L 5478 4666 
+L 6119 4666 
+L 4947 0 
+L 4153 0 
+L 3169 4050 
+L 2175 0 
+L 1381 0 
+L 213 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3a"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-en-patch_6">
+    <path d="M 119.568478 70.639868 
+Q 119.568478 82.304338 119.568478 93.968808 
+" style="fill: none; stroke: #2f62ff; stroke-linecap: round"/>
+    <path d="M 117.168478 75.439868 
+L 119.568478 70.639868 
+L 121.968478 75.439868 
+" style="fill: none; stroke: #2f62ff; stroke-linecap: round"/>
+    <path d="M 121.968478 89.168808 
+L 119.568478 93.968808 
+L 117.168478 89.168808 
+" style="fill: none; stroke: #2f62ff; stroke-linecap: round"/>
+   </g>
+   <g id="m2-03-mikroserit-en-text_2">
+    <!-- h -->
+    <g style="fill: #2f62ff" transform="translate(122.525543 84.373723) scale(0.1 -0.1)">
+     <defs>
+      <path id="m2-03-mikroserit-en-DejaVuSans-4b" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-4b"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-en-text_3">
+    <!-- εr -->
+    <g style="fill: #2f62ff" transform="translate(17.549728 84.373723) scale(0.1 -0.1)">
+     <defs>
+      <path id="m2-03-mikroserit-en-DejaVuSans-349" d="M 1234 1888 
+Q 884 1963 697 2166 
+Q 509 2366 509 2656 
+Q 509 3097 866 3344 
+Q 1219 3588 1831 3588 
+Q 2069 3588 2334 3550 
+Q 2600 3513 2906 3438 
+L 2906 2916 
+Q 2603 3006 2353 3047 
+Q 2100 3088 1878 3088 
+Q 1506 3088 1291 2944 
+Q 1072 2800 1072 2600 
+Q 1072 2381 1284 2241 
+Q 1494 2103 1856 2103 
+L 2341 2103 
+L 2341 1628 
+L 1878 1628 
+Q 1450 1628 1225 1469 
+Q 981 1294 981 1019 
+Q 981 738 1244 563 
+Q 1509 388 1981 388 
+Q 2272 388 2538 444 
+Q 2803 503 3025 619 
+L 3025 84 
+Q 2744 -3 2481 -47 
+Q 2216 -91 1966 -91 
+Q 1222 -91 819 194 
+Q 416 478 416 1019 
+Q 416 1356 631 1584 
+Q 847 1813 1234 1888 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-349"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-55" transform="translate(54.046875 0)"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-en-text_4">
+    <!-- ground plane -->
+    <g style="fill: #888888" transform="translate(45.73356 109.508777) scale(0.08 -0.08)">
+     <defs>
+      <path id="m2-03-mikroserit-en-DejaVuSans-4a" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-3" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-4a"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-55" transform="translate(63.484375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-52" transform="translate(102.390625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-58" transform="translate(163.578125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-51" transform="translate(226.953125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-47" transform="translate(290.328125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(353.8125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-53" transform="translate(385.59375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-4f" transform="translate(449.078125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-44" transform="translate(476.859375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-51" transform="translate(538.140625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-48" transform="translate(601.515625 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="m2-03-mikroserit-en-axes_2">
+   <g id="m2-03-mikroserit-en-patch_7">
+    <path d="M 200.425 152.67625 
+L 499.68 152.67625 
+L 499.68 7.2 
+L 200.425 7.2 
+L 200.425 152.67625 
+z
+" style="fill: none"/>
+   </g>
+   <g id="m2-03-mikroserit-en-matplotlib.axis_1">
+    <g id="m2-03-mikroserit-en-xtick_1">
+     <g id="m2-03-mikroserit-en-line2d_1">
+      <defs>
+       <path id="m2-03-mikroserit-en-mb3efa17025" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-mb3efa17025" x="214.0275" y="152.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-en-text_5">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g transform="translate(199.9275 170.83625) scale(0.12 -0.12)">
+       <defs>
+        <path id="m2-03-mikroserit-en-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+        <path id="m2-03-mikroserit-en-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+        <path id="m2-03-mikroserit-en-DejaVuSans-c9c" d="M 678 2272 
+L 4684 2272 
+L 4684 1741 
+L 678 1741 
+L 678 2272 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-c9c" transform="translate(128.203125 41.965625) scale(0.7)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(186.855469 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_2">
+     <g id="m2-03-mikroserit-en-line2d_2">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-mb3efa17025" x="332.310109" y="152.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-en-text_6">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g transform="translate(321.750109 170.95625) scale(0.12 -0.12)">
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-13" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_3">
+     <g id="m2-03-mikroserit-en-line2d_3">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-mb3efa17025" x="450.592717" y="152.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-en-text_7">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g transform="translate(440.032717 170.83625) scale(0.12 -0.12)">
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(128.203125 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_4">
+     <g id="m2-03-mikroserit-en-line2d_4">
+      <defs>
+       <path id="m2-03-mikroserit-en-meae9d77f36" d="M 0 0 
+L 0 2 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="202.564731" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_5">
+     <g id="m2-03-mikroserit-en-line2d_5">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="208.615185" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_6">
+     <g id="m2-03-mikroserit-en-line2d_6">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="249.634113" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_7">
+     <g id="m2-03-mikroserit-en-line2d_7">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="270.462647" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_8">
+     <g id="m2-03-mikroserit-en-line2d_8">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="285.240726" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_9">
+     <g id="m2-03-mikroserit-en-line2d_9">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="296.703496" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_10">
+     <g id="m2-03-mikroserit-en-line2d_10">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="306.06926" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_11">
+     <g id="m2-03-mikroserit-en-line2d_11">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="313.987901" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_12">
+     <g id="m2-03-mikroserit-en-line2d_12">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="320.84734" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_13">
+     <g id="m2-03-mikroserit-en-line2d_13">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="326.897793" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_14">
+     <g id="m2-03-mikroserit-en-line2d_14">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="367.916722" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_15">
+     <g id="m2-03-mikroserit-en-line2d_15">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="388.745255" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_16">
+     <g id="m2-03-mikroserit-en-line2d_16">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="403.523335" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_17">
+     <g id="m2-03-mikroserit-en-line2d_17">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="414.986104" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_18">
+     <g id="m2-03-mikroserit-en-line2d_18">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="424.351869" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_19">
+     <g id="m2-03-mikroserit-en-line2d_19">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="432.270509" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_20">
+     <g id="m2-03-mikroserit-en-line2d_20">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="439.129948" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_21">
+     <g id="m2-03-mikroserit-en-line2d_21">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="445.180402" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-xtick_22">
+     <g id="m2-03-mikroserit-en-line2d_22">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-meae9d77f36" x="486.199331" y="152.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-text_8">
+     <!-- W / h -->
+     <g transform="translate(334.4825 186.957187) scale(0.12 -0.12)">
+      <defs>
+       <path id="m2-03-mikroserit-en-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3a"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(98.875 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-12" transform="translate(130.65625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(164.34375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-4b" transform="translate(196.125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-en-matplotlib.axis_2">
+    <g id="m2-03-mikroserit-en-ytick_1">
+     <g id="m2-03-mikroserit-en-line2d_23">
+      <defs>
+       <path id="m2-03-mikroserit-en-mec7a3f0e76" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-mec7a3f0e76" x="200.425" y="152.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-en-text_9">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g transform="translate(172.305 158.25625) scale(0.12 -0.12)">
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(128.203125 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_2">
+     <g id="m2-03-mikroserit-en-line2d_24">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-mec7a3f0e76" x="200.425" y="48.61152" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="m2-03-mikroserit-en-text_10">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g transform="translate(172.305 54.25152) scale(0.12 -0.12)">
+       <defs>
+        <path id="m2-03-mikroserit-en-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-15" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_3">
+     <g id="m2-03-mikroserit-en-line2d_25">
+      <defs>
+       <path id="m2-03-mikroserit-en-ma410e92f7a" d="M 0 0 
+L -2 0 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-ma410e92f7a" x="200.425" y="121.349645" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_4">
+     <g id="m2-03-mikroserit-en-line2d_26">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-ma410e92f7a" x="200.425" y="103.024755" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_5">
+     <g id="m2-03-mikroserit-en-line2d_27">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-ma410e92f7a" x="200.425" y="90.023039" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_6">
+     <g id="m2-03-mikroserit-en-line2d_28">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-ma410e92f7a" x="200.425" y="79.938125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_7">
+     <g id="m2-03-mikroserit-en-line2d_29">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-ma410e92f7a" x="200.425" y="71.69815" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_8">
+     <g id="m2-03-mikroserit-en-line2d_30">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-ma410e92f7a" x="200.425" y="64.73135" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_9">
+     <g id="m2-03-mikroserit-en-line2d_31">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-ma410e92f7a" x="200.425" y="58.696434" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_10">
+     <g id="m2-03-mikroserit-en-line2d_32">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-ma410e92f7a" x="200.425" y="53.373261" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-ytick_11">
+     <g id="m2-03-mikroserit-en-line2d_33">
+      <g>
+       <use xlink:href="#m2-03-mikroserit-en-ma410e92f7a" x="200.425" y="17.284914" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-text_11">
+     <!-- Z₀ (Ω) -->
+     <g transform="translate(165.422187 97.627812) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="m2-03-mikroserit-en-DejaVuSans-3d" d="M 359 4666 
+L 4025 4666 
+L 4025 4184 
+L 1075 531 
+L 4097 531 
+L 4097 0 
+L 288 0 
+L 288 481 
+L 3238 4134 
+L 359 4134 
+L 359 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="m2-03-mikroserit-en-DejaVuSans-b5b" d="M 1781 2115 
+Q 1625 2384 1309 2384 
+Q 994 2384 838 2115 
+Q 678 1846 678 1309 
+Q 678 768 838 500 
+Q 994 231 1309 231 
+Q 1625 231 1781 500 
+Q 1941 768 1941 1309 
+Q 1941 1846 1781 2115 
+z
+M 1309 2662 
+Q 1813 2662 2078 2315 
+Q 2344 1968 2344 1309 
+Q 2344 646 2078 299 
+Q 1813 -47 1309 -47 
+Q 803 -47 537 299 
+Q 272 646 272 1309 
+Q 272 1968 537 2315 
+Q 803 2662 1309 2662 
+z
+" transform="scale(0.015625)"/>
+       <path id="m2-03-mikroserit-en-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="m2-03-mikroserit-en-DejaVuSans-33d" d="M 4647 556 
+L 4647 0 
+L 2772 0 
+L 2772 556 
+Q 3325 859 3634 1378 
+Q 3944 1897 3944 2528 
+Q 3944 3278 3531 3731 
+Q 3119 4184 2444 4184 
+Q 1769 4184 1355 3729 
+Q 941 3275 941 2528 
+Q 941 1897 1250 1378 
+Q 1563 859 2119 556 
+L 2119 0 
+L 244 0 
+L 244 556 
+L 1241 556 
+Q 747 991 519 1456 
+Q 294 1922 294 2497 
+Q 294 3491 894 4106 
+Q 1491 4722 2444 4722 
+Q 3391 4722 3994 4106 
+Q 4594 3494 4594 2528 
+Q 4594 1922 4372 1459 
+Q 4150 997 3647 556 
+L 4647 556 
+z
+" transform="scale(0.015625)"/>
+       <path id="m2-03-mikroserit-en-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3d"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-b5b" transform="translate(68.5 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(108.59375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-b" transform="translate(140.375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-33d" transform="translate(179.390625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-c" transform="translate(255.8125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-en-line2d_34">
+    <path d="M 214.0275 29.049579 
+L 229.027751 32.354765 
+L 242.664342 35.579991 
+L 255.619104 38.86455 
+L 267.892036 42.20007 
+L 279.483139 45.575131 
+L 290.392412 48.97467 
+L 301.301685 52.614403 
+L 311.529129 56.266562 
+L 321.074743 59.902227 
+L 330.620357 63.770199 
+L 331.984016 64.342207 
+L 332.665846 64.798942 
+L 340.847801 68.24948 
+L 349.029756 71.948769 
+L 357.211711 75.893403 
+L 365.393665 80.077887 
+L 374.25745 84.873278 
+L 383.121234 89.930473 
+L 391.985019 95.236824 
+L 401.530633 101.214219 
+L 411.076247 107.446526 
+L 421.30369 114.385646 
+L 432.212964 122.060071 
+L 443.804066 130.491822 
+L 456.076999 139.6956 
+L 469.71359 150.210742 
+L 484.713841 162.074283 
+L 486.0775 163.166314 
+L 486.0775 163.166314 
+" clip-path="url(#m2-03-mikroserit-en-p0423d9797e)" style="fill: none; stroke: #2f62ff; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="m2-03-mikroserit-en-line2d_35">
+    <path d="M 214.0275 16.297561 
+L 229.027751 19.5269 
+L 243.346172 22.837472 
+L 256.300934 26.051197 
+L 268.573866 29.312773 
+L 280.164969 32.611606 
+L 291.074242 35.933542 
+L 301.983515 39.489847 
+L 312.210959 43.058384 
+L 322.438402 46.873487 
+L 331.984016 50.670157 
+L 332.665846 51.119166 
+L 340.847801 54.474845 
+L 349.029756 58.075477 
+L 357.211711 61.917933 
+L 365.393665 65.997081 
+L 374.25745 70.675317 
+L 383.121234 75.612865 
+L 391.985019 80.797881 
+L 401.530633 86.643764 
+L 411.076247 92.744897 
+L 421.30369 99.545346 
+L 432.212964 107.075801 
+L 443.804066 115.361142 
+L 456.076999 124.419499 
+L 469.031761 134.261697 
+L 483.350182 145.429234 
+L 486.0775 147.58695 
+L 486.0775 147.58695 
+" clip-path="url(#m2-03-mikroserit-en-p0423d9797e)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.6"/>
+   </g>
+   <g id="m2-03-mikroserit-en-line2d_36">
+    <path d="M 214.0275 45.476614 
+L 228.345921 48.675336 
+L 241.982513 51.941674 
+L 254.937274 55.26932 
+L 267.210207 58.64939 
+L 278.80131 62.069896 
+L 289.710583 65.515191 
+L 299.938026 68.965436 
+L 310.16547 72.649459 
+L 319.711084 76.316067 
+L 329.256698 80.216644 
+L 331.984016 81.375301 
+L 332.665846 81.836955 
+L 340.847801 85.347662 
+L 349.029756 89.109095 
+L 357.211711 93.117625 
+L 365.393665 97.367492 
+L 374.25745 102.235025 
+L 383.121234 107.365276 
+L 391.985019 112.745081 
+L 401.530633 118.801381 
+L 411.758076 125.571605 
+L 421.98552 132.609467 
+L 432.894793 140.384284 
+L 444.485896 148.916045 
+L 457.440658 158.741254 
+L 471.077249 169.366832 
+L 486.0775 181.335187 
+L 486.0775 181.335187 
+" clip-path="url(#m2-03-mikroserit-en-p0423d9797e)" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.6"/>
+   </g>
+   <g id="m2-03-mikroserit-en-line2d_37">
+    <path d="M 200.425 79.938125 
+L 499.68 79.938125 
+" clip-path="url(#m2-03-mikroserit-en-p0423d9797e)" style="fill: none; stroke: #888888; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="m2-03-mikroserit-en-line2d_38">
+    <defs>
+     <path id="m2-03-mikroserit-en-m46f4db89e5" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #ff4a1c"/>
+    </defs>
+    <g clip-path="url(#m2-03-mikroserit-en-p0423d9797e)">
+     <use xlink:href="#m2-03-mikroserit-en-m46f4db89e5" x="364.738214" y="79.938125" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-en-patch_8">
+    <path d="M 200.425 152.67625 
+L 200.425 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="m2-03-mikroserit-en-patch_9">
+    <path d="M 200.425 152.67625 
+L 499.68 152.67625 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="m2-03-mikroserit-en-patch_10">
+    <path d="M 284.480878 102.641306 
+Q 323.648212 91.561657 361.954891 80.725471 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 358.440202 80.056921 
+L 361.954891 80.725471 
+L 359.311237 83.136092 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="m2-03-mikroserit-en-text_12">
+    <!-- W/h = 1.88 → 50 Ω -->
+    <g style="fill: #ff4a1c" transform="translate(223.393264 111.26473) scale(0.08 -0.08)">
+     <defs>
+      <path id="m2-03-mikroserit-en-DejaVuSans-20" d="M 678 2906 
+L 4684 2906 
+L 4684 2381 
+L 678 2381 
+L 678 2906 
+z
+M 678 1631 
+L 4684 1631 
+L 4684 1100 
+L 678 1100 
+L 678 1631 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-11" d="M 684 794 
+L 1344 794 
+L 1344 0 
+L 684 0 
+L 684 794 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-c1c" d="M 5050 2147 
+L 5050 1866 
+L 3822 638 
+L 3447 1013 
+L 4175 1741 
+L 366 1741 
+L 366 2272 
+L 4175 2272 
+L 3447 3000 
+L 3822 3375 
+L 5050 2147 
+z
+" transform="scale(0.015625)"/>
+      <path id="m2-03-mikroserit-en-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3a"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-12" transform="translate(98.875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-4b" transform="translate(132.5625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(195.9375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-20" transform="translate(227.71875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(311.515625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(343.296875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-11" transform="translate(406.921875 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-1b" transform="translate(438.703125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-1b" transform="translate(502.328125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(565.953125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-c1c" transform="translate(597.734375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(681.53125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-18" transform="translate(713.3125 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-13" transform="translate(776.9375 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(840.5625 0)"/>
+     <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-33d" transform="translate(872.34375 0)"/>
+    </g>
+   </g>
+   <g id="m2-03-mikroserit-en-legend_1">
+    <g id="m2-03-mikroserit-en-line2d_39">
+     <path d="M 432.86625 17.67875 
+L 440.86625 17.67875 
+L 448.86625 17.67875 
+" style="fill: none; stroke: #2f62ff; stroke-width: 1.6; stroke-linecap: square"/>
+    </g>
+    <g id="m2-03-mikroserit-en-text_13">
+     <!-- εr = 4.5 -->
+     <g transform="translate(455.26625 20.47875) scale(0.08 -0.08)">
+      <defs>
+       <path id="m2-03-mikroserit-en-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-349"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-55" transform="translate(54.046875 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(95.15625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-20" transform="translate(126.9375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(210.734375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-17" transform="translate(242.515625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-11" transform="translate(306.140625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-18" transform="translate(337.921875 0)"/>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-line2d_40">
+     <path d="M 432.86625 29.679375 
+L 440.86625 29.679375 
+L 448.86625 29.679375 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.6"/>
+    </g>
+    <g id="m2-03-mikroserit-en-text_14">
+     <!-- εr = 2.2 -->
+     <g transform="translate(455.26625 32.479375) scale(0.08 -0.08)">
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-349"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-55" transform="translate(54.046875 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(95.15625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-20" transform="translate(126.9375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(210.734375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-15" transform="translate(242.515625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-11" transform="translate(306.140625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-15" transform="translate(337.921875 0)"/>
+     </g>
+    </g>
+    <g id="m2-03-mikroserit-en-line2d_41">
+     <path d="M 432.86625 41.68 
+L 440.86625 41.68 
+L 448.86625 41.68 
+" style="fill: none; stroke-dasharray: 1.6,2.64; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.6"/>
+    </g>
+    <g id="m2-03-mikroserit-en-text_15">
+     <!-- εr = 10.2 -->
+     <g transform="translate(455.26625 44.48) scale(0.08 -0.08)">
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-349"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-55" transform="translate(54.046875 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(95.15625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-20" transform="translate(126.9375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-3" transform="translate(210.734375 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-14" transform="translate(242.515625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-13" transform="translate(306.140625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-11" transform="translate(369.765625 0)"/>
+      <use xlink:href="#m2-03-mikroserit-en-DejaVuSans-15" transform="translate(401.546875 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m2-03-mikroserit-en-p68526f1c8c">
+   <rect x="7.2" y="44.453342" width="136.025" height="70.969565"/>
+  </clipPath>
+  <clipPath id="m2-03-mikroserit-en-p0423d9797e">
+   <rect x="200.425" y="7.2" width="299.255" height="145.47625"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 1. Microstrip cross-section and characteristic impedance versus W/h (Hammerstad–Wheeler approximate formulas, our own drawing). For εr = 4.5, 50 Ω needs W/h ≈ 1.88.</figcaption></figure>
+
+<p><strong>Effective permittivity.</strong> Part of the field is in the dielectric and part is in air. The effective permittivity is that of an infinite homogeneous medium in which a wave would travel at the same speed as on this line:
+$$\varepsilon_{\text{eff}} = \frac{\varepsilon_r + 1}{2} + \frac{\varepsilon_r - 1}{2}\frac{1}{\sqrt{1 + 12h/W}}, \qquad \beta = k_0\sqrt{\varepsilon_{\text{eff}}} .$$</p>
+<p><strong>Characteristic impedance</strong> (separate formulas for narrow and wide strips):
+$$Z_0 = \begin{cases} \dfrac{60}{\sqrt{\varepsilon_{\text{eff}}}}\ln\left(\dfrac{8h}{W} + \dfrac{W}{4h}\right), &amp; W/h \le 1 \\[2ex] \dfrac{120\pi}{\sqrt{\varepsilon_{\text{eff}}}\left[W/h + 1.393 + 0.667\ln(W/h + 1.444)\right]}, &amp; W/h \ge 1 \end{cases}$$</p>
+<p><strong>Design problem.</strong> In manufacturing the material is usually chosen already (for example FR-4), so εr is fixed. The W/h ratio sets the impedance. What W/h gives 50 Ω on FR-4 (εr ≈ 4.5 at 2.4 GHz)? To invert the formula we define two helper quantities with no physical meaning:
+$$A = \frac{Z_0}{60}\sqrt{\frac{\varepsilon_r + 1}{2}} + \frac{\varepsilon_r - 1}{\varepsilon_r + 1}\left(0.23 + \frac{0.11}{\varepsilon_r}\right), \qquad B = \frac{377\pi}{2Z_0\sqrt{\varepsilon_r}}$$
+$$\frac{W}{h} = \frac{8e^A}{e^{2A} - 2}\ \ (\text{narrow}), \qquad \frac{W}{h} = \frac{2}{\pi}\left[B - 1 - \ln(2B - 1) + \frac{\varepsilon_r - 1}{2\varepsilon_r}\left(\ln(B - 1) + 0.39 - \frac{0.61}{\varepsilon_r}\right)\right]\ \ (\text{wide})$$
+Numerically \(A = 1.54\), \(B = 5.58\); both formulas give almost the same answer (1.880 and 1.881). So W/h = 1.88.</p>
+<p>In manufacturing the dielectric thickness is often fixed too (standard layer thicknesses). If the fabricator says "the thickness will be 0.5 mm, anything else is too expensive", we set the impedance with the strip width alone:
+$$W = 1.88 \times 0.5\ \text{mm} \approx 0.94\ \text{mm} .$$
+This is exactly how real designs are done.</p>
+<p><strong>Phase constant.</strong> \(\varepsilon_{\text{eff}} = 3.39\), \(k_0 = 2\pi f/c_0 = 50.3\ \mathrm{m^{-1}}\) and
+$$\beta = k_0\sqrt{\varepsilon_{\text{eff}}} = 92.7\ \mathrm{rad/m} .$$
+We will need these parameters in later lectures when we design circuits with transmission lines.</p>
+<h2 id="en-our-own-note">Our own note</h2>
+<blockquote>
+<p><strong>The coax formula is exact for any ratio.</strong> \(Z_0 = (60/\sqrt{\varepsilon_r})\ln(b/a)\) is not an approximation: for the TEM mode it is exact for every \(a &lt; b\) (the field between the conductors varies exactly as \(1/\rho\)). What breaks it is higher-order modes at high frequency and the internal inductance of the conductors at low frequency; the ratio has nothing to do with it.</p>
+<p><strong>How close is "pretty close"?</strong> \(GL/RC = 1.7\): a factor of 1.7 away from the distortionless condition. And because the values are assumed constant, the test is misleading: as the M2-01 note showed, R at 2 GHz is much larger because of skin effect, so \(RC \gg GL\) and the line is far from distortionless. In practice this matters little: on a weakly lossy line at high frequency α changes slowly with frequency, and distortion of narrowband signals is small.</p>
+<p><strong>Tolerances (Python, same formulas).</strong> First a check: putting W/h = 1.88 into the analysis formula gives \(Z_0 = 50.2\ \Omega\). Sensitivity (h = 0.5 mm, εr = 4.5):</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Z₀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W = 0.89 mm (−0.05 mm)</td>
+<td>51.9 Ω</td>
+</tr>
+<tr>
+<td>W = 0.94 mm</td>
+<td>50.2 Ω</td>
+</tr>
+<tr>
+<td>W = 0.99 mm (+0.05 mm)</td>
+<td>48.7 Ω</td>
+</tr>
+<tr>
+<td>εr = 4.4 (W = 0.94 mm)</td>
+<td>50.7 Ω</td>
+</tr>
+<tr>
+<td>εr = 4.2 (W = 0.94 mm)</td>
+<td>51.8 Ω</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>FR-4's εr can vary between 4.0 and 4.7 with manufacturer, glass–resin ratio and frequency (ASSUMPTION: typical datasheet range); careful designs should use the manufacturer's value at the working frequency. Copper thickness, solder mask and frequency-dependent εeff (dispersion) are also outside these approximate formulas.</p>
+<p><strong>Loss.</strong> The calculation is lossless. FR-4 has a high loss tangent (ASSUMPTION: tanδ = 0.02). At 2.4 GHz, Python gives about 7.3 dB/m dielectric loss and about 2.4 dB/m conductor loss (smooth copper, ASSUMPTION) for this line. For a few centimetres on a board this is small (~1 dB in 10 cm), but FR-4 gets worse quickly with frequency; that is why low-loss laminates are used at microwave frequencies.</p>
+</blockquote>
+<h2 id="en-summary">Summary</h2>
+<ul>
+<li>From given RLGC values, \(Z_0 = \sqrt{(R + j\omega L)/(G + j\omega C)}\) and \(\gamma = \sqrt{(R + j\omega L)(G + j\omega C)}\) follow directly; α and β are read from γ.</li>
+<li>Weak-loss condition: \(R \ll \omega L\), \(G \ll \omega C\); distortionless condition: \(RC = GL\).</li>
+<li>On a microstrip W/h sets the impedance; εeff gives the wave speed.</li>
+<li>In practice εr and h are fixed and the impedance is set with the strip width: FR-4, h = 0.5 mm, 50 Ω needs W ≈ 0.94 mm.</li>
+</ul>
+<h2 id="en-check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What can you say if the imaginary part of a line's Z₀ is very small?
+<em>Answer:</em> Loss is low; the line is most likely weakly lossy (on a lossless line Z₀ is purely real).</p>
+</li>
+<li>
+<p>Why is εeff smaller than εr?
+<em>Answer:</em> Part of the field is in air rather than in the dielectric; the effective value lies between the two.</p>
+</li>
+<li>
+<p>Roughly how wide is a 50 Ω line on h = 1.6 mm FR-4 (εr = 4.5)?
+<em>Answer:</em> \(W = 1.88 \times 1.6 \approx 3.0\) mm.</p>
+</li>
+<li>
+<p>What is this line's wavelength at 2.4 GHz?
+<em>Answer:</em> \(\lambda_g = 2\pi/\beta = 2\pi/92.7 \approx 67.8\) mm (εeff depends on W/h; it stays the same when h changes as long as W/h does).</p>
+</li>
+<li>
+<p>How does widening W change Z₀?
+<em>Answer:</em> It lowers it: a wider strip means more capacitance per unit length.</p>
+</li>
+</ol></div>
+<p class="meta credit"><span class="tr">Bu notlar Prof. Raymond C. Rumpf'un (UTEP, EMPossible) YouTube'da ve empossible.net'te yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin PDF notlarını esas alın.</span><span class="en">These are my own study notes written while watching Prof. Raymond C. Rumpf's (UTEP, EMPossible) lectures on YouTube and empossible.net; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video and the course PDF notes.</span></p>
+<div class="post-nav"><a href="m2-02.html">← <span class="tr">İletim Hattı Parametreleri</span><span class="en">Transmission Line Parameters</span></a><a href="index.html"><span class="tr">Ders listesi</span><span class="en">Lecture list</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
