@@ -187,8 +187,7 @@ PROJECTS = [
     dict(id="spdt165", area="rfic",
          tag="RFIC · " + t("D-bant", "D-band"),
          h=("165 GHz SPDT anahtarının açık araçlarla yeniden üretimi", "Reproducing a 165 GHz SPDT switch with open tools"),
-         p=("Ters-doymuş SiGe HBT'lerle yapılmış, yayımlanmış bir 140–200 GHz SPDT anahtarını (Bozkurt vd., SIU 2026) ticari ADS/Momentum yerine ngspice + openEMS + KLayout akışıyla yeniden kurmak ve farkların nedenlerini ayrıştırmak.",
-            "Rebuilding a published 140–200 GHz SPDT switch based on reverse-saturated SiGe HBTs (Bozkurt et al., SIU 2026) with an ngspice + openEMS + KLayout flow instead of commercial ADS/Momentum, and explaining where the results differ."),
+         p=("", ""),
          items=[("HBT karakterizasyonu: Ron 3.45 Ω / Coff 32.9 fF (makale 3.47 Ω / 32.7 fF)",
                  "HBT characterisation: Ron 3.45 Ω / Coff 32.9 fF (paper 3.47 Ω / 32.7 fF)"),
                 ("openEMS 9-portlu pasif ağ, 5.45 M hücre; S21 @ 165 GHz −2.09 dB (makale ≈ −2.3 dB)",
@@ -429,7 +428,7 @@ def project_block(p, r=""):
 <div>
 <div class="tag">{p["tag"]}</div>
 <h3>{t(*p["h"])}</h3>
-<p>{t(*p["p"])}</p>
+{f"<p>{t(*p['p'])}</p>" if p["p"][0] else ""}
 {f"<ul>{items}</ul>" if items else ""}
 {link}
 </div>
@@ -507,7 +506,7 @@ if(rd){draw(0.35)}else{const t1=performance.now();(function loop(now){draw(Math.
 
 feat_cards = "\n".join(
     f'<div class="card">{f"""<div class="fig" style="background-image:url(assets/img/{p["img"]})"></div>""" if p.get("img") else ""}'
-    f'<div class="tag">{p["tag"]}</div><h3><a href="projeler/index.html#{p["id"]}">{t(*p["h"])}</a></h3><p>{t(*p["p"])}</p></div>'
+    f'<div class="tag">{p["tag"]}</div><h3><a href="projeler/index.html#{p["id"]}">{t(*p["h"])}</a></h3>{f"<p>{t(*p['p'])}</p>" if p["p"][0] else ""}</div>'
     for p in PROJECTS if p["id"] in ("pa24", "dsa50", "spdt165", "vuhf-ics"))
 area_cards = "\n".join(
     f'<div class="card">'
@@ -860,7 +859,7 @@ for P in PROJECTS:
 <header class="post-header">
   <div class="meta"><a href="index.html">{t("← Projeler", "← Projects")}</a> · {P["tag"]}</div>
   <h1>{t(*P["h"])}</h1>
-  <p class="lead">{t(*P["p"])}</p>
+  {f'<p class="lead">{t(*P["p"])}</p>' if P["p"][0] else ""}
 </header>
 <nav class="toc tr"><strong>İçindekiler</strong><ol>{toc_tr}</ol></nav>
 <nav class="toc en"><strong>Contents</strong><ol>{toc_en}</ol></nav>
@@ -868,7 +867,7 @@ for P in PROJECTS:
 <div class="prose en">{_en}</div>
 <div class="post-nav"><a href="index.html">{t("← Tüm projeler", "← All projects")}</a><a href="#">{t("Başa dön ↑", "Back to top ↑")}</a></div>
 </article>"""
-    page(f"projeler/{P['id']}.html", (P["h"][0] + " · Doruk Yıldön", P["h"][1] + " · Doruk Yıldön"), P["p"][0], art, "projeler",
+    page(f"projeler/{P['id']}.html", (P["h"][0] + " · Doruk Yıldön", P["h"][1] + " · Doruk Yıldön"), P["p"][0] or P["h"][0], art, "projeler",
          og=OG.make(f"assets/og/proje-{P['id']}.png", P["h"][0], "Proje · " + P["tag"].replace("<span class=\"tr\">", "").split("<")[0]), og_type="article")
 
 nf = f"""<h1 class="page-title">{t("Sayfa bulunamadı", "Page not found")}</h1>
