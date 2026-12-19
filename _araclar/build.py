@@ -83,7 +83,7 @@ def page(path, title, desc, body, current="", extra_head="", og="assets/og/site.
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261214p">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261219a">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -804,6 +804,10 @@ TOOLS = [
      ("Canlı Smith abağı", "Live Smith chart"),
      ("Yükü abak üzerinde sürükle; yansıma, VSWR ve iki L-ağı çözümü eleman değerleriyle anında hesaplanır, eşleme yolu abağa çizilir.",
       "Drag the load on the chart; reflection, VSWR and both L-network solutions with component values update instantly, with the matching path drawn.")),
+    ("araclar/analog/", t("Ders eşlikçisi", "Lecture companion"),
+     ("Analog Tezgâhı", "Analog Bench"),
+     ("Razavi Elektronik 1–2 derslerine bağlı dokuz modül: diyot, tek transistörlü katlar, kaskod, ayna ve diferansiyel çift, frekans cevabı, geri besleme, kararlılık, op-amp uygulamaları ve iki katlı op-amp.",
+      "Nine modules tied to Razavi's Electronics 1–2 lectures: diodes, single-transistor stages, cascode, mirror and differential pair, frequency response, feedback, stability, op-amp applications and a two-stage op-amp.")),
     ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
      ("Faz dizisi oyun alanı", "Phased-array playground"),
      ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
@@ -840,6 +844,12 @@ page("araclar/smith/index.html", ("Canlı Smith abağı · Doruk Yıldön", "Liv
      "Sürüklenebilir Smith abağı ve L-ağı empedans eşleme hesaplayıcısı.", EK.smith(t, b), "araclar")
 page("araclar/faz-dizisi/index.html", ("Faz dizisi oyun alanı · Doruk Yıldön", "Phased-array playground · Doruk Yıldön"),
      "Doğrusal faz dizisi için etkileşimli dizi faktörü, hüzme genişliği ve grating lob aracı.", EK.dizi(t, b), "araclar")
+import analog as AN  # noqa: E402
+page("araclar/analog/index.html", ("Analog Tezgâhı · Doruk Yıldön", "Analog Bench · Doruk Yıldön"),
+     "Razavi Elektronik 1-2 derslerine bağlı etkileşimli analog devre modülleri: tek transistörlü katlar, akım aynası, diferansiyel çift, frekans cevabı, geri besleme, kararlılık, iki katlı op-amp.", AN.tezgah(t, b), "araclar")
+_css = (ROOT / "assets/site.css").read_text()
+if "/* analog tezgahı */" not in _css:
+    (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + AN.CSS)
 _css = (ROOT / "assets/site.css").read_text()
 if "/* etkileşimli araçlar */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + EK.CSS)
