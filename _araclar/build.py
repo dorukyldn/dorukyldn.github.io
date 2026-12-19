@@ -83,7 +83,7 @@ def page(path, title, desc, body, current="", extra_head="", og="assets/og/site.
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261219a">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261219b">
 {extra_head}</head>
 <body>
 <header class="site-header">
