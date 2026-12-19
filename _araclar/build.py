@@ -213,14 +213,7 @@ PROJECTS = [
          h=("Faz dizili anten için beamformer IC ve alt sistem", "Beamformer IC and subsystem for a phased array"),
          p=("Çok kanallı bir beamformer IC ve onu kullanan faz dizili anten alt sistemi üzerinde uçtan uca çalışma. Ayrıntılar ve frekans bilgisi gizlidir.",
             "End-to-end work on a multi-channel beamformer IC and the phased-array subsystem built around it. Details and frequency information are confidential."),
-         items=[("Kanal line-up'ı: LNA, faz kaydırıcı, VGA, T/R anahtarı, çip üstü bölücü/birleştirici",
-                 "Channel line-up: LNA, phase shifter, VGA, T/R switch, on-chip splitter/combiner"),
-                ("SPI arayüzü ve register haritası (Verilog RTL, iverilog/yosys), FPGA SPI çekirdeği",
-                 "SPI interface and register map (Verilog RTL, iverilog/yosys), FPGA SPI core"),
-                ("STM32 firmware: ışın yönlendirme hesabı, kalibrasyon tabloları, ALC, CRC'li komut protokolü",
-                 "STM32 firmware: beam-steering maths, calibration tables, ALC, CRC-protected command protocol"),
-                ("Pad ring, güç ızgarası, DRC/LVS/PEX akışı ve MPW kalıp montajı",
-                 "Pad ring, power grid, DRC/LVS/PEX flow and MPW die assembly")]),
+         items=[]),
     dict(id="xpa3", area="pcb",
          tag="PCB · RF",
          h=("XPA3: X-bant GaN güç yükselteci kartları", "XPA3: X-band GaN power amplifier boards"),
@@ -437,7 +430,7 @@ def project_block(p, r=""):
 <div class="tag">{p["tag"]}</div>
 <h3>{t(*p["h"])}</h3>
 <p>{t(*p["p"])}</p>
-<ul>{items}</ul>
+{f"<ul>{items}</ul>" if items else ""}
 {link}
 </div>
 {fig}
