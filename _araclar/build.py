@@ -83,7 +83,7 @@ def page(path, title, desc, body, current="", extra_head="", og="assets/og/site.
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261219c">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261220a">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -854,6 +854,12 @@ page("araclar/analog/index.html", ("Analog Tezgâhı · Doruk Yıldön", "Analog
 import rfic_tezgah as RT  # noqa: E402
 page("araclar/rfic/index.html", ("RFIC Tezgâhı · Doruk Yıldön", "RFIC Bench · Doruk Yıldön"),
      "CMOS RF Entegre Devreler derslerine bağlı etkileşimli modüller: iletim hattı, empedans uydurma, RLC tankı, spiral endüktör, fT ve geniş bant, LNA, mikser, LC VCO, PLL, fractional-N, güç kuvvetlendiricisi, alıcı bütçesi.", RT.tezgah(t, b), "araclar")
+import mikrodalga_tezgah as MT  # noqa: E402
+page("araclar/mikrodalga/index.html", ("Mikrodalga Tezgâhı · Doruk Yıldön", "Microwave Bench · Doruk Yıldön"),
+     "Mikrodalga Mühendisliği derslerine bağlı etkileşimli modüller: düzlem dalga, polarizasyon, arayüz, iletim hattı, çok parçalı uydurma, mikroşerit, Smith abağı, dalga kılavuzu, ağ parametreleri, rezonatörler, bölücü ve kuplörler, Luneburg merceği, kablosuz bağlantı.", MT.tezgah(t, b), "araclar")
+_css = (ROOT / "assets/site.css").read_text()
+if "/* mikrodalga tezgahı */" not in _css:
+    (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + MT.CSS)
 _css = (ROOT / "assets/site.css").read_text()
 if "/* rfic tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + RT.CSS)
