@@ -83,7 +83,7 @@ def page(path, title, desc, body, current="", extra_head="", og="assets/og/site.
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261219c">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261220a">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -812,6 +812,10 @@ TOOLS = [
      ("RFIC Tezgâhı", "RFIC Bench"),
      ("CMOS RF Entegre Devreler dersinin 40 bölümüne bağlı on iki modül: iletim hattı, empedans uydurma, RLC tankı, spiral endüktör, f<sub>T</sub> ve geniş bant, LNA, mikser, LC VCO, PLL, fractional-N, güç kuvvetlendiricisi ve alıcı bütçesi.",
       "Twelve modules tied to all 40 lectures of the CMOS RF Integrated Circuits course: transmission lines, matching, RLC tank, spiral inductor, f<sub>T</sub> and wideband, LNA, mixer, LC VCO, PLL, fractional-N, power amplifier and receiver budget.")),
+    ("araclar/mikrodalga/", t("Ders eşlikçisi", "Lecture companion"),
+     ("Mikrodalga Tezgâhı", "Microwave Bench"),
+     ("Mikrodalga Mühendisliği dersinin 54 bölümüne bağlı on dört modül: düzlem dalga, polarizasyon, arayüz ve katman, hat parametreleri, empedans dönüşümü, çok parçalı uydurma, mikroşerit, Smith abağı, dalga kılavuzu, ağ parametreleri, rezonatörler, bölücü ve kuplörler, Luneburg merceği ve kablosuz bağlantı.",
+      "Fourteen modules tied to all 54 lectures of the Microwave Engineering course: plane waves, polarization, interfaces and layers, line parameters, impedance transformation, multisection matching, microstrip, Smith chart, waveguides, network parameters, resonators, dividers and couplers, the Luneburg lens and the wireless link.")),
     ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
      ("Faz dizisi oyun alanı", "Phased-array playground"),
      ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
@@ -854,6 +858,12 @@ page("araclar/analog/index.html", ("Analog Tezgâhı · Doruk Yıldön", "Analog
 import rfic_tezgah as RT  # noqa: E402
 page("araclar/rfic/index.html", ("RFIC Tezgâhı · Doruk Yıldön", "RFIC Bench · Doruk Yıldön"),
      "CMOS RF Entegre Devreler derslerine bağlı etkileşimli modüller: iletim hattı, empedans uydurma, RLC tankı, spiral endüktör, fT ve geniş bant, LNA, mikser, LC VCO, PLL, fractional-N, güç kuvvetlendiricisi, alıcı bütçesi.", RT.tezgah(t, b), "araclar")
+import mikrodalga_tezgah as MT  # noqa: E402
+page("araclar/mikrodalga/index.html", ("Mikrodalga Tezgâhı · Doruk Yıldön", "Microwave Bench · Doruk Yıldön"),
+     "Mikrodalga Mühendisliği derslerine bağlı etkileşimli modüller: düzlem dalga, polarizasyon, arayüz, iletim hattı, çok parçalı uydurma, mikroşerit, Smith abağı, dalga kılavuzu, ağ parametreleri, rezonatörler, bölücü ve kuplörler, Luneburg merceği, kablosuz bağlantı.", MT.tezgah(t, b), "araclar")
+_css = (ROOT / "assets/site.css").read_text()
+if "/* mikrodalga tezgahı */" not in _css:
+    (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + MT.CSS)
 _css = (ROOT / "assets/site.css").read_text()
 if "/* rfic tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + RT.CSS)
