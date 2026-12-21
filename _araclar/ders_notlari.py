@@ -50,6 +50,19 @@ COURSES = [
         credit=("Bu notlar Prof. Raymond C. Rumpf'un (UTEP, EMPossible) YouTube'da ve empossible.net'te yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin PDF notlarını esas alın.",
                 "These are my own study notes written while watching Prof. Raymond C. Rumpf's (UTEP, EMPossible) lectures on YouTube and empossible.net; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video and the course PDF notes."),
     ),
+    dict(
+        slug="pa",
+        title=("Güç Kuvvetlendiricisi Tasarımı", "Power Amplifier Design"),
+        lead=("RF güç kuvvetlendiricisi (PA) tasarımına ayrılmış ücretsiz video derslerden ders ders çalışma notları: zaman bölgesinde güç ve verim, yük doğrusu, A/AB/B, F, E ve J sınıfları; ardından GaN transistörler, yüksek verimli ve geniş bantlı PA tasarımı, mm-dalga PA'lar, doğrusallaştırma ve yük modülasyonlu dengeli kuvvetlendirici. Her derste kendi hesaplarımız ve şekillerimiz var.",
+              "Lecture-by-lecture study notes from free video lectures dedicated to RF power amplifier (PA) design: power and efficiency in the time domain, the load line, classes A/AB/B, F, E and J; then GaN transistors, high-efficiency and broadband PA design, mm-wave PAs, linearization and the load-modulated balanced amplifier. Every lecture comes with our own calculations and figures."),
+        playlist="https://www.youtube.com/playlist?list=PLtq84kH8xZ9GjCYai-C-2D6G-t6z5IEiH",
+        part_playlist={"PA": "https://www.youtube.com/playlist?list=PLtq84kH8xZ9GjCYai-C-2D6G-t6z5IEiH",
+                       "PG": "https://www.youtube.com/playlist?list=PLNTXen-GnlMhyt1BHObrSL7hPZYsYjsmU"},
+        parts={"PA": ("1 · Temeller ve PA sınıfları", "1 · Fundamentals and PA classes"),
+               "PG": ("2 · GaN ve yüksek verimli PA tasarımı", "2 · GaN and high-efficiency PA design")},
+        credit=("Bu notlar Keysight'ın \"How to Design an RF Power Amplifier\" video dizisini ve IEEE MTT-S'in YouTube'da yayımlanan PA web seminerlerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahiplerine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
+                "These are my own study notes written while watching Keysight's \"How to Design an RF Power Amplifier\" video series and the IEEE MTT-S PA webinars on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owners. For exact statements refer to the video."),
+    ),
 ]
 
 CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin kaynak kitabını (Razavi, <i>Fundamentals of Microelectronics</i>) esas alın.",
@@ -173,7 +186,7 @@ def build(page, t, b, katex):
   <div class="meta"><a href="index.html">{t(*c["title"])}</a> · {t(ptr, pen)} · {t("Ders", "Lecture")} {int(no)}{(" · " + TT(L, "sure")) if L["meta"].get("sure") else ""}</div>
   <h1>{t(plain(L, "tr"), plain(L, "en"))}</h1>
   <p class="lead">{TT(L, "ozet")}</p>
-  <div class="tags"><a href="{yt}">▶ {t("Videoyu YouTube'da izle", "Watch on YouTube")}</a><a href="{c["playlist"]}">{t(*c.get("playlist_lbl", ("Oynatma listesi", "Playlist")))}</a></div>
+  <div class="tags"><a href="{yt}">▶ {t("Videoyu YouTube'da izle", "Watch on YouTube")}</a><a href="{c.get("part_playlist", {}).get(part, c["playlist"])}">{t(*c.get("playlist_lbl", ("Oynatma listesi", "Playlist")))}</a></div>
 </header>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{L["vid"]}" title="{html.escape(L["en"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <p class="meta">{t("Orijinal başlık", "Original title")}: <i>{html.escape(L["en"])}</i></p>
@@ -205,7 +218,7 @@ def build(page, t, b, katex):
             groups.append(f'<h2 class="area-title" id="{part.lower()}">{t(ptr, pen)} <small>{done}/{total}</small></h2>\n<ol class="lecture-list">{"".join(items)}</ol>')
         idx = f"""<div class="page-head"><h1 class="page-title">{t(*c["title"])}</h1>
 {b("p", c["lead"][0], c["lead"][1], 'class="intro"')}</div>
-<nav class="jump">{"".join(f'<a href="#{p.lower()}">{t(*n)}</a>' for p, n in c["parts"].items())}<a href="{c["playlist"]}">{t(*c.get("playlist_lbl", ("YouTube oynatma listesi", "YouTube playlist")))}</a></nav>
+<nav class="jump">{"".join(f'<a href="#{p.lower()}">{t(*n)}</a>' for p, n in c["parts"].items())}{"".join(f'<a href="{u}">{t("Oynatma listesi", "Playlist")} {i + 1}</a>' for i, u in enumerate(c["part_playlist"].values())) if c.get("part_playlist") else f'<a href="{c["playlist"]}">{t(*c.get("playlist_lbl", ("YouTube oynatma listesi", "YouTube playlist")))}</a>'}</nav>
 {"".join(groups)}
 <p class="meta credit">{t(*c.get("credit", CREDIT))}</p>"""
         page(f"ders-notlari/{c['slug']}/index.html", (c["title"][0] + " · Ders Notları", c["title"][1] + " · Lecture Notes"),

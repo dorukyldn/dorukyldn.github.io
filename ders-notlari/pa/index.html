@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Güç Kuvvetlendiricisi Tasarımı · Ders Notları" data-title-en="Power Amplifier Design · Lecture Notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güç Kuvvetlendiricisi Tasarımı · Ders Notları</title>
+<meta name="description" content="Lecture-by-lecture study notes from free video lectures dedicated to RF power amplifier (PA) design: power and efficiency in the time domain, the load">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Güç Kuvvetlendiricisi Tasarımı · Ders Notları">
+<meta property="og:description" content="Lecture-by-lecture study notes from free video lectures dedicated to RF power amplifier (PA) design: power and efficiency in the time domain, the load">
+<meta property="og:url" content="https://dorukyldn.github.io/ders-notlari/pa/">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/ders-notlari/pa/">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261219c">
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html" aria-current="page"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<div class="page-head"><h1 class="page-title"><span class="tr">Güç Kuvvetlendiricisi Tasarımı</span><span class="en">Power Amplifier Design</span></h1>
+<p class="tr" class="intro">RF güç kuvvetlendiricisi (PA) tasarımına ayrılmış ücretsiz video derslerden ders ders çalışma notları: zaman bölgesinde güç ve verim, yük doğrusu, A/AB/B, F, E ve J sınıfları; ardından GaN transistörler, yüksek verimli ve geniş bantlı PA tasarımı, mm-dalga PA'lar, doğrusallaştırma ve yük modülasyonlu dengeli kuvvetlendirici. Her derste kendi hesaplarımız ve şekillerimiz var.</p>
+<p class="en" class="intro">Lecture-by-lecture study notes from free video lectures dedicated to RF power amplifier (PA) design: power and efficiency in the time domain, the load line, classes A/AB/B, F, E and J; then GaN transistors, high-efficiency and broadband PA design, mm-wave PAs, linearization and the load-modulated balanced amplifier. Every lecture comes with our own calculations and figures.</p></div>
+<nav class="jump"><a href="#pa"><span class="tr">1 · Temeller ve PA sınıfları</span><span class="en">1 · Fundamentals and PA classes</span></a><a href="#pg"><span class="tr">2 · GaN ve yüksek verimli PA tasarımı</span><span class="en">2 · GaN and high-efficiency PA design</span></a><a href="https://www.youtube.com/playlist?list=PLtq84kH8xZ9GjCYai-C-2D6G-t6z5IEiH"><span class="tr">Oynatma listesi</span><span class="en">Playlist</span> 1</a><a href="https://www.youtube.com/playlist?list=PLNTXen-GnlMhyt1BHObrSL7hPZYsYjsmU"><span class="tr">Oynatma listesi</span><span class="en">Playlist</span> 2</a></nav>
+<h2 class="area-title" id="pa"><span class="tr">1 · Temeller ve PA sınıfları</span><span class="en">1 · Fundamentals and PA classes</span> <small>1/5</small></h2>
+<ol class="lecture-list"><li><span class="no">01</span><div><a class="title" href="pa-01.html"><span class="tr">PA Tasarımının Temelleri: Zaman Bölgesinde Güç, Verim ve Yük Doğrusu</span><span class="en">PA Design Fundamentals: Power in the Time Domain, Efficiency and the Load Line</span></a><p><span class="tr">Gücü zaman bölgesinden okumak (tepe ve tepeden tepeye ifadeler, DC ile RF'yi ayırmak), gerilim-akım faz farkının gücü üreten mi harcayan mı yaptığı, transistörü akım kaynağı ve yük direnciyle modellemek, gücün tümünün DC beslemeden geldiği, A sınıfında verimin neden en çok %50 olduğu ve yük doğrusuyla yük direncinin seçilmesi.</span><span class="en">Reading power in the time domain (peak and peak-to-peak expressions, separating DC from RF), how the voltage-current phase decides whether an element generates or dissipates power, modelling the transistor as a current source driving a load resistor, why all the power comes from the DC supply, why class A efficiency is at most 50%, and choosing the load resistance with a load line.</span></p></div></li><li class="soon"><span class="no">02</span><div><span class="title">How to Design an RF Power Amplifier: Class A, AB and B</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li><li class="soon"><span class="no">03</span><div><span class="title">How to Design an RF Power Amplifier: Class F</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li><li class="soon"><span class="no">04</span><div><span class="title">How to Design an RF Power Amplifier: Class E</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li><li class="soon"><span class="no">05</span><div><span class="title">How to Design an RF Power Amplifier: Class J</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li></ol><h2 class="area-title" id="pg"><span class="tr">2 · GaN ve yüksek verimli PA tasarımı</span><span class="en">2 · GaN and high-efficiency PA design</span> <small>0/6</small></h2>
+<ol class="lecture-list"><li class="soon"><span class="no">01</span><div><span class="title">Nonlinear Microwave Circuits (Part II) - Design of High Efficiency Power Amplifier</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li><li class="soon"><span class="no">02</span><div><span class="title">Design of GaN Power Amplifiers: Part I</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li><li class="soon"><span class="no">03</span><div><span class="title">GaN Power Amplifier Design - Part 2</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li><li class="soon"><span class="no">04</span><div><span class="title">Microwave and Millimeter Wave Power Amplifiers</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li><li class="soon"><span class="no">05</span><div><span class="title">Advances in Linearization of Wideband (GaN) Power Amplifiers</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li><li class="soon"><span class="no">06</span><div><span class="title">The Load-Modulated Balanced Amplifier</span><p><span class="tr">Notlar hazırlanıyor.</span><span class="en">Notes in progress.</span></p></div></li></ol>
+<p class="meta credit"><span class="tr">Bu notlar Keysight'ın "How to Design an RF Power Amplifier" video dizisini ve IEEE MTT-S'in YouTube'da yayımlanan PA web seminerlerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahiplerine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.</span><span class="en">These are my own study notes written while watching Keysight's "How to Design an RF Power Amplifier" video series and the IEEE MTT-S PA webinars on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owners. For exact statements refer to the video.</span></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
