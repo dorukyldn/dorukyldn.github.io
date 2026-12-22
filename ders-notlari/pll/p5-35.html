@@ -1,0 +1,3074 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Yük Pompalı PLL'de Gürültü Benzetimleri · Ders Notları" data-title-en="Noise Simulations in the Charge-Pump PLL · Lecture Notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yük Pompalı PLL'de Gürültü Benzetimleri · Ders Notları</title>
+<meta name="description" content="Her bloğun gürültüsünün periyodik kararlı hal ve periyodik gürültü benzetimiyle nasıl bulunacağı ve pompa gürültüsünün neden yalnız örtüşme süresi kad">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Yük Pompalı PLL'de Gürültü Benzetimleri · Ders Notları">
+<meta property="og:description" content="Her bloğun gürültüsünün periyodik kararlı hal ve periyodik gürültü benzetimiyle nasıl bulunacağı ve pompa gürültüsünün neden yalnız örtüşme süresi kad">
+<meta property="og:url" content="https://dorukyldn.github.io/ders-notlari/pll/p5-35.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/ders-notlari/pll/p5-35.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261220a">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html" aria-current="page"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">Saxena · Faz Kilitlemeli Döngüler (PLL)</span><span class="en">Saxena · Phase-Locked Loops</span></a> · <span class="tr">5 · Gürültü analizi</span><span class="en">5 · Noise analysis</span> · <span class="tr">Ders</span><span class="en">Lecture</span> 35 · <span class="tr">18 dk</span><span class="en">18 min</span></div>
+  <h1><span class="tr">Yük Pompalı PLL&#x27;de Gürültü Benzetimleri</span><span class="en">Noise Simulations in the Charge-Pump PLL</span></h1>
+  <p class="lead"><span class="tr">Her bloğun gürültüsünün periyodik kararlı hal ve periyodik gürültü benzetimiyle nasıl bulunacağı ve pompa gürültüsünün neden yalnız örtüşme süresi kadar sayıldığı; kendi benzetimimizde tov/TR oranı doğrulandı.</span><span class="en">How the noise of each block is found with periodic steady-state and periodic noise simulation, and why pump noise counts only for the overlap time; our own simulation confirms the ratio tov/TR.</span></p>
+  <div class="tags"><a href="https://www.youtube.com/watch?v=Q1libz-XqRw">▶ <span class="tr">Videoyu YouTube'da izle</span><span class="en">Watch on YouTube</span></a><a href="https://www.youtube.com/playlist?list=PLyqSpQzTE6M8Axqvu8_1UdSWXmaJutr2k"><span class="tr">Oynatma listesi</span><span class="en">Playlist</span></a></div>
+</header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Q1libz-XqRw" title="Noise Simulations for CP-PLL Blocks" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="meta"><span class="tr">Orijinal başlık</span><span class="en">Original title</span>: <i>Noise Simulations for CP-PLL Blocks</i></p>
+<nav class="toc tr"><strong>Başlıklar</strong><ol><li><a href="#dersin-konusu">Dersin konusu</a></li><li><a href="#neden-siradan-gurultu-analizi-yetmez">Neden sıradan gürültü analizi yetmez?</a></li><li><a href="#blok-blok-kurulum">Blok blok kurulum</a></li><li><a href="#pompanin-gurultusu">Pompanın gürültüsü</a></li><li><a href="#kendi-notumuz">Kendi notumuz</a></li><li><a href="#ozet">Özet</a></li><li><a href="#kendini-sina">Kendini sına</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#en-topic-of-the-lecture">Topic of the lecture</a></li><li><a href="#en-why-is-ordinary-noise-analysis-not-enough">Why is ordinary noise analysis not enough?</a></li><li><a href="#en-setup-block-by-block">Setup block by block</a></li><li><a href="#en-pump-noise">Pump noise</a></li><li><a href="#en-our-own-notes">Our own notes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-test-yourself">Test yourself</a></li></ol></nav>
+<div class="prose tr"><h2 id="dersin-konusu">Dersin konusu</h2>
+<p>Önceki dersteki hesaplar kaynakların gürültüsünü bilinen kabul etti. Gerçek tasarımda bu değerler blok blok benzetimden gelir.</p>
+<h2 id="neden-siradan-gurultu-analizi-yetmez">Neden sıradan gürültü analizi yetmez?</h2>
+<p>Sıradan küçük işaret gürültü analizi sabit bir çalışma noktası ister. PFD, pompa, bölücü ve VCO'nun çalışma noktası ise periyodik değişir. Bu yüzden iki adımlı benzetim yapılır:</p>
+<ol>
+<li><strong>Periyodik kararlı hal (PSS):</strong> devrenin bir periyotluk çözümü bulunur.</li>
+<li><strong>Periyodik gürültü (PNOISE):</strong> o çözümün çevresindeki gürültü, frekans katlanmalarıyla birlikte hesaplanır.</li>
+</ol>
+<h2 id="blok-blok-kurulum">Blok blok kurulum</h2>
+<table>
+<thead>
+<tr>
+<th>Blok</th>
+<th>Kurulum</th>
+<th>Çıkan sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PFD + pompa</td>
+<td>İki girişe hizalı saat, vuruş frekansı \(f_R\); çıkış \(V_c\) değerinde gerilim kaynağına</td>
+<td>Akım gürültüsü (A²/Hz)</td>
+</tr>
+<tr>
+<td>Bölücü</td>
+<td>Giriş VCO frekansında, çıkış \(f_R\)'de</td>
+<td>Faz gürültüsü</td>
+</tr>
+<tr>
+<td>Direnç</td>
+<td>Formül: \(4kTR\)</td>
+<td>Gerilim gürültüsü</td>
+</tr>
+<tr>
+<td>VCO</td>
+<td>Vuruş frekansı kendi salınım frekansı</td>
+<td>Taşıyıcıya göre faz gürültüsü</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Pompanın çıkışındaki 1 Ω'luk gürültüsüz direnç akımı okumak içindir.</li>
+<li>Pompanın gürültüsü DC'ye göre (mutlak), VCO'nunki birinci harmoniğe göre (göreli) istenir.</li>
+<li>Direncin gürültüsü \(V_c\) düğümünde ölçülürse süzgeç zaten hesaba katılmıştır; o zaman \(V_c\)'den çıkışa olan NTF kullanılır.</li>
+</ul>
+<h2 id="pompanin-gurultusu">Pompanın gürültüsü</h2>
+<p>Kilitli döngüde pompa yalnız örtüşme süresi \(t_{ov}\) boyunca açıktır:</p>
+<p>$$S_{CP} \approx \frac{t_{ov}}{T_R}\,(S_{PMOS}+S_{NMOS})$$</p>
+<h2 id="kendi-notumuz">Kendi notumuz</h2>
+<blockquote>
+<p><strong>1. Formülün denetimi.</strong> Beyaz gürültüyü her periyotta \(t_{ov}\) süresince açıp kapattık ve alçak frekanstaki yoğunluğunu ölçtük:</p>
+</blockquote>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 664.981133 261.84" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p5-35-kapi-figure_1">
+  <g id="p5-35-kapi-patch_1">
+   <path d="M 0 261.84 
+L 664.981133 261.84 
+L 664.981133 0 
+L 0 0 
+L 0 261.84 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p5-35-kapi-axes_1">
+   <g id="p5-35-kapi-patch_2">
+    <path d="M 23.200938 217.477188 
+L 321.707156 217.477188 
+L 321.707156 7.2 
+L 23.200938 7.2 
+L 23.200938 217.477188 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p5-35-kapi-matplotlib.axis_1">
+    <g id="p5-35-kapi-xtick_1">
+     <g id="p5-35-kapi-line2d_1">
+      <defs>
+       <path id="p5-35-kapi-m276aca90fd" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p5-35-kapi-m276aca90fd" x="36.769402" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-text_1">
+      <!-- 0 -->
+      <g transform="translate(32.951902 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_2">
+     <g id="p5-35-kapi-line2d_2">
+      <g>
+       <use xlink:href="#p5-35-kapi-m276aca90fd" x="104.696633" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-text_2">
+      <!-- 1 -->
+      <g transform="translate(100.879133 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-14"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_3">
+     <g id="p5-35-kapi-line2d_3">
+      <g>
+       <use xlink:href="#p5-35-kapi-m276aca90fd" x="172.623865" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-text_3">
+      <!-- 2 -->
+      <g transform="translate(168.806365 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-15"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_4">
+     <g id="p5-35-kapi-line2d_4">
+      <g>
+       <use xlink:href="#p5-35-kapi-m276aca90fd" x="240.551096" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-text_4">
+      <!-- 3 -->
+      <g transform="translate(236.733596 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-DejaVuSans-16" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-16"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_5">
+     <g id="p5-35-kapi-line2d_5">
+      <g>
+       <use xlink:href="#p5-35-kapi-m276aca90fd" x="308.478328" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-text_5">
+      <!-- 4 -->
+      <g transform="translate(304.660828 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-17"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-text_6">
+     <!-- zaman / $T_R$ -->
+     <g transform="translate(139.694047 249.594375) scale(0.12 -0.12)">
+      <defs>
+       <path id="p5-35-kapi-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-Oblique-37" d="M 378 4666 
+L 4325 4666 
+L 4225 4134 
+L 2559 4134 
+L 1759 0 
+L 1125 0 
+L 1925 4134 
+L 275 4134 
+L 378 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-Oblique-35" d="M 1613 4147 
+L 1294 2491 
+L 2106 2491 
+Q 2584 2491 2879 2755 
+Q 3175 3019 3175 3444 
+Q 3175 3784 2976 3965 
+Q 2778 4147 2406 4147 
+L 1613 4147 
+z
+M 2772 2241 
+Q 2972 2194 3105 2009 
+Q 3238 1825 3413 1275 
+L 3809 0 
+L 3144 0 
+L 2778 1197 
+Q 2638 1659 2453 1815 
+Q 2269 1972 1888 1972 
+L 1191 1972 
+L 806 0 
+L 172 0 
+L 1081 4666 
+L 2503 4666 
+Q 3150 4666 3495 4373 
+Q 3841 4081 3841 3531 
+Q 3841 3044 3547 2687 
+Q 3253 2331 2772 2241 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-5d" transform="translate(0 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-44" transform="translate(52.490234 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-50" transform="translate(113.769531 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-44" transform="translate(211.181641 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-51" transform="translate(272.460938 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-3" transform="translate(335.839844 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-12" transform="translate(367.626953 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-3" transform="translate(401.318359 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-37" transform="translate(433.105469 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-35" transform="translate(494.189453 -14.906201) scale(0.7)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p5-35-kapi-matplotlib.axis_2">
+    <g id="p5-35-kapi-text_7">
+     <!-- süzgece giren gürültü akımı -->
+     <g transform="translate(16.318125 195.964531) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p5-35-kapi-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-be" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+M 2278 4850 
+L 2912 4850 
+L 2912 4219 
+L 2278 4219 
+L 2278 4850 
+z
+M 1056 4850 
+L 1690 4850 
+L 1690 4219 
+L 1056 4219 
+L 1056 4850 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-4a" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-f3" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 891 3584 
+L 891 3584 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-56"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-be" transform="translate(52.09375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-5d" transform="translate(115.46875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4a" transform="translate(167.953125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-48" transform="translate(231.4375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-46" transform="translate(292.96875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-48" transform="translate(347.953125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-3" transform="translate(409.484375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4a" transform="translate(441.265625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4c" transform="translate(504.75 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-55" transform="translate(532.53125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-48" transform="translate(571.4375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-51" transform="translate(632.96875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-3" transform="translate(696.34375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4a" transform="translate(728.125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-be" transform="translate(791.609375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-55" transform="translate(854.984375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-be" transform="translate(896.09375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4f" transform="translate(959.46875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-57" transform="translate(987.25 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-be" transform="translate(1026.453125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-3" transform="translate(1089.828125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-44" transform="translate(1121.609375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4e" transform="translate(1182.890625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-f3" transform="translate(1240.796875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-50" transform="translate(1268.578125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-f3" transform="translate(1365.984375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p5-35-kapi-line2d_6">
+    <path d="M 36.769402 95.346321 
+L 37.109038 74.938214 
+L 37.448674 95.995695 
+L 37.78831 166.029707 
+L 38.127947 71.348285 
+L 38.467583 91.025325 
+L 38.807219 133.181686 
+L 39.146855 85.24872 
+L 39.486491 94.532276 
+L 39.826127 97.552113 
+L 40.165764 108.943408 
+L 40.5054 86.723705 
+L 40.845036 141.73451 
+L 41.184672 117.146033 
+L 41.524308 130.830895 
+L 41.863944 84.488696 
+L 42.203581 108.45897 
+L 42.543217 122.699849 
+L 42.882853 143.68319 
+L 43.222489 121.18802 
+L 43.562125 110.161902 
+L 104.356997 110.161902 
+L 104.696633 31.775056 
+L 105.03627 23.559101 
+L 105.375906 155.809825 
+L 105.715542 94.178901 
+L 106.055178 139.027128 
+L 106.394814 111.172371 
+L 106.73445 164.421172 
+L 107.074087 30.115289 
+L 107.413723 151.711709 
+L 108.092995 88.662768 
+L 108.432631 137.923551 
+L 108.772267 120.421493 
+L 109.111904 134.325771 
+L 109.45154 115.883513 
+L 109.791176 160.344371 
+L 110.130812 128.938939 
+L 110.470448 119.031632 
+L 110.810084 124.469108 
+L 111.14972 107.73154 
+L 111.489357 110.161902 
+L 172.284229 110.161902 
+L 172.623865 169.022527 
+L 172.963501 133.818733 
+L 173.303137 130.535074 
+L 173.642773 24.955136 
+L 173.98241 178.720708 
+L 174.322046 86.041314 
+L 174.661682 69.772025 
+L 175.001318 93.968385 
+L 175.340954 59.496476 
+L 175.68059 153.150386 
+L 176.020226 207.919134 
+L 176.359863 77.287563 
+L 176.699499 161.42839 
+L 177.039135 124.155029 
+L 177.378771 160.700346 
+L 177.718407 65.046831 
+L 178.058043 73.071945 
+L 178.39768 141.031835 
+L 178.737316 71.428198 
+L 179.076952 104.96261 
+L 179.416588 110.161902 
+L 240.21146 110.161902 
+L 240.551096 146.801764 
+L 241.230369 28.879261 
+L 241.570005 93.592237 
+L 241.909641 96.841308 
+L 242.249277 30.389366 
+L 242.588913 111.133852 
+L 242.928549 123.413405 
+L 243.268186 170.749455 
+L 243.607822 132.155474 
+L 243.947458 16.758054 
+L 244.287094 171.113542 
+L 244.62673 109.682101 
+L 244.966366 170.538471 
+L 245.306003 104.654003 
+L 245.645639 72.107475 
+L 245.985275 120.60742 
+L 246.324911 78.851099 
+L 246.664547 79.258522 
+L 247.004183 90.997449 
+L 247.34382 110.161902 
+L 308.138692 110.161902 
+L 308.138692 110.161902 
+" clip-path="url(#p5-35-kapi-pa69ba9dca7)" style="fill: none; stroke: #ff4a1c; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-patch_3">
+    <path d="M 23.200938 217.477188 
+L 23.200938 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-patch_4">
+    <path d="M 23.200938 217.477188 
+L 321.707156 217.477188 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="p5-35-kapi-axes_2">
+   <g id="p5-35-kapi-patch_5">
+    <path d="M 386.411844 217.477188 
+L 657.781133 217.477188 
+L 657.781133 7.2 
+L 386.411844 7.2 
+L 386.411844 217.477188 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p5-35-kapi-matplotlib.axis_3">
+    <g id="p5-35-kapi-xtick_6">
+     <g id="p5-35-kapi-line2d_7">
+      <g>
+       <use xlink:href="#p5-35-kapi-m276aca90fd" x="500.240922" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-text_8">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g transform="translate(486.140922 235.637188) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-DejaVuSans-c9c" d="M 678 2272 
+L 4684 2272 
+L 4684 1741 
+L 678 1741 
+L 678 2272 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-c9c" transform="translate(128.203125 41.965625) scale(0.7)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-14" transform="translate(186.855469 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_7">
+     <g id="p5-35-kapi-line2d_8">
+      <g>
+       <use xlink:href="#p5-35-kapi-m276aca90fd" x="645.446166" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-text_9">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g transform="translate(634.886166 235.757188) scale(0.12 -0.12)">
+       <use xlink:href="#p5-35-kapi-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-13" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_8">
+     <g id="p5-35-kapi-line2d_9">
+      <defs>
+       <path id="p5-35-kapi-md410e3b311" d="M 0 0 
+L 0 2 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="398.746811" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_9">
+     <g id="p5-35-kapi-line2d_10">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="424.316186" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_10">
+     <g id="p5-35-kapi-line2d_11">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="442.457945" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_11">
+     <g id="p5-35-kapi-line2d_12">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="456.529788" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_12">
+     <g id="p5-35-kapi-line2d_13">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="468.02732" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_13">
+     <g id="p5-35-kapi-line2d_14">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="477.748345" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_14">
+     <g id="p5-35-kapi-line2d_15">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="486.169079" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_15">
+     <g id="p5-35-kapi-line2d_16">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="493.596694" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_16">
+     <g id="p5-35-kapi-line2d_17">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="543.952056" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_17">
+     <g id="p5-35-kapi-line2d_18">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="569.52143" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_18">
+     <g id="p5-35-kapi-line2d_19">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="587.66319" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_19">
+     <g id="p5-35-kapi-line2d_20">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="601.735032" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_20">
+     <g id="p5-35-kapi-line2d_21">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="613.232564" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_21">
+     <g id="p5-35-kapi-line2d_22">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="622.953589" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_22">
+     <g id="p5-35-kapi-line2d_23">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="631.374324" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-xtick_23">
+     <g id="p5-35-kapi-line2d_24">
+      <g>
+       <use xlink:href="#p5-35-kapi-md410e3b311" x="638.801938" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-text_10">
+     <!-- $t_{ov}/T_R$ -->
+     <g transform="translate(505.716489 251.757188) scale(0.12 -0.12)">
+      <defs>
+       <path id="p5-35-kapi-DejaVuSans-Oblique-57" d="M 2706 3500 
+L 2619 3053 
+L 1472 3053 
+L 1100 1153 
+Q 1081 1047 1072 975 
+Q 1063 903 1063 863 
+Q 1063 663 1183 572 
+Q 1303 481 1569 481 
+L 2150 481 
+L 2053 0 
+L 1503 0 
+Q 991 0 739 200 
+Q 488 400 488 806 
+Q 488 878 497 964 
+Q 506 1050 525 1153 
+L 897 3053 
+L 409 3053 
+L 500 3500 
+L 978 3500 
+L 1172 4494 
+L 1747 4494 
+L 1556 3500 
+L 2706 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-Oblique-52" d="M 1625 -91 
+Q 1009 -91 651 289 
+Q 294 669 294 1325 
+Q 294 1706 417 2101 
+Q 541 2497 738 2766 
+Q 1047 3184 1428 3384 
+Q 1809 3584 2291 3584 
+Q 2888 3584 3255 3212 
+Q 3622 2841 3622 2241 
+Q 3622 1825 3500 1412 
+Q 3378 1000 3181 728 
+Q 2875 309 2494 109 
+Q 2113 -91 1625 -91 
+z
+M 891 1344 
+Q 891 869 1089 633 
+Q 1288 397 1691 397 
+Q 2269 397 2648 901 
+Q 3028 1406 3028 2181 
+Q 3028 2634 2825 2865 
+Q 2622 3097 2228 3097 
+Q 1903 3097 1650 2945 
+Q 1397 2794 1197 2484 
+Q 1050 2253 970 1956 
+Q 891 1659 891 1344 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-Oblique-59" d="M 459 3500 
+L 1069 3500 
+L 1581 525 
+L 3256 3500 
+L 3866 3500 
+L 1875 0 
+L 1100 0 
+L 459 3500 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-57" transform="translate(0 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-52" transform="translate(39.208984 -14.906201) scale(0.7)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-59" transform="translate(82.036133 -14.906201) scale(0.7)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-12" transform="translate(126.196289 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-37" transform="translate(159.887695 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-35" transform="translate(220.97168 -14.906201) scale(0.7)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p5-35-kapi-matplotlib.axis_4">
+    <g id="p5-35-kapi-ytick_1">
+     <g id="p5-35-kapi-line2d_25">
+      <defs>
+       <path id="p5-35-kapi-me62696913e" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p5-35-kapi-me62696913e" x="386.411844" y="129.273919" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-text_11">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g transform="translate(351.211844 134.853919) scale(0.12 -0.12)">
+       <use xlink:href="#p5-35-kapi-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-c9c" transform="translate(128.203125 41.965625) scale(0.7)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-14" transform="translate(186.855469 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_2">
+     <g id="p5-35-kapi-line2d_26">
+      <g>
+       <use xlink:href="#p5-35-kapi-me62696913e" x="386.411844" y="16.758054" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-text_12">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g transform="translate(358.291844 22.398054) scale(0.12 -0.12)">
+       <use xlink:href="#p5-35-kapi-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p5-35-kapi-DejaVuSans-13" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_3">
+     <g id="p5-35-kapi-line2d_27">
+      <defs>
+       <path id="p5-35-kapi-m2efb81d8b1" d="M 0 0 
+L -2 0 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="207.919134" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_4">
+     <g id="p5-35-kapi-line2d_28">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="188.106073" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_5">
+     <g id="p5-35-kapi-line2d_29">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="174.048483" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_6">
+     <g id="p5-35-kapi-line2d_30">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="163.144569" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_7">
+     <g id="p5-35-kapi-line2d_31">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="154.235423" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_8">
+     <g id="p5-35-kapi-line2d_32">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="146.702847" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_9">
+     <g id="p5-35-kapi-line2d_33">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="140.177833" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_10">
+     <g id="p5-35-kapi-line2d_34">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="134.422363" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_11">
+     <g id="p5-35-kapi-line2d_35">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="95.403269" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_12">
+     <g id="p5-35-kapi-line2d_36">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="75.590208" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_13">
+     <g id="p5-35-kapi-line2d_37">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="61.532618" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_14">
+     <g id="p5-35-kapi-line2d_38">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="50.628704" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_15">
+     <g id="p5-35-kapi-line2d_39">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="41.719558" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_16">
+     <g id="p5-35-kapi-line2d_40">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="34.186982" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_17">
+     <g id="p5-35-kapi-line2d_41">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="27.661968" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-ytick_18">
+     <g id="p5-35-kapi-line2d_42">
+      <g>
+       <use xlink:href="#p5-35-kapi-m2efb81d8b1" x="386.411844" y="21.906498" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-text_13">
+     <!-- güç yoğunluğu / sürekli açıkken -->
+     <g transform="translate(344.329031 207.250156) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p5-35-kapi-DejaVuSans-a9" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+M 2310 0 
+Q 2481 -194 2565 -358 
+Q 2650 -522 2650 -672 
+Q 2650 -950 2462 -1092 
+Q 2275 -1234 1906 -1234 
+Q 1763 -1234 1627 -1215 
+Q 1491 -1197 1356 -1159 
+L 1356 -750 
+Q 1463 -803 1578 -826 
+Q 1694 -850 1841 -850 
+Q 2025 -850 2119 -775 
+Q 2213 -700 2213 -556 
+Q 2213 -463 2145 -327 
+Q 2078 -191 1938 0 
+L 2310 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-e1" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+M 1056 5025 
+L 1425 5025 
+Q 1459 4791 1610 4673 
+Q 1762 4556 2034 4556 
+Q 2303 4556 2453 4672 
+Q 2603 4788 2643 5025 
+L 3012 5025 
+Q 2981 4578 2734 4353 
+Q 2487 4128 2034 4128 
+Q 1581 4128 1334 4353 
+Q 1087 4578 1056 5025 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4a"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-be" transform="translate(63.484375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-a9" transform="translate(126.859375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-3" transform="translate(181.84375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-5c" transform="translate(213.625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-52" transform="translate(272.8125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-e1" transform="translate(334 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-58" transform="translate(397.484375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-51" transform="translate(460.859375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4f" transform="translate(524.234375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-58" transform="translate(552.015625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-e1" transform="translate(615.390625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-58" transform="translate(678.875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-3" transform="translate(742.25 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-12" transform="translate(774.03125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-3" transform="translate(807.71875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-56" transform="translate(839.5 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-be" transform="translate(891.59375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-55" transform="translate(954.96875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-48" transform="translate(993.875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4e" transform="translate(1055.40625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4f" transform="translate(1113.3125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4c" transform="translate(1141.09375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-3" transform="translate(1168.875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-44" transform="translate(1200.65625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-a9" transform="translate(1261.9375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-f3" transform="translate(1316.921875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4e" transform="translate(1344.703125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4e" transform="translate(1402.609375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-48" transform="translate(1456.953125 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-51" transform="translate(1518.484375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p5-35-kapi-line2d_43">
+    <path d="M 398.746811 207.919134 
+L 456.529788 163.144569 
+L 500.240922 129.273919 
+L 543.952056 95.403269 
+L 601.735032 50.628704 
+L 645.446166 16.758054 
+" clip-path="url(#p5-35-kapi-p21be800493)" style="fill: none; stroke: #888888; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-line2d_44">
+    <defs>
+     <path id="p5-35-kapi-mb70ca6b248" d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" style="stroke: #2f62ff"/>
+    </defs>
+    <g clip-path="url(#p5-35-kapi-p21be800493)">
+     <use xlink:href="#p5-35-kapi-mb70ca6b248" x="398.746811" y="207.396571" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-mb70ca6b248" x="456.529788" y="163.695652" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-mb70ca6b248" x="500.240922" y="130.004353" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-mb70ca6b248" x="543.952056" y="95.527078" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-mb70ca6b248" x="601.735032" y="51.201073" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-mb70ca6b248" x="645.446166" y="17.217339" style="fill: #2f62ff; stroke: #2f62ff"/>
+    </g>
+   </g>
+   <g id="p5-35-kapi-patch_6">
+    <path d="M 386.411844 217.477188 
+L 386.411844 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-patch_7">
+    <path d="M 386.411844 217.477188 
+L 657.781133 217.477188 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-legend_1">
+    <g id="p5-35-kapi-line2d_45">
+     <path d="M 397.211844 22.918125 
+L 409.211844 22.918125 
+L 421.211844 22.918125 
+" style="fill: none; stroke: #888888; stroke-width: 1.6; stroke-linecap: square"/>
+    </g>
+    <g id="p5-35-kapi-text_14">
+     <!-- $t_{ov}/T_R$ -->
+     <g transform="translate(430.811844 27.118125) scale(0.12 -0.12)">
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-57" transform="translate(0 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-52" transform="translate(39.208984 -14.906201) scale(0.7)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-59" transform="translate(82.036133 -14.906201) scale(0.7)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-12" transform="translate(126.196289 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-37" transform="translate(159.887695 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-Oblique-35" transform="translate(220.97168 -14.906201) scale(0.7)"/>
+     </g>
+    </g>
+    <g id="p5-35-kapi-line2d_46">
+     <g>
+      <use xlink:href="#p5-35-kapi-mb70ca6b248" x="409.211844" y="40.919063" style="fill: #2f62ff; stroke: #2f62ff"/>
+     </g>
+    </g>
+    <g id="p5-35-kapi-text_15">
+     <!-- benzetim -->
+     <g transform="translate(430.811844 45.119063) scale(0.12 -0.12)">
+      <defs>
+       <path id="p5-35-kapi-DejaVuSans-45" d="M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+M 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2969 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-45"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-48" transform="translate(63.484375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-51" transform="translate(125.015625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-5d" transform="translate(188.390625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-48" transform="translate(240.875 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-57" transform="translate(302.40625 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-4c" transform="translate(341.609375 0)"/>
+      <use xlink:href="#p5-35-kapi-DejaVuSans-50" transform="translate(369.390625 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5-35-kapi-pa69ba9dca7">
+   <rect x="23.200938" y="7.2" width="298.506219" height="210.277187"/>
+  </clipPath>
+  <clipPath id="p5-35-kapi-p21be800493">
+   <rect x="386.411844" y="7.2" width="271.36929" height="210.277187"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 1. Solda kapılanmış gürültü, sağda yoğunluğun açık kalma oranıyla değişimi.</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>\(t_{ov}/T_R\)</th>
+<th>Ölçülen oran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,02</td>
+<td>0,020</td>
+</tr>
+<tr>
+<td>0,05</td>
+<td>0,049</td>
+</tr>
+<tr>
+<td>0,1</td>
+<td>0,099</td>
+</tr>
+<tr>
+<td>0,5</td>
+<td>0,494</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Karesi değil kendisi: güç, açık kalınan süreyle orantılıdır.</p>
+<p><strong>2. Ölü bölgeyle çatışma.</strong> <a href="p4-26.html">Örtüşme</a> ölü bölgeyi kapatmak için gerekir, ama pompanın gürültüsünü, uyumsuzluktan gelen dalgalanmayı ve referans çıkıntısını da büyütür. Örneğimizde 0,5 ns yerine 1 ns seçmek pompanın titremesini 202'den 286 fs'ye çıkarırdı.</p>
+<p><strong>3. Beyaz için geçerli.</strong> \(1/f\) gürültüsü periyottan periyoda ilişkilidir. Orada alçak frekanstaki yoğunluk \((t_{ov}/T_R)^2\) ile ölçeklenir; kısa örtüşme kırpışmayı daha da çok azaltır.</p>
+<p><strong>4. Denetim listesi.</strong> (a) Harmonik sayısı artınca sonuç değişmemeli. (b) Tek yanlı/iki yanlı yoğunluk ve \(\mathcal L\) ile \(S_\phi\) arasındaki 3 dB her blokta aynı tanımla yazılmalı. (c) \(V_c\)'nin en alt, orta ve en üst değerlerinde yinelenmeli.</p>
+</blockquote>
+<h2 id="ozet">Özet</h2>
+<ul>
+<li>Periyodik çalışan blokların gürültüsü PSS ve ardından PNOISE ile bulunur.</li>
+<li>Pompanın beyaz gürültüsü \(t_{ov}/T_R\) ile ölçeklenir.</li>
+<li>Sonuçlar önceki derslerin aktarım işlevlerine girer ve toplam titreme hesaplanır.</li>
+</ul>
+<h2 id="kendini-sina">Kendini sına</h2>
+<ol>
+<li>\(T_R = 25\) ns, \(t_{ov} = 0{,}25\) ns: pompa gürültüsü sürekli açık haline göre kaç dB düşük?
+   <em>Cevap:</em> 20 dB.</li>
+<li>PFD benzetiminde neden iki girişe hizalı saat verilir?
+   <em>Cevap:</em> Kilitli durumda faz hatası sıfırdır; gürültü o çalışma koşulunda gerekir.</li>
+<li>VCO için vuruş frekansı neden \(f_R\) değildir?
+   <em>Cevap:</em> VCO tek başına kendi frekansında periyodiktir.</li>
+<li>Çıkışı \(V_c\) değerinde bir kaynağa bağlamazsak ne olur?
+   <em>Cevap:</em> Küçük uyumsuzluk akımı çıkışı bir besleme ucuna sürükler, pompa doğru çalışma noktasında kalmaz.</li>
+<li>Direnç gürültüsünü \(V_c\)'de ölçüp bir de direnç NTF'siyle çarparsak?
+   <em>Cevap:</em> Süzgeç iki kez sayılır, sonuç yanlış olur.</li>
+</ol></div>
+<div class="prose en"><h2 id="en-topic-of-the-lecture">Topic of the lecture</h2>
+<p>The calculations of the previous lecture took the noise of the sources as known. In a real design these values come from simulation, block by block.</p>
+<h2 id="en-why-is-ordinary-noise-analysis-not-enough">Why is ordinary noise analysis not enough?</h2>
+<p>Ordinary small-signal noise analysis needs a fixed operating point. The operating point of the PFD, pump, divider and VCO changes periodically. So the simulation has two steps:</p>
+<ol>
+<li><strong>Periodic steady state (PSS):</strong> the solution of the circuit over one period is found.</li>
+<li><strong>Periodic noise (PNOISE):</strong> the noise around that solution is calculated together with frequency folding.</li>
+</ol>
+<h2 id="en-setup-block-by-block">Setup block by block</h2>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Setup</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PFD + pump</td>
+<td>Aligned clocks at both inputs, beat frequency \(f_R\); output into a voltage source at the value of \(V_c\)</td>
+<td>Current noise (A²/Hz)</td>
+</tr>
+<tr>
+<td>Divider</td>
+<td>Input at the VCO frequency, output at \(f_R\)</td>
+<td>Phase noise</td>
+</tr>
+<tr>
+<td>Resistor</td>
+<td>Formula: \(4kTR\)</td>
+<td>Voltage noise</td>
+</tr>
+<tr>
+<td>VCO</td>
+<td>Beat frequency is its own oscillation frequency</td>
+<td>Phase noise relative to the carrier</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The noiseless 1 Ω resistor at the pump output is there to read the current.</li>
+<li>Pump noise is requested relative to DC (absolute), VCO noise relative to the first harmonic.</li>
+<li>If the resistor noise is measured at node \(V_c\), the filter is already included; then the NTF from \(V_c\) to the output is used.</li>
+</ul>
+<h2 id="en-pump-noise">Pump noise</h2>
+<p>In the locked loop the pump is on only during the overlap time \(t_{ov}\):</p>
+<p>$$S_{CP} \approx \frac{t_{ov}}{T_R}\,(S_{PMOS}+S_{NMOS})$$</p>
+<h2 id="en-our-own-notes">Our own notes</h2>
+<blockquote>
+<p><strong>1. Checking the formula.</strong> We gated white noise on for \(t_{ov}\) in every period and measured its density at low frequency:</p>
+</blockquote>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 664.981133 261.84" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p5-35-kapi-en-figure_1">
+  <g id="p5-35-kapi-en-patch_1">
+   <path d="M 0 261.84 
+L 664.981133 261.84 
+L 664.981133 0 
+L 0 0 
+L 0 261.84 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p5-35-kapi-en-axes_1">
+   <g id="p5-35-kapi-en-patch_2">
+    <path d="M 23.200938 217.477188 
+L 321.866263 217.477188 
+L 321.866263 7.2 
+L 23.200938 7.2 
+L 23.200938 217.477188 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p5-35-kapi-en-matplotlib.axis_1">
+    <g id="p5-35-kapi-en-xtick_1">
+     <g id="p5-35-kapi-en-line2d_1">
+      <defs>
+       <path id="p5-35-kapi-en-m6e2b1f2fb0" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m6e2b1f2fb0" x="36.776634" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-en-text_1">
+      <!-- 0 -->
+      <g transform="translate(32.959134 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-en-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_2">
+     <g id="p5-35-kapi-en-line2d_2">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m6e2b1f2fb0" x="104.740072" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-en-text_2">
+      <!-- 1 -->
+      <g transform="translate(100.922572 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-en-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-14"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_3">
+     <g id="p5-35-kapi-en-line2d_3">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m6e2b1f2fb0" x="172.703509" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-en-text_3">
+      <!-- 2 -->
+      <g transform="translate(168.886009 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-en-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-15"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_4">
+     <g id="p5-35-kapi-en-line2d_4">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m6e2b1f2fb0" x="240.666946" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-en-text_4">
+      <!-- 3 -->
+      <g transform="translate(236.849446 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-en-DejaVuSans-16" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-16"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_5">
+     <g id="p5-35-kapi-en-line2d_5">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m6e2b1f2fb0" x="308.630384" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-en-text_5">
+      <!-- 4 -->
+      <g transform="translate(304.812884 233.594375) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-en-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-17"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-text_6">
+     <!-- time / $T_R$ -->
+     <g transform="translate(146.3736 249.597188) scale(0.12 -0.12)">
+      <defs>
+       <path id="p5-35-kapi-en-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-Oblique-37" d="M 378 4666 
+L 4325 4666 
+L 4225 4134 
+L 2559 4134 
+L 1759 0 
+L 1125 0 
+L 1925 4134 
+L 275 4134 
+L 378 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-Oblique-35" d="M 1613 4147 
+L 1294 2491 
+L 2106 2491 
+Q 2584 2491 2879 2755 
+Q 3175 3019 3175 3444 
+Q 3175 3784 2976 3965 
+Q 2778 4147 2406 4147 
+L 1613 4147 
+z
+M 2772 2241 
+Q 2972 2194 3105 2009 
+Q 3238 1825 3413 1275 
+L 3809 0 
+L 3144 0 
+L 2778 1197 
+Q 2638 1659 2453 1815 
+Q 2269 1972 1888 1972 
+L 1191 1972 
+L 806 0 
+L 172 0 
+L 1081 4666 
+L 2503 4666 
+Q 3150 4666 3495 4373 
+Q 3841 4081 3841 3531 
+Q 3841 3044 3547 2687 
+Q 3253 2331 2772 2241 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-57" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4c" transform="translate(39.208984 0.015625)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-50" transform="translate(66.992188 0.015625)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-48" transform="translate(164.404297 0.015625)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(225.927734 0.015625)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-12" transform="translate(257.714844 0.015625)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(291.40625 0.015625)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-37" transform="translate(323.193359 0.015625)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-35" transform="translate(384.277344 -14.984326) scale(0.7)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p5-35-kapi-en-matplotlib.axis_2">
+    <g id="p5-35-kapi-en-text_7">
+     <!-- noise current into the filter -->
+     <g transform="translate(16.318125 192.864219) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p5-35-kapi-en-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-4b" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-13af" d="M 3431 3500 
+L 3431 0 
+L 2853 0 
+L 2853 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4316 967 4589 
+Q 1238 4863 1797 4863 
+L 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 3431 3500 
+z
+M 2853 4856 
+L 3431 4856 
+L 3431 4128 
+L 2853 4128 
+L 2853 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-51"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-52" transform="translate(63.375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4c" transform="translate(124.5625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-56" transform="translate(152.34375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-48" transform="translate(204.4375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(265.96875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-46" transform="translate(297.75 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-58" transform="translate(352.734375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-55" transform="translate(416.109375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-55" transform="translate(455.46875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-48" transform="translate(494.375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-51" transform="translate(555.90625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-57" transform="translate(619.28125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(658.484375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4c" transform="translate(690.265625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-51" transform="translate(718.046875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-57" transform="translate(781.421875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-52" transform="translate(820.625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(881.8125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-57" transform="translate(913.59375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4b" transform="translate(952.796875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-48" transform="translate(1016.171875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(1077.703125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-13af" transform="translate(1109.484375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4f" transform="translate(1172.46875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-57" transform="translate(1200.25 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-48" transform="translate(1239.453125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-55" transform="translate(1300.984375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p5-35-kapi-en-line2d_6">
+    <path d="M 36.776634 95.346321 
+L 37.116451 74.938214 
+L 37.456269 95.995695 
+L 37.796086 166.029707 
+L 38.135903 71.348285 
+L 38.47572 91.025325 
+L 38.815537 133.181686 
+L 39.155354 85.24872 
+L 39.495172 94.532276 
+L 39.834989 97.552113 
+L 40.174806 108.943408 
+L 40.514623 86.723705 
+L 40.85444 141.73451 
+L 41.194258 117.146033 
+L 41.534075 130.830895 
+L 41.873892 84.488696 
+L 42.213709 108.45897 
+L 42.553526 122.699849 
+L 42.893343 143.68319 
+L 43.233161 121.18802 
+L 43.572978 110.161902 
+L 104.400254 110.161902 
+L 104.740072 31.775056 
+L 105.079889 23.559101 
+L 105.419706 155.809825 
+L 105.759523 94.178901 
+L 106.09934 139.027128 
+L 106.439158 111.172371 
+L 106.778975 164.421172 
+L 107.118792 30.115289 
+L 107.458609 151.711709 
+L 108.138243 88.662768 
+L 108.478061 137.923551 
+L 108.817878 120.421493 
+L 109.157695 134.325771 
+L 109.497512 115.883513 
+L 109.837329 160.344371 
+L 110.177147 128.938939 
+L 110.516964 119.031632 
+L 110.856781 124.469108 
+L 111.196598 107.73154 
+L 111.536415 110.161902 
+L 172.363692 110.161902 
+L 172.703509 169.022527 
+L 173.043326 133.818733 
+L 173.383143 130.535074 
+L 173.722961 24.955136 
+L 174.062778 178.720708 
+L 174.402595 86.041314 
+L 174.742412 69.772025 
+L 175.082229 93.968385 
+L 175.422047 59.496476 
+L 175.761864 153.150386 
+L 176.101681 207.919134 
+L 176.441498 77.287563 
+L 176.781315 161.42839 
+L 177.121132 124.155029 
+L 177.46095 160.700346 
+L 177.800767 65.046831 
+L 178.140584 73.071945 
+L 178.480401 141.031835 
+L 178.820218 71.428198 
+L 179.160036 104.96261 
+L 179.499853 110.161902 
+L 240.327129 110.161902 
+L 240.666946 146.801764 
+L 241.346581 28.879261 
+L 241.686398 93.592237 
+L 242.026215 96.841308 
+L 242.366032 30.389366 
+L 242.70585 111.133852 
+L 243.045667 123.413405 
+L 243.385484 170.749455 
+L 243.725301 132.155474 
+L 244.065118 16.758054 
+L 244.404936 171.113542 
+L 244.744753 109.682101 
+L 245.08457 170.538471 
+L 245.424387 104.654003 
+L 245.764204 72.107475 
+L 246.104021 120.60742 
+L 246.443839 78.851099 
+L 246.783656 79.258522 
+L 247.123473 90.997449 
+L 247.46329 110.161902 
+L 308.290567 110.161902 
+L 308.290567 110.161902 
+" clip-path="url(#p5-35-kapi-en-p76ea000e0a)" style="fill: none; stroke: #ff4a1c; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-en-patch_3">
+    <path d="M 23.200938 217.477188 
+L 23.200938 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-en-patch_4">
+    <path d="M 23.200938 217.477188 
+L 321.866263 217.477188 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="p5-35-kapi-en-axes_2">
+   <g id="p5-35-kapi-en-patch_5">
+    <path d="M 386.267201 217.477188 
+L 657.781133 217.477188 
+L 657.781133 7.2 
+L 386.267201 7.2 
+L 386.267201 217.477188 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p5-35-kapi-en-matplotlib.axis_3">
+    <g id="p5-35-kapi-en-xtick_6">
+     <g id="p5-35-kapi-en-line2d_7">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m6e2b1f2fb0" x="500.156951" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-en-text_8">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g transform="translate(486.056951 235.637188) scale(0.12 -0.12)">
+       <defs>
+        <path id="p5-35-kapi-en-DejaVuSans-c9c" d="M 678 2272 
+L 4684 2272 
+L 4684 1741 
+L 678 1741 
+L 678 2272 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-c9c" transform="translate(128.203125 41.965625) scale(0.7)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-14" transform="translate(186.855469 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_7">
+     <g id="p5-35-kapi-en-line2d_8">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m6e2b1f2fb0" x="645.439591" y="217.477188" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-en-text_9">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g transform="translate(634.879591 235.757188) scale(0.12 -0.12)">
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-13" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_8">
+     <g id="p5-35-kapi-en-line2d_9">
+      <defs>
+       <path id="p5-35-kapi-en-m8756380afd" d="M 0 0 
+L 0 2 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="398.608743" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_9">
+     <g id="p5-35-kapi-en-line2d_10">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="424.191746" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_10">
+     <g id="p5-35-kapi-en-line2d_11">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="442.343176" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_11">
+     <g id="p5-35-kapi-en-line2d_12">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="456.422518" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_12">
+     <g id="p5-35-kapi-en-line2d_13">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="467.926179" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_13">
+     <g id="p5-35-kapi-en-line2d_14">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="477.652385" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_14">
+     <g id="p5-35-kapi-en-line2d_15">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="486.077608" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_15">
+     <g id="p5-35-kapi-en-line2d_16">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="493.509182" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_16">
+     <g id="p5-35-kapi-en-line2d_17">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="543.891383" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_17">
+     <g id="p5-35-kapi-en-line2d_18">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="569.474386" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_18">
+     <g id="p5-35-kapi-en-line2d_19">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="587.625816" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_19">
+     <g id="p5-35-kapi-en-line2d_20">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="601.705158" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_20">
+     <g id="p5-35-kapi-en-line2d_21">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="613.208819" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_21">
+     <g id="p5-35-kapi-en-line2d_22">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="622.935025" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_22">
+     <g id="p5-35-kapi-en-line2d_23">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="631.360248" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-xtick_23">
+     <g id="p5-35-kapi-en-line2d_24">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m8756380afd" x="638.791822" y="217.477188" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-text_10">
+     <!-- $t_{ov}/T_R$ -->
+     <g transform="translate(505.644167 251.757188) scale(0.12 -0.12)">
+      <defs>
+       <path id="p5-35-kapi-en-DejaVuSans-Oblique-57" d="M 2706 3500 
+L 2619 3053 
+L 1472 3053 
+L 1100 1153 
+Q 1081 1047 1072 975 
+Q 1063 903 1063 863 
+Q 1063 663 1183 572 
+Q 1303 481 1569 481 
+L 2150 481 
+L 2053 0 
+L 1503 0 
+Q 991 0 739 200 
+Q 488 400 488 806 
+Q 488 878 497 964 
+Q 506 1050 525 1153 
+L 897 3053 
+L 409 3053 
+L 500 3500 
+L 978 3500 
+L 1172 4494 
+L 1747 4494 
+L 1556 3500 
+L 2706 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-Oblique-52" d="M 1625 -91 
+Q 1009 -91 651 289 
+Q 294 669 294 1325 
+Q 294 1706 417 2101 
+Q 541 2497 738 2766 
+Q 1047 3184 1428 3384 
+Q 1809 3584 2291 3584 
+Q 2888 3584 3255 3212 
+Q 3622 2841 3622 2241 
+Q 3622 1825 3500 1412 
+Q 3378 1000 3181 728 
+Q 2875 309 2494 109 
+Q 2113 -91 1625 -91 
+z
+M 891 1344 
+Q 891 869 1089 633 
+Q 1288 397 1691 397 
+Q 2269 397 2648 901 
+Q 3028 1406 3028 2181 
+Q 3028 2634 2825 2865 
+Q 2622 3097 2228 3097 
+Q 1903 3097 1650 2945 
+Q 1397 2794 1197 2484 
+Q 1050 2253 970 1956 
+Q 891 1659 891 1344 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-Oblique-59" d="M 459 3500 
+L 1069 3500 
+L 1581 525 
+L 3256 3500 
+L 3866 3500 
+L 1875 0 
+L 1100 0 
+L 459 3500 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-57" transform="translate(0 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-52" transform="translate(39.208984 -14.906201) scale(0.7)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-59" transform="translate(82.036133 -14.906201) scale(0.7)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-12" transform="translate(126.196289 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-37" transform="translate(159.887695 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-35" transform="translate(220.97168 -14.906201) scale(0.7)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p5-35-kapi-en-matplotlib.axis_4">
+    <g id="p5-35-kapi-en-ytick_1">
+     <g id="p5-35-kapi-en-line2d_25">
+      <defs>
+       <path id="p5-35-kapi-en-m471e15251e" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m471e15251e" x="386.267201" y="129.273919" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-en-text_11">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g transform="translate(351.067201 134.853919) scale(0.12 -0.12)">
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-c9c" transform="translate(128.203125 41.965625) scale(0.7)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-14" transform="translate(186.855469 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_2">
+     <g id="p5-35-kapi-en-line2d_26">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-m471e15251e" x="386.267201" y="16.758054" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p5-35-kapi-en-text_12">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g transform="translate(358.147201 22.398054) scale(0.12 -0.12)">
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p5-35-kapi-en-DejaVuSans-13" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_3">
+     <g id="p5-35-kapi-en-line2d_27">
+      <defs>
+       <path id="p5-35-kapi-en-me26590d40b" d="M 0 0 
+L -2 0 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="207.919134" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_4">
+     <g id="p5-35-kapi-en-line2d_28">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="188.106073" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_5">
+     <g id="p5-35-kapi-en-line2d_29">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="174.048483" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_6">
+     <g id="p5-35-kapi-en-line2d_30">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="163.144569" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_7">
+     <g id="p5-35-kapi-en-line2d_31">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="154.235423" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_8">
+     <g id="p5-35-kapi-en-line2d_32">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="146.702847" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_9">
+     <g id="p5-35-kapi-en-line2d_33">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="140.177833" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_10">
+     <g id="p5-35-kapi-en-line2d_34">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="134.422363" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_11">
+     <g id="p5-35-kapi-en-line2d_35">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="95.403269" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_12">
+     <g id="p5-35-kapi-en-line2d_36">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="75.590208" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_13">
+     <g id="p5-35-kapi-en-line2d_37">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="61.532618" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_14">
+     <g id="p5-35-kapi-en-line2d_38">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="50.628704" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_15">
+     <g id="p5-35-kapi-en-line2d_39">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="41.719558" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_16">
+     <g id="p5-35-kapi-en-line2d_40">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="34.186982" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_17">
+     <g id="p5-35-kapi-en-line2d_41">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="27.661968" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-ytick_18">
+     <g id="p5-35-kapi-en-line2d_42">
+      <g>
+       <use xlink:href="#p5-35-kapi-en-me26590d40b" x="386.267201" y="21.906498" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-text_13">
+     <!-- power density / always on -->
+     <g transform="translate(344.184388 190.610469) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p5-35-kapi-en-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-5a" d="M 269 3500 
+L 844 3500 
+L 1563 769 
+L 2278 3500 
+L 2956 3500 
+L 3675 769 
+L 4391 3500 
+L 4966 3500 
+L 4050 0 
+L 3372 0 
+L 2619 2869 
+L 1863 0 
+L 1184 0 
+L 269 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+       <path id="p5-35-kapi-en-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-53"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-52" transform="translate(63.484375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-5a" transform="translate(124.671875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-48" transform="translate(206.453125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-55" transform="translate(267.984375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(309.09375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-47" transform="translate(340.875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-48" transform="translate(404.359375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-51" transform="translate(465.890625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-56" transform="translate(529.265625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4c" transform="translate(581.359375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-57" transform="translate(609.140625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-5c" transform="translate(648.34375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(707.53125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-12" transform="translate(739.3125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(773 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-44" transform="translate(804.78125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4f" transform="translate(866.0625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-5a" transform="translate(893.84375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-44" transform="translate(975.625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-5c" transform="translate(1036.90625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-56" transform="translate(1096.09375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-3" transform="translate(1148.1875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-52" transform="translate(1179.96875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-51" transform="translate(1241.15625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p5-35-kapi-en-line2d_43">
+    <path d="M 398.608743 207.919134 
+L 456.422518 163.144569 
+L 500.156951 129.273919 
+L 543.891383 95.403269 
+L 601.705158 50.628704 
+L 645.439591 16.758054 
+" clip-path="url(#p5-35-kapi-en-pbf7ef7753a)" style="fill: none; stroke: #888888; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-en-line2d_44">
+    <defs>
+     <path id="p5-35-kapi-en-m1e38f38db8" d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" style="stroke: #2f62ff"/>
+    </defs>
+    <g clip-path="url(#p5-35-kapi-en-pbf7ef7753a)">
+     <use xlink:href="#p5-35-kapi-en-m1e38f38db8" x="398.608743" y="207.396571" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-en-m1e38f38db8" x="456.422518" y="163.695652" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-en-m1e38f38db8" x="500.156951" y="130.004353" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-en-m1e38f38db8" x="543.891383" y="95.527078" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-en-m1e38f38db8" x="601.705158" y="51.201073" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#p5-35-kapi-en-m1e38f38db8" x="645.439591" y="17.217339" style="fill: #2f62ff; stroke: #2f62ff"/>
+    </g>
+   </g>
+   <g id="p5-35-kapi-en-patch_6">
+    <path d="M 386.267201 217.477188 
+L 386.267201 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-en-patch_7">
+    <path d="M 386.267201 217.477188 
+L 657.781133 217.477188 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p5-35-kapi-en-legend_1">
+    <g id="p5-35-kapi-en-line2d_45">
+     <path d="M 397.067201 22.918125 
+L 409.067201 22.918125 
+L 421.067201 22.918125 
+" style="fill: none; stroke: #888888; stroke-width: 1.6; stroke-linecap: square"/>
+    </g>
+    <g id="p5-35-kapi-en-text_14">
+     <!-- $t_{ov}/T_R$ -->
+     <g transform="translate(430.667201 27.118125) scale(0.12 -0.12)">
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-57" transform="translate(0 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-52" transform="translate(39.208984 -14.906201) scale(0.7)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-59" transform="translate(82.036133 -14.906201) scale(0.7)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-12" transform="translate(126.196289 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-37" transform="translate(159.887695 0.09375)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-Oblique-35" transform="translate(220.97168 -14.906201) scale(0.7)"/>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-line2d_46">
+     <g>
+      <use xlink:href="#p5-35-kapi-en-m1e38f38db8" x="409.067201" y="40.919063" style="fill: #2f62ff; stroke: #2f62ff"/>
+     </g>
+    </g>
+    <g id="p5-35-kapi-en-text_15">
+     <!-- simulation -->
+     <g transform="translate(430.667201 45.119063) scale(0.12 -0.12)">
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-56"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4c" transform="translate(52.09375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-50" transform="translate(79.875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-58" transform="translate(177.28125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4f" transform="translate(240.65625 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-44" transform="translate(268.4375 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-57" transform="translate(329.71875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-4c" transform="translate(368.921875 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-52" transform="translate(396.703125 0)"/>
+      <use xlink:href="#p5-35-kapi-en-DejaVuSans-51" transform="translate(457.890625 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5-35-kapi-en-p76ea000e0a">
+   <rect x="23.200938" y="7.2" width="298.665326" height="210.277187"/>
+  </clipPath>
+  <clipPath id="p5-35-kapi-en-pbf7ef7753a">
+   <rect x="386.267201" y="7.2" width="271.513933" height="210.277187"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 1. Gated noise on the left, the density versus the on ratio on the right.</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>\(t_{ov}/T_R\)</th>
+<th>Measured ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.02</td>
+<td>0.020</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>0.049</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>0.099</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.494</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The ratio itself, not its square: power is proportional to the time spent on.</p>
+<p><strong>2. Conflict with the dead zone.</strong> <a href="p4-26.html">Overlap</a> is needed to close the dead zone, but it also raises the pump noise, the ripple from mismatch and the reference spur. In our example, choosing 1 ns instead of 0.5 ns would raise the pump jitter from 202 to 286 fs.</p>
+<p><strong>3. Valid for white noise.</strong> \(1/f\) noise is correlated from period to period. There the low-frequency density scales with \((t_{ov}/T_R)^2\); a short overlap reduces flicker even more.</p>
+<p><strong>4. Checklist.</strong> (a) The result must not change when the number of harmonics grows. (b) One-sided or two-sided density and the 3 dB between \(\mathcal L\) and \(S_\phi\) must be written with the same definition in every block. (c) Repeat at the lowest, middle and highest values of \(V_c\).</p>
+</blockquote>
+<h2 id="en-summary">Summary</h2>
+<ul>
+<li>The noise of periodically operating blocks is found with PSS and then PNOISE.</li>
+<li>The white noise of the pump scales with \(t_{ov}/T_R\).</li>
+<li>The results enter the transfer functions of the previous lectures and the total jitter is calculated.</li>
+</ul>
+<h2 id="en-test-yourself">Test yourself</h2>
+<ol>
+<li>\(T_R = 25\) ns, \(t_{ov} = 0.25\) ns: how many dB lower is the pump noise than when always on?
+   <em>Answer:</em> 20 dB.</li>
+<li>Why are aligned clocks applied to both inputs in the PFD simulation?
+   <em>Answer:</em> In lock the phase error is zero; the noise is needed in that operating condition.</li>
+<li>Why is the beat frequency for the VCO not \(f_R\)?
+   <em>Answer:</em> On its own the VCO is periodic at its own frequency.</li>
+<li>What happens if we do not connect the output to a source at the value of \(V_c\)?
+   <em>Answer:</em> A small mismatch current drags the output to a supply rail and the pump leaves its proper operating point.</li>
+<li>If we measure the resistor noise at \(V_c\) and then also multiply by the resistor NTF?
+   <em>Answer:</em> The filter is counted twice and the result is wrong.</li>
+</ol></div>
+<p class="meta credit"><span class="tr">Bu notlar Prof. Saurabh Saxena'nın (IIT Madras) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.</span><span class="en">These are my own study notes written while watching Prof. Saurabh Saxena's (IIT Madras) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video.</span></p>
+<div class="post-nav"><a href="p5-34.html">← <span class="tr">Yük Pompalı PLL&#x27;de Gürültü Analizi III: Bant Genişliğini Seçmek</span><span class="en">Noise Analysis in the Charge-Pump PLL III: Choosing the Bandwidth</span></a><a href="index.html"><span class="tr">Ders listesi</span><span class="en">Lecture list</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
