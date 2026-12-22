@@ -33,7 +33,7 @@ if __name__ == '__main__':
     t = np.linspace(0, 2*np.pi, 400); fig, a = plt.subplots(figsize=(5.6, 5.6)); a.set_aspect('equal'); a.axis('off'); a.plot(np.cos(t), np.sin(t), color=GR, lw=1.3); a.plot([-1, 1], [0, 0], color=GR, lw=.6)
     for r in (.5, 1, 2): a.plot(r/(1 + r) + np.cos(t)/(1 + r), np.sin(t)/(1 + r), color=GR, lw=.5)
     for db, c in ((-15, COB), (-10, ACC), (-6, COB), (-3, COB)):
-        k = 10**(db/10); g = np.sqrt(k/(1 + k)); a.plot(g*np.cos(t), g*np.sin(t), color=c, lw=2.2); a.text(g*np.cos(2.0), g*np.sin(2.0) + .015, f'{db} dB'.replace('-', '−'), color=c, fontsize=10, ha='right', va='bottom')
+        k = 10**(db/10); g = np.sqrt(k/(1 + k)); a.plot(g*np.cos(t), g*np.sin(t), color=c, lw=2.2); a.text(0, g + .02, f'{db} dB'.replace('-', '−'), color=c, fontsize=10, ha='center', va='bottom')
     save_mpl(fig, str(OUT / f'pg-06-smith{SUF}.svg'))
     # geri çekilme
     i = np.linspace(.04, 1, 400); z = np.minimum(.5/i, 2); v = i*z/.5; Pb = i**2*z; Pc = (z - 1)**2/(4*z)*Pb; eb = np.pi/4*v; P = Pb + Pc; bo = 10*np.log10(P/P[-1]); fig, a = plt.subplots(figsize=(7.6, 4)); b = np.linspace(0, 14, 100)
@@ -43,4 +43,4 @@ if __name__ == '__main__':
         for r, f in ((0, 0), (.3, 0), (.3, 90), (.5, 200)):
             za, zb, pb, pc, po = coupler(r, np.radians(f)); g = abs((za - 50)/(za + 50))**2; print(r, f, 'Z', za.round(2), zb.round(2), 'Pb', pb.round(3), 'Pc', pc.round(3), 'cikis', po.round(3), 'toplam', (pb + pc).round(3), 'oran', (pc/pb).round(4), (g/(1 - g)).round(4))
         for d in (-15, -10, -6, -3): k = 10**(d/10); g = np.sqrt(k/(1 + k)); print(d, g.round(3), 50*(1 - g)/(1 + g), 50*(1 + g)/(1 - g))
-        e = P/(Pb/eb + Pc/.5); print('CSP oran tepe', Pc[-1]/Pb[-1], [(q, np.interp(q, bo, 100*e).round(1), (78.54*10**(q/20)).round(1)) for q in (0, -3, -6, -8, -10)], 'sabit gerilim siniri', bo[np.argmin(abs(i - .25))])
+        e = P/(Pb/eb + Pc/.5); print('CSP oran tepe', Pc[-1]/Pb[-1], [(q, np.interp(q, bo, 100*e).round(1), round(78.54*10**(q/20), 1)) for q in (0, -3, -6, -8, -10)], 'sabit gerilim siniri', bo[np.argmin(abs(i - .25))])
