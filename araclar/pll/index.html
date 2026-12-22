@@ -711,7 +711,9 @@ const hepsi=[tit,kil,tip,yak,alg,bol,tas,orn,olu,cik,gur,ara,hal,hcr,tam,bes,pfd
 // ekrana yaklaşan modül hesaplanır; dil değişince görünenler yenilenir, kalanlar sırası gelince
 const taze=new Set(),goz=new IntersectionObserver(z=>{for(const q of z)if(q.isIntersecting&&!taze.has(q.target.id)){taze.add(q.target.id);yap(hepsi.find(f=>f.name===q.target.id))}},{rootMargin:'600px 0px'});
 hepsi.forEach(f=>goz.observe($('#'+f.name)));
-document.addEventListener('langchange',()=>{const v=[...taze];taze.clear();v.forEach(id=>{const e=$('#'+id),r=e.getBoundingClientRect();if(r.bottom>-600&&r.top<innerHeight+600){taze.add(id);yap(hepsi.find(f=>f.name===id))}else{goz.unobserve(e);goz.observe(e)}})});
+// boşta kalan zamanda gerisi de sırayla hesaplanır; gözlemci çalışmasa da sayfa dolar
+let sira=0;const kalan=()=>{clearTimeout(sira);const f=hepsi.find(f=>!taze.has(f.name));if(f){sira=setTimeout(()=>{if(!taze.has(f.name)){taze.add(f.name);yap(f)}kalan()},40)}};setTimeout(kalan,300);
+document.addEventListener('langchange',()=>{const v=[...taze];taze.clear();v.forEach(id=>{const e=$('#'+id),r=e.getBoundingClientRect();if(r.bottom>-600&&r.top<innerHeight+600){taze.add(id);yap(hepsi.find(f=>f.name===id))}else{goz.unobserve(e);goz.observe(e)}});kalan()});
 }</script>
 </div>
 </main>
