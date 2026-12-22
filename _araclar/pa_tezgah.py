@@ -60,11 +60,11 @@ def tezgah(t, b):
     body += sec("aci", "1", "İletim açısı: A, AB, B ve C", "Conduction angle: A, AB, B and C",
                 "Sakin akım iletim açısını belirler. Drain akımı örneklenip Fourier bileşenlerine ayrılır ve kapalı formüllerle karşılaştırılır; harmonikler kısa devre sayılır. İkinci grafikte kutuplama ve yük sabit tutulup sürüş azaltılır: tepe verimi yüksek olan sınıf, geri çekilmede de daha iyidir.",
                 "The quiescent current sets the conduction angle. The drain current is sampled, split into Fourier components and compared with the closed-form expressions; harmonics are assumed shorted. In the second plot bias and load stay fixed while the drive is reduced: the class with the higher peak efficiency also does better in back-off.",
-                "", 190,
+                _seg("aS", [(k, t(k + " sınıfı", "Class " + k)) for k in ("A", "AB", "B", "C")]), 190,
                 _f("aV", "V<sub>DD</sub> (V)", 5) + _f("aVk", "V<sub>k</sub> (V)", 0) + _f("aI", "I<sub>max</sub> (mA)", 500)
                 + _f("aIq", "I<sub>Q</sub> (mA)", 125) + _f("aBo", t("Geri çekilme (dB)", "Back-off (dB)"), 6),
                 [("aciP1", 300), ("aciP2", 300)], ["PA-01", "PA-02", "PG-03"],
-                "Eksi I<sub>Q</sub> C sınıfıdır: kutuplama eşiğin altındadır.", "A negative I<sub>Q</sub> means class C: the bias is below threshold.")
+                "Düğmeler I<sub>Q</sub>'yu ayarlar: A için I<sub>max</sub>/2, AB için I<sub>max</sub>/4, B için 0, C için −I<sub>max</sub>/4. Ara değerleri elle yazabilirsin; düğme girilen değerin sınıfını gösterir. Eksi I<sub>Q</sub>, kutuplamanın eşiğin altında olduğu anlamına gelir.", "The buttons set I<sub>Q</sub>: I<sub>max</sub>/2 for A, I<sub>max</sub>/4 for AB, 0 for B and −I<sub>max</sub>/4 for C. You can also type any value in between; the highlighted button follows it. A negative I<sub>Q</sub> means the bias is below threshold.")
 
     body += sec("fsin", "2", "F sınıfı: harmonikle biçimlendirme", "Class F: harmonic shaping",
                 "Akım yarım sinüs, gerilime ise tek harmonikler eklenir. Sayfa, gerilim sıfırın altına inmeden temel bileşeni en büyük yapan harmonik oranlarını arayarak bulur ve kapalı formülle karşılaştırır. Üçüncü harmonik işin çoğunu yapar; sonrakiler giderek daha az kazandırır.",
@@ -221,9 +221,14 @@ function aci(){const Vd=P('#aV',5),Vk=P('#aVk',0),Im=P('#aI',500)/1e3,Iq=Math.mi
  plot($('#aciP2'),{x0:-14,x1:0,y0:0,y1:85,xl:T('tepe güce göre çıkış (dB)','output relative to peak (dB)'),yl:T('drain verimi (%)','drain efficiency (%)'),lgl:1,s:[{x:b.map(z=>-z),y:me,c:'s2',l:T('seçilen','selected')},{x:b.map(z=>-z),y:cur(0),c:'s1',l:T('B sınıfı','class B')},{x:b.map(z=>-z),y:cur(Im/2),c:'s3',l:T('A sınıfı','class A')}],v:[{v:-bo,c:'vm'}]});
  let hot=0,hp=0;for(let z=0;z<=14;z+=0.1){const e=bo_eff(Iq,p,z,V1,Vd),h=e.pdc-e.pout;if(h>hp){hp=h;hot=z}}if(Iq*Vd>hp){hp=Iq*Vd;hot=99}
  const cls=al>TAU-1e-6?'A':al>PI+1e-3?'AB':al>PI-1e-3?'B':'C',e=bo_eff(Iq,p,bo,V1,Vd);
+ $$('#aS button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===cls));
  draw('#aciSch',190,core()+Z.w([78,70],[120,70])+Z.ch(120,70,30,'')+Z.w([150,70],[250,70])+Z.dot(190,70)+Z.w([190,70],[190,82])+Z.box(166,82,48,34,'f₀')+Z.w([190,116],[190,130])+Z.gnd(190,130)+Z.w([250,70],[250,80])+Z.rv(250,80,46,'')+Z.w([250,126],[250,130])+Z.gnd(250,130)+Z.t(206,58,'R = '+fx(R,1)+' Ω')+Z.t(104,176,T('harmonikler kısa devre','harmonics shorted'),'cap')+Z.t(8,176,T(cls+' sınıfı','class '+cls),'ttl'));
  $('#aciOut').innerHTML=kv(T('Sınıf ve iletim açısı','Class and conduction angle'),cls+' · '+fx(deg(al),0)+'°')+kv2('I<sub>DC</sub>',fx(hI0*1e3,1)+' mA',fx(I0*1e3,1)+' mA')+kv2('I₁',fx(hI1*1e3,1)+' mA',fx(I1*1e3,1)+' mA')+kv('R<sub>opt</sub> = (V<sub>DD</sub> − V<sub>k</sub>)/I₁',fx(R,1)+' Ω')
   +kv('P<sub>out</sub>',fx(dbm(Pm),2)+' dBm · '+eng(Pm,'W'))+kv2(T('Drain verimi','Drain efficiency'),pct(V1*hI1/2/(hI0*Vd)),pct(eta))+kv(fx(bo,1)+' dB '+T('geride verim','back-off efficiency'),pct(e.eta))+kv(T('En çok ısındığı yer','Hottest point'),(hot>90?T('sürüş yokken','with no drive'):fx(hot,1)+' dB '+T('geride','back-off'))+' · '+eng(hp,'W'))}
+// sınıf düğmeleri I_Q'yu yazar; I_max değişince I_Q/I_max oranı (ve sınıf) korunur
+let aQ=0.25;const aSet=()=>{$('#aIq').value=+(aQ*P('#aI',500)).toFixed(2)};
+$$('#aS button').forEach(x=>x.addEventListener('click',()=>{aQ={A:0.5,AB:0.25,B:0,C:-0.25}[x.dataset.v];aSet();aci()}));
+$('#aIq').addEventListener('input',()=>{aQ=P('#aIq',125)/P('#aI',500)});$('#aI').addEventListener('input',()=>{if(P('#aI',0)>0)aSet()});
 on('aV aVk aI aIq aBo',aci);
 
 // ================================================================ 2. F sınıfı
