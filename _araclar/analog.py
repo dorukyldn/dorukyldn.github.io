@@ -267,7 +267,7 @@ function plot(svg,o){const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.h
  for(const v of ticks(o.y0,o.y1,6)){const y=Y(v);s+=`<line class="gl" x1="${L}" x2="${R}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${+v.toFixed(3)}</text>`}
  if(o.y2)for(const v of ticks(o.y2.y0,o.y2.y1,6)){const y=Y(v,o.y2);s+=`<text class="t2" x="${R+6}" y="${y+4}">${+v.toFixed(1)}</text>`}
  s+=`<text x="${(L+R)/2}" y="${H-4}" text-anchor="middle">${o.xl||''}</text><text x="14" y="${TP+(B-TP)/2}" transform="rotate(-90 14 ${TP+(B-TP)/2})" text-anchor="middle">${o.yl||''}</text>`;
- if(o.y2)s+=`<text class="t2" x="${W-8}" y="${TP+(B-TP)/2}" transform="rotate(90 ${W-8} ${TP+(B-TP)/2})" text-anchor="middle">${o.y2.l}</text>`;
+ if(o.y2)s+=`<text class="t2" x="${W-14}" y="${TP+(B-TP)/2}" transform="rotate(90 ${W-14} ${TP+(B-TP)/2})" text-anchor="middle">${o.y2.l}</text>`;
  for(const h of o.h||[]){const y=Y(h.v,h.ax==2?o.y2:o);if(y>=TP&&y<=B)s+=`<line class="${h.c}" x1="${L}" x2="${R}" y1="${y}" y2="${y}"/>`}
  for(const v of o.v||[]){if(v.v>o.x0&&v.v<o.x1){const x=X(v.v);s+=`<line class="${v.c}" x1="${x}" x2="${x}" y1="${TP}" y2="${B}"/>`+(v.l?`<text class="vl" x="${x+4}" y="${TP+12}">${v.l}</text>`:'')}}
  for(const sr of o.s){const ax=sr.ax==2?o.y2:o;let d='',up=false;sr.x.forEach((xv,i)=>{const yv=sr.y[i];if(!isFinite(yv)){up=false;return}
