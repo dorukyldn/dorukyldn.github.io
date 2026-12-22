@@ -18,5 +18,5 @@ if __name__ == '__main__':
     for M, c in ((1, GR), (2, COB), (4, ACC)): y = 2*((x/360/M) % 1) - 1; y[:-1][np.diff(y) < -.5] = np.nan; a.plot(x, y, color=c, lw=2.3, label=f'$M={M}$')
     a.axhline(0, color=BK, lw=.8); a.set_xticks(range(0, 1441, 180)); a.set_xlabel(r'$\phi_e$ (°)'); a.set_ylabel(T('ortalama çıkış / A', 'average output / A')); a.legend(frameon=False, loc='lower right', ncol=3, bbox_to_anchor=(1, 1)); fmt(a); out(fig, 'p3-21-egri')
     fig, a = plt.subplots(figsize=(8.2, 3.9))
-    for M, c in ((1, GR), (2, COB), (4, ACC)): t, y = loop(24., M); a.plot(t, y/2/np.pi, color=c, lw=2.2, label=f'$M={M}$'); print(M, 'tepe', y.max()/2/np.pi, 'son', y[-1]/2/np.pi, 'oturma', t[np.where(abs(y - 2*np.pi*round(y[-1]/2/np.pi)) > .1)[0][-1]])
+    for M, c in ((1, GR), (2, COB), (4, ACC)): t, y = loop(14., M); a.plot(t, y/2/np.pi, color=c, lw=2.2, label=f'$M={M}$'); print(M, 'tepe', y.max()/2/np.pi, 'son', y[-1]/2/np.pi, 'oturma', t[np.where(abs(y - 2*np.pi*round(y[-1]/2/np.pi)) > .1)[0][-1]])
     a.set_xlabel(r'$\omega_n t$'); a.set_ylabel(r'$\phi_e/2\pi$'); a.legend(frameon=False); fmt(a); out(fig, 'p3-21-kayma')
