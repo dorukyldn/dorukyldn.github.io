@@ -67,6 +67,23 @@ COURSES = [
         credit=("Bu notlar Keysight'ın \"How to Design an RF Power Amplifier\" video dizisini ile IEEE MTT-S ve SSCS'in YouTube'da yayımlanan PA web seminerlerini, çalıştay sunumlarını ve konuk konuşmalarını izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahiplerine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
                 "These are my own study notes written while watching Keysight's \"How to Design an RF Power Amplifier\" video series and the PA webinars, workshop talks and guest lectures published on YouTube by IEEE MTT-S and SSCS; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owners. For exact statements refer to the video."),
     ),
+    dict(
+        slug="pll",
+        title=("Saxena · Faz Kilitlemeli Döngüler (PLL)", "Saxena · Phase-Locked Loops"),
+        lead=("Prof. Saurabh Saxena'nın (IIT Madras, NPTEL) faz kilitlemeli döngüler dersinden ders ders çalışma notları: temel PLL ve küçük işaret analizi, frekans yakalama, faz ve frekans algılayıcılar, yük pompalı PLL ve referans çıkıntısı, gürültü analizi, halka osilatörler, devre düzeyinde tasarım ve sayısal PLL.",
+              "Lecture-by-lecture study notes from Prof. Saurabh Saxena's (IIT Madras, NPTEL) phase-locked loops course: the basic PLL and small-signal analysis, frequency acquisition, phase and frequency detectors, the charge-pump PLL and reference spurs, noise analysis, ring oscillators, circuit-level design and digital PLLs."),
+        playlist="https://www.youtube.com/playlist?list=PLyqSpQzTE6M8Axqvu8_1UdSWXmaJutr2k",
+        parts={"P1": ("1 · PLL temelleri", "1 · PLL fundamentals"),
+               "P2": ("2 · Frekans yakalama", "2 · Frequency acquisition"),
+               "P3": ("3 · Faz ve frekans algılayıcılar", "3 · Phase and frequency detectors"),
+               "P4": ("4 · Yük pompalı PLL", "4 · Charge-pump PLL"),
+               "P5": ("5 · Gürültü analizi", "5 · Noise analysis"),
+               "P6": ("6 · Osilatörler", "6 · Oscillators"),
+               "P7": ("7 · Devre düzeyinde tasarım", "7 · Circuit-level design"),
+               "P8": ("8 · Sayısal PLL", "8 · Digital PLL")},
+        credit=("Bu notlar Prof. Saurabh Saxena'nın (IIT Madras) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
+                "These are my own study notes written while watching Prof. Saurabh Saxena's (IIT Madras) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video."),
+    ),
 ]
 
 CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin kaynak kitabını (Razavi, <i>Fundamentals of Microelectronics</i>) esas alın.",
