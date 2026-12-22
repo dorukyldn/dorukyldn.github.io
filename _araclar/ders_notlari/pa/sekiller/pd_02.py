@@ -36,7 +36,7 @@ def fit(zt, seed=1, n=6000):
 if __name__ == '__main__':
     xa, ca = fit(np.full(len(F), target(F0))); xb, cb = fit(target(F)); fig, ax = plt.subplots(1, 2, figsize=(10, 4.6)); a = ax[0]; smith(a); g = lambda z: (z/50 - 1)/(z/50 + 1)
     for z, c, l in ((target(F), '#111111', T('transistörün istediği', 'wanted by transistor')), (net(xa, F), ACC, T('sabit hedefe göre ağ', 'network for fixed target')), (net(xb, F), COB, T('RC hedefine göre ağ', 'network for RC target'))): q = g(z); a.plot(q.real, q.imag, color=c, lw=2.2, label=l); a.plot(q.real[0], q.imag[0], 'o', color=c, ms=6)
-    a.legend(frameon=False, fontsize=9.5, loc='lower left', bbox_to_anchor=(-.14, -.1)); b = ax[1]; fg = F/1e9
+    a.legend(frameon=False, fontsize=9.5, loc='lower left', bbox_to_anchor=(-.14, -.2)); b = ax[1]; fg = F/1e9
     for x, zt, c, s, l in ((xa, np.full(len(F), target(F0)), ACC, '--', T('sabit hedefle beklenen', 'expected with fixed target')), (xa, target(F), ACC, '-', T('aynı ağ, gerçek transistör', 'same network, real transistor')), (xb, target(F), COB, '-', T('RC hedefli ağ', 'network with RC target'))): b.plot(fg, 20*np.log10(gam(net(x, F), zt)), color=c, ls=s, lw=2.2, label=l)
     b.set_ylim(-62, 0); b.set_xlabel(T('frekans (GHz)', 'frequency (GHz)')); b.set_ylabel(T('hedefe göre yansıma (dB)', 'reflection relative to target (dB)')); b.legend(frameon=False, fontsize=9.5, loc='lower left'); fig.tight_layout(); save_mpl(fig, str(OUT / f'pd-02-uyum{SUF}.svg'))
     p = np.linspace(.03, np.pi/2, 300); bo = 20*np.log10(np.sin(p)); fig, a = plt.subplots(figsize=(7.6, 3.8)); et = lambda y: 60*y.real/abs(y)
