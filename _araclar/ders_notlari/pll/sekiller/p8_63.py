@@ -1,0 +1,12 @@
+"""P8-63 şekilleri: karma PLL bloğu; 1 bitlik TDC'nin menzili; TDC gürültüsünün aktarımı."""
+from ortak import *
+from p8_hesap import w
+if __name__ == '__main__':
+    fig, a = canvas(9.4, 4.4, 122, 57); A = lambda *p, c=BK, ok=True: arr(a, *p, c=c, ok=ok); A((2, 38), (10, 38)); txt(a, 4, 41, '$f_R$'); box(a, 17, 35, 14, 14, 'PFD'); A((24, 38), (62, 38), c=ACC); A((24, 32), (31, 32), c=ACC, ok=False); txt(a, 27.5, 40.6, 'UP', fs=9.5); txt(a, 27.5, 34.4, 'DN', fs=9.5)
+    A((30, 32), (62, 32), c=ACC); box(a, 70, 35, 16, 14, 'PDAC', ACC); dot(a, 34, 38); dot(a, 31, 32); A((34, 38), (34, 22), (38, 22), c=COB); A((31, 32), (31, 15), (38, 15), c=COB); box(a, 45, 18.5, 14, 11, T('1 bit\nTDC', '1-bit\nTDC'), COB, 10); A((52, 18.5), (56, 18.5), c=COB); box(a, 64, 18.5, 16, 11, T('$K_I$ ve\ntoplayıcı', '$K_I$ and\naccumulator'), COB, 9.5); A((72, 18.5), (76, 18.5), c=COB); box(a, 82.5, 18.5, 13, 11, 'IDAC', COB)
+    summ(a, 92, 35, c=BK); A((78, 35), (89.6, 35), c=ACC); A((89, 18.5), (92, 18.5), (92, 32.6), c=COB); A((94.4, 35), (99, 35)); box(a, 105, 35, 12, 10, 'CCO'); A((111, 35), (121, 35)); txt(a, 118, 38, '$f_{%s}$' % T('çıkış', 'out')); dot(a, 115, 35); A((115, 35), (115, 5), (69, 5)); box(a, 62, 5, 14, 7, '÷N'); A((55, 5), (4, 5), (4, 32), (10, 32)); txt(a, 50, 50, T('oransal yol: nicemleme yok', 'proportional path: no quantisation'), ACC); txt(a, 62, 10.6, '', COB); out(fig, 'p8-63-karma', False)
+    x = np.linspace(-4, 4, 1601); fig, ax = plt.subplots(1, 3, figsize=(10.4, 3.5)); d = np.sign(np.sin(np.pi*x)); ax[0].plot(x, d, color=GR, lw=2); ax[0].set_title(T('1 bit TDC, doğrudan', '1-bit TDC, direct'), fontsize=10.5); ax[1].plot(x, np.sign(x), color=COB, lw=2.2); ax[1].set_title(T("PFD'den sonra 1 bit TDC", '1-bit TDC after the PFD'), fontsize=10.5)
+    for q in ax[:2]: q.set_xlabel(T(r'faz hatası ($\pi$ rad)', r'phase error ($\pi$ rad)')); q.set_ylim(-1.5, 1.5); q.axhline(0, color=BK, lw=.6)
+    f = np.logspace(4, 8, 500); s = 2j*np.pi*f; k, z = w(1e6); D = s*s + k*s + k*z
+    for v, c, n in ((k*(s + z)/D, ACC, T('sayısal', 'digital')), (k*z/D, COB, T('karma', 'hybrid'))): ax[2].semilogx(f, 20*np.log10(abs(v)), color=c, lw=2.2, label=n)
+    ax[2].set_ylim(-60, 6); ax[2].set_xlabel(T('frekans (Hz)', 'frequency (Hz)')); ax[2].set_title(T('TDC gürültüsünün aktarımı (dB)', 'transfer of TDC noise (dB)'), fontsize=10.5); ax[2].legend(frameon=False, fontsize=9.5); fmt(*ax); out(fig, 'p8-63-birbit')
