@@ -1,0 +1,5086 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Beslemesi Düzenlenen VCO, Bölüm III: Frekans Yanıtı · Ders Notları" data-title-en="Supply-Regulated VCO, Part III: Frequency Response · Lecture Notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beslemesi Düzenlenen VCO, Bölüm III: Frekans Yanıtı · Ders Notları</title>
+<meta name="description" content="Düzenleyicinin iki kutbu, denetim yolunun bant genişliği ve besleme gürültüsünün frekansla değişimi; kendi hesabımızda op-amp kutbu baskınken −29 dB'l">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Beslemesi Düzenlenen VCO, Bölüm III: Frekans Yanıtı · Ders Notları">
+<meta property="og:description" content="Düzenleyicinin iki kutbu, denetim yolunun bant genişliği ve besleme gürültüsünün frekansla değişimi; kendi hesabımızda op-amp kutbu baskınken −29 dB'l">
+<meta property="og:url" content="https://dorukyldn.github.io/ders-notlari/pll/p6-46.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/ders-notlari/pll/p6-46.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261220a">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html" aria-current="page"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">Saxena · Faz Kilitlemeli Döngüler (PLL)</span><span class="en">Saxena · Phase-Locked Loops</span></a> · <span class="tr">6 · Osilatörler</span><span class="en">6 · Oscillators</span> · <span class="tr">Ders</span><span class="en">Lecture</span> 46 · <span class="tr">29 dk</span><span class="en">29 min</span></div>
+  <h1><span class="tr">Beslemesi Düzenlenen VCO, Bölüm III: Frekans Yanıtı</span><span class="en">Supply-Regulated VCO, Part III: Frequency Response</span></h1>
+  <p class="lead"><span class="tr">Düzenleyicinin iki kutbu, denetim yolunun bant genişliği ve besleme gürültüsünün frekansla değişimi; kendi hesabımızda op-amp kutbu baskınken −29 dB'lik tepe, yük kutbu baskınken düz −76 dB.</span><span class="en">The two poles of the regulator, the bandwidth of the control path and supply noise versus frequency; in our own calculation a −29 dB peak with a dominant op-amp pole and a flat −76 dB with a dominant load pole.</span></p>
+  <div class="tags"><a href="https://www.youtube.com/watch?v=u9bIZbJtoos">▶ <span class="tr">Videoyu YouTube'da izle</span><span class="en">Watch on YouTube</span></a><a href="https://www.youtube.com/playlist?list=PLyqSpQzTE6M8Axqvu8_1UdSWXmaJutr2k"><span class="tr">Oynatma listesi</span><span class="en">Playlist</span></a></div>
+</header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/u9bIZbJtoos" title="Supply Regulated VCO: Part III" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="meta"><span class="tr">Orijinal başlık</span><span class="en">Original title</span>: <i>Supply Regulated VCO: Part III</i></p>
+<nav class="toc tr"><strong>Başlıklar</strong><ol><li><a href="#dersin-konusu">Dersin konusu</a></li><li><a href="#dongu-kazanci">Döngü kazancı</a></li><li><a href="#denetim-yolu">Denetim yolu</a></li><li><a href="#besleme-gurultusu">Besleme gürültüsü</a></li><li><a href="#kendi-notumuz">Kendi notumuz</a></li><li><a href="#ozet">Özet</a></li><li><a href="#kendini-sina">Kendini sına</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#en-topic-of-the-lecture">Topic of the lecture</a></li><li><a href="#en-loop-gain">Loop gain</a></li><li><a href="#en-the-control-path">The control path</a></li><li><a href="#en-supply-noise">Supply noise</a></li><li><a href="#en-our-own-notes">Our own notes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-test-yourself">Test yourself</a></li></ol></nav>
+<div class="prose tr"><h2 id="dersin-konusu">Dersin konusu</h2>
+<p><a href="p6-45.html">Önceki derste</a> bastırmayı yalnız DC'de hesapladık. Transistörlerin sığaçları işin içine girince ne olur?</p>
+<h2 id="dongu-kazanci">Döngü kazancı</h2>
+<p>Devrenin iki kutbu vardır:</p>
+<ul>
+<li>\(\omega_a=1/(r_aC_a)\): op-amp çıkışı, başlıca PMOS'un kapı sığacı.</li>
+<li>\(\omega_o=1/(r_oC_o)\): osilatör beslemesindeki sığaç; \(r_o=r_{ds}\parallel r_{VCO}\).</li>
+</ul>
+<p>$$T(s)=\frac{g_{ma}r_a\,g_{mp}r_o}{(1+s/\omega_a)(1+s/\omega_o)}$$</p>
+<h2 id="denetim-yolu">Denetim yolu</h2>
+<p>\(V_{DD,VCO}/V_{ctrl}=T/(1+T)\) alçak geçirendir. Kutuplar birbirinden uzaksa bandı yaklaşık</p>
+<p>$$\omega_{düz}\approx T_0\times(\text{baskın kutup})$$</p>
+<p>olur ve PLL bandından büyük olmalıdır.</p>
+<h2 id="besleme-gurultusu">Besleme gürültüsü</h2>
+<p>$$\frac{v_{dd,VCO}}{v_{dd}}=\frac{r_{VCO}}{r_{VCO}+r_{ds}}\cdot\frac{1+s/\omega_a}{(1+s/\omega_a)(1+s/\omega_o)+T_0}$$</p>
+<p>Paydaki sıfır \(\omega_a\)'dadır: op-amp'ın kazancı düşmeye başlayınca bastırma da düşer.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>\(\omega_a\) baskın</th>
+<th>\(\omega_o\) baskın</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alçak frekans</td>
+<td>\(\alpha/T_0\)</td>
+<td>\(\alpha/T_0\)</td>
+</tr>
+<tr>
+<td>Orta frekans</td>
+<td>\(\omega_a\)'dan sonra yükselir, \(\alpha\) dolayında tepe yapar</td>
+<td>Yükselmez, yaklaşık düz kalır</td>
+</tr>
+<tr>
+<td>Bedeli</td>
+<td>Orta bantta zayıf bastırma</td>
+<td>Besleme düğümünde büyük sığaç</td>
+</tr>
+</tbody>
+</table>
+<p>\(\alpha=r_{VCO}/(r_{VCO}+r_{ds})\).</p>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 677.67385 269.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p6-46-aktarim-figure_1">
+  <g id="p6-46-aktarim-patch_1">
+   <path d="M -0 269.04 
+L 677.67385 269.04 
+L 677.67385 0 
+L -0 0 
+L -0 269.04 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p6-46-aktarim-axes_1">
+   <g id="p6-46-aktarim-patch_2">
+    <path d="M 49.802188 224.67625 
+L 330.869644 224.67625 
+L 330.869644 7.2 
+L 49.802188 7.2 
+L 49.802188 224.67625 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p6-46-aktarim-matplotlib.axis_1">
+    <g id="p6-46-aktarim-xtick_1">
+     <g id="p6-46-aktarim-line2d_1">
+      <defs>
+       <path id="p6-46-aktarim-m7dba4eedb2" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p6-46-aktarim-m7dba4eedb2" x="62.577981" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_1">
+      <!-- $\mathdefault{10^{4}}$ -->
+      <g transform="translate(52.017981 242.83625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+        <path id="p6-46-aktarim-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+        <path id="p6-46-aktarim-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-17" transform="translate(128.203125 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_2">
+     <g id="p6-46-aktarim-line2d_2">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m7dba4eedb2" x="147.749937" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_2">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g transform="translate(137.189937 242.95625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-19" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_3">
+     <g id="p6-46-aktarim-line2d_3">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m7dba4eedb2" x="232.921894" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_3">
+      <!-- $\mathdefault{10^{8}}$ -->
+      <g transform="translate(222.361894 242.95625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-1b" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_4">
+     <g id="p6-46-aktarim-line2d_4">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m7dba4eedb2" x="318.09385" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_4">
+      <!-- $\mathdefault{10^{10}}$ -->
+      <g transform="translate(304.83385 242.95625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(128.203125 42.046875) scale(0.7)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(172.739258 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_5">
+     <g id="p6-46-aktarim-line2d_5">
+      <defs>
+       <path id="p6-46-aktarim-mc84ae27bc3" d="M 0 0 
+L 0 2 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="53.130335" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_6">
+     <g id="p6-46-aktarim-line2d_6">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="55.981329" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_7">
+     <g id="p6-46-aktarim-line2d_7">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="58.450973" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_8">
+     <g id="p6-46-aktarim-line2d_8">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="60.629353" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_9">
+     <g id="p6-46-aktarim-line2d_9">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="75.397638" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_10">
+     <g id="p6-46-aktarim-line2d_10">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="82.896656" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_11">
+     <g id="p6-46-aktarim-line2d_11">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="88.217295" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_12">
+     <g id="p6-46-aktarim-line2d_12">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="92.344302" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_13">
+     <g id="p6-46-aktarim-line2d_13">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="95.716313" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_14">
+     <g id="p6-46-aktarim-line2d_14">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="98.567308" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_15">
+     <g id="p6-46-aktarim-line2d_15">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="101.036951" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_16">
+     <g id="p6-46-aktarim-line2d_16">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="103.215332" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_17">
+     <g id="p6-46-aktarim-line2d_17">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="117.983616" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_18">
+     <g id="p6-46-aktarim-line2d_18">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="125.482635" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_19">
+     <g id="p6-46-aktarim-line2d_19">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="130.803273" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_20">
+     <g id="p6-46-aktarim-line2d_20">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="134.930281" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_21">
+     <g id="p6-46-aktarim-line2d_21">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="138.302291" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_22">
+     <g id="p6-46-aktarim-line2d_22">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="141.153286" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_23">
+     <g id="p6-46-aktarim-line2d_23">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="143.62293" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_24">
+     <g id="p6-46-aktarim-line2d_24">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="145.80131" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_25">
+     <g id="p6-46-aktarim-line2d_25">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="160.569594" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_26">
+     <g id="p6-46-aktarim-line2d_26">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="168.068613" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_27">
+     <g id="p6-46-aktarim-line2d_27">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="173.389251" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_28">
+     <g id="p6-46-aktarim-line2d_28">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="177.516259" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_29">
+     <g id="p6-46-aktarim-line2d_29">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="180.88827" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_30">
+     <g id="p6-46-aktarim-line2d_30">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="183.739264" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_31">
+     <g id="p6-46-aktarim-line2d_31">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="186.208908" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_32">
+     <g id="p6-46-aktarim-line2d_32">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="188.387288" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_33">
+     <g id="p6-46-aktarim-line2d_33">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="203.155572" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_34">
+     <g id="p6-46-aktarim-line2d_34">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="210.654591" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_35">
+     <g id="p6-46-aktarim-line2d_35">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="215.975229" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_36">
+     <g id="p6-46-aktarim-line2d_36">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="220.102237" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_37">
+     <g id="p6-46-aktarim-line2d_37">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="223.474248" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_38">
+     <g id="p6-46-aktarim-line2d_38">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="226.325242" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_39">
+     <g id="p6-46-aktarim-line2d_39">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="228.794886" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_40">
+     <g id="p6-46-aktarim-line2d_40">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="230.973266" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_41">
+     <g id="p6-46-aktarim-line2d_41">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="245.741551" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_42">
+     <g id="p6-46-aktarim-line2d_42">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="253.240569" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_43">
+     <g id="p6-46-aktarim-line2d_43">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="258.561207" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_44">
+     <g id="p6-46-aktarim-line2d_44">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="262.688215" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_45">
+     <g id="p6-46-aktarim-line2d_45">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="266.060226" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_46">
+     <g id="p6-46-aktarim-line2d_46">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="268.91122" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_47">
+     <g id="p6-46-aktarim-line2d_47">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="271.380864" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_48">
+     <g id="p6-46-aktarim-line2d_48">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="273.559244" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_49">
+     <g id="p6-46-aktarim-line2d_49">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="288.327529" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_50">
+     <g id="p6-46-aktarim-line2d_50">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="295.826547" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_51">
+     <g id="p6-46-aktarim-line2d_51">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="301.147186" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_52">
+     <g id="p6-46-aktarim-line2d_52">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="305.274193" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_53">
+     <g id="p6-46-aktarim-line2d_53">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="308.646204" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_54">
+     <g id="p6-46-aktarim-line2d_54">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="311.497199" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_55">
+     <g id="p6-46-aktarim-line2d_55">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="313.966842" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_56">
+     <g id="p6-46-aktarim-line2d_56">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="316.145223" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-text_5">
+     <!-- frekans (Hz) -->
+     <g transform="translate(153.973103 258.957188) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-DejaVuSans-49" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-2b" d="M 628 4666 
+L 1259 4666 
+L 1259 2753 
+L 3553 2753 
+L 3553 4666 
+L 4184 4666 
+L 4184 0 
+L 3553 0 
+L 3553 2222 
+L 1259 2222 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-49"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-55" transform="translate(35.203125 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-48" transform="translate(74.109375 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-4e" transform="translate(135.640625 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-44" transform="translate(191.796875 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-51" transform="translate(253.078125 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-56" transform="translate(316.453125 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-3" transform="translate(368.546875 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-b" transform="translate(400.328125 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-2b" transform="translate(439.34375 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-5d" transform="translate(514.546875 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-c" transform="translate(567.03125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p6-46-aktarim-matplotlib.axis_2">
+    <g id="p6-46-aktarim-ytick_1">
+     <g id="p6-46-aktarim-line2d_57">
+      <defs>
+       <path id="p6-46-aktarim-m5832f8c231" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="49.802188" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_6">
+      <!-- -40 -->
+      <g transform="translate(23.202813 229.234844) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-DejaVuSans-10" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-17" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_2">
+     <g id="p6-46-aktarim-line2d_58">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="49.802188" y="182.853894" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_7">
+      <!-- -30 -->
+      <g transform="translate(23.202813 187.412488) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-DejaVuSans-16" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-16" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_3">
+     <g id="p6-46-aktarim-line2d_59">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="49.802188" y="141.031538" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_8">
+      <!-- -20 -->
+      <g transform="translate(23.202813 145.590132) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-15" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_4">
+     <g id="p6-46-aktarim-line2d_60">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="49.802188" y="99.209183" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_9">
+      <!-- -10 -->
+      <g transform="translate(23.202813 103.767776) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_5">
+     <g id="p6-46-aktarim-line2d_61">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="49.802188" y="57.386827" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_10">
+      <!-- 0 -->
+      <g transform="translate(35.167188 61.945421) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_6">
+     <g id="p6-46-aktarim-line2d_62">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="49.802188" y="15.564471" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_11">
+      <!-- 10 -->
+      <g transform="translate(27.532188 20.123065) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-text_12">
+     <!-- $V_{DD,VCO}/V_{ctrl}$ (dB) -->
+     <g transform="translate(16.32 165.618125) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-39" d="M 1319 0 
+L 500 4666 
+L 1119 4666 
+L 1797 653 
+L 4063 4666 
+L 4750 4666 
+L 2053 0 
+L 1319 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-27" d="M 1081 4666 
+L 2438 4666 
+Q 3519 4666 4070 4208 
+Q 4622 3750 4622 2847 
+Q 4622 2250 4412 1698 
+Q 4203 1147 3834 769 
+Q 3463 381 2891 190 
+Q 2319 0 1538 0 
+L 172 0 
+L 1081 4666 
+z
+M 1613 4147 
+L 909 519 
+L 1734 519 
+Q 2794 519 3375 1128 
+Q 3956 1738 3956 2847 
+Q 3956 3519 3581 3833 
+Q 3206 4147 2406 4147 
+L 1613 4147 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-f" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-26" d="M 4447 4306 
+L 4319 3641 
+Q 4019 3944 3683 4091 
+Q 3347 4238 2956 4238 
+Q 2422 4238 2017 3981 
+Q 1613 3725 1319 3200 
+Q 1131 2863 1032 2486 
+Q 934 2109 934 1728 
+Q 934 1091 1264 756 
+Q 1594 422 2222 422 
+Q 2656 422 3056 561 
+Q 3456 700 3834 978 
+L 3688 231 
+Q 3316 72 2936 -9 
+Q 2556 -91 2175 -91 
+Q 1278 -91 773 396 
+Q 269 884 269 1753 
+Q 269 2309 461 2846 
+Q 653 3384 1013 3828 
+Q 1394 4300 1883 4525 
+Q 2372 4750 3022 4750 
+Q 3422 4750 3780 4639 
+Q 4138 4528 4447 4306 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-32" d="M 2919 4238 
+Q 2400 4238 2003 3986 
+Q 1606 3734 1313 3219 
+Q 1125 2891 1026 2522 
+Q 928 2153 928 1778 
+Q 928 1128 1239 775 
+Q 1550 422 2119 422 
+Q 2631 422 3032 676 
+Q 3434 931 3719 1434 
+Q 3909 1772 4009 2142 
+Q 4109 2513 4109 2881 
+Q 4109 3528 3796 3883 
+Q 3484 4238 2919 4238 
+z
+M 2100 -91 
+Q 1241 -91 748 418 
+Q 256 928 256 1813 
+Q 256 2319 448 2847 
+Q 641 3375 978 3788 
+Q 1375 4272 1862 4511 
+Q 2350 4750 2938 4750 
+Q 3794 4750 4287 4245 
+Q 4781 3741 4781 2869 
+Q 4781 2331 4593 1812 
+Q 4406 1294 4056 872 
+Q 3656 384 3173 146 
+Q 2691 -91 2100 -91 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-46" d="M 3431 3366 
+L 3316 2797 
+Q 3109 2947 2876 3022 
+Q 2644 3097 2394 3097 
+Q 2119 3097 1870 3000 
+Q 1622 2903 1453 2725 
+Q 1184 2453 1037 2087 
+Q 891 1722 891 1331 
+Q 891 859 1127 628 
+Q 1363 397 1844 397 
+Q 2081 397 2348 469 
+Q 2616 541 2906 684 
+L 2797 116 
+Q 2547 13 2283 -39 
+Q 2019 -91 1741 -91 
+Q 1044 -91 669 257 
+Q 294 606 294 1253 
+Q 294 1797 489 2255 
+Q 684 2713 1069 3078 
+Q 1331 3328 1684 3456 
+Q 2038 3584 2456 3584 
+Q 2700 3584 2940 3529 
+Q 3181 3475 3431 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-57" d="M 2706 3500 
+L 2619 3053 
+L 1472 3053 
+L 1100 1153 
+Q 1081 1047 1072 975 
+Q 1063 903 1063 863 
+Q 1063 663 1183 572 
+Q 1303 481 1569 481 
+L 2150 481 
+L 2053 0 
+L 1503 0 
+Q 991 0 739 200 
+Q 488 400 488 806 
+Q 488 878 497 964 
+Q 506 1050 525 1153 
+L 897 3053 
+L 409 3053 
+L 500 3500 
+L 978 3500 
+L 1172 4494 
+L 1747 4494 
+L 1556 3500 
+L 2706 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-55" d="M 2853 2969 
+Q 2766 3016 2653 3041 
+Q 2541 3066 2413 3066 
+Q 1953 3066 1609 2717 
+Q 1266 2369 1153 1784 
+L 800 0 
+L 225 0 
+L 909 3500 
+L 1484 3500 
+L 1375 2956 
+Q 1603 3259 1920 3421 
+Q 2238 3584 2597 3584 
+Q 2691 3584 2781 3573 
+Q 2872 3563 2963 3538 
+L 2853 2969 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-4f" d="M 1172 4863 
+L 1747 4863 
+L 800 0 
+L 225 0 
+L 1172 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-25" d="M 1259 2228 
+L 1259 519 
+L 2272 519 
+Q 2781 519 3026 730 
+Q 3272 941 3272 1375 
+Q 3272 1813 3026 2020 
+Q 2781 2228 2272 2228 
+L 1259 2228 
+z
+M 1259 4147 
+L 1259 2741 
+L 2194 2741 
+Q 2656 2741 2882 2914 
+Q 3109 3088 3109 3444 
+Q 3109 3797 2882 3972 
+Q 2656 4147 2194 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2241 4666 
+Q 2963 4666 3353 4366 
+Q 3744 4066 3744 3513 
+Q 3744 3084 3544 2831 
+Q 3344 2578 2956 2516 
+Q 3422 2416 3680 2098 
+Q 3938 1781 3938 1306 
+Q 3938 681 3513 340 
+Q 3088 0 2303 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-39" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-27" transform="translate(68.408203 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-27" transform="translate(122.30957 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-f" transform="translate(176.210938 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-39" transform="translate(212.099609 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-26" transform="translate(259.985352 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-32" transform="translate(308.862305 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-12" transform="translate(366.694336 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-39" transform="translate(400.385742 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-46" transform="translate(468.793945 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-57" transform="translate(507.280273 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-55" transform="translate(534.726562 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-4f" transform="translate(563.505859 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-3" transform="translate(585.688477 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-b" transform="translate(617.475586 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-47" transform="translate(656.489258 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-25" transform="translate(719.96582 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-c" transform="translate(788.569336 0.015625)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p6-46-aktarim-line2d_63">
+    <path d="M 62.577981 57.537232 
+L 194.498455 57.427185 
+L 206.665877 57.181742 
+L 217.552518 56.952465 
+L 220.114081 57.118403 
+L 222.035253 57.432675 
+L 223.956425 58.016729 
+L 225.237206 58.62095 
+L 226.517987 59.452173 
+L 227.798769 60.5624 
+L 229.07955 62.003341 
+L 230.360331 63.820471 
+L 231.641112 66.046439 
+L 232.921894 68.69555 
+L 234.202675 71.761153 
+L 236.123847 77.078485 
+L 238.045019 83.124077 
+L 240.606582 92.01785 
+L 244.448925 106.422619 
+L 251.493223 134.055787 
+L 282.872364 257.829572 
+L 285.978822 270.04 
+L 285.978822 270.04 
+" clip-path="url(#p6-46-aktarim-p8168492685)" style="fill: none; stroke: #2f62ff; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-line2d_64">
+    <path d="M 62.577981 57.53723 
+L 175.927126 57.644396 
+L 179.129079 57.946815 
+L 181.690642 58.438283 
+L 183.611814 59.052572 
+L 184.892595 59.63015 
+L 186.173376 60.381986 
+L 187.454158 61.346925 
+L 188.734939 62.565996 
+L 190.01572 64.079329 
+L 191.296502 65.92212 
+L 192.577283 68.120265 
+L 193.858064 70.686661 
+L 195.779236 75.218083 
+L 197.700408 80.503677 
+L 199.62158 86.426395 
+L 202.183143 95.078868 
+L 205.385096 106.699418 
+L 210.508221 126.236993 
+L 222.035253 171.371078 
+L 247.139128 270.04 
+L 247.139128 270.04 
+" clip-path="url(#p6-46-aktarim-p8168492685)" style="fill: none; stroke: #ff4a1c; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-patch_3">
+    <path d="M 49.802188 224.67625 
+L 49.802188 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-patch_4">
+    <path d="M 49.802188 224.67625 
+L 330.869644 224.67625 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="p6-46-aktarim-axes_2">
+   <g id="p6-46-aktarim-patch_5">
+    <path d="M 388.922187 224.67625 
+L 669.989644 224.67625 
+L 669.989644 7.2 
+L 388.922187 7.2 
+L 388.922187 224.67625 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p6-46-aktarim-matplotlib.axis_3">
+    <g id="p6-46-aktarim-xtick_57">
+     <g id="p6-46-aktarim-line2d_65">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m7dba4eedb2" x="401.697981" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_13">
+      <!-- $\mathdefault{10^{4}}$ -->
+      <g transform="translate(391.137981 242.83625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-17" transform="translate(128.203125 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_58">
+     <g id="p6-46-aktarim-line2d_66">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m7dba4eedb2" x="486.869937" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_14">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g transform="translate(476.309937 242.95625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-19" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_59">
+     <g id="p6-46-aktarim-line2d_67">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m7dba4eedb2" x="572.041894" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_15">
+      <!-- $\mathdefault{10^{8}}$ -->
+      <g transform="translate(561.481894 242.95625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-1b" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_60">
+     <g id="p6-46-aktarim-line2d_68">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m7dba4eedb2" x="657.21385" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_16">
+      <!-- $\mathdefault{10^{10}}$ -->
+      <g transform="translate(643.95385 242.95625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-14" transform="translate(128.203125 42.046875) scale(0.7)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(172.739258 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_61">
+     <g id="p6-46-aktarim-line2d_69">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="392.250335" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_62">
+     <g id="p6-46-aktarim-line2d_70">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="395.101329" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_63">
+     <g id="p6-46-aktarim-line2d_71">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="397.570973" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_64">
+     <g id="p6-46-aktarim-line2d_72">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="399.749353" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_65">
+     <g id="p6-46-aktarim-line2d_73">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="414.517638" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_66">
+     <g id="p6-46-aktarim-line2d_74">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="422.016656" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_67">
+     <g id="p6-46-aktarim-line2d_75">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="427.337295" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_68">
+     <g id="p6-46-aktarim-line2d_76">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="431.464302" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_69">
+     <g id="p6-46-aktarim-line2d_77">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="434.836313" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_70">
+     <g id="p6-46-aktarim-line2d_78">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="437.687308" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_71">
+     <g id="p6-46-aktarim-line2d_79">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="440.156951" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_72">
+     <g id="p6-46-aktarim-line2d_80">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="442.335332" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_73">
+     <g id="p6-46-aktarim-line2d_81">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="457.103616" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_74">
+     <g id="p6-46-aktarim-line2d_82">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="464.602635" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_75">
+     <g id="p6-46-aktarim-line2d_83">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="469.923273" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_76">
+     <g id="p6-46-aktarim-line2d_84">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="474.050281" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_77">
+     <g id="p6-46-aktarim-line2d_85">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="477.422291" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_78">
+     <g id="p6-46-aktarim-line2d_86">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="480.273286" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_79">
+     <g id="p6-46-aktarim-line2d_87">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="482.74293" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_80">
+     <g id="p6-46-aktarim-line2d_88">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="484.92131" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_81">
+     <g id="p6-46-aktarim-line2d_89">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="499.689594" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_82">
+     <g id="p6-46-aktarim-line2d_90">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="507.188613" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_83">
+     <g id="p6-46-aktarim-line2d_91">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="512.509251" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_84">
+     <g id="p6-46-aktarim-line2d_92">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="516.636259" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_85">
+     <g id="p6-46-aktarim-line2d_93">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="520.00827" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_86">
+     <g id="p6-46-aktarim-line2d_94">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="522.859264" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_87">
+     <g id="p6-46-aktarim-line2d_95">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="525.328908" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_88">
+     <g id="p6-46-aktarim-line2d_96">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="527.507288" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_89">
+     <g id="p6-46-aktarim-line2d_97">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="542.275572" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_90">
+     <g id="p6-46-aktarim-line2d_98">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="549.774591" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_91">
+     <g id="p6-46-aktarim-line2d_99">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="555.095229" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_92">
+     <g id="p6-46-aktarim-line2d_100">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="559.222237" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_93">
+     <g id="p6-46-aktarim-line2d_101">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="562.594248" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_94">
+     <g id="p6-46-aktarim-line2d_102">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="565.445242" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_95">
+     <g id="p6-46-aktarim-line2d_103">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="567.914886" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_96">
+     <g id="p6-46-aktarim-line2d_104">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="570.093266" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_97">
+     <g id="p6-46-aktarim-line2d_105">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="584.861551" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_98">
+     <g id="p6-46-aktarim-line2d_106">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="592.360569" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_99">
+     <g id="p6-46-aktarim-line2d_107">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="597.681207" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_100">
+     <g id="p6-46-aktarim-line2d_108">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="601.808215" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_101">
+     <g id="p6-46-aktarim-line2d_109">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="605.180226" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_102">
+     <g id="p6-46-aktarim-line2d_110">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="608.03122" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_103">
+     <g id="p6-46-aktarim-line2d_111">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="610.500864" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_104">
+     <g id="p6-46-aktarim-line2d_112">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="612.679244" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_105">
+     <g id="p6-46-aktarim-line2d_113">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="627.447529" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_106">
+     <g id="p6-46-aktarim-line2d_114">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="634.946547" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_107">
+     <g id="p6-46-aktarim-line2d_115">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="640.267186" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_108">
+     <g id="p6-46-aktarim-line2d_116">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="644.394193" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_109">
+     <g id="p6-46-aktarim-line2d_117">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="647.766204" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_110">
+     <g id="p6-46-aktarim-line2d_118">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="650.617199" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_111">
+     <g id="p6-46-aktarim-line2d_119">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="653.086842" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-xtick_112">
+     <g id="p6-46-aktarim-line2d_120">
+      <g>
+       <use xlink:href="#p6-46-aktarim-mc84ae27bc3" x="655.265223" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-text_17">
+     <!-- frekans (Hz) -->
+     <g transform="translate(493.093103 258.957188) scale(0.12 -0.12)">
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-49"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-55" transform="translate(35.203125 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-48" transform="translate(74.109375 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-4e" transform="translate(135.640625 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-44" transform="translate(191.796875 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-51" transform="translate(253.078125 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-56" transform="translate(316.453125 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-3" transform="translate(368.546875 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-b" transform="translate(400.328125 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-2b" transform="translate(439.34375 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-5d" transform="translate(514.546875 0)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-c" transform="translate(567.03125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p6-46-aktarim-matplotlib.axis_4">
+    <g id="p6-46-aktarim-ytick_7">
+     <g id="p6-46-aktarim-line2d_121">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="388.922187" y="209.142232" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_18">
+      <!-- -80 -->
+      <g transform="translate(362.322812 213.700826) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-1b" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_8">
+     <g id="p6-46-aktarim-line2d_122">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="388.922187" y="178.074196" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_19">
+      <!-- -70 -->
+      <g transform="translate(362.322812 182.63279) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-DejaVuSans-1a" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-1a" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_9">
+     <g id="p6-46-aktarim-line2d_123">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="388.922187" y="147.006161" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_20">
+      <!-- -60 -->
+      <g transform="translate(362.322812 151.564754) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-19" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_10">
+     <g id="p6-46-aktarim-line2d_124">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="388.922187" y="115.938125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_21">
+      <!-- -50 -->
+      <g transform="translate(362.322812 120.496719) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-18" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_11">
+     <g id="p6-46-aktarim-line2d_125">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="388.922187" y="84.870089" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_22">
+      <!-- -40 -->
+      <g transform="translate(362.322812 89.428683) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-17" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_12">
+     <g id="p6-46-aktarim-line2d_126">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="388.922187" y="53.802054" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_23">
+      <!-- -30 -->
+      <g transform="translate(362.322812 58.360647) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-16" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-ytick_13">
+     <g id="p6-46-aktarim-line2d_127">
+      <g>
+       <use xlink:href="#p6-46-aktarim-m5832f8c231" x="388.922187" y="22.734018" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-text_24">
+      <!-- -20 -->
+      <g transform="translate(362.322812 27.292612) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-15" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-text_25">
+     <!-- $V_{DD,VCO}/v_{dd}$ (dB) -->
+     <g transform="translate(355.44 163.578125) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-59" d="M 459 3500 
+L 1069 3500 
+L 1581 525 
+L 3256 3500 
+L 3866 3500 
+L 1875 0 
+L 1100 0 
+L 459 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-47" d="M 2675 525 
+Q 2444 222 2128 65 
+Q 1813 -91 1428 -91 
+Q 903 -91 598 267 
+Q 294 625 294 1247 
+Q 294 1766 478 2236 
+Q 663 2706 1013 3078 
+Q 1244 3325 1534 3454 
+Q 1825 3584 2144 3584 
+Q 2481 3584 2739 3421 
+Q 2997 3259 3138 2956 
+L 3513 4863 
+L 4091 4863 
+L 3144 0 
+L 2566 0 
+L 2675 525 
+z
+M 891 1350 
+Q 891 897 1095 644 
+Q 1300 391 1663 391 
+Q 1931 391 2161 520 
+Q 2391 650 2566 903 
+Q 2750 1166 2856 1509 
+Q 2963 1853 2963 2188 
+Q 2963 2622 2758 2865 
+Q 2553 3109 2194 3109 
+Q 1922 3109 1687 2981 
+Q 1453 2853 1288 2613 
+Q 1106 2353 998 2009 
+Q 891 1666 891 1350 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-39" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-27" transform="translate(68.408203 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-27" transform="translate(122.30957 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-f" transform="translate(176.210938 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-39" transform="translate(212.099609 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-26" transform="translate(259.985352 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-32" transform="translate(308.862305 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-12" transform="translate(366.694336 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-59" transform="translate(400.385742 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-47" transform="translate(459.56543 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-47" transform="translate(503.999023 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-3" transform="translate(551.166992 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-b" transform="translate(582.954102 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-47" transform="translate(621.967773 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-25" transform="translate(685.444336 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-c" transform="translate(754.047852 0.015625)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p6-46-aktarim-line2d_128">
+    <path d="M 401.697981 197.901454 
+L 424.111654 197.76592 
+L 433.717513 197.498451 
+L 440.12142 197.095169 
+L 444.604154 196.608078 
+L 448.446498 195.981339 
+L 451.648452 195.255915 
+L 454.850405 194.292638 
+L 457.411967 193.315038 
+L 459.97353 192.125078 
+L 462.535093 190.700472 
+L 465.096655 189.025399 
+L 467.658218 187.092632 
+L 470.21978 184.904579 
+L 473.421734 181.829093 
+L 476.623687 178.412514 
+L 480.466031 173.932985 
+L 484.948765 168.298329 
+L 490.071891 161.477751 
+L 497.116188 151.690831 
+L 507.362438 137.034645 
+L 526.574158 109.099407 
+L 547.066658 78.961515 
+L 557.953299 62.979427 
+L 561.155253 58.622819 
+L 563.716815 55.52496 
+L 565.637987 53.58255 
+L 566.918769 52.538571 
+L 568.19955 51.740261 
+L 569.480331 51.221403 
+L 570.761112 51.006248 
+L 572.041894 51.105425 
+L 573.322675 51.513995 
+L 574.603456 52.212363 
+L 575.884238 53.169719 
+L 577.80541 55.009263 
+L 579.726582 57.218116 
+L 582.288144 60.544058 
+L 586.130488 65.972362 
+L 595.095957 79.209565 
+L 613.667286 106.549153 
+L 657.21385 170.133463 
+L 657.21385 170.133463 
+" clip-path="url(#p6-46-aktarim-p9e3d07b657)" style="fill: none; stroke: #2f62ff; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-line2d_129">
+    <path d="M 401.697981 198.234878 
+L 424.111654 198.098694 
+L 433.717513 197.829962 
+L 440.12142 197.424823 
+L 444.604154 196.935562 
+L 448.446498 196.306144 
+L 451.648452 195.57777 
+L 454.850405 194.610816 
+L 457.411967 193.629743 
+L 459.97353 192.435882 
+L 462.535093 191.007039 
+L 465.096655 189.327525 
+L 467.658218 187.390275 
+L 470.21978 185.197866 
+L 473.421734 182.117338 
+L 476.623687 178.696355 
+L 480.466031 174.212508 
+L 484.948765 168.574106 
+L 490.071891 161.750653 
+L 497.116188 151.961459 
+L 507.362438 137.303763 
+L 526.574158 109.366677 
+L 546.426268 80.16596 
+L 558.59369 62.284695 
+L 561.795643 57.976557 
+L 563.716815 55.666857 
+L 565.637987 53.690479 
+L 566.918769 52.621282 
+L 568.19955 51.796652 
+L 569.480331 51.25158 
+L 570.761112 51.011719 
+L 572.041894 51.089046 
+L 573.322675 51.479655 
+L 574.603456 52.164488 
+L 575.884238 53.112734 
+L 577.165019 54.286702 
+L 579.086191 56.384497 
+L 581.647753 59.62311 
+L 584.849707 64.078225 
+L 591.253613 73.483234 
+L 611.746114 103.73224 
+L 653.371506 164.52694 
+L 657.21385 170.133439 
+L 657.21385 170.133439 
+" clip-path="url(#p6-46-aktarim-p9e3d07b657)" style="fill: none; stroke-dasharray: 1.3,2.145; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.3"/>
+   </g>
+   <g id="p6-46-aktarim-line2d_130">
+    <path d="M 401.697981 197.914694 
+L 491.993063 197.804094 
+L 502.879704 197.57454 
+L 511.204782 197.17545 
+L 520.810642 196.648392 
+L 523.372204 196.741166 
+L 525.293376 197.011908 
+L 527.214548 197.545932 
+L 528.49533 198.092978 
+L 529.776111 198.822383 
+L 531.056892 199.754024 
+L 532.337673 200.899626 
+L 534.258845 203.019402 
+L 536.180017 205.581781 
+L 538.101189 208.505425 
+L 540.662752 212.791515 
+L 546.426268 223.05463 
+L 552.189784 233.127803 
+L 557.312909 241.63012 
+L 563.076425 250.761767 
+L 570.761112 262.480439 
+L 575.825074 270.04 
+L 575.825074 270.04 
+" clip-path="url(#p6-46-aktarim-p9e3d07b657)" style="fill: none; stroke: #ff4a1c; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-line2d_131">
+    <path d="M 401.697981 198.248182 
+L 491.993063 198.137246 
+L 502.879704 197.906633 
+L 511.204782 197.503914 
+L 521.451032 196.953588 
+L 524.012595 197.092995 
+L 525.933767 197.423123 
+L 527.854939 198.041385 
+L 529.13572 198.658228 
+L 530.416502 199.466448 
+L 531.697283 200.4828 
+L 532.978064 201.714829 
+L 534.899236 203.957405 
+L 536.820408 206.62249 
+L 539.381971 210.676798 
+L 543.224315 217.35708 
+L 552.189784 233.140601 
+L 557.312909 241.637149 
+L 563.076425 250.765452 
+L 570.761112 262.482026 
+L 575.824458 270.04 
+L 575.824458 270.04 
+" clip-path="url(#p6-46-aktarim-p9e3d07b657)" style="fill: none; stroke-dasharray: 1.3,2.145; stroke-dashoffset: 0; stroke: #ff4a1c; stroke-width: 1.3"/>
+   </g>
+   <g id="p6-46-aktarim-patch_6">
+    <path d="M 388.922187 224.67625 
+L 388.922187 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-patch_7">
+    <path d="M 388.922187 224.67625 
+L 669.989644 224.67625 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-legend_1">
+    <g id="p6-46-aktarim-line2d_132">
+     <path d="M 572.909644 188.790625 
+L 584.909644 188.790625 
+L 596.909644 188.790625 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.2; stroke-linecap: square"/>
+    </g>
+    <g id="p6-46-aktarim-text_26">
+     <!-- $f_a$ baskın -->
+     <g transform="translate(606.509644 192.990625) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-49" d="M 3059 4863 
+L 2969 4384 
+L 2419 4384 
+Q 2106 4384 1964 4261 
+Q 1822 4138 1753 3809 
+L 1691 3500 
+L 2638 3500 
+L 2553 3053 
+L 1606 3053 
+L 1013 0 
+L 434 0 
+L 1031 3053 
+L 481 3053 
+L 563 3500 
+L 1113 3500 
+L 1159 3744 
+Q 1278 4363 1576 4613 
+Q 1875 4863 2516 4863 
+L 3059 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-44" d="M 3438 1997 
+L 3047 0 
+L 2472 0 
+L 2578 531 
+Q 2325 219 2001 64 
+Q 1678 -91 1281 -91 
+Q 834 -91 548 182 
+Q 263 456 263 884 
+Q 263 1497 752 1853 
+Q 1241 2209 2100 2209 
+L 2900 2209 
+L 2931 2363 
+Q 2938 2388 2941 2417 
+Q 2944 2447 2944 2509 
+Q 2944 2788 2717 2942 
+Q 2491 3097 2081 3097 
+Q 1800 3097 1504 3025 
+Q 1209 2953 897 2809 
+L 997 3341 
+Q 1322 3463 1633 3523 
+Q 1944 3584 2234 3584 
+Q 2853 3584 3176 3315 
+Q 3500 3047 3500 2534 
+Q 3500 2431 3484 2292 
+Q 3469 2153 3438 1997 
+z
+M 2816 1759 
+L 2241 1759 
+Q 1534 1759 1195 1570 
+Q 856 1381 856 984 
+Q 856 709 1029 553 
+Q 1203 397 1509 397 
+Q 1978 397 2328 733 
+Q 2678 1069 2791 1631 
+L 2816 1759 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-45" d="M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+M 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2969 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-DejaVuSans-f3" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 891 3584 
+L 891 3584 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-49" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-44" transform="translate(35.205078 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-3" transform="translate(80.834961 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-45" transform="translate(112.62207 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-44" transform="translate(176.098633 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-56" transform="translate(237.37793 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-4e" transform="translate(289.477539 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-f3" transform="translate(347.387695 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-51" transform="translate(375.170898 0.015625)"/>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-line2d_133">
+     <path d="M 572.909644 206.793438 
+L 584.909644 206.793438 
+L 596.909644 206.793438 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 2.2; stroke-linecap: square"/>
+    </g>
+    <g id="p6-46-aktarim-text_27">
+     <!-- $f_o$ baskın -->
+     <g transform="translate(606.509644 210.993438) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-DejaVuSans-Oblique-52" d="M 1625 -91 
+Q 1009 -91 651 289 
+Q 294 669 294 1325 
+Q 294 1706 417 2101 
+Q 541 2497 738 2766 
+Q 1047 3184 1428 3384 
+Q 1809 3584 2291 3584 
+Q 2888 3584 3255 3212 
+Q 3622 2841 3622 2241 
+Q 3622 1825 3500 1412 
+Q 3378 1000 3181 728 
+Q 2875 309 2494 109 
+Q 2113 -91 1625 -91 
+z
+M 891 1344 
+Q 891 869 1089 633 
+Q 1288 397 1691 397 
+Q 2269 397 2648 901 
+Q 3028 1406 3028 2181 
+Q 3028 2634 2825 2865 
+Q 2622 3097 2228 3097 
+Q 1903 3097 1650 2945 
+Q 1397 2794 1197 2484 
+Q 1050 2253 970 1956 
+Q 891 1659 891 1344 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-49" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-Oblique-52" transform="translate(35.205078 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-3" transform="translate(80.766602 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-45" transform="translate(112.553711 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-44" transform="translate(176.030273 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-56" transform="translate(237.30957 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-4e" transform="translate(289.40918 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-f3" transform="translate(347.319336 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-DejaVuSans-51" transform="translate(375.102539 0.015625)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6-46-aktarim-p8168492685">
+   <rect x="49.802188" y="7.2" width="281.067456" height="217.47625"/>
+  </clipPath>
+  <clipPath id="p6-46-aktarim-p9e3d07b657">
+   <rect x="388.922187" y="7.2" width="281.067456" height="217.47625"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 1. Solda denetim yolu, sağda besleme gürültüsü. Noktalılar formül, düz çizgiler tam devre.</figcaption></figure>
+
+<h2 id="kendi-notumuz">Kendi notumuz</h2>
+<blockquote>
+<p><strong>1. İki tasarım.</strong> Aynı transistörler, \(T_0=234\) (47 dB), \(\alpha=-29\) dB:</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>\(f_a\) baskın</th>
+<th>\(f_o\) baskın</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sığaçlar</td>
+<td>\(C_a=1\) pF, \(C_o=0{,}3\) pF</td>
+<td>\(C_a=20\) fF, \(C_o=1\) nF</td>
+</tr>
+<tr>
+<td>Düzenleyici faz payı</td>
+<td>62°</td>
+<td>64°</td>
+</tr>
+<tr>
+<td>Denetim bandı</td>
+<td>100 MHz</td>
+<td>12 MHz</td>
+</tr>
+<tr>
+<td>Bastırma, 100 kHz</td>
+<td>76 dB</td>
+<td>76 dB</td>
+</tr>
+<tr>
+<td>Bastırma, 10 MHz</td>
+<td>46 dB</td>
+<td>77 dB</td>
+</tr>
+<tr>
+<td>En kötü değer</td>
+<td>29 dB (93 MHz)</td>
+<td>76 dB</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>2. Bedel ortada.</strong> Yük baskın çözüm gürültüyü her yerde bastırıyor ama 1 nF istiyor ve bandı sekizde bire iniyor. 1 nF çip üstünde büyüktür; çoğu tasarımda ikisinin arası seçilir.</p>
+<p><strong>3. Çıkışta ne görürüz?</strong> Beslemede 10 mV genlikli, 10 MHz'lik bir dalgalanma olsun, halka 4,2 GHz/V. Çıkıntı \(20\log(\Delta f/2f_m)\):</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Düzenleyici</th>
+<th>\(\Delta f\)</th>
+<th>Çıkıntı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yok, PMOS kaynak</td>
+<td>148 MHz</td>
+<td>Küçük sapma sınırı aşılır</td>
+</tr>
+<tr>
+<td>\(f_a\) baskın</td>
+<td>200 kHz</td>
+<td>−40 dBc</td>
+</tr>
+<tr>
+<td>\(f_o\) baskın</td>
+<td>6,2 kHz</td>
+<td>−70 dBc</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>4. En tehlikeli bölge.</strong> PLL döngüsü kendi bandının içindeki sapmayı düzeltir; çok yüksek frekansta \(1/f_m\) yardım eder. Kötü olan, PLL bandının hemen üstüdür. Düzenleyicinin bastırması en çok orada gereklidir.</p>
+<p><strong>5. Kararlılık.</strong> İki kutup birbirine yaklaşırsa düzenleyici çınlar. Baskın olmayan kutup, birim kazanç frekansının en az 1,7 katında olmalıdır (60° için).</p>
+</blockquote>
+<h2 id="ozet">Özet</h2>
+<ul>
+<li>Düzenleyicinin bandı yaklaşık döngü kazancı çarpı baskın kutuptur ve PLL bandından büyük tutulur.</li>
+<li>Op-amp kutbu baskınsa orta frekansta bastırma kötüleşir.</li>
+<li>Yük kutbu baskınsa bastırma düz kalır, bedeli büyük sığaçtır.</li>
+</ul>
+<h2 id="kendini-sina">Kendini sına</h2>
+<ol>
+<li>\(T_0=100\), baskın kutup 200 kHz: düzenleyici bandı?
+   <em>Cevap:</em> 20 MHz.</li>
+<li>Bu düzenleyici 1 MHz bantlı PLL'e yeter mi?
+   <em>Cevap:</em> Evet, 20 kat geniş.</li>
+<li>\(r_{ds}\) iki katına çıkınca (\(\gg r_{VCO}\)) alçak frekans bastırması?
+   <em>Cevap:</em> \(\alpha\) yarıya iner, 6 dB iyileşir.</li>
+<li>\(f_a\) baskın devrede \(C_o\)'yu biraz büyütmek ne yapar?
+   <em>Cevap:</em> Tepeyi alçaltır ama faz payını azaltır.</li>
+<li>Neden yalnız besleme sığacı eklemekle yetinemeyiz?
+   <em>Cevap:</em> Alçak frekanslı gürültüyü süzmez; orada döngü kazancı gerekir.</li>
+</ol></div>
+<div class="prose en"><h2 id="en-topic-of-the-lecture">Topic of the lecture</h2>
+<p>In the <a href="p6-45.html">previous lecture</a> we calculated the rejection only at DC. What happens when the transistor capacitances come in?</p>
+<h2 id="en-loop-gain">Loop gain</h2>
+<p>The circuit has two poles:</p>
+<ul>
+<li>\(\omega_a=1/(r_aC_a)\): the op-amp output, mainly the gate capacitance of the PMOS.</li>
+<li>\(\omega_o=1/(r_oC_o)\): the capacitance on the oscillator supply; \(r_o=r_{ds}\parallel r_{VCO}\).</li>
+</ul>
+<p>$$T(s)=\frac{g_{ma}r_a\,g_{mp}r_o}{(1+s/\omega_a)(1+s/\omega_o)}$$</p>
+<h2 id="en-the-control-path">The control path</h2>
+<p>\(V_{DD,VCO}/V_{ctrl}=T/(1+T)\) is a low-pass. If the poles are far apart, its bandwidth is about</p>
+<p>$$\omega_{reg}\approx T_0\times(\text{dominant pole})$$</p>
+<p>and must be larger than the PLL bandwidth.</p>
+<h2 id="en-supply-noise">Supply noise</h2>
+<p>$$\frac{v_{dd,VCO}}{v_{dd}}=\frac{r_{VCO}}{r_{VCO}+r_{ds}}\cdot\frac{1+s/\omega_a}{(1+s/\omega_a)(1+s/\omega_o)+T_0}$$</p>
+<p>The zero in the numerator is at \(\omega_a\): when the op-amp gain starts to fall, so does the rejection.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>\(\omega_a\) dominant</th>
+<th>\(\omega_o\) dominant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low frequency</td>
+<td>\(\alpha/T_0\)</td>
+<td>\(\alpha/T_0\)</td>
+</tr>
+<tr>
+<td>Middle frequency</td>
+<td>Rises after \(\omega_a\), peaks around \(\alpha\)</td>
+<td>Does not rise, stays about flat</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Weak rejection in the middle band</td>
+<td>A large capacitor on the supply node</td>
+</tr>
+</tbody>
+</table>
+<p>\(\alpha=r_{VCO}/(r_{VCO}+r_{ds})\).</p>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 677.67385 269.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p6-46-aktarim-en-figure_1">
+  <g id="p6-46-aktarim-en-patch_1">
+   <path d="M -0 269.04 
+L 677.67385 269.04 
+L 677.67385 0 
+L -0 0 
+L -0 269.04 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p6-46-aktarim-en-axes_1">
+   <g id="p6-46-aktarim-en-patch_2">
+    <path d="M 49.802188 224.67625 
+L 330.869644 224.67625 
+L 330.869644 7.2 
+L 49.802188 7.2 
+L 49.802188 224.67625 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p6-46-aktarim-en-matplotlib.axis_1">
+    <g id="p6-46-aktarim-en-xtick_1">
+     <g id="p6-46-aktarim-en-line2d_1">
+      <defs>
+       <path id="p6-46-aktarim-en-m6c36d76844" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m6c36d76844" x="62.577981" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_1">
+      <!-- $\mathdefault{10^{4}}$ -->
+      <g transform="translate(52.017981 242.83625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-en-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+        <path id="p6-46-aktarim-en-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+        <path id="p6-46-aktarim-en-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-17" transform="translate(128.203125 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_2">
+     <g id="p6-46-aktarim-en-line2d_2">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m6c36d76844" x="147.749937" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_2">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g transform="translate(137.189937 242.95625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-en-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-19" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_3">
+     <g id="p6-46-aktarim-en-line2d_3">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m6c36d76844" x="232.921894" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_3">
+      <!-- $\mathdefault{10^{8}}$ -->
+      <g transform="translate(222.361894 242.95625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-en-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-1b" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_4">
+     <g id="p6-46-aktarim-en-line2d_4">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m6c36d76844" x="318.09385" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_4">
+      <!-- $\mathdefault{10^{10}}$ -->
+      <g transform="translate(304.83385 242.95625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(128.203125 42.046875) scale(0.7)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(172.739258 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_5">
+     <g id="p6-46-aktarim-en-line2d_5">
+      <defs>
+       <path id="p6-46-aktarim-en-m80d0c92106" d="M 0 0 
+L 0 2 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="53.130335" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_6">
+     <g id="p6-46-aktarim-en-line2d_6">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="55.981329" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_7">
+     <g id="p6-46-aktarim-en-line2d_7">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="58.450973" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_8">
+     <g id="p6-46-aktarim-en-line2d_8">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="60.629353" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_9">
+     <g id="p6-46-aktarim-en-line2d_9">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="75.397638" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_10">
+     <g id="p6-46-aktarim-en-line2d_10">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="82.896656" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_11">
+     <g id="p6-46-aktarim-en-line2d_11">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="88.217295" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_12">
+     <g id="p6-46-aktarim-en-line2d_12">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="92.344302" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_13">
+     <g id="p6-46-aktarim-en-line2d_13">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="95.716313" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_14">
+     <g id="p6-46-aktarim-en-line2d_14">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="98.567308" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_15">
+     <g id="p6-46-aktarim-en-line2d_15">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="101.036951" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_16">
+     <g id="p6-46-aktarim-en-line2d_16">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="103.215332" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_17">
+     <g id="p6-46-aktarim-en-line2d_17">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="117.983616" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_18">
+     <g id="p6-46-aktarim-en-line2d_18">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="125.482635" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_19">
+     <g id="p6-46-aktarim-en-line2d_19">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="130.803273" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_20">
+     <g id="p6-46-aktarim-en-line2d_20">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="134.930281" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_21">
+     <g id="p6-46-aktarim-en-line2d_21">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="138.302291" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_22">
+     <g id="p6-46-aktarim-en-line2d_22">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="141.153286" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_23">
+     <g id="p6-46-aktarim-en-line2d_23">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="143.62293" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_24">
+     <g id="p6-46-aktarim-en-line2d_24">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="145.80131" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_25">
+     <g id="p6-46-aktarim-en-line2d_25">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="160.569594" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_26">
+     <g id="p6-46-aktarim-en-line2d_26">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="168.068613" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_27">
+     <g id="p6-46-aktarim-en-line2d_27">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="173.389251" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_28">
+     <g id="p6-46-aktarim-en-line2d_28">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="177.516259" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_29">
+     <g id="p6-46-aktarim-en-line2d_29">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="180.88827" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_30">
+     <g id="p6-46-aktarim-en-line2d_30">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="183.739264" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_31">
+     <g id="p6-46-aktarim-en-line2d_31">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="186.208908" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_32">
+     <g id="p6-46-aktarim-en-line2d_32">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="188.387288" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_33">
+     <g id="p6-46-aktarim-en-line2d_33">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="203.155572" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_34">
+     <g id="p6-46-aktarim-en-line2d_34">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="210.654591" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_35">
+     <g id="p6-46-aktarim-en-line2d_35">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="215.975229" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_36">
+     <g id="p6-46-aktarim-en-line2d_36">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="220.102237" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_37">
+     <g id="p6-46-aktarim-en-line2d_37">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="223.474248" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_38">
+     <g id="p6-46-aktarim-en-line2d_38">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="226.325242" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_39">
+     <g id="p6-46-aktarim-en-line2d_39">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="228.794886" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_40">
+     <g id="p6-46-aktarim-en-line2d_40">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="230.973266" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_41">
+     <g id="p6-46-aktarim-en-line2d_41">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="245.741551" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_42">
+     <g id="p6-46-aktarim-en-line2d_42">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="253.240569" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_43">
+     <g id="p6-46-aktarim-en-line2d_43">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="258.561207" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_44">
+     <g id="p6-46-aktarim-en-line2d_44">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="262.688215" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_45">
+     <g id="p6-46-aktarim-en-line2d_45">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="266.060226" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_46">
+     <g id="p6-46-aktarim-en-line2d_46">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="268.91122" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_47">
+     <g id="p6-46-aktarim-en-line2d_47">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="271.380864" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_48">
+     <g id="p6-46-aktarim-en-line2d_48">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="273.559244" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_49">
+     <g id="p6-46-aktarim-en-line2d_49">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="288.327529" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_50">
+     <g id="p6-46-aktarim-en-line2d_50">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="295.826547" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_51">
+     <g id="p6-46-aktarim-en-line2d_51">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="301.147186" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_52">
+     <g id="p6-46-aktarim-en-line2d_52">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="305.274193" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_53">
+     <g id="p6-46-aktarim-en-line2d_53">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="308.646204" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_54">
+     <g id="p6-46-aktarim-en-line2d_54">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="311.497199" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_55">
+     <g id="p6-46-aktarim-en-line2d_55">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="313.966842" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_56">
+     <g id="p6-46-aktarim-en-line2d_56">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="316.145223" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-text_5">
+     <!-- frequency (Hz) -->
+     <g transform="translate(145.991228 258.957188) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-en-DejaVuSans-49" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-54" d="M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+M 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 -1331 
+L 2906 -1331 
+L 2906 525 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-2b" d="M 628 4666 
+L 1259 4666 
+L 1259 2753 
+L 3553 2753 
+L 3553 4666 
+L 4184 4666 
+L 4184 0 
+L 3553 0 
+L 3553 2222 
+L 1259 2222 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-49"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-55" transform="translate(35.203125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-48" transform="translate(74.109375 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-54" transform="translate(135.640625 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-58" transform="translate(199.125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-48" transform="translate(262.5 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-51" transform="translate(324.03125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-46" transform="translate(387.40625 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-5c" transform="translate(442.390625 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-3" transform="translate(501.578125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-b" transform="translate(533.359375 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-2b" transform="translate(572.375 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-5d" transform="translate(647.578125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-c" transform="translate(700.0625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p6-46-aktarim-en-matplotlib.axis_2">
+    <g id="p6-46-aktarim-en-ytick_1">
+     <g id="p6-46-aktarim-en-line2d_57">
+      <defs>
+       <path id="p6-46-aktarim-en-mf472b00581" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="49.802188" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_6">
+      <!-- -40 -->
+      <g transform="translate(23.202813 229.234844) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-en-DejaVuSans-10" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-17" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_2">
+     <g id="p6-46-aktarim-en-line2d_58">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="49.802188" y="182.853894" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_7">
+      <!-- -30 -->
+      <g transform="translate(23.202813 187.412488) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-en-DejaVuSans-16" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-16" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_3">
+     <g id="p6-46-aktarim-en-line2d_59">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="49.802188" y="141.031538" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_8">
+      <!-- -20 -->
+      <g transform="translate(23.202813 145.590132) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-en-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-15" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_4">
+     <g id="p6-46-aktarim-en-line2d_60">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="49.802188" y="99.209183" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_9">
+      <!-- -10 -->
+      <g transform="translate(23.202813 103.767776) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_5">
+     <g id="p6-46-aktarim-en-line2d_61">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="49.802188" y="57.386827" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_10">
+      <!-- 0 -->
+      <g transform="translate(35.167188 61.945421) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_6">
+     <g id="p6-46-aktarim-en-line2d_62">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="49.802188" y="15.564471" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_11">
+      <!-- 10 -->
+      <g transform="translate(27.532188 20.123065) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-text_12">
+     <!-- $V_{DD,VCO}/V_{ctrl}$ (dB) -->
+     <g transform="translate(16.32 165.618125) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-39" d="M 1319 0 
+L 500 4666 
+L 1119 4666 
+L 1797 653 
+L 4063 4666 
+L 4750 4666 
+L 2053 0 
+L 1319 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-27" d="M 1081 4666 
+L 2438 4666 
+Q 3519 4666 4070 4208 
+Q 4622 3750 4622 2847 
+Q 4622 2250 4412 1698 
+Q 4203 1147 3834 769 
+Q 3463 381 2891 190 
+Q 2319 0 1538 0 
+L 172 0 
+L 1081 4666 
+z
+M 1613 4147 
+L 909 519 
+L 1734 519 
+Q 2794 519 3375 1128 
+Q 3956 1738 3956 2847 
+Q 3956 3519 3581 3833 
+Q 3206 4147 2406 4147 
+L 1613 4147 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-f" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-26" d="M 4447 4306 
+L 4319 3641 
+Q 4019 3944 3683 4091 
+Q 3347 4238 2956 4238 
+Q 2422 4238 2017 3981 
+Q 1613 3725 1319 3200 
+Q 1131 2863 1032 2486 
+Q 934 2109 934 1728 
+Q 934 1091 1264 756 
+Q 1594 422 2222 422 
+Q 2656 422 3056 561 
+Q 3456 700 3834 978 
+L 3688 231 
+Q 3316 72 2936 -9 
+Q 2556 -91 2175 -91 
+Q 1278 -91 773 396 
+Q 269 884 269 1753 
+Q 269 2309 461 2846 
+Q 653 3384 1013 3828 
+Q 1394 4300 1883 4525 
+Q 2372 4750 3022 4750 
+Q 3422 4750 3780 4639 
+Q 4138 4528 4447 4306 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-32" d="M 2919 4238 
+Q 2400 4238 2003 3986 
+Q 1606 3734 1313 3219 
+Q 1125 2891 1026 2522 
+Q 928 2153 928 1778 
+Q 928 1128 1239 775 
+Q 1550 422 2119 422 
+Q 2631 422 3032 676 
+Q 3434 931 3719 1434 
+Q 3909 1772 4009 2142 
+Q 4109 2513 4109 2881 
+Q 4109 3528 3796 3883 
+Q 3484 4238 2919 4238 
+z
+M 2100 -91 
+Q 1241 -91 748 418 
+Q 256 928 256 1813 
+Q 256 2319 448 2847 
+Q 641 3375 978 3788 
+Q 1375 4272 1862 4511 
+Q 2350 4750 2938 4750 
+Q 3794 4750 4287 4245 
+Q 4781 3741 4781 2869 
+Q 4781 2331 4593 1812 
+Q 4406 1294 4056 872 
+Q 3656 384 3173 146 
+Q 2691 -91 2100 -91 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-46" d="M 3431 3366 
+L 3316 2797 
+Q 3109 2947 2876 3022 
+Q 2644 3097 2394 3097 
+Q 2119 3097 1870 3000 
+Q 1622 2903 1453 2725 
+Q 1184 2453 1037 2087 
+Q 891 1722 891 1331 
+Q 891 859 1127 628 
+Q 1363 397 1844 397 
+Q 2081 397 2348 469 
+Q 2616 541 2906 684 
+L 2797 116 
+Q 2547 13 2283 -39 
+Q 2019 -91 1741 -91 
+Q 1044 -91 669 257 
+Q 294 606 294 1253 
+Q 294 1797 489 2255 
+Q 684 2713 1069 3078 
+Q 1331 3328 1684 3456 
+Q 2038 3584 2456 3584 
+Q 2700 3584 2940 3529 
+Q 3181 3475 3431 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-57" d="M 2706 3500 
+L 2619 3053 
+L 1472 3053 
+L 1100 1153 
+Q 1081 1047 1072 975 
+Q 1063 903 1063 863 
+Q 1063 663 1183 572 
+Q 1303 481 1569 481 
+L 2150 481 
+L 2053 0 
+L 1503 0 
+Q 991 0 739 200 
+Q 488 400 488 806 
+Q 488 878 497 964 
+Q 506 1050 525 1153 
+L 897 3053 
+L 409 3053 
+L 500 3500 
+L 978 3500 
+L 1172 4494 
+L 1747 4494 
+L 1556 3500 
+L 2706 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-55" d="M 2853 2969 
+Q 2766 3016 2653 3041 
+Q 2541 3066 2413 3066 
+Q 1953 3066 1609 2717 
+Q 1266 2369 1153 1784 
+L 800 0 
+L 225 0 
+L 909 3500 
+L 1484 3500 
+L 1375 2956 
+Q 1603 3259 1920 3421 
+Q 2238 3584 2597 3584 
+Q 2691 3584 2781 3573 
+Q 2872 3563 2963 3538 
+L 2853 2969 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-4f" d="M 1172 4863 
+L 1747 4863 
+L 800 0 
+L 225 0 
+L 1172 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-25" d="M 1259 2228 
+L 1259 519 
+L 2272 519 
+Q 2781 519 3026 730 
+Q 3272 941 3272 1375 
+Q 3272 1813 3026 2020 
+Q 2781 2228 2272 2228 
+L 1259 2228 
+z
+M 1259 4147 
+L 1259 2741 
+L 2194 2741 
+Q 2656 2741 2882 2914 
+Q 3109 3088 3109 3444 
+Q 3109 3797 2882 3972 
+Q 2656 4147 2194 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2241 4666 
+Q 2963 4666 3353 4366 
+Q 3744 4066 3744 3513 
+Q 3744 3084 3544 2831 
+Q 3344 2578 2956 2516 
+Q 3422 2416 3680 2098 
+Q 3938 1781 3938 1306 
+Q 3938 681 3513 340 
+Q 3088 0 2303 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-39" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-27" transform="translate(68.408203 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-27" transform="translate(122.30957 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-f" transform="translate(176.210938 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-39" transform="translate(212.099609 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-26" transform="translate(259.985352 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-32" transform="translate(308.862305 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-12" transform="translate(366.694336 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-39" transform="translate(400.385742 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-46" transform="translate(468.793945 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-57" transform="translate(507.280273 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-55" transform="translate(534.726562 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-4f" transform="translate(563.505859 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-3" transform="translate(585.688477 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-b" transform="translate(617.475586 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-47" transform="translate(656.489258 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-25" transform="translate(719.96582 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-c" transform="translate(788.569336 0.015625)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p6-46-aktarim-en-line2d_63">
+    <path d="M 62.577981 57.537232 
+L 194.498455 57.427185 
+L 206.665877 57.181742 
+L 217.552518 56.952465 
+L 220.114081 57.118403 
+L 222.035253 57.432675 
+L 223.956425 58.016729 
+L 225.237206 58.62095 
+L 226.517987 59.452173 
+L 227.798769 60.5624 
+L 229.07955 62.003341 
+L 230.360331 63.820471 
+L 231.641112 66.046439 
+L 232.921894 68.69555 
+L 234.202675 71.761153 
+L 236.123847 77.078485 
+L 238.045019 83.124077 
+L 240.606582 92.01785 
+L 244.448925 106.422619 
+L 251.493223 134.055787 
+L 282.872364 257.829572 
+L 285.978822 270.04 
+L 285.978822 270.04 
+" clip-path="url(#p6-46-aktarim-en-p9d5637a3a7)" style="fill: none; stroke: #2f62ff; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-en-line2d_64">
+    <path d="M 62.577981 57.53723 
+L 175.927126 57.644396 
+L 179.129079 57.946815 
+L 181.690642 58.438283 
+L 183.611814 59.052572 
+L 184.892595 59.63015 
+L 186.173376 60.381986 
+L 187.454158 61.346925 
+L 188.734939 62.565996 
+L 190.01572 64.079329 
+L 191.296502 65.92212 
+L 192.577283 68.120265 
+L 193.858064 70.686661 
+L 195.779236 75.218083 
+L 197.700408 80.503677 
+L 199.62158 86.426395 
+L 202.183143 95.078868 
+L 205.385096 106.699418 
+L 210.508221 126.236993 
+L 222.035253 171.371078 
+L 247.139128 270.04 
+L 247.139128 270.04 
+" clip-path="url(#p6-46-aktarim-en-p9d5637a3a7)" style="fill: none; stroke: #ff4a1c; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-en-patch_3">
+    <path d="M 49.802188 224.67625 
+L 49.802188 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-en-patch_4">
+    <path d="M 49.802188 224.67625 
+L 330.869644 224.67625 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="p6-46-aktarim-en-axes_2">
+   <g id="p6-46-aktarim-en-patch_5">
+    <path d="M 388.922187 224.67625 
+L 669.989644 224.67625 
+L 669.989644 7.2 
+L 388.922187 7.2 
+L 388.922187 224.67625 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p6-46-aktarim-en-matplotlib.axis_3">
+    <g id="p6-46-aktarim-en-xtick_57">
+     <g id="p6-46-aktarim-en-line2d_65">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m6c36d76844" x="401.697981" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_13">
+      <!-- $\mathdefault{10^{4}}$ -->
+      <g transform="translate(391.137981 242.83625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(0 0.665625)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(63.623047 0.665625)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-17" transform="translate(128.203125 41.965625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_58">
+     <g id="p6-46-aktarim-en-line2d_66">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m6c36d76844" x="486.869937" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_14">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g transform="translate(476.309937 242.95625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-19" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_59">
+     <g id="p6-46-aktarim-en-line2d_67">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m6c36d76844" x="572.041894" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_15">
+      <!-- $\mathdefault{10^{8}}$ -->
+      <g transform="translate(561.481894 242.95625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-1b" transform="translate(128.203125 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_60">
+     <g id="p6-46-aktarim-en-line2d_68">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m6c36d76844" x="657.21385" y="224.67625" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_16">
+      <!-- $\mathdefault{10^{10}}$ -->
+      <g transform="translate(643.95385 242.95625) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(0 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(63.623047 0.746875)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-14" transform="translate(128.203125 42.046875) scale(0.7)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(172.739258 42.046875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_61">
+     <g id="p6-46-aktarim-en-line2d_69">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="392.250335" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_62">
+     <g id="p6-46-aktarim-en-line2d_70">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="395.101329" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_63">
+     <g id="p6-46-aktarim-en-line2d_71">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="397.570973" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_64">
+     <g id="p6-46-aktarim-en-line2d_72">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="399.749353" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_65">
+     <g id="p6-46-aktarim-en-line2d_73">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="414.517638" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_66">
+     <g id="p6-46-aktarim-en-line2d_74">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="422.016656" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_67">
+     <g id="p6-46-aktarim-en-line2d_75">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="427.337295" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_68">
+     <g id="p6-46-aktarim-en-line2d_76">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="431.464302" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_69">
+     <g id="p6-46-aktarim-en-line2d_77">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="434.836313" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_70">
+     <g id="p6-46-aktarim-en-line2d_78">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="437.687308" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_71">
+     <g id="p6-46-aktarim-en-line2d_79">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="440.156951" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_72">
+     <g id="p6-46-aktarim-en-line2d_80">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="442.335332" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_73">
+     <g id="p6-46-aktarim-en-line2d_81">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="457.103616" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_74">
+     <g id="p6-46-aktarim-en-line2d_82">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="464.602635" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_75">
+     <g id="p6-46-aktarim-en-line2d_83">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="469.923273" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_76">
+     <g id="p6-46-aktarim-en-line2d_84">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="474.050281" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_77">
+     <g id="p6-46-aktarim-en-line2d_85">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="477.422291" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_78">
+     <g id="p6-46-aktarim-en-line2d_86">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="480.273286" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_79">
+     <g id="p6-46-aktarim-en-line2d_87">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="482.74293" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_80">
+     <g id="p6-46-aktarim-en-line2d_88">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="484.92131" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_81">
+     <g id="p6-46-aktarim-en-line2d_89">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="499.689594" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_82">
+     <g id="p6-46-aktarim-en-line2d_90">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="507.188613" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_83">
+     <g id="p6-46-aktarim-en-line2d_91">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="512.509251" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_84">
+     <g id="p6-46-aktarim-en-line2d_92">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="516.636259" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_85">
+     <g id="p6-46-aktarim-en-line2d_93">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="520.00827" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_86">
+     <g id="p6-46-aktarim-en-line2d_94">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="522.859264" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_87">
+     <g id="p6-46-aktarim-en-line2d_95">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="525.328908" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_88">
+     <g id="p6-46-aktarim-en-line2d_96">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="527.507288" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_89">
+     <g id="p6-46-aktarim-en-line2d_97">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="542.275572" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_90">
+     <g id="p6-46-aktarim-en-line2d_98">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="549.774591" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_91">
+     <g id="p6-46-aktarim-en-line2d_99">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="555.095229" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_92">
+     <g id="p6-46-aktarim-en-line2d_100">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="559.222237" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_93">
+     <g id="p6-46-aktarim-en-line2d_101">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="562.594248" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_94">
+     <g id="p6-46-aktarim-en-line2d_102">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="565.445242" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_95">
+     <g id="p6-46-aktarim-en-line2d_103">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="567.914886" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_96">
+     <g id="p6-46-aktarim-en-line2d_104">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="570.093266" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_97">
+     <g id="p6-46-aktarim-en-line2d_105">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="584.861551" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_98">
+     <g id="p6-46-aktarim-en-line2d_106">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="592.360569" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_99">
+     <g id="p6-46-aktarim-en-line2d_107">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="597.681207" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_100">
+     <g id="p6-46-aktarim-en-line2d_108">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="601.808215" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_101">
+     <g id="p6-46-aktarim-en-line2d_109">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="605.180226" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_102">
+     <g id="p6-46-aktarim-en-line2d_110">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="608.03122" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_103">
+     <g id="p6-46-aktarim-en-line2d_111">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="610.500864" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_104">
+     <g id="p6-46-aktarim-en-line2d_112">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="612.679244" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_105">
+     <g id="p6-46-aktarim-en-line2d_113">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="627.447529" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_106">
+     <g id="p6-46-aktarim-en-line2d_114">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="634.946547" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_107">
+     <g id="p6-46-aktarim-en-line2d_115">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="640.267186" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_108">
+     <g id="p6-46-aktarim-en-line2d_116">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="644.394193" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_109">
+     <g id="p6-46-aktarim-en-line2d_117">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="647.766204" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_110">
+     <g id="p6-46-aktarim-en-line2d_118">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="650.617199" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_111">
+     <g id="p6-46-aktarim-en-line2d_119">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="653.086842" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-xtick_112">
+     <g id="p6-46-aktarim-en-line2d_120">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-m80d0c92106" x="655.265223" y="224.67625" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-text_17">
+     <!-- frequency (Hz) -->
+     <g transform="translate(485.111228 258.957188) scale(0.12 -0.12)">
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-49"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-55" transform="translate(35.203125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-48" transform="translate(74.109375 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-54" transform="translate(135.640625 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-58" transform="translate(199.125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-48" transform="translate(262.5 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-51" transform="translate(324.03125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-46" transform="translate(387.40625 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-5c" transform="translate(442.390625 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-3" transform="translate(501.578125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-b" transform="translate(533.359375 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-2b" transform="translate(572.375 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-5d" transform="translate(647.578125 0)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-c" transform="translate(700.0625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p6-46-aktarim-en-matplotlib.axis_4">
+    <g id="p6-46-aktarim-en-ytick_7">
+     <g id="p6-46-aktarim-en-line2d_121">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="388.922187" y="209.142232" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_18">
+      <!-- -80 -->
+      <g transform="translate(362.322812 213.700826) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-1b" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_8">
+     <g id="p6-46-aktarim-en-line2d_122">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="388.922187" y="178.074196" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_19">
+      <!-- -70 -->
+      <g transform="translate(362.322812 182.63279) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-en-DejaVuSans-1a" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-1a" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_9">
+     <g id="p6-46-aktarim-en-line2d_123">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="388.922187" y="147.006161" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_20">
+      <!-- -60 -->
+      <g transform="translate(362.322812 151.564754) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-19" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_10">
+     <g id="p6-46-aktarim-en-line2d_124">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="388.922187" y="115.938125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_21">
+      <!-- -50 -->
+      <g transform="translate(362.322812 120.496719) scale(0.12 -0.12)">
+       <defs>
+        <path id="p6-46-aktarim-en-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-18" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_11">
+     <g id="p6-46-aktarim-en-line2d_125">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="388.922187" y="84.870089" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_22">
+      <!-- -40 -->
+      <g transform="translate(362.322812 89.428683) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-17" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_12">
+     <g id="p6-46-aktarim-en-line2d_126">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="388.922187" y="53.802054" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_23">
+      <!-- -30 -->
+      <g transform="translate(362.322812 58.360647) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-16" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-ytick_13">
+     <g id="p6-46-aktarim-en-line2d_127">
+      <g>
+       <use xlink:href="#p6-46-aktarim-en-mf472b00581" x="388.922187" y="22.734018" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p6-46-aktarim-en-text_24">
+      <!-- -20 -->
+      <g transform="translate(362.322812 27.292612) scale(0.12 -0.12)">
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-10"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-15" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p6-46-aktarim-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-text_25">
+     <!-- $V_{DD,VCO}/v_{dd}$ (dB) -->
+     <g transform="translate(355.44 163.578125) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-59" d="M 459 3500 
+L 1069 3500 
+L 1581 525 
+L 3256 3500 
+L 3866 3500 
+L 1875 0 
+L 1100 0 
+L 459 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-47" d="M 2675 525 
+Q 2444 222 2128 65 
+Q 1813 -91 1428 -91 
+Q 903 -91 598 267 
+Q 294 625 294 1247 
+Q 294 1766 478 2236 
+Q 663 2706 1013 3078 
+Q 1244 3325 1534 3454 
+Q 1825 3584 2144 3584 
+Q 2481 3584 2739 3421 
+Q 2997 3259 3138 2956 
+L 3513 4863 
+L 4091 4863 
+L 3144 0 
+L 2566 0 
+L 2675 525 
+z
+M 891 1350 
+Q 891 897 1095 644 
+Q 1300 391 1663 391 
+Q 1931 391 2161 520 
+Q 2391 650 2566 903 
+Q 2750 1166 2856 1509 
+Q 2963 1853 2963 2188 
+Q 2963 2622 2758 2865 
+Q 2553 3109 2194 3109 
+Q 1922 3109 1687 2981 
+Q 1453 2853 1288 2613 
+Q 1106 2353 998 2009 
+Q 891 1666 891 1350 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-39" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-27" transform="translate(68.408203 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-27" transform="translate(122.30957 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-f" transform="translate(176.210938 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-39" transform="translate(212.099609 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-26" transform="translate(259.985352 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-32" transform="translate(308.862305 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-12" transform="translate(366.694336 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-59" transform="translate(400.385742 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-47" transform="translate(459.56543 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-47" transform="translate(503.999023 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-3" transform="translate(551.166992 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-b" transform="translate(582.954102 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-47" transform="translate(621.967773 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-25" transform="translate(685.444336 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-c" transform="translate(754.047852 0.015625)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p6-46-aktarim-en-line2d_128">
+    <path d="M 401.697981 197.901454 
+L 424.111654 197.76592 
+L 433.717513 197.498451 
+L 440.12142 197.095169 
+L 444.604154 196.608078 
+L 448.446498 195.981339 
+L 451.648452 195.255915 
+L 454.850405 194.292638 
+L 457.411967 193.315038 
+L 459.97353 192.125078 
+L 462.535093 190.700472 
+L 465.096655 189.025399 
+L 467.658218 187.092632 
+L 470.21978 184.904579 
+L 473.421734 181.829093 
+L 476.623687 178.412514 
+L 480.466031 173.932985 
+L 484.948765 168.298329 
+L 490.071891 161.477751 
+L 497.116188 151.690831 
+L 507.362438 137.034645 
+L 526.574158 109.099407 
+L 547.066658 78.961515 
+L 557.953299 62.979427 
+L 561.155253 58.622819 
+L 563.716815 55.52496 
+L 565.637987 53.58255 
+L 566.918769 52.538571 
+L 568.19955 51.740261 
+L 569.480331 51.221403 
+L 570.761112 51.006248 
+L 572.041894 51.105425 
+L 573.322675 51.513995 
+L 574.603456 52.212363 
+L 575.884238 53.169719 
+L 577.80541 55.009263 
+L 579.726582 57.218116 
+L 582.288144 60.544058 
+L 586.130488 65.972362 
+L 595.095957 79.209565 
+L 613.667286 106.549153 
+L 657.21385 170.133463 
+L 657.21385 170.133463 
+" clip-path="url(#p6-46-aktarim-en-p151f994a90)" style="fill: none; stroke: #2f62ff; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-en-line2d_129">
+    <path d="M 401.697981 198.234878 
+L 424.111654 198.098694 
+L 433.717513 197.829962 
+L 440.12142 197.424823 
+L 444.604154 196.935562 
+L 448.446498 196.306144 
+L 451.648452 195.57777 
+L 454.850405 194.610816 
+L 457.411967 193.629743 
+L 459.97353 192.435882 
+L 462.535093 191.007039 
+L 465.096655 189.327525 
+L 467.658218 187.390275 
+L 470.21978 185.197866 
+L 473.421734 182.117338 
+L 476.623687 178.696355 
+L 480.466031 174.212508 
+L 484.948765 168.574106 
+L 490.071891 161.750653 
+L 497.116188 151.961459 
+L 507.362438 137.303763 
+L 526.574158 109.366677 
+L 546.426268 80.16596 
+L 558.59369 62.284695 
+L 561.795643 57.976557 
+L 563.716815 55.666857 
+L 565.637987 53.690479 
+L 566.918769 52.621282 
+L 568.19955 51.796652 
+L 569.480331 51.25158 
+L 570.761112 51.011719 
+L 572.041894 51.089046 
+L 573.322675 51.479655 
+L 574.603456 52.164488 
+L 575.884238 53.112734 
+L 577.165019 54.286702 
+L 579.086191 56.384497 
+L 581.647753 59.62311 
+L 584.849707 64.078225 
+L 591.253613 73.483234 
+L 611.746114 103.73224 
+L 653.371506 164.52694 
+L 657.21385 170.133439 
+L 657.21385 170.133439 
+" clip-path="url(#p6-46-aktarim-en-p151f994a90)" style="fill: none; stroke-dasharray: 1.3,2.145; stroke-dashoffset: 0; stroke: #2f62ff; stroke-width: 1.3"/>
+   </g>
+   <g id="p6-46-aktarim-en-line2d_130">
+    <path d="M 401.697981 197.914694 
+L 491.993063 197.804094 
+L 502.879704 197.57454 
+L 511.204782 197.17545 
+L 520.810642 196.648392 
+L 523.372204 196.741166 
+L 525.293376 197.011908 
+L 527.214548 197.545932 
+L 528.49533 198.092978 
+L 529.776111 198.822383 
+L 531.056892 199.754024 
+L 532.337673 200.899626 
+L 534.258845 203.019402 
+L 536.180017 205.581781 
+L 538.101189 208.505425 
+L 540.662752 212.791515 
+L 546.426268 223.05463 
+L 552.189784 233.127803 
+L 557.312909 241.63012 
+L 563.076425 250.761767 
+L 570.761112 262.480439 
+L 575.825074 270.04 
+L 575.825074 270.04 
+" clip-path="url(#p6-46-aktarim-en-p151f994a90)" style="fill: none; stroke: #ff4a1c; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-en-line2d_131">
+    <path d="M 401.697981 198.248182 
+L 491.993063 198.137246 
+L 502.879704 197.906633 
+L 511.204782 197.503914 
+L 521.451032 196.953588 
+L 524.012595 197.092995 
+L 525.933767 197.423123 
+L 527.854939 198.041385 
+L 529.13572 198.658228 
+L 530.416502 199.466448 
+L 531.697283 200.4828 
+L 532.978064 201.714829 
+L 534.899236 203.957405 
+L 536.820408 206.62249 
+L 539.381971 210.676798 
+L 543.224315 217.35708 
+L 552.189784 233.140601 
+L 557.312909 241.637149 
+L 563.076425 250.765452 
+L 570.761112 262.482026 
+L 575.824458 270.04 
+L 575.824458 270.04 
+" clip-path="url(#p6-46-aktarim-en-p151f994a90)" style="fill: none; stroke-dasharray: 1.3,2.145; stroke-dashoffset: 0; stroke: #ff4a1c; stroke-width: 1.3"/>
+   </g>
+   <g id="p6-46-aktarim-en-patch_6">
+    <path d="M 388.922187 224.67625 
+L 388.922187 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-en-patch_7">
+    <path d="M 388.922187 224.67625 
+L 669.989644 224.67625 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p6-46-aktarim-en-legend_1">
+    <g id="p6-46-aktarim-en-line2d_132">
+     <path d="M 554.789644 188.790625 
+L 566.789644 188.790625 
+L 578.789644 188.790625 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.2; stroke-linecap: square"/>
+    </g>
+    <g id="p6-46-aktarim-en-text_26">
+     <!-- $f_a$ dominant -->
+     <g transform="translate(588.389644 192.990625) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-49" d="M 3059 4863 
+L 2969 4384 
+L 2419 4384 
+Q 2106 4384 1964 4261 
+Q 1822 4138 1753 3809 
+L 1691 3500 
+L 2638 3500 
+L 2553 3053 
+L 1606 3053 
+L 1013 0 
+L 434 0 
+L 1031 3053 
+L 481 3053 
+L 563 3500 
+L 1113 3500 
+L 1159 3744 
+Q 1278 4363 1576 4613 
+Q 1875 4863 2516 4863 
+L 3059 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-44" d="M 3438 1997 
+L 3047 0 
+L 2472 0 
+L 2578 531 
+Q 2325 219 2001 64 
+Q 1678 -91 1281 -91 
+Q 834 -91 548 182 
+Q 263 456 263 884 
+Q 263 1497 752 1853 
+Q 1241 2209 2100 2209 
+L 2900 2209 
+L 2931 2363 
+Q 2938 2388 2941 2417 
+Q 2944 2447 2944 2509 
+Q 2944 2788 2717 2942 
+Q 2491 3097 2081 3097 
+Q 1800 3097 1504 3025 
+Q 1209 2953 897 2809 
+L 997 3341 
+Q 1322 3463 1633 3523 
+Q 1944 3584 2234 3584 
+Q 2853 3584 3176 3315 
+Q 3500 3047 3500 2534 
+Q 3500 2431 3484 2292 
+Q 3469 2153 3438 1997 
+z
+M 2816 1759 
+L 2241 1759 
+Q 1534 1759 1195 1570 
+Q 856 1381 856 984 
+Q 856 709 1029 553 
+Q 1203 397 1509 397 
+Q 1978 397 2328 733 
+Q 2678 1069 2791 1631 
+L 2816 1759 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="p6-46-aktarim-en-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-49" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-44" transform="translate(35.205078 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-3" transform="translate(80.834961 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-47" transform="translate(112.62207 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-52" transform="translate(176.098633 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-50" transform="translate(237.280273 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-4c" transform="translate(334.692383 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-51" transform="translate(362.475586 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-44" transform="translate(425.854492 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-51" transform="translate(487.133789 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-57" transform="translate(550.512695 0.015625)"/>
+     </g>
+    </g>
+    <g id="p6-46-aktarim-en-line2d_133">
+     <path d="M 554.789644 206.793438 
+L 566.789644 206.793438 
+L 578.789644 206.793438 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 2.2; stroke-linecap: square"/>
+    </g>
+    <g id="p6-46-aktarim-en-text_27">
+     <!-- $f_o$ dominant -->
+     <g transform="translate(588.389644 210.993438) scale(0.12 -0.12)">
+      <defs>
+       <path id="p6-46-aktarim-en-DejaVuSans-Oblique-52" d="M 1625 -91 
+Q 1009 -91 651 289 
+Q 294 669 294 1325 
+Q 294 1706 417 2101 
+Q 541 2497 738 2766 
+Q 1047 3184 1428 3384 
+Q 1809 3584 2291 3584 
+Q 2888 3584 3255 3212 
+Q 3622 2841 3622 2241 
+Q 3622 1825 3500 1412 
+Q 3378 1000 3181 728 
+Q 2875 309 2494 109 
+Q 2113 -91 1625 -91 
+z
+M 891 1344 
+Q 891 869 1089 633 
+Q 1288 397 1691 397 
+Q 2269 397 2648 901 
+Q 3028 1406 3028 2181 
+Q 3028 2634 2825 2865 
+Q 2622 3097 2228 3097 
+Q 1903 3097 1650 2945 
+Q 1397 2794 1197 2484 
+Q 1050 2253 970 1956 
+Q 891 1659 891 1344 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-49" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-Oblique-52" transform="translate(35.205078 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-3" transform="translate(80.766602 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-47" transform="translate(112.553711 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-52" transform="translate(176.030273 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-50" transform="translate(237.211914 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-4c" transform="translate(334.624023 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-51" transform="translate(362.407227 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-44" transform="translate(425.786133 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-51" transform="translate(487.06543 0.015625)"/>
+      <use xlink:href="#p6-46-aktarim-en-DejaVuSans-57" transform="translate(550.444336 0.015625)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6-46-aktarim-en-p9d5637a3a7">
+   <rect x="49.802188" y="7.2" width="281.067456" height="217.47625"/>
+  </clipPath>
+  <clipPath id="p6-46-aktarim-en-p151f994a90">
+   <rect x="388.922187" y="7.2" width="281.067456" height="217.47625"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 1. The control path on the left, supply noise on the right. Dotted lines are the formula, solid lines the full circuit.</figcaption></figure>
+
+<h2 id="en-our-own-notes">Our own notes</h2>
+<blockquote>
+<p><strong>1. Two designs.</strong> The same transistors, \(T_0=234\) (47 dB), \(\alpha=-29\) dB:</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>\(f_a\) dominant</th>
+<th>\(f_o\) dominant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capacitors</td>
+<td>\(C_a=1\) pF, \(C_o=0.3\) pF</td>
+<td>\(C_a=20\) fF, \(C_o=1\) nF</td>
+</tr>
+<tr>
+<td>Regulator phase margin</td>
+<td>62°</td>
+<td>64°</td>
+</tr>
+<tr>
+<td>Control bandwidth</td>
+<td>100 MHz</td>
+<td>12 MHz</td>
+</tr>
+<tr>
+<td>Rejection at 100 kHz</td>
+<td>76 dB</td>
+<td>76 dB</td>
+</tr>
+<tr>
+<td>Rejection at 10 MHz</td>
+<td>46 dB</td>
+<td>77 dB</td>
+</tr>
+<tr>
+<td>Worst value</td>
+<td>29 dB (93 MHz)</td>
+<td>76 dB</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>2. The price is clear.</strong> The load-dominant solution suppresses noise everywhere but needs 1 nF, and its bandwidth is one eighth. 1 nF is large on chip; most designs choose something in between.</p>
+<p><strong>3. What do we see at the output?</strong> Take a ripple of 10 mV amplitude at 10 MHz on the supply and a ring of 4.2 GHz/V. The spur is \(20\log(\Delta f/2f_m)\):</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Regulator</th>
+<th>\(\Delta f\)</th>
+<th>Spur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None, PMOS source</td>
+<td>148 MHz</td>
+<td>Beyond the small-deviation limit</td>
+</tr>
+<tr>
+<td>\(f_a\) dominant</td>
+<td>200 kHz</td>
+<td>−40 dBc</td>
+</tr>
+<tr>
+<td>\(f_o\) dominant</td>
+<td>6.2 kHz</td>
+<td>−70 dBc</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>4. The most dangerous region.</strong> The PLL loop corrects deviations inside its own bandwidth; at very high frequency \(1/f_m\) helps. The bad place is just above the PLL bandwidth. The regulator's rejection is needed most there.</p>
+<p><strong>5. Stability.</strong> If the two poles come close, the regulator rings. The non-dominant pole must lie at least 1.7 times above the unity-gain frequency (for 60°).</p>
+</blockquote>
+<h2 id="en-summary">Summary</h2>
+<ul>
+<li>The regulator bandwidth is about the loop gain times the dominant pole and is kept above the PLL bandwidth.</li>
+<li>With a dominant op-amp pole the rejection degrades at middle frequencies.</li>
+<li>With a dominant load pole the rejection stays flat, at the price of a large capacitor.</li>
+</ul>
+<h2 id="en-test-yourself">Test yourself</h2>
+<ol>
+<li>\(T_0=100\), dominant pole 200 kHz: the regulator bandwidth?
+   <em>Answer:</em> 20 MHz.</li>
+<li>Is this regulator enough for a PLL with 1 MHz bandwidth?
+   <em>Answer:</em> Yes, it is 20 times wider.</li>
+<li>If \(r_{ds}\) (\(\gg r_{VCO}\)) doubles, the low-frequency rejection?
+   <em>Answer:</em> \(\alpha\) halves, 6 dB better.</li>
+<li>What does a slightly larger \(C_o\) do in the \(f_a\)-dominant circuit?
+   <em>Answer:</em> It lowers the peak but reduces the phase margin.</li>
+<li>Why is a supply capacitor alone not enough?
+   <em>Answer:</em> It does not filter low-frequency noise; there we need loop gain.</li>
+</ol></div>
+<p class="meta credit"><span class="tr">Bu notlar Prof. Saurabh Saxena'nın (IIT Madras) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.</span><span class="en">These are my own study notes written while watching Prof. Saurabh Saxena's (IIT Madras) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video.</span></p>
+<div class="post-nav"><a href="p6-45.html">← <span class="tr">Beslemesi Düzenlenen VCO, Bölüm II: Op-amp&#x27;lı Düzenleyici</span><span class="en">Supply-Regulated VCO, Part II: The Op-amp Regulator</span></a><a href="p6-47.html"><span class="tr">Halka Osilatörlerde Faz Gürültüsü</span><span class="en">Phase Noise in Ring Oscillators</span> →</a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
