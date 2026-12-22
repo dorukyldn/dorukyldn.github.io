@@ -1,0 +1,3711 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Yagi-Uda ve Log-Periyodik Antenler III: LPDA Tasarımı · Ders Notları" data-title-en="Yagi-Uda and Log-Periodic Antennas III: LPDA Design · Lecture Notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yagi-Uda ve Log-Periyodik Antenler III: LPDA Tasarımı · Ders Notları</title>
+<meta name="description" content="Log-periyodik dipol dizisinin adım adım tasarımı, en iyi τ–σ eğrisi, 54–216 MHz örneği, kenarlara ek eleman, baskı devre LPDA ve koaksiyel besleme; ta">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Yagi-Uda ve Log-Periyodik Antenler III: LPDA Tasarımı · Ders Notları">
+<meta property="og:description" content="Log-periyodik dipol dizisinin adım adım tasarımı, en iyi τ–σ eğrisi, 54–216 MHz örneği, kenarlara ek eleman, baskı devre LPDA ve koaksiyel besleme; ta">
+<meta property="og:url" content="https://dorukyldn.github.io/ders-notlari/anten/a8-52.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/ders-notlari/anten/a8-52.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261220a">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html" aria-current="page"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">Kumar · Antenler</span><span class="en">Kumar · Antennas</span></a> · <span class="tr">8 · Yagi-Uda ve log-periyodik antenler</span><span class="en">8 · Yagi-Uda and log-periodic antennas</span> · <span class="tr">Ders</span><span class="en">Lecture</span> 52 · <span class="tr">29 dk</span><span class="en">29 min</span></div>
+  <h1><span class="tr">Yagi-Uda ve Log-Periyodik Antenler III: LPDA Tasarımı</span><span class="en">Yagi-Uda and Log-Periodic Antennas III: LPDA Design</span></h1>
+  <p class="lead"><span class="tr">Log-periyodik dipol dizisinin adım adım tasarımı, en iyi τ–σ eğrisi, 54–216 MHz örneği, kenarlara ek eleman, baskı devre LPDA ve koaksiyel besleme; tasarımın kendi moment yöntemi hesabımızla sınanması ve aktif bölge.</span><span class="en">Step-by-step design of a log-periodic dipole array, the optimum τ–σ curve, a 54–216 MHz example, extra elements at the edges, a printed LPDA and its coaxial feed; the design tested with our own method-of-moments calculation, and the active region.</span></p>
+  <div class="tags"><a href="https://www.youtube.com/watch?v=qpwWUEh48sA">▶ <span class="tr">Videoyu YouTube'da izle</span><span class="en">Watch on YouTube</span></a><a href="https://nptel.ac.in/courses/108101092"><span class="tr">NPTEL ders sayfası</span><span class="en">NPTEL course page</span></a></div>
+</header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/qpwWUEh48sA" title="Yagi-Uda and Log-Periodic Antennas-III" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="meta"><span class="tr">Orijinal başlık</span><span class="en">Original title</span>: <i>Yagi-Uda and Log-Periodic Antennas-III</i></p>
+<nav class="toc tr"><strong>Başlıklar</strong><ol><li><a href="#dersin-konusu">Dersin konusu</a></li><li><a href="#tasarim-adimlari">Tasarım adımları</a></li><li><a href="#kenarlara-ek-eleman">Kenarlara ek eleman</a></li><li><a href="#ornek-54-216-mhz">Örnek: 54–216 MHz</a></li><li><a href="#baski-devre-ornegi">Baskı devre örneği</a></li><li><a href="#aktif-bolge">Aktif bölge</a></li><li><a href="#kendi-notumuz">Kendi notumuz</a></li><li><a href="#ozet">Özet</a></li><li><a href="#kendini-sina">Kendini sına</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#en-topic-of-the-lecture">Topic of the lecture</a></li><li><a href="#en-design-steps">Design steps</a></li><li><a href="#en-extra-elements-at-the-edges">Extra elements at the edges</a></li><li><a href="#en-example-54-216-mhz">Example: 54–216 MHz</a></li><li><a href="#en-a-printed-example">A printed example</a></li><li><a href="#en-active-region">Active region</a></li><li><a href="#en-our-own-notes">Our own notes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-test-yourself">Test yourself</a></li></ol></nav>
+<div class="prose tr"><h2 id="dersin-konusu">Dersin konusu</h2>
+<p>Önceki dersin geometrisi bu derste tasarıma dönüşür: verilen band ve kazançtan eleman boylarına ve aralıklarına.</p>
+<h2 id="tasarim-adimlari">Tasarım adımları</h2>
+<ol>
+<li>En uzun eleman alt frekansta, en kısa eleman üst frekansta yarım dalgadır: \(L_1\approx\lambda_{\text{alt}}/2\), \(L_N\approx\lambda_{\text{üst}}/2\).</li>
+<li>İstenen yönlülük için eğriden <strong>en iyi</strong> \(\tau\) ve \(\sigma\) okunur.</li>
+<li>\(\tan(\alpha/2)=(1-\tau)/4\sigma\) ile tepe açısı bulunur.</li>
+<li>\(L_1\) art arda \(\tau\) ile çarpılır, \(L_N\)'nin altına inilene kadar sürdürülür.</li>
+<li>Aralıklar \(d_n=2\sigma L_n\) ile yazılır.</li>
+<li>Tel çapı \(\lambda/100\) ile \(\lambda/20\) arasında seçilir.</li>
+</ol>
+<p>Aynı yönlülük farklı \(\tau\)–\(\sigma\) çiftleriyle de alınabilir. En iyi çift, <strong>en az elemanı</strong> verir.</p>
+<h2 id="kenarlara-ek-eleman">Kenarlara ek eleman</h2>
+<p>Hocanın kitaplarda bulunmayan önerisi: alt frekans elemanının arkasına bir <strong>uzun</strong> eleman (yansıtıcı), üst frekans elemanının önüne birkaç <strong>kısa</strong> eleman (yönlendirici) ekleyin. Yoksa band kenarlarında kazanç düşer.</p>
+<h2 id="ornek-54-216-mhz">Örnek: 54–216 MHz</h2>
+<p>İstenen kazanç 6,5 dB; 1 dB kayıp payıyla 7,5 dB yönlülük seçilir.</p>
+<table>
+<thead>
+<tr>
+<th>Büyüklük</th>
+<th>Değer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\tau\)</td>
+<td>0,822</td>
+</tr>
+<tr>
+<td>\(\sigma\)</td>
+<td>0,149</td>
+</tr>
+<tr>
+<td>\(\alpha\)</td>
+<td>33,3°</td>
+</tr>
+<tr>
+<td>\(L_1\)</td>
+<td>2,78 m</td>
+</tr>
+<tr>
+<td>Eleman</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Aralık</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="baski-devre-ornegi">Baskı devre örneği</h2>
+<p>700–2500 MHz için ucuz kart üzerinde \(\tau=0{,}89\), \(\sigma=0{,}083\) seçilmiştir. Bu en iyi nokta değildir: anten kısalır (28 × 20 cm), ama eleman sayısı 20'ye çıkar. Kazanç 7 ± 0,7 dB, ölçülen yansıma bandı 0,64–3,74 GHz'tir.</p>
+<p><strong>Besleme:</strong> kollar iki yüze sırayla basılır, böylece çaprazlama kendiliğinden olur. Koaksiyel kablonun dış kılıfı soyulur, örgüsü alt hat boyunca lehimlenir; iç iletken yalnız <strong>kısa uçta</strong> bir delikten üst hatta geçer. Bağlayıcı uzun uçtadır, ama besleme kısa uçtadır.</p>
+<h2 id="aktif-bolge">Aktif bölge</h2>
+<p>Her frekansta yalnız boyu yarım dalgaya yakın birkaç eleman çalışır. Arkadakiler yansıtıcı, öndekiler yönlendirici gibi davranır. Frekans arttıkça aktif bölge kısa uca kayar.</p>
+<h2 id="kendi-notumuz">Kendi notumuz</h2>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 737.28375 262.08" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="a8-52-lpda-figure_1">
+  <g id="a8-52-lpda-patch_1">
+   <path d="M 0 262.08 
+L 737.28375 262.08 
+L 737.28375 0 
+L 0 0 
+L 0 262.08 
+z
+" style="fill: none"/>
+  </g>
+  <g id="a8-52-lpda-axes_1">
+   <g id="a8-52-lpda-patch_2">
+    <path d="M 45.470937 219.879062 
+L 360.105 219.879062 
+L 360.105 7.2 
+L 45.470937 7.2 
+L 45.470937 219.879062 
+z
+" style="fill: none"/>
+   </g>
+   <g id="a8-52-lpda-patch_3">
+    <path d="M 66.128729 219.879062 
+L 323.556599 219.879062 
+L 323.556599 7.2 
+L 66.128729 7.2 
+z
+" clip-path="url(#a8-52-lpda-p9058ed2c25)" style="fill: #888888; opacity: 0.12"/>
+   </g>
+   <g id="a8-52-lpda-matplotlib.axis_1">
+    <g id="a8-52-lpda-xtick_1">
+     <g id="a8-52-lpda-line2d_1">
+      <defs>
+       <path id="a8-52-lpda-m31fc7127ec" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="59.772486" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_1">
+      <!-- 50 -->
+      <g transform="translate(52.137486 235.99625) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="a8-52-lpda-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-18"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_2">
+     <g id="a8-52-lpda-line2d_2">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="99.499009" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_2">
+      <!-- 75 -->
+      <g transform="translate(91.864009 235.99625) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-DejaVuSans-1a" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-1a"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-18" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_3">
+     <g id="a8-52-lpda-line2d_3">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="139.225532" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_3">
+      <!-- 100 -->
+      <g transform="translate(127.773032 235.99625) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_4">
+     <g id="a8-52-lpda-line2d_4">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="178.952055" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_4">
+      <!-- 125 -->
+      <g transform="translate(167.499555 235.99625) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-15" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-18" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_5">
+     <g id="a8-52-lpda-line2d_5">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="218.678578" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_5">
+      <!-- 150 -->
+      <g transform="translate(207.226078 235.99625) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-18" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_6">
+     <g id="a8-52-lpda-line2d_6">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="258.405101" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_6">
+      <!-- 175 -->
+      <g transform="translate(246.952601 235.99625) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-1a" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-18" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_7">
+     <g id="a8-52-lpda-line2d_7">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="298.131624" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_7">
+      <!-- 200 -->
+      <g transform="translate(286.679124 235.99625) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-15"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_8">
+     <g id="a8-52-lpda-line2d_8">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="337.858147" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_8">
+      <!-- 225 -->
+      <g transform="translate(326.405647 235.99625) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-15"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-15" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-18" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-text_9">
+     <!-- frekans (MHz) -->
+     <g transform="translate(161.248281 251.997187) scale(0.12 -0.12)">
+      <defs>
+       <path id="a8-52-lpda-DejaVuSans-49" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-30" d="M 628 4666 
+L 1569 4666 
+L 2759 1491 
+L 3956 4666 
+L 4897 4666 
+L 4897 0 
+L 4281 0 
+L 4281 4097 
+L 3078 897 
+L 2444 897 
+L 1241 4097 
+L 1241 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-2b" d="M 628 4666 
+L 1259 4666 
+L 1259 2753 
+L 3553 2753 
+L 3553 4666 
+L 4184 4666 
+L 4184 0 
+L 3553 0 
+L 3553 2222 
+L 1259 2222 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-49"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-55" transform="translate(35.203125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(74.109375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4e" transform="translate(135.640625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-44" transform="translate(191.796875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(253.078125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-56" transform="translate(316.453125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(368.546875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-b" transform="translate(400.328125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-30" transform="translate(439.34375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-2b" transform="translate(525.625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-5d" transform="translate(600.828125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-c" transform="translate(653.3125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="a8-52-lpda-matplotlib.axis_2">
+    <g id="a8-52-lpda-ytick_1">
+     <g id="a8-52-lpda-line2d_9">
+      <defs>
+       <path id="a8-52-lpda-m2a5b1ad967" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="45.470937" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_10">
+      <!-- 0 -->
+      <g transform="translate(30.835938 224.437656) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_2">
+     <g id="a8-52-lpda-line2d_10">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="45.470937" y="181.210142" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_11">
+      <!-- 2 -->
+      <g transform="translate(30.835938 185.768736) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-15"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_3">
+     <g id="a8-52-lpda-line2d_11">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="45.470937" y="142.541222" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_12">
+      <!-- 4 -->
+      <g transform="translate(30.835938 147.099815) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-17"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_4">
+     <g id="a8-52-lpda-line2d_12">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="45.470937" y="103.872301" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_13">
+      <!-- 6 -->
+      <g transform="translate(30.835938 108.430895) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-19"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_5">
+     <g id="a8-52-lpda-line2d_13">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="45.470937" y="65.203381" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_14">
+      <!-- 8 -->
+      <g transform="translate(30.835938 69.761974) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-1b"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_6">
+     <g id="a8-52-lpda-line2d_14">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="45.470937" y="26.53446" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_15">
+      <!-- 10 -->
+      <g transform="translate(23.200937 31.093054) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-text_16">
+     <!-- yönlülük (dB) -->
+     <g transform="translate(16.318125 153.492031) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="a8-52-lpda-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-b8" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+M 2253 4850 
+L 2887 4850 
+L 2887 4219 
+L 2253 4219 
+L 2253 4850 
+z
+M 1031 4850 
+L 1665 4850 
+L 1665 4219 
+L 1031 4219 
+L 1031 4850 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-be" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+M 2278 4850 
+L 2912 4850 
+L 2912 4219 
+L 2278 4219 
+L 2278 4850 
+z
+M 1056 4850 
+L 1690 4850 
+L 1690 4219 
+L 1056 4219 
+L 1056 4850 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-25" d="M 1259 2228 
+L 1259 519 
+L 2272 519 
+Q 2781 519 3026 730 
+Q 3272 941 3272 1375 
+Q 3272 1813 3026 2020 
+Q 2781 2228 2272 2228 
+L 1259 2228 
+z
+M 1259 4147 
+L 1259 2741 
+L 2194 2741 
+Q 2656 2741 2882 2914 
+Q 3109 3088 3109 3444 
+Q 3109 3797 2882 3972 
+Q 2656 4147 2194 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2241 4666 
+Q 2963 4666 3353 4366 
+Q 3744 4066 3744 3513 
+Q 3744 3084 3544 2831 
+Q 3344 2578 2956 2516 
+Q 3422 2416 3680 2098 
+Q 3938 1781 3938 1306 
+Q 3938 681 3513 340 
+Q 3088 0 2303 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-5c"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-b8" transform="translate(59.1875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(120.375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4f" transform="translate(183.75 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-be" transform="translate(211.53125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4f" transform="translate(274.90625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-be" transform="translate(302.6875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4e" transform="translate(366.0625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(423.96875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-b" transform="translate(455.75 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-47" transform="translate(494.765625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-25" transform="translate(558.25 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-c" transform="translate(626.859375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="a8-52-lpda-line2d_15">
+    <path d="M 59.772486 124.943224 
+L 62.862297 117.344781 
+L 66.072266 108.996687 
+L 69.407066 100.219806 
+L 72.871552 91.595709 
+L 76.470766 83.877577 
+L 80.209949 77.703047 
+L 84.094543 73.242671 
+L 88.130202 70.07546 
+L 92.322803 69.37323 
+L 96.678448 130.086663 
+L 101.203477 90.425395 
+L 105.904478 83.087558 
+L 110.788294 80.204683 
+L 115.862034 78.178196 
+L 121.133084 76.21731 
+L 126.609118 74.00071 
+L 132.298106 70.979526 
+L 138.208331 64.756522 
+L 144.348396 58.084989 
+L 150.727239 80.587435 
+L 157.354145 76.870924 
+L 164.238763 73.000298 
+L 171.391112 68.823487 
+L 178.821606 64.064768 
+L 186.541061 60.662652 
+L 194.560714 98.536543 
+L 202.892239 91.52758 
+L 211.547765 88.30131 
+L 220.539892 82.786956 
+L 229.881709 62.049288 
+L 239.586815 61.424384 
+L 249.669339 82.847549 
+L 260.143957 97.974434 
+L 271.025917 95.091067 
+L 282.331061 79.079607 
+L 294.075845 83.04352 
+L 306.277366 101.174079 
+L 318.953386 108.344457 
+L 332.122358 98.145917 
+L 345.803452 122.045344 
+" clip-path="url(#a8-52-lpda-p9058ed2c25)" style="fill: none; stroke: #888888; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-line2d_16">
+    <path d="M 59.772486 82.828796 
+L 62.862297 76.629243 
+L 66.072266 72.18391 
+L 69.407066 69.0818 
+L 72.871552 70.133894 
+L 76.470766 120.128322 
+L 80.209949 88.202972 
+L 84.094543 82.458337 
+L 88.130202 80.109945 
+L 92.322803 78.297974 
+L 96.678448 76.297251 
+L 101.203477 73.768495 
+L 105.904478 70.086419 
+L 110.788294 62.31617 
+L 115.862034 62.522024 
+L 121.133084 77.501386 
+L 126.609118 73.512378 
+L 132.298106 69.694348 
+L 138.208331 65.884204 
+L 144.348396 61.791948 
+L 150.727239 61.256222 
+L 157.354145 99.213555 
+L 164.238763 90.636674 
+L 171.391112 88.316103 
+L 178.821606 79.196231 
+L 186.541061 60.138138 
+L 194.560714 58.264673 
+L 202.892239 81.554024 
+L 211.547765 91.504288 
+L 220.539892 85.014125 
+L 229.881709 68.795917 
+L 239.586815 70.358062 
+L 249.669339 81.745273 
+L 260.143957 84.514891 
+L 271.025917 76.711247 
+L 282.331061 90.11559 
+L 294.075845 74.481891 
+L 306.277366 59.479972 
+L 318.953386 75.924114 
+L 332.122358 106.497546 
+L 345.803452 66.587417 
+" clip-path="url(#a8-52-lpda-p9058ed2c25)" style="fill: none; stroke: #2f62ff; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-patch_4">
+    <path d="M 45.470937 219.879062 
+L 45.470937 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-patch_5">
+    <path d="M 45.470937 219.879062 
+L 360.105 219.879062 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-legend_1">
+    <g id="a8-52-lpda-line2d_17">
+     <path d="M 169.326875 189.975937 
+L 179.326875 189.975937 
+L 189.326875 189.975937 
+" style="fill: none; stroke: #888888; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="a8-52-lpda-text_17">
+     <!-- 9 eleman -->
+     <g transform="translate(197.326875 193.475937) scale(0.1 -0.1)">
+      <defs>
+       <path id="a8-52-lpda-DejaVuSans-1c" d="M 703 97 
+L 703 672 
+Q 941 559 1184 500 
+Q 1428 441 1663 441 
+Q 2288 441 2617 861 
+Q 2947 1281 2994 2138 
+Q 2813 1869 2534 1725 
+Q 2256 1581 1919 1581 
+Q 1219 1581 811 2004 
+Q 403 2428 403 3163 
+Q 403 3881 828 4315 
+Q 1253 4750 1959 4750 
+Q 2769 4750 3195 4129 
+Q 3622 3509 3622 2328 
+Q 3622 1225 3098 567 
+Q 2575 -91 1691 -91 
+Q 1453 -91 1209 -44 
+Q 966 3 703 97 
+z
+M 1959 2075 
+Q 2384 2075 2632 2365 
+Q 2881 2656 2881 3163 
+Q 2881 3666 2632 3958 
+Q 2384 4250 1959 4250 
+Q 1534 4250 1286 3958 
+Q 1038 3666 1038 3163 
+Q 1038 2656 1286 2365 
+Q 1534 2075 1959 2075 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-1c"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(95.40625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4f" transform="translate(156.9375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(184.71875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-50" transform="translate(246.25 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-44" transform="translate(343.65625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(404.9375 0)"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-line2d_18">
+     <path d="M 169.326875 204.976719 
+L 179.326875 204.976719 
+L 189.326875 204.976719 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="a8-52-lpda-text_18">
+     <!-- 1 yansıtıcı + 2 yönlendirici ekli -->
+     <g transform="translate(197.326875 208.476719) scale(0.1 -0.1)">
+      <defs>
+       <path id="a8-52-lpda-DejaVuSans-f3" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 891 3584 
+L 891 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-e" d="M 2944 4013 
+L 2944 2272 
+L 4684 2272 
+L 4684 1741 
+L 2944 1741 
+L 2944 0 
+L 2419 0 
+L 2419 1741 
+L 678 1741 
+L 678 2272 
+L 2419 2272 
+L 2419 4013 
+L 2944 4013 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-14"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-5c" transform="translate(95.40625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-44" transform="translate(154.59375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(215.875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-56" transform="translate(279.25 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-f3" transform="translate(331.34375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-57" transform="translate(359.125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-f3" transform="translate(398.328125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-46" transform="translate(426.109375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-f3" transform="translate(481.09375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(508.875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-e" transform="translate(540.65625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(624.453125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-15" transform="translate(656.234375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(719.859375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-5c" transform="translate(751.640625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-b8" transform="translate(810.828125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(872.015625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4f" transform="translate(935.390625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(963.171875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(1024.703125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-47" transform="translate(1088.078125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4c" transform="translate(1151.5625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-55" transform="translate(1179.34375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4c" transform="translate(1220.453125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-46" transform="translate(1248.234375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4c" transform="translate(1303.21875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(1331 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(1362.78125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4e" transform="translate(1424.3125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4f" transform="translate(1482.21875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4c" transform="translate(1510 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g id="a8-52-lpda-axes_2">
+   <g id="a8-52-lpda-patch_6">
+    <path d="M 415.449688 219.879062 
+L 730.08375 219.879062 
+L 730.08375 7.2 
+L 415.449688 7.2 
+L 415.449688 219.879062 
+z
+" style="fill: none"/>
+   </g>
+   <g id="a8-52-lpda-matplotlib.axis_3">
+    <g id="a8-52-lpda-xtick_9">
+     <g id="a8-52-lpda-line2d_19">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="465.505107" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_19">
+      <!-- 2 -->
+      <g transform="translate(461.687607 235.99625) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-15"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_10">
+     <g id="a8-52-lpda-line2d_20">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="537.012848" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_20">
+      <!-- 4 -->
+      <g transform="translate(533.195348 235.99625) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-17"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_11">
+     <g id="a8-52-lpda-line2d_21">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="608.520589" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_21">
+      <!-- 6 -->
+      <g transform="translate(604.703089 235.99625) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-19"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-xtick_12">
+     <g id="a8-52-lpda-line2d_22">
+      <g>
+       <use xlink:href="#a8-52-lpda-m31fc7127ec" x="680.028331" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_22">
+      <!-- 8 -->
+      <g transform="translate(676.210831 235.99625) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-1b"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-text_23">
+     <!-- eleman (1 = en uzun) -->
+     <g transform="translate(507.186719 251.997187) scale(0.12 -0.12)">
+      <defs>
+       <path id="a8-52-lpda-DejaVuSans-20" d="M 678 2906 
+L 4684 2906 
+L 4684 2381 
+L 678 2381 
+L 678 2906 
+z
+M 678 1631 
+L 4684 1631 
+L 4684 1100 
+L 678 1100 
+L 678 1631 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4f" transform="translate(61.53125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(89.3125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-50" transform="translate(150.84375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-44" transform="translate(248.25 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(309.53125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(372.90625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-b" transform="translate(404.6875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-14" transform="translate(443.703125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(507.328125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-20" transform="translate(539.109375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(622.90625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(654.6875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(716.21875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(779.59375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-58" transform="translate(811.375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-5d" transform="translate(874.75 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-58" transform="translate(927.234375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(990.609375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-c" transform="translate(1053.984375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="a8-52-lpda-matplotlib.axis_4">
+    <g id="a8-52-lpda-ytick_7">
+     <g id="a8-52-lpda-line2d_23">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="415.449688" y="219.879062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_24">
+      <!-- 0 -->
+      <g transform="translate(400.814688 224.437656) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_8">
+     <g id="a8-52-lpda-line2d_24">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="415.449688" y="187.159207" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_25">
+      <!-- 0,2 -->
+      <g transform="translate(389.365938 191.7178) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-DejaVuSans-f" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_9">
+     <g id="a8-52-lpda-line2d_25">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="415.449688" y="154.439351" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_26">
+      <!-- 0,4 -->
+      <g transform="translate(389.365938 158.997945) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-17" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_10">
+     <g id="a8-52-lpda-line2d_26">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="415.449688" y="121.719495" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_27">
+      <!-- 0,6 -->
+      <g transform="translate(389.365938 126.278089) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-19" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_11">
+     <g id="a8-52-lpda-line2d_27">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="415.449688" y="88.999639" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_28">
+      <!-- 0,8 -->
+      <g transform="translate(389.365938 93.558233) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-13"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-1b" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_12">
+     <g id="a8-52-lpda-line2d_28">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="415.449688" y="56.279784" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_29">
+      <!-- 1 -->
+      <g transform="translate(400.814688 60.838377) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-14"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-ytick_13">
+     <g id="a8-52-lpda-line2d_29">
+      <g>
+       <use xlink:href="#a8-52-lpda-m2a5b1ad967" x="415.449688" y="23.559928" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-text_30">
+      <!-- 1,2 -->
+      <g transform="translate(389.365938 28.118522) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-text_31">
+     <!-- orta nokta akımı (en büyüğe göre) -->
+     <g transform="translate(382.483125 216.696406) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="a8-52-lpda-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-45" d="M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+M 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2969 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-e1" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+M 1056 5025 
+L 1425 5025 
+Q 1459 4791 1610 4673 
+Q 1762 4556 2034 4556 
+Q 2303 4556 2453 4672 
+Q 2603 4788 2643 5025 
+L 3012 5025 
+Q 2981 4578 2734 4353 
+Q 2487 4128 2034 4128 
+Q 1581 4128 1334 4353 
+Q 1087 4578 1056 5025 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-DejaVuSans-4a" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-52"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-55" transform="translate(61.1875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-57" transform="translate(102.296875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-44" transform="translate(141.5 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(202.78125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(234.5625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-52" transform="translate(297.9375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4e" transform="translate(359.125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-57" transform="translate(417.03125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-44" transform="translate(456.234375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(517.515625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-44" transform="translate(549.296875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4e" transform="translate(610.578125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-f3" transform="translate(668.484375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-50" transform="translate(696.265625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-f3" transform="translate(793.671875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(821.453125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-b" transform="translate(853.234375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(892.25 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-51" transform="translate(953.78125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(1017.15625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-45" transform="translate(1048.9375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-be" transform="translate(1112.421875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-5c" transform="translate(1175.796875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-be" transform="translate(1234.984375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-e1" transform="translate(1298.359375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(1361.84375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(1423.375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-4a" transform="translate(1455.15625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-b8" transform="translate(1518.640625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-55" transform="translate(1579.828125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-48" transform="translate(1618.734375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-c" transform="translate(1680.265625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="a8-52-lpda-line2d_30">
+    <path d="M 429.751236 116.48564 
+L 465.505107 56.279784 
+L 501.258977 92.776378 
+L 537.012848 130.965082 
+L 572.766719 185.639128 
+L 608.520589 191.585047 
+L 644.27446 193.464456 
+L 680.028331 202.999741 
+L 715.782202 203.415626 
+" clip-path="url(#a8-52-lpda-pc43ebd88d3)" style="fill: none; stroke: #ff4a1c; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="a8-52-lpda-m46a4e148e4" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ff4a1c"/>
+    </defs>
+    <g clip-path="url(#a8-52-lpda-pc43ebd88d3)">
+     <use xlink:href="#a8-52-lpda-m46a4e148e4" x="429.751236" y="116.48564" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-m46a4e148e4" x="465.505107" y="56.279784" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-m46a4e148e4" x="501.258977" y="92.776378" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-m46a4e148e4" x="537.012848" y="130.965082" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-m46a4e148e4" x="572.766719" y="185.639128" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-m46a4e148e4" x="608.520589" y="191.585047" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-m46a4e148e4" x="644.27446" y="193.464456" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-m46a4e148e4" x="680.028331" y="202.999741" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-m46a4e148e4" x="715.782202" y="203.415626" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+    </g>
+   </g>
+   <g id="a8-52-lpda-line2d_31">
+    <path d="M 429.751236 204.728576 
+L 465.505107 213.198628 
+L 501.258977 205.438383 
+L 537.012848 172.352464 
+L 572.766719 56.279784 
+L 608.520589 88.027738 
+L 644.27446 143.053593 
+L 680.028331 185.658774 
+L 715.782202 191.912232 
+" clip-path="url(#a8-52-lpda-pc43ebd88d3)" style="fill: none; stroke: #2f62ff; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="a8-52-lpda-mbad7a0ad82" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #2f62ff"/>
+    </defs>
+    <g clip-path="url(#a8-52-lpda-pc43ebd88d3)">
+     <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="429.751236" y="204.728576" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="465.505107" y="213.198628" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="501.258977" y="205.438383" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="537.012848" y="172.352464" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="572.766719" y="56.279784" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="608.520589" y="88.027738" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="644.27446" y="143.053593" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="680.028331" y="185.658774" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="715.782202" y="191.912232" style="fill: #2f62ff; stroke: #2f62ff"/>
+    </g>
+   </g>
+   <g id="a8-52-lpda-line2d_32">
+    <path d="M 429.751236 202.047169 
+L 465.505107 172.191277 
+L 501.258977 198.691322 
+L 537.012848 205.83504 
+L 572.766719 206.48007 
+L 608.520589 210.099176 
+L 644.27446 155.106054 
+L 680.028331 82.584095 
+L 715.782202 56.279784 
+" clip-path="url(#a8-52-lpda-pc43ebd88d3)" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="a8-52-lpda-m04c90999b7" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #111111"/>
+    </defs>
+    <g clip-path="url(#a8-52-lpda-pc43ebd88d3)">
+     <use xlink:href="#a8-52-lpda-m04c90999b7" x="429.751236" y="202.047169" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-m04c90999b7" x="465.505107" y="172.191277" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-m04c90999b7" x="501.258977" y="198.691322" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-m04c90999b7" x="537.012848" y="205.83504" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-m04c90999b7" x="572.766719" y="206.48007" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-m04c90999b7" x="608.520589" y="210.099176" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-m04c90999b7" x="644.27446" y="155.106054" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-m04c90999b7" x="680.028331" y="82.584095" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-m04c90999b7" x="715.782202" y="56.279784" style="fill: #111111; stroke: #111111"/>
+    </g>
+   </g>
+   <g id="a8-52-lpda-patch_7">
+    <path d="M 415.449688 219.879062 
+L 415.449688 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-patch_8">
+    <path d="M 415.449688 219.879062 
+L 730.08375 219.879062 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-legend_2">
+    <g id="a8-52-lpda-line2d_33">
+     <path d="M 465.454219 20.298438 
+L 472.454219 20.298438 
+L 479.454219 20.298438 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#a8-52-lpda-m46a4e148e4" x="472.454219" y="20.298438" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-text_32">
+     <!-- 60 MHz -->
+     <g transform="translate(487.454219 23.798438) scale(0.1 -0.1)">
+      <use xlink:href="#a8-52-lpda-DejaVuSans-19"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(127.25 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-30" transform="translate(159.03125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-2b" transform="translate(245.3125 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-5d" transform="translate(320.515625 0)"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-line2d_34">
+     <path d="M 536.754219 20.298438 
+L 543.754219 20.298438 
+L 550.754219 20.298438 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#a8-52-lpda-mbad7a0ad82" x="543.754219" y="20.298438" style="fill: #2f62ff; stroke: #2f62ff"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-text_33">
+     <!-- 110 MHz -->
+     <g transform="translate(558.754219 23.798438) scale(0.1 -0.1)">
+      <use xlink:href="#a8-52-lpda-DejaVuSans-14"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-14" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(127.25 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(190.875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-30" transform="translate(222.65625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-2b" transform="translate(308.9375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-5d" transform="translate(384.140625 0)"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-line2d_35">
+     <path d="M 614.416719 20.298438 
+L 621.416719 20.298438 
+L 628.416719 20.298438 
+" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#a8-52-lpda-m04c90999b7" x="621.416719" y="20.298438" style="fill: #111111; stroke: #111111"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-text_34">
+     <!-- 200 MHz -->
+     <g transform="translate(636.416719 23.798438) scale(0.1 -0.1)">
+      <use xlink:href="#a8-52-lpda-DejaVuSans-15"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-13" transform="translate(127.25 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-3" transform="translate(190.875 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-30" transform="translate(222.65625 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-2b" transform="translate(308.9375 0)"/>
+      <use xlink:href="#a8-52-lpda-DejaVuSans-5d" transform="translate(384.140625 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="a8-52-lpda-p9058ed2c25">
+   <rect x="45.470937" y="7.2" width="314.634063" height="212.679062"/>
+  </clipPath>
+  <clipPath id="a8-52-lpda-pc43ebd88d3">
+   <rect x="415.449688" y="7.2" width="314.634062" height="212.679062"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 1. Dersteki 54–216 MHz tasarımı, kendi moment yöntemi çözücümüz ve 100 Ω çapraz besleme hattıyla (boy/çap 125, kayıpsız). Solda yönlülük, sağda 9 elemanlı dizide akımlar.</figcaption></figure>
+
+<blockquote>
+<p><strong>1. Tasarım tutuyor.</strong> 9 elemanlı dizi band içinde çoğunlukla 6,3–8,2 dB verir, ortalaması 7 dB civarındadır; kitap eğrisi 7,5 der. 75 Ω'a göre VSWR, baktığımız 13 noktada 1,75'in altındadır. 1 dB'lik payı bırakmak doğru alışkanlıktır.</p>
+<p><strong>2. Ek elemanlar işe yarıyor.</strong> Kenarda 54 MHz'te 5,7'den 7,7'ye, 216 MHz'te 5,8'den yaklaşık 7 dB'ye çıkar. Orta bandda değişiklik yoktur. Bedeli boyun 3,7'den 5,0 m'ye çıkmasıdır; bunun 1 m'si tek yansıtıcıdan gelir.</p>
+<p><strong>3. Dar çukurlar.</strong> Hesapta 73 MHz'te (ek elemanlı dizide 60 MHz'te) yaklaşık 5 dB'ye inen dar bir çukur vardır. Yorumumuz: aktif bölgeyi geçen küçük bir akım, arkadaki uzun elemanlardan geri döner. Kaba frekans adımıyla ölçülen LPDA'da bu çukurlar <strong>görünmez</strong>; adımı en çok %2 seçin. Arkaya kısa devre uçlu bir hat ya da direnç koymak bilinen çaredir.</p>
+<p><strong>4. En iyi olmayan nokta kötü değil.</strong> \(\tau=0{,}89\), \(\sigma=0{,}083\) tasarımını 700–2500 MHz için kurunca 6,3–7,8 dB ve 80 Ω'a göre 1,33 VSWR çıktı; hocanın 7 ± 0,7 dB'siyle uyuşur. Baskı devrede fazladan eleman <strong>bedavadır</strong>, kısalık değerlidir. Alüminyum borudan yapılan antende ise tersi geçerlidir.</p>
+</blockquote>
+<h2 id="ozet">Özet</h2>
+<ul>
+<li>\(\tau\) ve \(\sigma\) kazancı, \(L_1\) ve \(L_N\) bandı belirler.</li>
+<li>Kenarlara bir yansıtıcı ve birkaç yönlendirici eklenir.</li>
+<li>Besleme her zaman kısa uçtandır.</li>
+</ul>
+<h2 id="kendini-sina">Kendini sına</h2>
+<ol>
+<li>300 MHz–1 GHz için \(L_1\) ve \(L_N\)?
+   <em>Cevap:</em> 50 cm ve 15 cm.</li>
+<li>\(\tau=0{,}822\) ile kaç eleman gerekir?
+   <em>Cevap:</em> \(\ln0{,}3/\ln0{,}822=6{,}1\), yani 7 adım ve 8 eleman; kenar ekleri hariç.</li>
+<li>İlk aralık (\(\sigma=0{,}149\))?
+   <em>Cevap:</em> \(2\cdot0{,}149\cdot50=14{,}9\) cm.</li>
+<li>Frekans artınca aktif bölge?
+   <em>Cevap:</em> Kısa elemanlara kayar.</li>
+<li>Neden uzun uçtan beslenmez?
+   <em>Cevap:</em> Yüksek frekansta uzun elemanlar üst kiplerde uyarılır ve gücü alır.</li>
+</ol></div>
+<div class="prose en"><h2 id="en-topic-of-the-lecture">Topic of the lecture</h2>
+<p>The geometry of the previous lecture becomes a design here: from a given band and gain to element lengths and spacings.</p>
+<h2 id="en-design-steps">Design steps</h2>
+<ol>
+<li>The longest element is half a wave at the lower frequency and the shortest at the upper one: \(L_1\approx\lambda_{\text{low}}/2\), \(L_N\approx\lambda_{\text{high}}/2\).</li>
+<li>The <strong>optimum</strong> \(\tau\) and \(\sigma\) are read from the curve for the desired directivity.</li>
+<li>The apex angle follows from \(\tan(\alpha/2)=(1-\tau)/4\sigma\).</li>
+<li>\(L_1\) is multiplied repeatedly by \(\tau\) until it falls below \(L_N\).</li>
+<li>The spacings are \(d_n=2\sigma L_n\).</li>
+<li>The wire diameter is chosen between \(\lambda/100\) and \(\lambda/20\).</li>
+</ol>
+<p>The same directivity can be had with different \(\tau\)–\(\sigma\) pairs. The optimum pair needs the <strong>fewest elements</strong>.</p>
+<h2 id="en-extra-elements-at-the-edges">Extra elements at the edges</h2>
+<p>The lecturer's recommendation, not found in the books: add one <strong>longer</strong> element (reflector) behind the lowest-frequency element and a few <strong>shorter</strong> ones (directors) in front of the highest-frequency element. Otherwise the gain falls at the band edges.</p>
+<h2 id="en-example-54-216-mhz">Example: 54–216 MHz</h2>
+<p>The desired gain is 6.5 dB; with 1 dB allowed for loss, 7.5 dB directivity is chosen.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\tau\)</td>
+<td>0.822</td>
+</tr>
+<tr>
+<td>\(\sigma\)</td>
+<td>0.149</td>
+</tr>
+<tr>
+<td>\(\alpha\)</td>
+<td>33.3°</td>
+</tr>
+<tr>
+<td>\(L_1\)</td>
+<td>2.78 m</td>
+</tr>
+<tr>
+<td>Elements</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Spacings</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="en-a-printed-example">A printed example</h2>
+<p>For 700–2500 MHz on a cheap board \(\tau=0.89\), \(\sigma=0.083\) is chosen. This is not the optimum: the antenna becomes shorter (28 × 20 cm), but the number of elements rises to 20. The gain is 7 ± 0.7 dB and the measured reflection band 0.64–3.74 GHz.</p>
+<p><strong>Feed:</strong> the arms are printed alternately on the two faces, so the crossing happens by itself. The outer jacket of a coaxial cable is stripped and its braid soldered along the lower line; the inner conductor passes through a hole to the upper line only at the <strong>short end</strong>. The connector is at the long end, but the feed is at the short end.</p>
+<h2 id="en-active-region">Active region</h2>
+<p>At each frequency only a few elements close to half a wave in length are at work. Those behind act as reflectors, those in front as directors. As frequency rises the active region moves towards the short end.</p>
+<h2 id="en-our-own-notes">Our own notes</h2>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 737.28375 267.752031" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="a8-52-lpda-en-figure_1">
+  <g id="a8-52-lpda-en-patch_1">
+   <path d="M 0 267.752031 
+L 737.28375 267.752031 
+L 737.28375 0 
+L 0 0 
+L 0 267.752031 
+z
+" style="fill: none"/>
+  </g>
+  <g id="a8-52-lpda-en-axes_1">
+   <g id="a8-52-lpda-en-patch_2">
+    <path d="M 45.470938 225.551094 
+L 360.256875 225.551094 
+L 360.256875 12.872031 
+L 45.470938 12.872031 
+L 45.470938 225.551094 
+z
+" style="fill: none"/>
+   </g>
+   <g id="a8-52-lpda-en-patch_3">
+    <path d="M 66.138701 225.551094 
+L 323.690832 225.551094 
+L 323.690832 12.872031 
+L 66.138701 12.872031 
+z
+" clip-path="url(#a8-52-lpda-en-p60f9fb2ff8)" style="fill: #888888; opacity: 0.12"/>
+   </g>
+   <g id="a8-52-lpda-en-matplotlib.axis_1">
+    <g id="a8-52-lpda-en-xtick_1">
+     <g id="a8-52-lpda-en-line2d_1">
+      <defs>
+       <path id="a8-52-lpda-en-m26e2d7877e" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="59.779389" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_1">
+      <!-- 50 -->
+      <g transform="translate(52.144389 241.668281) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-en-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="a8-52-lpda-en-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-18"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_2">
+     <g id="a8-52-lpda-en-line2d_2">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="99.525088" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_2">
+      <!-- 75 -->
+      <g transform="translate(91.890088 241.668281) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-en-DejaVuSans-1a" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-1a"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-18" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_3">
+     <g id="a8-52-lpda-en-line2d_3">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="139.270788" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_3">
+      <!-- 100 -->
+      <g transform="translate(127.818288 241.668281) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-en-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_4">
+     <g id="a8-52-lpda-en-line2d_4">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="179.016487" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_4">
+      <!-- 125 -->
+      <g transform="translate(167.563987 241.668281) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-en-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-15" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-18" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_5">
+     <g id="a8-52-lpda-en-line2d_5">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="218.762186" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_5">
+      <!-- 150 -->
+      <g transform="translate(207.309686 241.668281) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-18" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_6">
+     <g id="a8-52-lpda-en-line2d_6">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="258.507885" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_6">
+      <!-- 175 -->
+      <g transform="translate(247.055385 241.668281) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-1a" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-18" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_7">
+     <g id="a8-52-lpda-en-line2d_7">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="298.253584" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_7">
+      <!-- 200 -->
+      <g transform="translate(286.801084 241.668281) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-15"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_8">
+     <g id="a8-52-lpda-en-line2d_8">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="337.999283" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_8">
+      <!-- 225 -->
+      <g transform="translate(326.546783 241.668281) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-15"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-15" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-18" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-text_9">
+     <!-- frequency (MHz) -->
+     <g transform="translate(153.342344 257.669219) scale(0.12 -0.12)">
+      <defs>
+       <path id="a8-52-lpda-en-DejaVuSans-49" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-54" d="M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+M 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 -1331 
+L 2906 -1331 
+L 2906 525 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-30" d="M 628 4666 
+L 1569 4666 
+L 2759 1491 
+L 3956 4666 
+L 4897 4666 
+L 4897 0 
+L 4281 0 
+L 4281 4097 
+L 3078 897 
+L 2444 897 
+L 1241 4097 
+L 1241 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-2b" d="M 628 4666 
+L 1259 4666 
+L 1259 2753 
+L 3553 2753 
+L 3553 4666 
+L 4184 4666 
+L 4184 0 
+L 3553 0 
+L 3553 2222 
+L 1259 2222 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-49"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(35.203125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(74.109375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-54" transform="translate(135.640625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-58" transform="translate(199.125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(262.5 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-51" transform="translate(324.03125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-46" transform="translate(387.40625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-5c" transform="translate(442.390625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(501.578125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-b" transform="translate(533.359375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-30" transform="translate(572.375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-2b" transform="translate(658.65625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-5d" transform="translate(733.859375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-c" transform="translate(786.34375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="a8-52-lpda-en-matplotlib.axis_2">
+    <g id="a8-52-lpda-en-ytick_1">
+     <g id="a8-52-lpda-en-line2d_9">
+      <defs>
+       <path id="a8-52-lpda-en-ma6b731d428" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="45.470938" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_10">
+      <!-- 0 -->
+      <g transform="translate(30.835938 230.109688) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_2">
+     <g id="a8-52-lpda-en-line2d_10">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="45.470938" y="186.882173" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_11">
+      <!-- 2 -->
+      <g transform="translate(30.835938 191.440767) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-15"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_3">
+     <g id="a8-52-lpda-en-line2d_11">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="45.470938" y="148.213253" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_12">
+      <!-- 4 -->
+      <g transform="translate(30.835938 152.771847) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-en-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-17"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_4">
+     <g id="a8-52-lpda-en-line2d_12">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="45.470938" y="109.544332" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_13">
+      <!-- 6 -->
+      <g transform="translate(30.835938 114.102926) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-en-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-19"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_5">
+     <g id="a8-52-lpda-en-line2d_13">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="45.470938" y="70.875412" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_14">
+      <!-- 8 -->
+      <g transform="translate(30.835938 75.434006) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-en-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-1b"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_6">
+     <g id="a8-52-lpda-en-line2d_14">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="45.470938" y="32.206491" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_15">
+      <!-- 10 -->
+      <g transform="translate(23.200938 36.765085) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-text_16">
+     <!-- directivity (dB) -->
+     <g transform="translate(16.318125 163.667813) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="a8-52-lpda-en-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-59" d="M 191 3500 
+L 800 3500 
+L 1894 563 
+L 2988 3500 
+L 3597 3500 
+L 2284 0 
+L 1503 0 
+L 191 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-25" d="M 1259 2228 
+L 1259 519 
+L 2272 519 
+Q 2781 519 3026 730 
+Q 3272 941 3272 1375 
+Q 3272 1813 3026 2020 
+Q 2781 2228 2272 2228 
+L 1259 2228 
+z
+M 1259 4147 
+L 1259 2741 
+L 2194 2741 
+Q 2656 2741 2882 2914 
+Q 3109 3088 3109 3444 
+Q 3109 3797 2882 3972 
+Q 2656 4147 2194 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2241 4666 
+Q 2963 4666 3353 4366 
+Q 3744 4066 3744 3513 
+Q 3744 3084 3544 2831 
+Q 3344 2578 2956 2516 
+Q 3422 2416 3680 2098 
+Q 3938 1781 3938 1306 
+Q 3938 681 3513 340 
+Q 3088 0 2303 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-47"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4c" transform="translate(63.484375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(91.265625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(130.171875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-46" transform="translate(191.703125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(246.6875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4c" transform="translate(285.890625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-59" transform="translate(313.671875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4c" transform="translate(372.859375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(400.640625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-5c" transform="translate(439.84375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(499.03125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-b" transform="translate(530.8125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-47" transform="translate(569.828125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-25" transform="translate(633.3125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-c" transform="translate(701.921875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="a8-52-lpda-en-line2d_15">
+    <path d="M 59.779389 130.615255 
+L 62.870692 123.016812 
+L 66.082211 114.668718 
+L 69.41862 105.891838 
+L 72.884778 97.26774 
+L 76.48573 89.549608 
+L 80.226717 83.375079 
+L 84.113186 78.914702 
+L 88.150794 75.747491 
+L 92.345419 75.045261 
+L 96.703166 135.758694 
+L 101.230379 96.097426 
+L 105.933649 88.759589 
+L 110.819822 85.876714 
+L 115.896012 83.850227 
+L 121.169607 81.889342 
+L 126.648284 79.672741 
+L 132.340018 76.651558 
+L 138.253096 70.428554 
+L 144.396125 63.75702 
+L 150.778047 86.259466 
+L 157.408152 82.542955 
+L 164.296092 78.67233 
+L 171.451894 74.495518 
+L 178.885975 69.736799 
+L 186.609156 66.334683 
+L 194.63268 104.208574 
+L 202.968227 97.199612 
+L 211.627931 93.973341 
+L 220.624398 88.458987 
+L 229.970725 67.721319 
+L 239.680516 67.096415 
+L 249.767906 88.51958 
+L 260.24758 103.646465 
+L 271.134793 100.763098 
+L 282.445394 84.751639 
+L 294.195847 88.715552 
+L 306.403258 106.84611 
+L 319.085397 114.016489 
+L 332.260726 103.817948 
+L 345.948423 127.717376 
+" clip-path="url(#a8-52-lpda-en-p60f9fb2ff8)" style="fill: none; stroke: #888888; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-en-line2d_16">
+    <path d="M 59.779389 88.500827 
+L 62.870692 82.301274 
+L 66.082211 77.855941 
+L 69.41862 74.753831 
+L 72.884778 75.805925 
+L 76.48573 125.800353 
+L 80.226717 93.875004 
+L 84.113186 88.130369 
+L 88.150794 85.781976 
+L 92.345419 83.970005 
+L 96.703166 81.969283 
+L 101.230379 79.440527 
+L 105.933649 75.75845 
+L 110.819822 67.988201 
+L 115.896012 68.194055 
+L 121.169607 83.173417 
+L 126.648284 79.18441 
+L 132.340018 75.366379 
+L 138.253096 71.556235 
+L 144.396125 67.463979 
+L 150.778047 66.928253 
+L 157.408152 104.885586 
+L 164.296092 96.308705 
+L 171.451894 93.988134 
+L 178.885975 84.868262 
+L 186.609156 65.81017 
+L 194.63268 63.936704 
+L 202.968227 87.226055 
+L 211.627931 97.176319 
+L 220.624398 90.686156 
+L 229.970725 74.467948 
+L 239.680516 76.030093 
+L 249.767906 87.417305 
+L 260.24758 90.186923 
+L 271.134793 82.383279 
+L 282.445394 95.787621 
+L 294.195847 80.153923 
+L 306.403258 65.152003 
+L 319.085397 81.596146 
+L 332.260726 112.169577 
+L 345.948423 72.259448 
+" clip-path="url(#a8-52-lpda-en-p60f9fb2ff8)" style="fill: none; stroke: #2f62ff; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-en-patch_4">
+    <path d="M 45.470938 225.551094 
+L 45.470938 12.872031 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-en-patch_5">
+    <path d="M 45.470938 225.551094 
+L 360.256875 225.551094 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-en-legend_1">
+    <g id="a8-52-lpda-en-line2d_17">
+     <path d="M 168.763125 195.647969 
+L 178.763125 195.647969 
+L 188.763125 195.647969 
+" style="fill: none; stroke: #888888; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="a8-52-lpda-en-text_17">
+     <!-- 9 elements -->
+     <g transform="translate(196.763125 199.147969) scale(0.1 -0.1)">
+      <defs>
+       <path id="a8-52-lpda-en-DejaVuSans-1c" d="M 703 97 
+L 703 672 
+Q 941 559 1184 500 
+Q 1428 441 1663 441 
+Q 2288 441 2617 861 
+Q 2947 1281 2994 2138 
+Q 2813 1869 2534 1725 
+Q 2256 1581 1919 1581 
+Q 1219 1581 811 2004 
+Q 403 2428 403 3163 
+Q 403 3881 828 4315 
+Q 1253 4750 1959 4750 
+Q 2769 4750 3195 4129 
+Q 3622 3509 3622 2328 
+Q 3622 1225 3098 567 
+Q 2575 -91 1691 -91 
+Q 1453 -91 1209 -44 
+Q 966 3 703 97 
+z
+M 1959 2075 
+Q 2384 2075 2632 2365 
+Q 2881 2656 2881 3163 
+Q 2881 3666 2632 3958 
+Q 2384 4250 1959 4250 
+Q 1534 4250 1286 3958 
+Q 1038 3666 1038 3163 
+Q 1038 2656 1286 2365 
+Q 1534 2075 1959 2075 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-1c"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(95.40625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4f" transform="translate(156.9375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(184.71875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-50" transform="translate(246.25 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(343.65625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-51" transform="translate(405.1875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(468.5625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-56" transform="translate(507.765625 0)"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-line2d_18">
+     <path d="M 168.763125 210.64875 
+L 178.763125 210.64875 
+L 188.763125 210.64875 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="a8-52-lpda-en-text_18">
+     <!-- 1 reflector + 2 directors added -->
+     <g transform="translate(196.763125 214.14875) scale(0.1 -0.1)">
+      <defs>
+       <path id="a8-52-lpda-en-DejaVuSans-13b0" d="M 1831 4863 
+L 3431 4863 
+L 3431 0 
+L 2853 0 
+L 2853 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-e" d="M 2944 4013 
+L 2944 2272 
+L 4684 2272 
+L 4684 1741 
+L 2944 1741 
+L 2944 0 
+L 2419 0 
+L 2419 1741 
+L 678 1741 
+L 678 2272 
+L 2419 2272 
+L 2419 4013 
+L 2944 4013 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-14"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(95.40625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(134.3125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-13b0" transform="translate(195.84375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(258.828125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-46" transform="translate(320.359375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(375.34375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-52" transform="translate(414.546875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(475.734375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(516.84375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-e" transform="translate(548.625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(632.421875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-15" transform="translate(664.203125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(727.828125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-47" transform="translate(759.609375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4c" transform="translate(823.09375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(850.875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(889.78125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-46" transform="translate(951.3125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(1006.296875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-52" transform="translate(1045.5 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(1106.6875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-56" transform="translate(1147.796875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(1199.890625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-44" transform="translate(1231.671875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-47" transform="translate(1292.953125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-47" transform="translate(1356.4375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(1419.921875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-47" transform="translate(1481.453125 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g id="a8-52-lpda-en-axes_2">
+   <g id="a8-52-lpda-en-patch_6">
+    <path d="M 415.297812 225.551094 
+L 730.08375 225.551094 
+L 730.08375 12.872031 
+L 415.297812 12.872031 
+L 415.297812 225.551094 
+z
+" style="fill: none"/>
+   </g>
+   <g id="a8-52-lpda-en-matplotlib.axis_3">
+    <g id="a8-52-lpda-en-xtick_9">
+     <g id="a8-52-lpda-en-line2d_19">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="465.377393" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_19">
+      <!-- 2 -->
+      <g transform="translate(461.559893 241.668281) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-15"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_10">
+     <g id="a8-52-lpda-en-line2d_20">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="536.919652" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_20">
+      <!-- 4 -->
+      <g transform="translate(533.102152 241.668281) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-17"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_11">
+     <g id="a8-52-lpda-en-line2d_21">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="608.461911" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_21">
+      <!-- 6 -->
+      <g transform="translate(604.644411 241.668281) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-19"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-xtick_12">
+     <g id="a8-52-lpda-en-line2d_22">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-m26e2d7877e" x="680.004169" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_22">
+      <!-- 8 -->
+      <g transform="translate(676.186669 241.668281) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-1b"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-text_23">
+     <!-- element (1 = longest) -->
+     <g transform="translate(506.582031 257.669219) scale(0.12 -0.12)">
+      <defs>
+       <path id="a8-52-lpda-en-DejaVuSans-20" d="M 678 2906 
+L 4684 2906 
+L 4684 2381 
+L 678 2381 
+L 678 2906 
+z
+M 678 1631 
+L 4684 1631 
+L 4684 1100 
+L 678 1100 
+L 678 1631 
+z
+" transform="scale(0.015625)"/>
+       <path id="a8-52-lpda-en-DejaVuSans-4a" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4f" transform="translate(61.53125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(89.3125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-50" transform="translate(150.84375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(248.25 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-51" transform="translate(309.78125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(373.15625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(412.359375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-b" transform="translate(444.140625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-14" transform="translate(483.15625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(546.78125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-20" transform="translate(578.5625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(662.359375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4f" transform="translate(694.140625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-52" transform="translate(721.921875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-51" transform="translate(783.109375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4a" transform="translate(846.484375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(909.96875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-56" transform="translate(971.5 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(1023.59375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-c" transform="translate(1062.796875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="a8-52-lpda-en-matplotlib.axis_4">
+    <g id="a8-52-lpda-en-ytick_7">
+     <g id="a8-52-lpda-en-line2d_23">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="415.297812" y="225.551094" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_24">
+      <!-- 0 -->
+      <g transform="translate(400.662812 230.109688) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_8">
+     <g id="a8-52-lpda-en-line2d_24">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="415.297812" y="192.831238" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_25">
+      <!-- 0.2 -->
+      <g transform="translate(389.214062 197.389832) scale(0.12 -0.12)">
+       <defs>
+        <path id="a8-52-lpda-en-DejaVuSans-11" d="M 684 794 
+L 1344 794 
+L 1344 0 
+L 684 0 
+L 684 794 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_9">
+     <g id="a8-52-lpda-en-line2d_25">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="415.297812" y="160.111382" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_26">
+      <!-- 0.4 -->
+      <g transform="translate(389.214062 164.669976) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-17" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_10">
+     <g id="a8-52-lpda-en-line2d_26">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="415.297812" y="127.391526" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_27">
+      <!-- 0.6 -->
+      <g transform="translate(389.214062 131.95012) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-19" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_11">
+     <g id="a8-52-lpda-en-line2d_27">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="415.297812" y="94.671671" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_28">
+      <!-- 0.8 -->
+      <g transform="translate(389.214062 99.230264) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-13"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-1b" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_12">
+     <g id="a8-52-lpda-en-line2d_28">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="415.297812" y="61.951815" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_29">
+      <!-- 1 -->
+      <g transform="translate(400.662812 66.510409) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-14"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-ytick_13">
+     <g id="a8-52-lpda-en-line2d_29">
+      <g>
+       <use xlink:href="#a8-52-lpda-en-ma6b731d428" x="415.297812" y="29.231959" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="a8-52-lpda-en-text_30">
+      <!-- 1.2 -->
+      <g transform="translate(389.214062 33.790553) scale(0.12 -0.12)">
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-14"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#a8-52-lpda-en-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-text_31">
+     <!-- centre current (relative to maximum) -->
+     <g transform="translate(382.33125 231.223125) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="a8-52-lpda-en-DejaVuSans-5b" d="M 3513 3500 
+L 2247 1797 
+L 3578 0 
+L 2900 0 
+L 1881 1375 
+L 863 0 
+L 184 0 
+L 1544 1831 
+L 300 3500 
+L 978 3500 
+L 1906 2253 
+L 2834 3500 
+L 3513 3500 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-46"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(54.984375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-51" transform="translate(116.515625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(179.890625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(219.09375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(258 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(319.53125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-46" transform="translate(351.3125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-58" transform="translate(406.296875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(469.671875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(509.03125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(547.9375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-51" transform="translate(609.46875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(672.84375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(712.046875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-b" transform="translate(743.828125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-55" transform="translate(782.84375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(821.75 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4f" transform="translate(883.28125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-44" transform="translate(911.0625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(972.34375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4c" transform="translate(1011.546875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-59" transform="translate(1039.328125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-48" transform="translate(1098.515625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(1160.046875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-57" transform="translate(1191.828125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-52" transform="translate(1231.03125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(1292.21875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-50" transform="translate(1324 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-44" transform="translate(1421.40625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-5b" transform="translate(1482.6875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-4c" transform="translate(1541.875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-50" transform="translate(1569.65625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-58" transform="translate(1667.0625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-50" transform="translate(1730.4375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-c" transform="translate(1827.84375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="a8-52-lpda-en-line2d_30">
+    <path d="M 429.606264 122.157671 
+L 465.377393 61.951815 
+L 501.148523 98.44841 
+L 536.919652 136.637113 
+L 572.690781 191.31116 
+L 608.461911 197.257078 
+L 644.23304 199.136488 
+L 680.004169 208.671773 
+L 715.775298 209.087657 
+" clip-path="url(#a8-52-lpda-en-p6f398cfebd)" style="fill: none; stroke: #ff4a1c; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="a8-52-lpda-en-mf7c2570ea5" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ff4a1c"/>
+    </defs>
+    <g clip-path="url(#a8-52-lpda-en-p6f398cfebd)">
+     <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="429.606264" y="122.157671" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="465.377393" y="61.951815" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="501.148523" y="98.44841" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="536.919652" y="136.637113" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="572.690781" y="191.31116" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="608.461911" y="197.257078" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="644.23304" y="199.136488" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="680.004169" y="208.671773" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="715.775298" y="209.087657" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+    </g>
+   </g>
+   <g id="a8-52-lpda-en-line2d_31">
+    <path d="M 429.606264 210.400607 
+L 465.377393 218.870659 
+L 501.148523 211.110414 
+L 536.919652 178.024495 
+L 572.690781 61.951815 
+L 608.461911 93.699769 
+L 644.23304 148.725625 
+L 680.004169 191.330805 
+L 715.775298 197.584264 
+" clip-path="url(#a8-52-lpda-en-p6f398cfebd)" style="fill: none; stroke: #2f62ff; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="a8-52-lpda-en-mffe853295c" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #2f62ff"/>
+    </defs>
+    <g clip-path="url(#a8-52-lpda-en-p6f398cfebd)">
+     <use xlink:href="#a8-52-lpda-en-mffe853295c" x="429.606264" y="210.400607" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-en-mffe853295c" x="465.377393" y="218.870659" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-en-mffe853295c" x="501.148523" y="211.110414" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-en-mffe853295c" x="536.919652" y="178.024495" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-en-mffe853295c" x="572.690781" y="61.951815" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-en-mffe853295c" x="608.461911" y="93.699769" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-en-mffe853295c" x="644.23304" y="148.725625" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-en-mffe853295c" x="680.004169" y="191.330805" style="fill: #2f62ff; stroke: #2f62ff"/>
+     <use xlink:href="#a8-52-lpda-en-mffe853295c" x="715.775298" y="197.584264" style="fill: #2f62ff; stroke: #2f62ff"/>
+    </g>
+   </g>
+   <g id="a8-52-lpda-en-line2d_32">
+    <path d="M 429.606264 207.7192 
+L 465.377393 177.863308 
+L 501.148523 204.363353 
+L 536.919652 211.507072 
+L 572.690781 212.152102 
+L 608.461911 215.771207 
+L 644.23304 160.778085 
+L 680.004169 88.256126 
+L 715.775298 61.951815 
+" clip-path="url(#a8-52-lpda-en-p6f398cfebd)" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="a8-52-lpda-en-m5b44bdf2e6" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #111111"/>
+    </defs>
+    <g clip-path="url(#a8-52-lpda-en-p6f398cfebd)">
+     <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="429.606264" y="207.7192" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="465.377393" y="177.863308" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="501.148523" y="204.363353" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="536.919652" y="211.507072" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="572.690781" y="212.152102" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="608.461911" y="215.771207" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="644.23304" y="160.778085" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="680.004169" y="88.256126" style="fill: #111111; stroke: #111111"/>
+     <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="715.775298" y="61.951815" style="fill: #111111; stroke: #111111"/>
+    </g>
+   </g>
+   <g id="a8-52-lpda-en-patch_7">
+    <path d="M 415.297812 225.551094 
+L 415.297812 12.872031 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-en-patch_8">
+    <path d="M 415.297812 225.551094 
+L 730.08375 225.551094 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="a8-52-lpda-en-legend_2">
+    <g id="a8-52-lpda-en-line2d_33">
+     <path d="M 465.378281 25.970469 
+L 472.378281 25.970469 
+L 479.378281 25.970469 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#a8-52-lpda-en-mf7c2570ea5" x="472.378281" y="25.970469" style="fill: #ff4a1c; stroke: #ff4a1c"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-text_32">
+     <!-- 60 MHz -->
+     <g transform="translate(487.378281 29.470469) scale(0.1 -0.1)">
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-19"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(127.25 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-30" transform="translate(159.03125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-2b" transform="translate(245.3125 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-5d" transform="translate(320.515625 0)"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-line2d_34">
+     <path d="M 536.678281 25.970469 
+L 543.678281 25.970469 
+L 550.678281 25.970469 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#a8-52-lpda-en-mffe853295c" x="543.678281" y="25.970469" style="fill: #2f62ff; stroke: #2f62ff"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-text_33">
+     <!-- 110 MHz -->
+     <g transform="translate(558.678281 29.470469) scale(0.1 -0.1)">
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-14"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-14" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(190.875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-30" transform="translate(222.65625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-2b" transform="translate(308.9375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-5d" transform="translate(384.140625 0)"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-line2d_35">
+     <path d="M 614.340781 25.970469 
+L 621.340781 25.970469 
+L 628.340781 25.970469 
+" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#a8-52-lpda-en-m5b44bdf2e6" x="621.340781" y="25.970469" style="fill: #111111; stroke: #111111"/>
+     </g>
+    </g>
+    <g id="a8-52-lpda-en-text_34">
+     <!-- 200 MHz -->
+     <g transform="translate(636.340781 29.470469) scale(0.1 -0.1)">
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-15"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-3" transform="translate(190.875 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-30" transform="translate(222.65625 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-2b" transform="translate(308.9375 0)"/>
+      <use xlink:href="#a8-52-lpda-en-DejaVuSans-5d" transform="translate(384.140625 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="a8-52-lpda-en-p60f9fb2ff8">
+   <rect x="45.470938" y="12.872031" width="314.785938" height="212.679062"/>
+  </clipPath>
+  <clipPath id="a8-52-lpda-en-p6f398cfebd">
+   <rect x="415.297812" y="12.872031" width="314.785938" height="212.679062"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 1. The 54–216 MHz design of the lecture with our own method-of-moments solver and a 100 Ω crossed feed line (length/diameter 125, lossless). Left, directivity; right, currents in the 9-element array.</figcaption></figure>
+
+<blockquote>
+<p><strong>1. The design holds.</strong> The 9-element array gives mostly 6.3–8.2 dB within the band, about 7 dB on average; the book curve says 7.5. VSWR referred to 75 Ω is below 1.75 at the 13 points we examined. Leaving a margin of 1 dB is a good habit.</p>
+<p><strong>2. The extra elements work.</strong> At the edges the directivity rises from 5.7 to 7.7 dB at 54 MHz and from 5.8 to about 7 dB at 216 MHz. Nothing changes in the middle. The price is a length of 5.0 instead of 3.7 m, 1 m of which comes from the single reflector.</p>
+<p><strong>3. Narrow dips.</strong> The calculation shows a narrow dip to about 5 dB at 73 MHz (at 60 MHz with the extra elements). Our interpretation: a small current that passes the active region returns from the long elements behind it. In an LPDA measured with coarse frequency steps these dips are <strong>not seen</strong>; choose steps of 2% at most. A shorted line or a resistor at the back is the known remedy.</p>
+<p><strong>4. A point off the optimum is not bad.</strong> Built for 700–2500 MHz, the \(\tau=0.89\), \(\sigma=0.083\) design gave 6.3–7.8 dB and a VSWR of 1.33 referred to 80 Ω, in agreement with the lecturer's 7 ± 0.7 dB. On a printed board an extra element is <strong>free</strong> and shortness is valuable. For an antenna made of aluminium tube the opposite holds.</p>
+</blockquote>
+<h2 id="en-summary">Summary</h2>
+<ul>
+<li>\(\tau\) and \(\sigma\) set the gain, \(L_1\) and \(L_N\) the band.</li>
+<li>One reflector and a few directors are added at the edges.</li>
+<li>The feed is always at the short end.</li>
+</ul>
+<h2 id="en-test-yourself">Test yourself</h2>
+<ol>
+<li>What are \(L_1\) and \(L_N\) for 300 MHz–1 GHz?
+   <em>Answer:</em> 50 cm and 15 cm.</li>
+<li>How many elements are needed with \(\tau=0.822\)?
+   <em>Answer:</em> \(\ln0.3/\ln0.822=6.1\), so 7 steps and 8 elements, without the edge additions.</li>
+<li>What is the first spacing (\(\sigma=0.149\))?
+   <em>Answer:</em> \(2\cdot0.149\cdot50=14.9\) cm.</li>
+<li>Where does the active region go as frequency rises?
+   <em>Answer:</em> Towards the short elements.</li>
+<li>Why is it not fed from the long end?
+   <em>Answer:</em> At high frequency the long elements would be excited in higher modes and take the power.</li>
+</ol></div>
+<p class="meta credit"><span class="tr">Bu notlar Prof. Girish Kumar'ın (IIT Bombay) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.</span><span class="en">These are my own study notes written while watching Prof. Girish Kumar's (IIT Bombay) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video.</span></p>
+<div class="post-nav"><a href="a8-51.html">← <span class="tr">Yagi-Uda ve Log-Periyodik Antenler II: Geniş Band Yagi ve LPDA Geometrisi</span><span class="en">Yagi-Uda and Log-Periodic Antennas II: Broadband Yagi and LPDA Geometry</span></a><a href="index.html"><span class="tr">Ders listesi</span><span class="en">Lecture list</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
