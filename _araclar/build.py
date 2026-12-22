@@ -820,6 +820,10 @@ TOOLS = [
      ("PA Tezgâhı", "PA Bench"),
      ("Güç kuvvetlendiricisi serisinin 22 dersine bağlı on altı modül: iletim açısı, F, E ve J sınıfları, yük çekme, transistör seçimi, geniş bant uyum, Doherty, LMBA, outphasing, zarf izleme, ön bozma, dağıtılmış PA, nötrleme, kazanç zinciri ve dizi.",
       "Sixteen modules tied to all 22 lectures of the power amplifier series: conduction angle, classes F, E and J, load pull, device choice, broadband matching, Doherty, LMBA, outphasing, envelope tracking, predistortion, distributed amplifiers, neutralization, gain chains and arrays.")),
+    ("araclar/pll/", t("Ders eşlikçisi", "Lecture companion"),
+     ("PLL Tezgâhı", "PLL Bench"),
+     ("65 PLL ders notuna bağlı 22 etkileşimli modül: titreme, kilitlenme ve çekme, faz algılayıcılar, yük pompalı döngü tasarımı, örnekleme sınırı, ölü bölge, referans çıkıntısı, gürültü bütçesi, halka osilatör, besleme düzenleyicisi, TDC, sayısal ve karma PLL, delta-sigma DAC.",
+      "Twenty-two interactive modules tied to 65 PLL lecture notes: jitter, locking and pull-in, phase detectors, charge-pump loop design, sampling limit, dead zone, reference spurs, noise budget, ring oscillator, supply regulator, TDC, digital and hybrid PLLs, delta-sigma DAC.")),
     ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
      ("Faz dizisi oyun alanı", "Phased-array playground"),
      ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
@@ -868,6 +872,9 @@ page("araclar/mikrodalga/index.html", ("Mikrodalga Tezgâhı · Doruk Yıldön",
 import pa_tezgah as PT  # noqa: E402
 page("araclar/pa/index.html", ("PA Tezgâhı · Doruk Yıldön", "PA Bench · Doruk Yıldön"),
      "Güç kuvvetlendiricisi derslerine bağlı etkileşimli modüller: A, AB, B, C, E, F ve J sınıfları, yük çekme, transistör seçimi, geniş bant uyum, Doherty, LMBA, outphasing, zarf izleme, ön bozma, dağıtılmış PA, nötrleme, kazanç zinciri, dizi ve EIRP.", PT.tezgah(t, b), "araclar")
+import pll_tezgah as PL  # noqa: E402
+page("araclar/pll/index.html", ("PLL Tezgâhı · Doruk Yıldön", "PLL Bench · Doruk Yıldön"),
+     "PLL derslerine bağlı etkileşimli modüller: titreme, kilitlenme, frekans yakalama, faz algılayıcılar, yük pompalı döngü tasarımı, ölü bölge, referans çıkıntısı, gürültü bütçesi, halka osilatör, TDC, sayısal ve karma PLL, delta-sigma DAC.", PL.tezgah(t, b), "araclar")
 _css = (ROOT / "assets/site.css").read_text()
 if "/* mikrodalga tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + MT.CSS)
