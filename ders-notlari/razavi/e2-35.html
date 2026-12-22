@@ -62,7 +62,7 @@ var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='ligh
 <nav class="toc en"><strong>Contents</strong><ol><li><a href="#en-from-last-lecture">From last lecture</a></li><li><a href="#en-example-1-cg-stage-with-a-resistive-divider">Example 1: CG stage with a resistive divider</a></li><li><a href="#en-example-2-unity-gain-buffer">Example 2: unity-gain buffer</a></li><li><a href="#en-application-driving-a-speaker">Application: driving a speaker</a></li><li><a href="#en-building-the-op-amp-from-transistors">Building the op amp from transistors</a></li><li><a href="#en-a-transistor-in-the-feedback-network">A transistor in the feedback network</a></li><li><a href="#en-our-own-note">Our own note</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-test-yourself">Test yourself</a></li></ol></nav>
 <div class="prose tr"><h2 id="gecen-dersten">Geçen dersten</h2>
 <p>Gerilim-gerilim (paralel-seri) geri beslemesinde \(K\) çıkışı ölçer, \(U = K V_{out}\) girişe seri döner. Sonuçlar:</p>
-<p>$$\frac{V_{out}}{V_{in}} = \frac{A_1}{1 + K A_1}, \qquad R_{in,kapalı} = R_{in}(1 + K A_1), \qquad R_{out,kapalı} = \frac{R_{out}}{1 + K A_1}$$</p>
+<p>$$\frac{V_{out}}{V_{in}} = \frac{A_1}{1 + K A_1}, \qquad R_{\text{in,kapalı}} = R_{in}(1 + K A_1), \qquad R_{\text{out,kapalı}} = \frac{R_{out}}{1 + K A_1}$$</p>
 <p>Bu dersin işi, bu sonuçları gerçek devrelerde kullanmak. Op-amp'li evirmeyen kuvvetlendirici bunun en bilinen örneğidir; burada transistör düzeyindeki devrelere bakıyoruz.</p>
 <h2 id="ornek-1-cg-kati-ve-direnc-bolucu">Örnek 1: CG katı ve direnç bölücü</h2>
 <p>Transistörü bir çıkarıcı olarak görmüştük: kaynağa gelen \(V_{in}\) ile kapıya gelen \(U\) arasındaki farka tepki verir. Çıkış \(R_1\), \(R_2\) ile bölünür ve kapıya döner. Varsayımlar: \(R_1 + R_2 \gg R_D\) (bölücü çıkışı yüklemez), \(\lambda = 0\).</p>
@@ -1427,10 +1427,10 @@ z
 <p><strong>Döngü kazancı.</strong> Kapıdan başlayıp döngüyü dolaşalım: kapı-kaynak gerilimi \(g_m\) ile akıma, \(R_D\) üzerinde gerilime çevrilir, bölücü \(R_2/(R_1+R_2)\) ile geri getirir:</p>
 <p>$$\text{döngü kazancı} = g_m R_D \frac{R_2}{R_1 + R_2}$$</p>
 <p><strong>Kapalı çevrim giriş direnci.</strong> Açık çevrimde girişten görülen, CG katının kaynak direnci \(1/g_m\)'dir. Gerilim döndürüldüğü için bu \(1 +\) döngü kazancı kat artar:</p>
-<p>$$R_{in,kapalı} = \frac{1}{g_m}\left(1 + g_m R_D \frac{R_2}{R_1 + R_2}\right)$$</p>
+<p>$$R_{\text{in,kapalı}} = \frac{1}{g_m}\left(1 + g_m R_D \frac{R_2}{R_1 + R_2}\right)$$</p>
 <p>Sezgi: \(V_{in}\) artınca \(V_{GS}\) düşer, savak akımı azalır, \(V_{out}\) ve \(U\) yükselir; kapı kaynağı "izlemeye" başlar. \(V_{GS}\) daha az değiştiği için girişten çekilen akım da azalır, yani giriş direnci büyür.</p>
 <p><strong>Kapalı çevrim çıkış direnci.</strong> Açık çevrimde çıkıştan \(R_D\) görülür (\(\lambda = 0\), bölücü büyük). Çıkış gerilimi algılandığı için:</p>
-<p>$$R_{out,kapalı} = \frac{R_D}{1 + g_m R_D \dfrac{R_2}{R_1 + R_2}}$$</p>
+<p>$$R_{\text{out,kapalı}} = \frac{R_D}{1 + g_m R_D \dfrac{R_2}{R_1 + R_2}}$$</p>
 <h2 id="ornek-2-birim-kazancli-tampon">Örnek 2: birim kazançlı tampon</h2>
 <p>Bölücüyü kaldırıp çıkışın <strong>tamamını</strong> döndürürsek \(K = 1\) olur. Ancak CG savağını doğrudan kapıya bağlamak işe yaramaz; araya bir <strong>kaynak izleyici</strong> (\(M_2\)) koyarız: \(M_1\) kaynak girişli CG katıdır, savağı \(M_2\)'nin kapısını sürer, \(M_2\)'nin kaynağı hem çıkıştır hem de \(M_1\)'in kapısına döner.</p>
 <ul>
@@ -1438,11 +1438,11 @@ z
 <li>Döngü kazancı: \(K A_1 = g_{m1} R_D\).</li>
 <li>Kapalı çevrim kazancı: \(\dfrac{g_{m1} R_D}{1 + g_{m1} R_D} \approx 1\): bir <strong>tampon</strong>.</li>
 </ul>
-<p>$$R_{in,kapalı} = \frac{1}{g_{m1}}\,(1 + g_{m1} R_D), \qquad R_{out,kapalı} = \frac{1/g_{m2}}{1 + g_{m1} R_D}$$</p>
+<p>$$R_{\text{in,kapalı}} = \frac{1}{g_{m1}}\,(1 + g_{m1} R_D), \qquad R_{\text{out,kapalı}} = \frac{1/g_{m2}}{1 + g_{m1} R_D}$$</p>
 <p>Açık çevrim çıkış direnci kaynak izleyicinin \(1/g_{m2}\) değeridir; geri besleme bunu \(1 + g_{m1} R_D\) kat daha düşürür. Bu, iyi bir tamponun tam istediği şeydir: girişi az yükler, çıkışı güçlü sürer.</p>
 <h2 id="uygulama-hoparlor-surmek">Uygulama: hoparlör sürmek</h2>
 <p>Bir ses kuvvetlendiricisi alalım; çıkış direnci \(R_{out1}\) = 1 kΩ. Bunu doğrudan 8 Ω bir hoparlöre bağlarsak bölücü sinyali yaklaşık 125'te birine indirir. Elektronik 1'den bildiğimiz çare: araya bir <strong>emetör izleyici</strong> koymak. İzleyicinin çıkış direnci</p>
-<p>$$R_{out,açık} = \frac{R_{out1}}{\beta + 1} + \frac{1}{g_m}$$</p>
+<p>$$R_{\text{out,açık}} = \frac{R_{out1}}{\beta + 1} + \frac{1}{g_m}$$</p>
 <p>\(\beta = 100\) için ilk terim yaklaşık 10 Ω'dur; üstüne \(1/g_m\) gelir. Bu da 8 Ω için hâlâ fazla: sinyalin yarıdan fazlası kaybolur.</p>
 
 <figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 739.982286 241.14" xmlns="http://www.w3.org/2000/svg" version="1.1">
@@ -3300,9 +3300,9 @@ z
 <figcaption>Şekil 2. (a) Kuvvetlendirici + emetör izleyici: çıkış direnci 8 Ω'a göre büyük; (b) op-amp ile geri besleme: hoparlör düğümü algılanıp evirmeyen yapıyla girişe döndürülür.</figcaption></figure>
 
 <p><strong>Çare: geri besleme.</strong> Kuvvetlendiriciyi ve izleyiciyi bir op-amp'in ardına koyar, <strong>hoparlör düğümünü</strong> algılayıp op-amp'in eviren girişine döndürürüz. Bu bir evirmeyen tampon, yani gerilim-gerilim geri beslemesidir. Çıkış direnci:</p>
-<p>$$R_{out,kapalı} = \frac{R_{out,açık}}{1 + \text{döngü kazancı}}$$</p>
+<p>$$R_{\text{out,kapalı}} = \frac{R_{\text{out,açık}}}{1 + \text{döngü kazancı}}$$</p>
 <p>Döngü kazancını bulmak için döngüyü kırar, \(V_{in}\)'i sıfırlar ve bir \(V_{test}\) uygularız: op-amp \(A_0\) ile çarpar, emetör izleyicinin kazancı yaklaşık 1'dir, \(K = 1\) (çıkışın tamamı döner). Döngü kazancı \(\approx A_0\):</p>
-<p>$$R_{out,kapalı} \approx \frac{\dfrac{R_{out1}}{\beta + 1} + \dfrac{1}{g_m}}{1 + A_0}$$</p>
+<p>$$R_{\text{out,kapalı}} \approx \frac{\dfrac{R_{out1}}{\beta + 1} + \dfrac{1}{g_m}}{1 + A_0}$$</p>
 <p>\(A_0 = 100\) ise yaklaşık 10 Ω'luk değer bir kez daha 100'e yakın bir çarpanla bölünür ve 8 Ω'un çok altına iner; hoparlör belirgin zayıflama olmadan sürülür.</p>
 <p><strong>Bir başka bakış: kopya.</strong> İyi tasarlanmış bir negatif geri besleme sisteminde geri besleme sinyali girişin iyi bir kopyasıdır. Burada \(K = 1\) olduğundan geri besleme sinyali çıkışın kendisidir, yani döngü \(V_{out}\)'u \(V_{in}\)'in kopyası yapmaya çalışır. Hoparlör bağlı değilken de bağlıyken de döngü aynı şeyi ister: 1 kΩ, 500 Ω ya da 8 Ω yük, döngü kazancı yeterliyse çıkış girişe çok yakın kalır. Bu, duyarsızlaştırmanın (desensitization) yükte görünen yüzüdür.</p>
 <h2 id="op-amp-i-transistorlerle-kurmak">Op-amp'i transistörlerle kurmak</h2>
@@ -7258,7 +7258,7 @@ z
 
 <p><strong>Çatışma.</strong> Geri besleme ağı bir gerilimi <strong>algılar</strong>; iyi bir voltmetre gibi giriş direnci yüksek olmalıdır, yani \(R_1 + R_2\) büyük seçilmeli. Ama aynı ağ bir gerilimi <strong>döndürür</strong>; iyi bir gerilim kaynağı gibi çıkış direnci düşük olmalıdır. \(R_1\), \(R_2\) büyükse algılama iyi olur ama \(U\) düğümünden görülen direnç (\(R_1 \parallel R_2\)) de büyür; küçükse tersi.</p>
 <p><strong>Hile: emetör izleyici.</strong> \(U\) düğümü ile \(Q_1\)'in emetörü arasına bir emetör izleyici (\(Q_F\)) koyarız. \(R_1\), \(R_2\) yine büyük kalabilir (algılama için iyi), ama geri dönen gerilim artık izleyicinin düşük çıkış direncinden gelir:</p>
-<p>$$R_{dönüş} \approx \frac{1}{g_{mF}} + \frac{R_1 \parallel R_2}{\beta + 1}$$</p>
+<p>$$R_{\text{dönüş}} \approx \frac{1}{g_{mF}} + \frac{R_1 \parallel R_2}{\beta + 1}$$</p>
 <p>(İzleyicinin bazından bakınca Thevenin direnci \(R_1 \parallel R_2\)'dir; çıkış düğümü bu hesapta küçük sinyal toprağı gibi davranır.) Analiz değişmez: kapalı çevrim kazancı yine açık çevrim kazancı bölü \(1 +\) döngü kazancıdır; yalnızca geri besleme ağı artık bir transistör içerir.</p>
 <p><strong>Merak noktası.</strong> Bu resimde \(Q_F\)'yi \(K\)'nin bir parçası saydık. Ama \(K\)'yi yalnızca bölücü sayıp \(Q_F\)'yi <strong>ileri kuvvetlendiricinin</strong> (\(A_1\)) parçası da görebiliriz: o zaman \(A_1\), iki girişi (\(Q_1\)'in bazı ve \(Q_F\)'nin bazı) ve bir çıkışı olan bir op-amp gibidir. İki bakış da meşrudur; bir sonraki derste bu noktaya dönülecek.</p>
 <h2 id="kendi-notumuz">Kendi notumuz</h2>
@@ -7280,22 +7280,22 @@ z
 </tr>
 <tr>
 <td>CG + bölücü</td>
-<td>\(R_{in,kapalı}\) (ideal / düğüm çözümü)</td>
+<td>\(R_{\text{in,kapalı}}\) (ideal / düğüm çözümü)</td>
 <td>1,20 kΩ / 1,15 kΩ</td>
 </tr>
 <tr>
 <td>CG + bölücü</td>
-<td>\(R_{out,kapalı}\)</td>
+<td>\(R_{\text{out,kapalı}}\)</td>
 <td>331 Ω</td>
 </tr>
 <tr>
 <td>Tampon</td>
-<td>\(R_{in,kapalı}\), \(R_{out,kapalı}\), kazanç</td>
+<td>\(R_{\text{in,kapalı}}\), \(R_{\text{out,kapalı}}\), kazanç</td>
 <td>2,2 kΩ, 18,2 Ω, 0,909</td>
 </tr>
 <tr>
 <td>Hoparlör</td>
-<td>\(R_{out,açık}\) → \(R_{out,kapalı}\)</td>
+<td>\(R_{\text{out,açık}}\) → \(R_{\text{out,kapalı}}\)</td>
 <td>10,4 Ω → 0,103 Ω</td>
 </tr>
 <tr>
