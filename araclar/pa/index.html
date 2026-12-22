@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="PA Tezgâhı · Doruk Yıldön" data-title-en="PA Bench · Doruk Yıldön">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA Tezgâhı · Doruk Yıldön</title>
+<meta name="description" content="Güç kuvvetlendiricisi derslerine bağlı etkileşimli modüller: A, AB, B, C, E, F ve J sınıfları, yük çekme, transistör seçimi, geniş bant uyum, Doherty, LMBA, outphasing, zarf izleme, ön bozma, dağıtılmış PA, nötrleme, kazanç zinciri, dizi ve EIRP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="PA Tezgâhı · Doruk Yıldön">
+<meta property="og:description" content="Güç kuvvetlendiricisi derslerine bağlı etkileşimli modüller: A, AB, B, C, E, F ve J sınıfları, yük çekme, transistör seçimi, geniş bant uyum, Doherty, LMBA, outphasing, zarf izleme, ön bozma, dağıtılmış PA, nötrleme, kazanç zinciri, dizi ve EIRP.">
+<meta property="og:url" content="https://dorukyldn.github.io/araclar/pa/">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/araclar/pa/">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261220a">
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html" aria-current="page"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<div class="page-head"><p class="kicker"><span class="tr">Araçlar · Güç kuvvetlendiricisi</span><span class="en">Tools · Power amplifiers</span></p><h1 class="page-title"><span class="tr">PA <em>Tezgâhı</em></span><span class="en">PA <em>Bench</em></span></h1>
+<p class="tr" class="intro">Güç kuvvetlendiricisi serisinin 22 dersine bağlı etkileşimli eşlikçi. Her modülde ders notundaki el formülü ile sayfanın kendi hesabı yan yana durur: dalga biçiminin sayısal Fourier çözümlemesi, düğüm analizi, kuplör çözümü ya da istatistiksel ortalama. Aradaki fark, formülün neyi dışarıda bıraktığını gösterir.</p>
+<p class="en" class="intro">An interactive companion to all 22 lectures of the power amplifier series. Each module shows the hand formula from the lecture notes next to the page's own calculation: numerical Fourier analysis of the waveform, nodal analysis, a coupler solution or a statistical average. The difference shows what the formula leaves out.</p></div>
+<nav class="jump" style="margin-top:26px"><a href="#aci">1 · <span class="tr">İletim açısı</span><span class="en">Conduction angle</span></a><a href="#fsin">2 · <span class="tr">F sınıfı</span><span class="en">Class F</span></a><a href="#esin">3 · <span class="tr">E sınıfı</span><span class="en">Class E</span></a><a href="#jsin">4 · <span class="tr">J sınıfı</span><span class="en">Class J</span></a><a href="#yuk">5 · <span class="tr">Yük çekme</span><span class="en">Load pull</span></a><a href="#trz">6 · <span class="tr">Transistör</span><span class="en">Device</span></a><a href="#uyum">7 · <span class="tr">Uyum</span><span class="en">Matching</span></a><a href="#doh">8 · <span class="tr">Doherty</span><span class="en">Doherty</span></a><a href="#lmba">9 · <span class="tr">LMBA</span><span class="en">LMBA</span></a><a href="#ofz">10 · <span class="tr">Outphasing</span><span class="en">Outphasing</span></a><a href="#zarf">11 · <span class="tr">Zarf izleme</span><span class="en">Envelope tracking</span></a><a href="#dpd">12 · <span class="tr">Ön bozma</span><span class="en">Predistortion</span></a><a href="#dag">13 · <span class="tr">Dağıtılmış PA</span><span class="en">Distributed PA</span></a><a href="#notr">14 · <span class="tr">Nötrleme</span><span class="en">Neutralization</span></a><a href="#zinc">15 · <span class="tr">Zincir</span><span class="en">Chain</span></a><a href="#dizi">16 · <span class="tr">Dizi</span><span class="en">Array</span></a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="anAh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" class="ahm"/></marker></defs></svg>
+<section class="tool" id="aci">
+<h2>1 · <span class="tr">İletim açısı: A, AB, B ve C</span><span class="en">Conduction angle: A, AB, B and C</span></h2>
+<p class="note"><span class="tr">Sakin akım iletim açısını belirler. Drain akımı örneklenip Fourier bileşenlerine ayrılır ve kapalı formüllerle karşılaştırılır; harmonikler kısa devre sayılır. İkinci grafikte kutuplama ve yük sabit tutulup sürüş azaltılır: tepe verimi yüksek olan sınıf, geri çekilmede de daha iyidir.</span><span class="en">The quiescent current sets the conduction angle. The drain current is sampled, split into Fourier components and compared with the closed-form expressions; harmonics are assumed shorted. In the second plot bias and load stay fixed while the drive is reduced: the class with the higher peak efficiency also does better in back-off.</span></p>
+<div class="row"><div class="seg" id="aS"><button data-v="A" aria-pressed="true"><span class="tr">A sınıfı</span><span class="en">Class A</span></button><button data-v="AB" aria-pressed="false"><span class="tr">AB sınıfı</span><span class="en">Class AB</span></button><button data-v="B" aria-pressed="false"><span class="tr">B sınıfı</span><span class="en">Class B</span></button><button data-v="C" aria-pressed="false"><span class="tr">C sınıfı</span><span class="en">Class C</span></button></div></div><div class="an-grid"><figure class="an-sch"><svg id="aciSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>V<sub>DD</sub> (V)</span><input id="aV" value="5" inputmode="decimal"></label><label><span>V<sub>k</sub> (V)</span><input id="aVk" value="0" inputmode="decimal"></label><label><span>I<sub>max</sub> (mA)</span><input id="aI" value="500" inputmode="decimal"></label><label><span>I<sub>Q</sub> (mA)</span><input id="aIq" value="125" inputmode="decimal"></label><label><span><span class="tr">Geri çekilme (dB)</span><span class="en">Back-off (dB)</span></span><input id="aBo" value="6" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="aciP1" viewBox="0 0 720 300" role="img" aria-label="aciP1"></svg></figure><figure class="an-fig"><svg id="aciP2" viewBox="0 0 720 300" role="img" aria-label="aciP2"></svg></figure></div>
+<div class="out" id="aciOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pa-01.html">PA-01</a> · <a href="../../ders-notlari/pa/pa-02.html">PA-02</a> · <a href="../../ders-notlari/pa/pg-03.html">PG-03</a>. <span class="tr">Düğmeler I<sub>Q</sub>'yu ayarlar: A için I<sub>max</sub>/2, AB için I<sub>max</sub>/4, B için 0, C için −I<sub>max</sub>/4. Ara değerleri elle yazabilirsin; düğme girilen değerin sınıfını gösterir. Eksi I<sub>Q</sub>, kutuplamanın eşiğin altında olduğu anlamına gelir.</span><span class="en">The buttons set I<sub>Q</sub>: I<sub>max</sub>/2 for A, I<sub>max</sub>/4 for AB, 0 for B and −I<sub>max</sub>/4 for C. You can also type any value in between; the highlighted button follows it. A negative I<sub>Q</sub> means the bias is below threshold.</span></p>
+</section>
+<section class="tool" id="fsin">
+<h2>2 · <span class="tr">F sınıfı: harmonikle biçimlendirme</span><span class="en">Class F: harmonic shaping</span></h2>
+<p class="note"><span class="tr">Akım yarım sinüs, gerilime ise tek harmonikler eklenir. Sayfa, gerilim sıfırın altına inmeden temel bileşeni en büyük yapan harmonik oranlarını arayarak bulur ve kapalı formülle karşılaştırır. Üçüncü harmonik işin çoğunu yapar; sonrakiler giderek daha az kazandırır.</span><span class="en">The current is a half sine while odd harmonics are added to the voltage. The page searches for the harmonic ratios that maximize the fundamental without letting the voltage drop below zero, and compares the result with the closed form. The third harmonic does most of the work; each further one brings less.</span></p>
+<div class="row"><div class="seg" id="fsM"><button data-v="1" aria-pressed="true"><span class="tr">Yalnız f₀</span><span class="en">f₀ only</span></button><button data-v="2" aria-pressed="false">+3f₀</button><button data-v="3" aria-pressed="false">+3f₀, 5f₀</button><button data-v="4" aria-pressed="false">+3f₀, 5f₀, 7f₀</button></div></div><div class="an-grid"><figure class="an-sch"><svg id="fsinSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>V<sub>DD</sub> (V)</span><input id="fV" value="5" inputmode="decimal"></label><label><span>V<sub>k</sub> (V)</span><input id="fVk" value="0" inputmode="decimal"></label><label><span>I<sub>max</sub> (mA)</span><input id="fI" value="500" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="fsinP1" viewBox="0 0 720 300" role="img" aria-label="fsinP1"></svg></figure><figure class="an-fig"><svg id="fsinP2" viewBox="0 0 720 300" role="img" aria-label="fsinP2"></svg></figure></div>
+<div class="out" id="fsinOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pa-03.html">PA-03</a>.</p>
+</section>
+<section class="tool" id="esin">
+<h2>3 · <span class="tr">E sınıfı: anahtar ve sıfır gerilimde kapanma</span><span class="en">Class E: a switch closing at zero voltage</span></h2>
+<p class="note"><span class="tr">Anahtar, üstündeki gerilim ve eğimi sıfırken kapanır. İletim açısı seçilince dalga biçimleri sayısal olarak integre edilir; yük direnci, paralel kapasite ve seri reaktans bunlardan çıkar. Açı küçüldükçe gerilim tepesi düşer, akım tepesi ve gereken kapasite büyür.</span><span class="en">The switch closes when both its voltage and its slope are zero. For a chosen conduction angle the waveforms are integrated numerically, and the load resistance, shunt capacitance and series reactance follow. A smaller angle lowers the voltage peak but raises the current peak and the required capacitance.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="esinSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span><span class="tr">Kapalı kalma açısı (°)</span><span class="en">Closed angle (°)</span></span><input id="eA" value="160" inputmode="decimal"></label><label><span>V<sub>DD</sub> (V)</span><input id="eV" value="28" inputmode="decimal"></label><label><span>P<sub>out</sub> (W)</span><input id="eP" value="50" inputmode="decimal"></label><label><span>f (GHz)</span><input id="eF" value="1" inputmode="decimal"></label><label><span><span class="tr">Transistörün C<sub>out</sub>'u (pF)</span><span class="en">Device C<sub>out</sub> (pF)</span></span><input id="eC" value="4" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="esinP1" viewBox="0 0 720 300" role="img" aria-label="esinP1"></svg></figure><figure class="an-fig"><svg id="esinP2" viewBox="0 0 720 300" role="img" aria-label="esinP2"></svg></figure></div>
+<div class="out" id="esinOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pa-04.html">PA-04</a>.</p>
+</section>
+<section class="tool" id="jsin">
+<h2>4 · <span class="tr">J sınıfı ve sürekli modlar</span><span class="en">Class J and continuous modes</span></h2>
+<p class="note"><span class="tr">Temel bileşendeki reaktans, ikinci harmonikteki ters işaretli reaktansla dengelenirse B sınıfının gücü ve verimi değişmez. α bu aileyi tarar. İkinci harmonik yükü ideal değerinden kaydırınca gerilim sıfırı keser; sayfa, sürüşün ne kadar azaltılması gerektiğini dalga biçiminden bulur.</span><span class="en">If the reactance at the fundamental is balanced by one of opposite sign at the second harmonic, class B power and efficiency are unchanged. α sweeps this family. Moving the second-harmonic load away from its ideal value pushes the voltage below zero; the page finds from the waveform how far the drive must be reduced.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="jsinSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>α (−1…1)</span><input id="jA" value="1" inputmode="decimal"></label><label><span><span class="tr">2. harmonik yükü / ideal</span><span class="en">2nd-harmonic load / ideal</span></span><input id="jK" value="1" inputmode="decimal"></label><label><span>V<sub>DD</sub> (V)</span><input id="jV" value="28" inputmode="decimal"></label><label><span>I<sub>max</sub> (A)</span><input id="jI" value="2" inputmode="decimal"></label><label><span>f (GHz)</span><input id="jF" value="2" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="jsinP1" viewBox="0 0 720 300" role="img" aria-label="jsinP1"></svg></figure><figure class="an-fig"><svg id="jsinP2" viewBox="0 0 720 300" role="img" aria-label="jsinP2"></svg></figure></div>
+<div class="out" id="jsinOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pa-05.html">PA-05</a> · <a href="../../ders-notlari/pa/pg-03.html">PG-03</a>.</p>
+</section>
+<section class="tool" id="yuk">
+<h2>5 · <span class="tr">Yük çekme eğrileri ve gömme</span><span class="en">Load-pull contours and embedding</span></h2>
+<p class="note"><span class="tr">Akım kaynağı düzleminde eş güç eğrileri iki yaydan oluşur: sabit direnç (akım sınırı) ve sabit iletkenlik (gerilim sınırı). Çıkış kapasitesi ve bağlantı endüktansı bu eğrileri döndürür. Paket düzleminde girdiğin yük içeri taşınır, gerçekte hangi gücü verdiği hesaplanır.</span><span class="en">At the current-generator plane, equal-power contours consist of two arcs: constant resistance (current limit) and constant conductance (voltage limit). Output capacitance and bond inductance rotate them. The load you enter at the package plane is carried inside and the power it really delivers is computed.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="yukSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>V<sub>DD</sub> − V<sub>k</sub> (V)</span><input id="yV" value="24" inputmode="decimal"></label><label><span>I<sub>max</sub> (A)</span><input id="yI" value="2.4" inputmode="decimal"></label><label><span>C<sub>out</sub> (pF)</span><input id="yC" value="1.5" inputmode="decimal"></label><label><span>L (nH)</span><input id="yL" value="0.2" inputmode="decimal"></label><label><span>f (GHz)</span><input id="yF" value="6" inputmode="decimal"></label><label><span><span class="tr">Eğri (dB)</span><span class="en">Contour (dB)</span></span><input id="yD" value="1" inputmode="decimal"></label><label><span>R<sub>L</sub> (Ω)</span><input id="yR" value="12" inputmode="decimal"></label><label><span>X<sub>L</sub> (Ω)</span><input id="yX" value="0" inputmode="decimal"></label><label><span>Z₀ (Ω)</span><input id="yZ" value="20" inputmode="decimal"></label></div></div></div>
+<figure class="an-fig"><svg id="yukP1" viewBox="0 0 720 330" role="img" aria-label="yukP1"></svg></figure>
+<div class="out" id="yukOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pa-01.html">PA-01</a> · <a href="../../ders-notlari/pa/pg-01.html">PG-01</a> · <a href="../../ders-notlari/pa/pc-02.html">PC-02</a>.</p>
+</section>
+<section class="tool" id="trz">
+<h2>6 · <span class="tr">Transistör seçimi: gerilim, akım ve yük</span><span class="en">Choosing a device: voltage, current and load</span></h2>
+<p class="note"><span class="tr">Aynı güç yüksek gerilimle alınırsa yük direnci büyür, akım ve çevre küçülür. Tuzaklar GaN'da dizi kaydırır ve akımı azaltır; bu yüzden DC eğrisinden okunan güç yoğunluğuna yüksek beslemede ulaşılamaz. Paralel ve yığın bağlama aynı gücü çok farklı yük dirençleriyle verir.</span><span class="en">Delivering the same power at a higher voltage raises the load resistance and shrinks the current and periphery. In GaN, traps shift the knee and reduce the current, so the power density read off the DC curves is out of reach at high supply. Paralleling and stacking give the same power with very different load resistances.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="trzSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>P (W)</span><input id="tP" value="30" inputmode="decimal"></label><label><span>V<sub>DD</sub> (V)</span><input id="tV" value="28" inputmode="decimal"></label><label><span>V<sub>k</sub> (V)</span><input id="tVk" value="5" inputmode="decimal"></label><label><span>I<sub>max</sub> (A/mm)</span><input id="tJ" value="1" inputmode="decimal"></label><label><span>C<sub>ds</sub> (pF/mm)</span><input id="tC" value="0.25" inputmode="decimal"></label><label><span>f (GHz)</span><input id="tF" value="6" inputmode="decimal"></label><label><span><span class="tr">Transistör sayısı</span><span class="en">Number of devices</span></span><input id="tN" value="4" inputmode="decimal"></label><label><span><span class="tr">Diz kayması (V/V)</span><span class="en">Knee shift (V/V)</span></span><input id="tA" value="0.1" inputmode="decimal"></label><label><span><span class="tr">Akım kaybı (%/V)</span><span class="en">Current loss (%/V)</span></span><input id="tB" value="0.4" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="trzP1" viewBox="0 0 720 300" role="img" aria-label="trzP1"></svg></figure><figure class="an-fig"><svg id="trzP2" viewBox="0 0 720 300" role="img" aria-label="trzP2"></svg></figure></div>
+<div class="out" id="trzOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pg-02.html">PG-02</a> · <a href="../../ders-notlari/pa/pc-03.html">PC-03</a> · <a href="../../ders-notlari/pa/pd-01.html">PD-01</a>.</p>
+</section>
+<section class="tool" id="uyum">
+<h2>7 · <span class="tr">RC hedefine geniş bant uyum</span><span class="en">Broadband matching to an RC target</span></h2>
+<p class="note"><span class="tr">Transistörün istediği yük R ile C'nin paralel eşdeğeridir ve frekansla değişir. Merkez frekansta kusursuz bir L kesimi zinciri kurulur, sonra bant boyunca iki hedefe göre yansıması hesaplanır: sabit empedans varsayımı iyimserdir. Dolu eğri, aynı topolojinin eleman değerleri RC hedefine göre aranınca ne kazanıldığını gösterir. Bode-Fano, kayıpsız sonsuz ağın bile geçemeyeceği sınırdır.</span><span class="en">The load a transistor wants is a parallel RC equivalent that varies with frequency. A chain of L sections, exact at the center frequency, is evaluated across the band against two targets: assuming a fixed impedance is optimistic. The solid curve shows what the same topology gains when its element values are searched against the RC target. Bode-Fano is the limit even an infinite lossless network cannot beat.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="uyumSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>R<sub>p</sub> (Ω)</span><input id="uR" value="40" inputmode="decimal"></label><label><span>C<sub>p</sub> (pF)</span><input id="uC" value="0.6" inputmode="decimal"></label><label><span>f₁ (GHz)</span><input id="u1" value="6" inputmode="decimal"></label><label><span>f₂ (GHz)</span><input id="u2" value="12" inputmode="decimal"></label><label><span><span class="tr">L kesimi sayısı</span><span class="en">Number of L sections</span></span><input id="uN" value="2" inputmode="decimal"></label><label><span>Q<sub>L</sub></span><input id="uQ" value="15" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="uyumP1" viewBox="0 0 720 300" role="img" aria-label="uyumP1"></svg></figure><figure class="an-fig"><svg id="uyumP2" viewBox="0 0 720 300" role="img" aria-label="uyumP2"></svg></figure></div>
+<div class="out" id="uyumOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pc-02.html">PC-02</a> · <a href="../../ders-notlari/pa/pd-01.html">PD-01</a> · <a href="../../ders-notlari/pa/pd-02.html">PD-02</a>.</p>
+</section>
+<section class="tool" id="doh">
+<h2>8 · <span class="tr">Doherty ve ortalama verim</span><span class="en">Doherty and average efficiency</span></h2>
+<p class="note"><span class="tr">Kırılma noktası, yardımcı transistörün açıldığı genliktir; 0,5 klasik eşit Doherty'dir. Verim eğrisi zarfın dağılımıyla ağırlıklandırılır: Rayleigh dağılımlı, tepesi kırpılmış bir işaretin ortalama gücü, ortalama DC güce bölünür. Tek noktadan okunan verim bu ortalamayı tutmaz.</span><span class="en">The breakpoint is the amplitude at which the auxiliary device turns on; 0.5 is the classic symmetric Doherty. The efficiency curve is weighted by the envelope statistics: average output power of a clipped Rayleigh signal divided by average DC power. Reading the efficiency at one point does not give this average.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="dohSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span><span class="tr">Kırılma noktası (0.2–0.9)</span><span class="en">Breakpoint (0.2–0.9)</span></span><input id="oB" value="0.5" inputmode="decimal"></label><label><span>PAPR (dB)</span><input id="oP" value="8" inputmode="decimal"></label><label><span><span class="tr">Ana R<sub>opt</sub> (Ω)</span><span class="en">Main R<sub>opt</sub> (Ω)</span></span><input id="oR" value="50" inputmode="decimal"></label><label><span><span class="tr">Ortalama çıkış (W)</span><span class="en">Average output (W)</span></span><input id="oW" value="5" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="dohP1" viewBox="0 0 720 300" role="img" aria-label="dohP1"></svg></figure><figure class="an-fig"><svg id="dohP2" viewBox="0 0 720 300" role="img" aria-label="dohP2"></svg></figure></div>
+<div class="out" id="dohOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pg-03.html">PG-03</a> · <a href="../../ders-notlari/pa/pc-01.html">PC-01</a> · <a href="../../ders-notlari/pa/pc-03.html">PC-03</a>.</p>
+</section>
+<section class="tool" id="lmba">
+<h2>9 · <span class="tr">Yük modülasyonlu dengeli PA (LMBA)</span><span class="en">Load-modulated balanced amplifier (LMBA)</span></h2>
+<p class="note"><span class="tr">Çıkış kuplörünün yalıtılmış kapısına bir kontrol işareti verilir. Dört kapılı kuplör sayısal olarak çözülür: iki ana transistör aynı yükü görür ve bu yük, kontrol akımının genliği ve fazıyla abağın her yerine taşınabilir. Kontrol gücü kaybolmaz, çıkışa eklenir.</span><span class="en">A control signal is injected into the isolated port of the output coupler. The four-port coupler is solved numerically: both main transistors see the same load, and the amplitude and phase of the control current can move it anywhere on the chart. The control power is not lost; it adds to the output.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="lmbaSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>I<sub>c</sub>/I<sub>b</sub></span><input id="lK" value="0.3" inputmode="decimal"></label><label><span><span class="tr">Faz (°)</span><span class="en">Phase (°)</span></span><input id="lF" value="0" inputmode="decimal"></label><label><span>Z₀ (Ω)</span><input id="lZ" value="50" inputmode="decimal"></label><label><span><span class="tr">Kontrol PA verimi (%)</span><span class="en">Control PA efficiency (%)</span></span><input id="lE" value="50" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="lmbaP1" viewBox="0 0 720 330" role="img" aria-label="lmbaP1"></svg></figure><figure class="an-fig"><svg id="lmbaP2" viewBox="0 0 720 330" role="img" aria-label="lmbaP2"></svg></figure></div>
+<div class="out" id="lmbaOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pg-06.html">PG-06</a>.</p>
+</section>
+<section class="tool" id="ofz">
+<h2>10 · <span class="tr">Outphasing ve Chireix reaktansı</span><span class="en">Outphasing and the Chireix reactance</span></h2>
+<p class="note"><span class="tr">İki transistör sabit genlikte çalışır, çıkış gücünü aralarındaki faz ayarlar. Reaktans olmadan verim B sınıfıyla aynıdır; bütün kazanç birleştiricideki iki küçük reaktanstan gelir. Tolerans, eğrinin yüksek geri çekilmede ne kadar oynadığını gösterir. Sabit sürüşte PAE, kazanç az ise hızla düşer.</span><span class="en">Two transistors run at constant amplitude while the phase between them sets the output power. Without the reactances the efficiency equals class B; the whole benefit comes from two small reactances in the combiner. The tolerance shows how much the curve moves in deep back-off. With constant drive, PAE falls quickly if the gain is low.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="ofzSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>X/R</span><input id="xX" value="1.3" inputmode="decimal"></label><label><span><span class="tr">Geri çekilme (dB)</span><span class="en">Back-off (dB)</span></span><input id="xB" value="8" inputmode="decimal"></label><label><span><span class="tr">Reaktans toleransı (%)</span><span class="en">Reactance tolerance (%)</span></span><input id="xT" value="20" inputmode="decimal"></label><label><span><span class="tr">Tepe kazancı (dB)</span><span class="en">Peak gain (dB)</span></span><input id="xG" value="12" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="ofzP1" viewBox="0 0 720 330" role="img" aria-label="ofzP1"></svg></figure><figure class="an-fig"><svg id="ofzP2" viewBox="0 0 720 330" role="img" aria-label="ofzP2"></svg></figure></div>
+<div class="out" id="ofzOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pc-04.html">PC-04</a> · <a href="../../ders-notlari/pa/pd-02.html">PD-02</a>.</p>
+</section>
+<section class="tool" id="zarf">
+<h2>11 · <span class="tr">Zarf izleme</span><span class="en">Envelope tracking</span></h2>
+<p class="note"><span class="tr">Sayfa 64 taşıyıcılı bir OFDM zarfı üretir, tepesini kırpar ve beslemeyi zarfa göre ayarlar. Taban, beslemenin dize inmesini önler. Yavaş zarf, işaretin üstünde kalan dar bantlı bir beslemedir: modülatörün işi kolaylaşır, kazancın bir kısmı gider. Son söz modülatör verimindedir.</span><span class="en">The page generates a 64-carrier OFDM envelope, clips its peaks and shapes the supply to follow it. The floor keeps the supply above the knee. The slow envelope is a narrowband supply that stays above the signal: it eases the modulator's job and gives up part of the gain. The modulator efficiency has the last word.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="zarfSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>PAPR (dB)</span><input id="zP" value="9" inputmode="decimal"></label><label><span><span class="tr">Taban (tepenin %'si)</span><span class="en">Floor (% of peak)</span></span><input id="zT" value="10" inputmode="decimal"></label><label><span><span class="tr">Tepe besleme (V)</span><span class="en">Peak supply (V)</span></span><input id="zV" value="28" inputmode="decimal"></label><label><span><span class="tr">Modülatör verimi (%)</span><span class="en">Modulator efficiency (%)</span></span><input id="zM" value="70" inputmode="decimal"></label><label><span><span class="tr">Yavaş zarf bandı / işaret bandı</span><span class="en">Slow bandwidth / signal bandwidth</span></span><input id="zB" value="0.2" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="zarfP1" viewBox="0 0 720 300" role="img" aria-label="zarfP1"></svg></figure><figure class="an-fig"><svg id="zarfP2" viewBox="0 0 720 300" role="img" aria-label="zarfP2"></svg></figure></div>
+<div class="out" id="zarfOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pc-05.html">PC-05</a>. <span class="tr">İşaret her açılışta aynıdır; sayılar kısa bir örnekten geldiği için ders notundaki uzun kayıttan birkaç puan ayrılabilir.</span><span class="en">The signal is the same on every load; because it is a short sample, the numbers can differ by a few points from the long record in the notes.</span></p>
+</section>
+<section class="tool" id="dpd">
+<h2>12 · <span class="tr">Doğrusallık ve ön bozma</span><span class="en">Linearity and predistortion</span></h2>
+<p class="note"><span class="tr">Yumuşak sıkışan ve fazı dönen bir PA iki tonla sürülür. C/I, çıkışın Fourier bileşenlerinden bulunur. Ön bozma tersi alınmış eğriyi uygular, ama genlik ve faz hatası düzeltmeyi sınırlar. Doyma aşılamaz: ideal sınırlayıcı, ön bozmanın ulaşabileceği en iyi durumdur.</span><span class="en">A PA with soft compression and phase rotation is driven by two tones; C/I comes from the Fourier components of the output. Predistortion applies the inverse curve, but amplitude and phase errors limit the correction. Saturation cannot be passed: an ideal limiter is the best predistortion can reach.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="dpdSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span><span class="tr">Rapp p</span><span class="en">Rapp p</span></span><input id="pP" value="1.2" inputmode="decimal"></label><label><span><span class="tr">AM-PM (°)</span><span class="en">AM-PM (°)</span></span><input id="pF" value="35" inputmode="decimal"></label><label><span><span class="tr">Çıkış geri çekilmesi (dB)</span><span class="en">Output back-off (dB)</span></span><input id="pB" value="5" inputmode="decimal"></label><label><span><span class="tr">Düzeltme genlik hatası (dB)</span><span class="en">Correction amplitude error (dB)</span></span><input id="pG" value="0.5" inputmode="decimal"></label><label><span><span class="tr">Düzeltme faz hatası (°)</span><span class="en">Correction phase error (°)</span></span><input id="pT" value="3" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="dpdP1" viewBox="0 0 720 300" role="img" aria-label="dpdP1"></svg></figure><figure class="an-fig"><svg id="dpdP2" viewBox="0 0 720 300" role="img" aria-label="dpdP2"></svg></figure></div>
+<div class="out" id="dpdOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pg-05.html">PG-05</a> · <a href="../../ders-notlari/pa/pc-02.html">PC-02</a>.</p>
+</section>
+<section class="tool" id="dag">
+<h2>13 · <span class="tr">Dağıtılmış PA: sonlandırmasız drain hattı</span><span class="en">Distributed PA: drain line without termination</span></h2>
+<p class="note"><span class="tr">Drain hattının empedansı her hücreden sonra düşer, böylece bütün akımlar aynı gerilimle çıkışa akar. Boyutlar kapalı formülle bulunur; ardından gerçek hat parçaları ve C<sub>ds</sub> ile düğüm analizi yapılır ve her hücrenin gördüğü yük hesaplanır. Sürüş, hiçbir hücre gerilim sınırını aşmayacak kadar kısılır; bu yüzden tek bir uyumsuz hücre bütün gücü düşürür.</span><span class="en">The drain line impedance steps down after each cell so that all currents flow to the output at the same voltage. Sizes come from a closed form; nodal analysis with real line sections and C<sub>ds</sub> then gives the load each cell sees. The drive is reduced until no cell exceeds its voltage limit, so a single mismatched cell lowers the total power.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="dagSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span><span class="tr">Hücre sayısı (2–12)</span><span class="en">Number of cells (2–12)</span></span><input id="nN" value="6" inputmode="decimal"></label><label><span>V<sub>DD</sub> (V)</span><input id="nV" value="20" inputmode="decimal"></label><label><span><span class="tr">İlk hat Z₁ (Ω)</span><span class="en">First line Z₁ (Ω)</span></span><input id="nZ" value="100" inputmode="decimal"></label><label><span>R<sub>L</sub> (Ω)</span><input id="nR" value="50" inputmode="decimal"></label><label><span><span class="tr">Hat Z çarpanı</span><span class="en">Line Z scale</span></span><input id="nK" value="1.2" inputmode="decimal"></label><label><span><span class="tr">Drain gecikmesi (ps)</span><span class="en">Drain delay (ps)</span></span><input id="nD" value="3.5" inputmode="decimal"></label><label><span><span class="tr">Kapı gecikmesi (ps)</span><span class="en">Gate delay (ps)</span></span><input id="nG" value="8" inputmode="decimal"></label><label><span>f (GHz)</span><input id="nF" value="8" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="dagP1" viewBox="0 0 720 300" role="img" aria-label="dagP1"></svg></figure><figure class="an-fig"><svg id="dagP2" viewBox="0 0 720 300" role="img" aria-label="dagP2"></svg></figure></div>
+<div class="out" id="dagOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pg-04.html">PG-04</a> · <a href="../../ders-notlari/pa/pd-03.html">PD-03</a>. <span class="tr">Transistör: 20 V'ta 80 Ω·mm ve 2.5 W/mm, 0.25 pF/mm (VARSAYIM). Burada bütün hatlar aynı gecikmeyi paylaşır; PD-03'te her hat ayrı ayrı en iyilenir.</span><span class="en">Device: 80 Ω·mm and 2.5 W/mm at 20 V, 0.25 pF/mm (ASSUMPTION). Here all lines share one delay; PD-03 optimizes each line separately.</span></p>
+</section>
+<section class="tool" id="notr">
+<h2>14 · <span class="tr">Nötrleme, kararlılık ve kazanç sınırı</span><span class="en">Neutralization, stability and the gain limit</span></h2>
+<p class="note"><span class="tr">Diferansiyel çiftte çapraz bağlı C<sub>N</sub>, C<sub>gd</sub> geri beslemesini siler. K ve en yüksek kazanç, transistörün Y parametrelerinden hesaplanır. K &lt; 1 iken gösterilen değer kullanılabilir kazanç değil, MSG'dir. Kayıpsız gömmeyle ulaşılabilecek sınır tek taraflı kazanç U'dan gelir.</span><span class="en">In a differential pair, cross-coupled C<sub>N</sub> cancels the C<sub>gd</sub> feedback. K and the maximum gain are computed from the device Y parameters. For K &lt; 1 the value shown is MSG, not usable gain. The limit reachable with lossless embedding follows from the unilateral gain U.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="notrSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>g<sub>m</sub> (mS)</span><input id="qG" value="60" inputmode="decimal"></label><label><span>C<sub>gs</sub> (fF)</span><input id="qS" value="60" inputmode="decimal"></label><label><span>C<sub>gd</sub> (fF)</span><input id="qD" value="20" inputmode="decimal"></label><label><span>R<sub>g</sub> (Ω)</span><input id="qR" value="8" inputmode="decimal"></label><label><span>g<sub>ds</sub> (mS)</span><input id="qO" value="5" inputmode="decimal"></label><label><span>f (GHz)</span><input id="qF" value="28" inputmode="decimal"></label><label><span>C<sub>N</sub> (fF)</span><input id="qN" value="18" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="notrP1" viewBox="0 0 720 300" role="img" aria-label="notrP1"></svg></figure><figure class="an-fig"><svg id="notrP2" viewBox="0 0 720 300" role="img" aria-label="notrP2"></svg></figure></div>
+<div class="out" id="notrOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pc-02.html">PC-02</a> · <a href="../../ders-notlari/pa/pd-04.html">PD-04</a> · <a href="../../ders-notlari/pa/pd-05.html">PD-05</a>.</p>
+</section>
+<section class="tool" id="zinc">
+<h2>15 · <span class="tr">Kazanç, PAE zinciri ve güç birleştirme</span><span class="en">Gain, PAE chain and power combining</span></h2>
+<p class="note"><span class="tr">Transistörün kazancı f<sub>max</sub>'a yaklaştıkça erir ve sürüş gücü PAE'yi yer. Zincir, çıkıştan geriye doğru kat kat toplanır: her sürücü, sonraki katın girişini ve ara kaybı karşılar. İkinci grafik birleştirme kaybının sayıyla nasıl büyüdüğünü gösterir; ağaç birleştirici her ikiye katlamada bir seviye ekler.</span><span class="en">Device gain melts away as the frequency approaches f<sub>max</sub> and the drive power eats PAE. The chain is summed backwards from the output: each driver supplies the next stage's input plus the interstage loss. The second plot shows how combining loss grows with count; a tree combiner adds one level per doubling.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="zincSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>f<sub>max</sub> (GHz)</span><input id="cM" value="250" inputmode="decimal"></label><label><span>f (GHz)</span><input id="cF" value="60" inputmode="decimal"></label><label><span><span class="tr">Sıkışma (dB)</span><span class="en">Compression (dB)</span></span><input id="cS" value="3" inputmode="decimal"></label><label><span>η<sub>D</sub> (%)</span><input id="cE" value="35" inputmode="decimal"></label><label><span><span class="tr">Kat sayısı</span><span class="en">Number of stages</span></span><input id="cN" value="4" inputmode="decimal"></label><label><span><span class="tr">Ara kayıp (dB)</span><span class="en">Interstage loss (dB)</span></span><input id="cI" value="1" inputmode="decimal"></label><label><span><span class="tr">Çıkış ağı kaybı (dB)</span><span class="en">Output network loss (dB)</span></span><input id="cO" value="0.7" inputmode="decimal"></label><label><span><span class="tr">Birleştirilen PA (2ᵏ)</span><span class="en">Combined PAs (2ᵏ)</span></span><input id="cK" value="8" inputmode="decimal"></label><label><span><span class="tr">Seviye başına kayıp (dB)</span><span class="en">Loss per level (dB)</span></span><input id="cL" value="0.5" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="zincP1" viewBox="0 0 720 300" role="img" aria-label="zincP1"></svg></figure><figure class="an-fig"><svg id="zincP2" viewBox="0 0 720 300" role="img" aria-label="zincP2"></svg></figure></div>
+<div class="out" id="zincOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pc-01.html">PC-01</a> · <a href="../../ders-notlari/pa/pg-04.html">PG-04</a> · <a href="../../ders-notlari/pa/pd-04.html">PD-04</a>.</p>
+</section>
+<section class="tool" id="dizi">
+<h2>16 · <span class="tr">Dizi: EIRP, eleman sayısı ve PA gücü</span><span class="en">Array: EIRP, element count and PA power</span></h2>
+<p class="note"><span class="tr">EIRP eleman sayısının karesiyle artar. Bu yüzden büyük dizide PA küçülür, ama her elemanın sabit ek tüketimi toplanır. En az DC güç, PA'ların harcadığı ile ek devrelerin harcadığının eşit olduğu yerdedir. Sayfa bütün tam sayıları dener ve kapalı formülle karşılaştırır.</span><span class="en">EIRP grows with the square of the element count. The PA therefore shrinks in a large array, but the fixed overhead of every element adds up. DC power is lowest where the PAs and the overhead circuits consume the same amount. The page tries every integer and compares the result with the closed form.</span></p>
+<div class="an-grid"><figure class="an-sch"><svg id="diziSch" viewBox="0 0 300 190" role="img" aria-label="Şema / Schematic"></svg></figure>
+<div><div class="fields"><label><span>EIRP (dBm)</span><input id="rE" value="60" inputmode="decimal"></label><label><span>N</span><input id="rN" value="256" inputmode="decimal"></label><label><span><span class="tr">Eleman kazancı (dBi)</span><span class="en">Element gain (dBi)</span></span><input id="rG" value="5" inputmode="decimal"></label><label><span><span class="tr">PA verimi (%)</span><span class="en">PA efficiency (%)</span></span><input id="rH" value="20" inputmode="decimal"></label><label><span><span class="tr">Eleman başına ek güç (W)</span><span class="en">Overhead per element (W)</span></span><input id="rO" value="0.15" inputmode="decimal"></label></div></div></div>
+<div class="an-two"><figure class="an-fig"><svg id="diziP1" viewBox="0 0 720 300" role="img" aria-label="diziP1"></svg></figure><figure class="an-fig"><svg id="diziP2" viewBox="0 0 720 300" role="img" aria-label="diziP2"></svg></figure></div>
+<div class="out" id="diziOut"></div>
+<p class="note"><span class="tr">Ders notları</span><span class="en">Lecture notes</span>: <a href="../../ders-notlari/pa/pc-01.html">PC-01</a> · <a href="../../ders-notlari/pa/pc-03.html">PC-03</a> · <a href="../../ders-notlari/pa/pd-06.html">PD-06</a>.</p>
+</section><script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EN=()=>document.documentElement.dataset.lang==='en';
+const T=(tr,en)=>EN()?en:tr;
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:NaN};
+const fx=(v,d=2)=>!isFinite(v)?'—':(Math.abs(v)>=1e4||(Math.abs(v)<1e-3&&v!==0))?v.toExponential(2):v.toFixed(d);
+const db10=x=>10*Math.log10(x),lin=d=>Math.pow(10,d/10);
+
+const VT=0.02585,UN=200e-6,UP=80e-6,NS='http://www.w3.org/2000/svg';
+const P=(id,def)=>{const v=num(id);return isFinite(v)?v:def};
+const eng=(v,u,d=3)=>{if(!isFinite(v))return v>0?'∞':'—';if(v===0)return '0 '+u;const a=Math.abs(v);const s=[[1e12,'T'],[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p'],[1e-15,'f']];
+ for(const [k,p] of s){if(a>=k*0.9995||k===1e-15)return (d<3?+(v/k).toPrecision(3):(v/k).toPrecision(d))+' '+p+u}return v.toPrecision(d)+' '+u};
+const kv=(l,v,c='')=>`<div class="kv"><span>${l}</span><b class="${c}">${v}</b></div>`;
+const kv2=(l,h,e)=>`<div class="kv"><span>${l}</span><b>${e}</b><i>${T('el hesabı','hand')}: ${h}</i></div>`;
+const seg=(id,cb)=>{$$(id+' button').forEach(bt=>bt.addEventListener('click',()=>{$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===bt));cb()}))};
+const segv=id=>$(id+' button[aria-pressed=true]').dataset.v;
+const par=(...r)=>1/r.reduce((s,x)=>s+(x>0&&isFinite(x)?1/x:0),0);
+
+// ---------- karmaşık düğüm analizi (MNA): düğüm 0 toprak
+const cadd=(a,b)=>[a[0]+b[0],a[1]+b[1]],csub=(a,b)=>[a[0]-b[0],a[1]-b[1]],cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},cabs=a=>Math.hypot(a[0],a[1]),carg=a=>Math.atan2(a[1],a[0]);
+function mna(n,els,inj,w){const Y=[...Array(n)].map(()=>[...Array(n)].map(()=>[0,0])),I=[...Array(n)].map(()=>[0,0]);
+ const st=(i,j,y)=>{if(i>0&&j>0)Y[i-1][j-1]=cadd(Y[i-1][j-1],y)};
+ for(const e of els){let y;if(e.t==='R')y=[1/e.v,0];else if(e.t==='C')y=[0,w*e.v];
+  if(e.t==='G'){/* akım g·(Vc−Vd), a'dan çıkar b'ye girer */st(e.a,e.c,[e.v,0]);st(e.a,e.d,[-e.v,0]);st(e.b,e.c,[-e.v,0]);st(e.b,e.d,[e.v,0]);continue}
+  st(e.a,e.a,y);st(e.b,e.b,y);st(e.a,e.b,[-y[0],-y[1]]);st(e.b,e.a,[-y[0],-y[1]])}
+ for(const [k,v] of inj)if(k>0)I[k-1]=cadd(I[k-1],v);
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(cabs(Y[r][c])>cabs(Y[p][c]))p=r;[Y[c],Y[p]]=[Y[p],Y[c]];[I[c],I[p]]=[I[p],I[c]];
+  if(cabs(Y[c][c])<1e-30)return null;
+  for(let r=c+1;r<n;r++){const f=cdiv(Y[r][c],Y[c][c]);for(let k=c;k<n;k++)Y[r][k]=csub(Y[r][k],cmul(f,Y[c][k]));I[r]=csub(I[r],cmul(f,I[c]))}}
+ const V=Array(n);for(let r=n-1;r>=0;r--){let s=I[r];for(let k=r+1;k<n;k++)s=csub(s,cmul(Y[r][k],V[k]));V[r]=cdiv(s,Y[r][r])}
+ return [[0,0],...V]}
+
+// ---------- grafik
+function plot(svg,o){const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height,L=62,R=W-(o.y2?58:16),TP=14,B=H-40;
+ const lx=o.xlog,X=v=>L+(R-L)*((lx?Math.log10(v):v)-(lx?Math.log10(o.x0):o.x0))/((lx?Math.log10(o.x1):o.x1)-(lx?Math.log10(o.x0):o.x0));
+ const Y=(v,a=o)=>B-(B-TP)*(v-a.y0)/(a.y1-a.y0);let s='';
+ const xt=lx?(()=>{const r=[];for(let e=Math.ceil(Math.log10(o.x0)-1e-9);e<=Math.log10(o.x1)+1e-9;e++)r.push(10**e);return r})():ticks(o.x0,o.x1,7);
+ for(const v of xt){const x=X(v);s+=`<line class="gl" x1="${x}" x2="${x}" y1="${TP}" y2="${B}"/><text x="${x}" y="${B+16}" text-anchor="middle">${o.xf?o.xf(v):lx?eng(v,'',2).replace(' ',''):+v.toFixed(3)}</text>`}
+ for(const v of ticks(o.y0,o.y1,6)){const y=Y(v);s+=`<line class="gl" x1="${L}" x2="${R}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${+v.toFixed(3)}</text>`}
+ if(o.y2)for(const v of ticks(o.y2.y0,o.y2.y1,6)){const y=Y(v,o.y2);s+=`<text class="t2" x="${R+6}" y="${y+4}">${+v.toFixed(1)}</text>`}
+ s+=`<text x="${(L+R)/2}" y="${H-4}" text-anchor="middle">${o.xl||''}</text><text x="14" y="${TP+(B-TP)/2}" transform="rotate(-90 14 ${TP+(B-TP)/2})" text-anchor="middle">${o.yl||''}</text>`;
+ if(o.y2)s+=`<text class="t2" x="${W-8}" y="${TP+(B-TP)/2}" transform="rotate(90 ${W-8} ${TP+(B-TP)/2})" text-anchor="middle">${o.y2.l}</text>`;
+ for(const h of o.h||[]){const y=Y(h.v,h.ax==2?o.y2:o);if(y>=TP&&y<=B)s+=`<line class="${h.c}" x1="${L}" x2="${R}" y1="${y}" y2="${y}"/>`}
+ for(const v of o.v||[]){if(v.v>o.x0&&v.v<o.x1){const x=X(v.v);s+=`<line class="${v.c}" x1="${x}" x2="${x}" y1="${TP}" y2="${B}"/>`+(v.l?`<text class="vl" x="${x+4}" y="${TP+12}">${v.l}</text>`:'')}}
+ for(const sr of o.s){const ax=sr.ax==2?o.y2:o;let d='',up=false;sr.x.forEach((xv,i)=>{const yv=sr.y[i];if(!isFinite(yv)){up=false;return}
+   const yy=Math.max(TP-2,Math.min(B+2,Y(yv,ax)));d+=(up?'L':'M')+X(xv).toFixed(1)+' '+yy.toFixed(1);up=true});s+=`<path class="${sr.c}" d="${d}"/>`}
+ let lg='';const lx0=o.lgl?L+12:R-170;(o.s.filter(x=>x.l)).forEach((sr,i)=>{lg+=`<line class="${sr.c}" x1="${lx0}" x2="${lx0+24}" y1="${TP+14+i*17}" y2="${TP+14+i*17}"/><text x="${lx0+30}" y="${TP+18+i*17}">${sr.l}</text>`});
+ if(lg)lg=`<rect class="lgb" x="${lx0-6}" y="${TP+4}" width="164" height="${o.s.filter(x=>x.l).length*17+8}" rx="6"/>`+lg;
+ svg.innerHTML=`<rect class="bgp" x="${L}" y="${TP}" width="${R-L}" height="${B-TP}"/>`+s+lg}
+function ticks(a,b,n){const st=Math.pow(10,Math.floor(Math.log10((b-a)/n))),m=[1,2,2.5,5,10].map(k=>k*st).find(k=>(b-a)/k<=n)||st*10;const r=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9*m;v+=m)r.push(Math.abs(v)<1e-12*m?0:v);return r}
+const logsp=(a,b,n)=>[...Array(n)].map((_,i)=>a*Math.pow(b/a,i/(n-1)));
+const unwrap=ph=>{const r=[ph[0]];for(let i=1;i<ph.length;i++){let d=ph[i]-ph[i-1];while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;r.push(r[i-1]+d)}return r};
+const deg=r=>r*180/Math.PI;
+
+const Z={
+ w:(...p)=>`<path d="M${p.map(q=>q.join(' ')).join('L')}"/>`,
+ t:(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`,
+ dot:(x,y)=>`<circle class="dot" cx="${x}" cy="${y}" r="2.8"/>`,
+ gnd:(x,y)=>`<path d="M${x} ${y}v6M${x-10} ${y+6}h20M${x-6} ${y+11}h12M${x-2} ${y+16}h4"/>`,
+ rail:(x1,x2,y,l='V<tspan dy="3" font-size="9">DD</tspan>')=>`<path d="M${x1} ${y}H${x2}"/><text x="${x2+4}" y="${y+4}">${l}</text>`,
+ rv:(x,y,L,l,c='')=>{const m=y+L/2;return `<path class="${c}" d="M${x} ${y}V${m-18}l6 3-12 6 12 6-12 6 12 6-12 6 6 3V${y+L}"/>`+(l?`<text x="${x+10}" y="${m+4}">${l}</text>`:'')},
+ rh:(x,y,L,l,c='')=>{const m=x+L/2;return `<path class="${c}" d="M${x} ${y}H${m-18}l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6H${x+L}"/>`+(l?`<text x="${m-8}" y="${y-10}">${l}</text>`:'')},
+ cv:(x,y,L,l,c='')=>{const m=y+L/2;return `<path class="${c}" d="M${x} ${y}V${m-3}M${x-10} ${m-3}h20M${x-10} ${m+3}h20M${x} ${m+3}V${y+L}"/>`+(l?`<text class="${c}" x="${x+13}" y="${m+4}">${l}</text>`:'')},
+ ch:(x,y,L,l,c='')=>{const m=x+L/2;return `<path class="${c}" d="M${x} ${y}H${m-3}M${m-3} ${y-10}v20M${m+3} ${y-10}v20M${m+3} ${y}H${x+L}"/>`+(l?`<text class="${c}" x="${m-8}" y="${y-14}">${l}</text>`:'')},
+ // diyot: A'dan B'ye (anot → katot), herhangi bir açıda
+ di:(A,B,l='')=>{const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI,m=L/2;
+  return `<g transform="translate(${A[0]} ${A[1]}) rotate(${a})"><path d="M0 0H${m-7}M${m+7} 0H${L}"/><path class="fil" d="M${m-7} -8L${m+7} 0L${m-7} 8Z"/><path d="M${m+7} -8v16"/></g>`+(l?`<text x="${(A[0]+B[0])/2+8}" y="${(A[1]+B[1])/2-6}">${l}</text>`:'')},
+ isrc:(x,y,L,l)=>{const m=y+L/2;return `<path d="M${x} ${y}V${m-11}M${x} ${m+11}V${y+L}M${x} ${m+6}V${m-5}M${x-4} ${m-1}l4 -6 4 6"/><circle cx="${x}" cy="${m}" r="11"/>`+(l?`<text x="${x+15}" y="${m+4}">${l}</text>`:'')},
+ vsrc:(x,y,l='v<tspan dy="3" font-size="9">in</tspan>')=>`<circle class="src" cx="${x}" cy="${y}" r="10"/><path class="src" d="M${x-6} ${y}q3 -7 6 0t6 0"/><text x="${x<50?x+14:x-34}" y="${x<50?y-13:y+4}">${l}</text>`,
+ bat:(x,y,up=true)=>`<path d="M${x} ${y-12}V${y-3}M${x-(up?10:5)} ${y-3}h${up?20:10}M${x-(up?5:10)} ${y+3}h${up?10:20}M${x} ${y+3}V${y+12}"/><text x="${x+13}" y="${y+4}">${up?'V<tspan dy="3" font-size="9">B</tspan>':'V<tspan dy="3" font-size="9">B</tspan>'}</text>`,
+ // MOS: x,y kanal ortası; flip yatay ayna. uç noktaları: g, top, bot
+ mos:(x,y,p=false,f=false,l='')=>{const s=f?-1:1,X=v=>x+s*v;
+  let d=`M${X(-26)} ${y}H${X(p?-13:-7)}M${X(-7)} ${y-15}V${y+15}M${X(0)} ${y-20}V${y+20}M${X(0)} ${y-13}H${X(18)}V${y-26}M${X(0)} ${y+13}H${X(18)}V${y+26}`;
+  let g=`<path d="${d}"/>`+(p?`<circle cx="${X(-10)}" cy="${y}" r="3"/>`:'')+(p?`<path class="fil" d="M${X(10)} ${y-13}l-6 -4v8z"/>`:`<path class="fil" d="M${X(12)} ${y+13}l-6 -4v8z"/>`);
+  return {s:g+(l?`<text x="${X(24)}" y="${y+4}"${f?' text-anchor="end"':''}>${l}</text>`:''),g:[X(-26),y],top:[X(18),y-26],bot:[X(18),y+26]}},
+ bjt:(x,y,p=false,f=false,l='')=>{const s=f?-1:1,X=v=>x+s*v;
+  let d=`M${X(-26)} ${y}H${X(0)}M${X(0)} ${y-14}V${y+14}M${X(0)} ${y-6}L${X(18)} ${y-16}V${y-26}M${X(0)} ${y+6}L${X(18)} ${y+16}V${y+26}`;
+  const ar=p?`<path class="fil" d="M${X(4)} ${y-8}l7 -1 -3 6z"/>`:`<path class="fil" d="M${X(17)} ${y+16}l-8 -1 4 -6z"/>`;
+  return {s:`<path d="${d}"/>`+ar+(l?`<text x="${X(24)}" y="${y+4}"${f?' text-anchor="end"':''}>${l}</text>`:''),g:[X(-26),y],top:[X(18),y-26],bot:[X(18),y+26]}},
+ oa:(x,y,flip=false)=>{const a=flip?'+':'−',b=flip?'−':'+';return{s:`<path d="M${x} ${y-28}L${x} ${y+28}L${x+52} ${y}Z" class="oa"/><text x="${x+5}" y="${y-8}">${a}</text><text x="${x+5}" y="${y+18}">${b}</text>`,i1:[x,y-12],i2:[x,y+12],o:[x+52,y]}},
+ box:(x,y,w,h,s,c='blk')=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="bt" x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle">${s}</text>`,
+ ar:(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" marker-end="url(#anAh)"/>`,
+ sum:(x,y)=>`<circle cx="${x}" cy="${y}" r="13"/><path d="M${x-6} ${y}h12M${x} ${y-6}v12"/>`,
+ out:(x,y,l='v<tspan dy="3" font-size="9">out</tspan>')=>`<circle class="dot" cx="${x}" cy="${y}" r="3"/><text x="${x-6}" y="${y-9}">${l}</text>`};
+const sub=s=>s.replace(/_(\w+)/g,'<tspan dy="3" font-size="9">$1</tspan><tspan dy="-3"></tspan>');
+const draw=(id,h,s)=>{const e=$(id);e.setAttribute('viewBox',`0 0 300 ${h}`);e.innerHTML=s};
+const PI=Math.PI,TAU=2*Math.PI,KB=1.380649e-23,T0=290,C0=299792458,MU0=4e-7*Math.PI,EPS0=8.854e-12;
+const db=x=>20*Math.log10(x),lin10=d=>10**(d/10);
+const cj=(a,b)=>[a,b],cinv=a=>cdiv([1,0],a),cpar=(a,b)=>cdiv(cmul(a,b),cadd(a,b));
+const rng=(a,b,n)=>[...Array(n)].map((_,i)=>a+(b-a)*i/(n-1));
+function solve(n,els,inj,w){/* genel admitans: R,C,L,G */const Y=[...Array(n)].map(()=>[...Array(n)].map(()=>[0,0])),I=[...Array(n)].map(()=>[0,0]);
+ const st=(i,j,y)=>{if(i>0&&j>0)Y[i-1][j-1]=cadd(Y[i-1][j-1],y)};
+ for(const e of els){if(e.t==='G'){st(e.a,e.c,[e.v,0]);st(e.a,e.d,[-e.v,0]);st(e.b,e.c,[-e.v,0]);st(e.b,e.d,[e.v,0]);continue}
+  const y=e.t==='R'?[1/e.v,0]:e.t==='C'?[0,w*e.v]:e.t==='L'?[0,-1/(w*e.v)]:e.y;
+  st(e.a,e.a,y);st(e.b,e.b,y);st(e.a,e.b,[-y[0],-y[1]]);st(e.b,e.a,[-y[0],-y[1]])}
+ for(const [k,v] of inj)if(k>0)I[k-1]=cadd(I[k-1],v);
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(cabs(Y[r][c])>cabs(Y[p][c]))p=r;[Y[c],Y[p]]=[Y[p],Y[c]];[I[c],I[p]]=[I[p],I[c]];
+  if(cabs(Y[c][c])<1e-40)return null;
+  for(let r=c+1;r<n;r++){const f=cdiv(Y[r][c],Y[c][c]);for(let k=c;k<n;k++)Y[r][k]=csub(Y[r][k],cmul(f,Y[c][k]));I[r]=csub(I[r],cmul(f,I[c]))}}
+ const V=Array(n);for(let r=n-1;r>=0;r--){let s=I[r];for(let k=r+1;k<n;k++)s=csub(s,cmul(Y[r][k],V[k]));V[r]=cdiv(s,Y[r][r])}
+ return [[0,0],...V]}
+// ek şema parçaları
+const ZR={
+ lv:(x,y,L,l,c='')=>{const m=y+L/2;let d=`M${x} ${y}V${m-16}`;for(let i=0;i<4;i++)d+=`a5 4 0 1 1 0 8`;return `<path class="${c}" d="${d}V${y+L}"/>`+(l?`<text class="${c}" x="${x+12}" y="${m+4}">${l}</text>`:'')},
+ lh:(x,y,L,l,c='')=>{const m=x+L/2;let d=`M${x} ${y}H${m-16}`;for(let i=0;i<4;i++)d+=`a4 5 0 1 1 8 0`;return `<path class="${c}" d="${d}H${x+L}"/>`+(l?`<text class="${c}" x="${m-8}" y="${y-12}">${l}</text>`:'')},
+ tl:(x,y,L,l)=>`<path d="M${x} ${y-7}H${x+L}M${x} ${y+7}H${x+L}"/><rect class="tlr" x="${x}" y="${y-7}" width="${L}" height="14"/><text x="${x+L/2-12}" y="${y-13}">${l}</text>`,
+ mix:(x,y)=>`<circle cx="${x}" cy="${y}" r="14"/><path d="M${x-10} ${y-10}L${x+10} ${y+10}M${x-10} ${y+10}L${x+10} ${y-10}"/>`,
+ var:(x,y,L,l)=>{const m=y+L/2;return `<path d="M${x} ${y}V${m-3}M${x-10} ${m-3}h20M${x-10} ${m+3}h20M${x} ${m+3}V${y+L}M${x-13} ${m+12}L${x+13} ${m-12}"/><path class="fil" d="M${x+13} ${m-12}l-8 2 5 5z"/>`+(l?`<text x="${x+16}" y="${m+4}">${l}</text>`:'')},
+ ant:(x,y)=>`<path d="M${x} ${y}V${y-26}M${x-10} ${y-36}L${x} ${y-26}L${x+10} ${y-36}M${x-10} ${y-36}H${x+10}"/>`};
+const sb=s=>`<tspan dy="3" font-size="9">${s}</tspan><tspan dy="-3"></tspan>`;
+
+
+const cexp=a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},cs=(a,k)=>[a[0]*k,a[1]*k];
+const cf=(a,d=1)=>fx(a[0],d)+(a[1]<0?' − j':' + j')+fx(Math.abs(a[1]),d);
+const p10=x=>10*Math.log10(x),dbm=w=>p10(w*1e3),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),pct=(v,d=1)=>fx(100*v,d)+' %';
+const NF=2048,TH=[...Array(NF)].map((_,i)=>TAU*i/NF-PI),mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const harm=(w,n)=>{let c=0,s=0;for(let i=0;i<w.length;i++){c+=w[i]*Math.cos(n*TH[i]);s+=w[i]*Math.sin(n*TH[i])}return[2*c/w.length,2*s/w.length]};
+const on=(ids,fn)=>ids.split(' ').forEach(i=>$('#'+i).addEventListener('input',fn));
+const cl=(y,lo,hi)=>y.map(v=>v>=lo&&v<=hi?v:NaN);
+const every=(a,k)=>a.filter((_,i)=>i%k===0);
+// Smith abağı: verilen merkez ve yarıçapta ızgara
+const smg=(cx,cy,R,id,ttl)=>{let s=`<defs><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs><g clip-path="url(#${id})">`;
+ for(const r of [0.2,0.5,1,2,5])s+=`<circle class="${r===1?'smg1':'smg'}" cx="${cx+R*r/(1+r)}" cy="${cy}" r="${R/(1+r)}"/>`;
+ for(const x of [0.2,0.5,1,2,5])for(const g of [1,-1])s+=`<circle class="${x===1?'smg1':'smg'}" cx="${cx+R}" cy="${cy-g*R/x}" r="${R/x}"/>`;
+ return s+`<line class="smg1" x1="${cx-R}" x2="${cx+R}" y1="${cy}" y2="${cy}"/></g><circle class="smg1" cx="${cx}" cy="${cy}" r="${R}"/>`+(ttl?`<text x="${cx}" y="18" text-anchor="middle">${ttl}</text>`:'')};
+const z2g=(z,z0)=>cdiv(csub(z,[z0,0]),cadd(z,[z0,0]));
+const spath=(gs,cx,cy,R,c)=>`<path class="${c}" d="${gs.map((g,i)=>(i?'L':'M')+(cx+R*g[0]).toFixed(1)+' '+(cy-R*g[1]).toFixed(1)).join('')}"/>`;
+const spt=(g,cx,cy,R,c,l,dx=8,dy=-8)=>`<circle class="${c}" cx="${(cx+R*g[0]).toFixed(1)}" cy="${(cy-R*g[1]).toFixed(1)}" r="5"/>`+(l?`<text x="${(cx+R*g[0]+dx).toFixed(1)}" y="${(cy-R*g[1]+dy).toFixed(1)}">${l}</text>`:'');
+const lgd=(x,y,it)=>it.map(([c,l],i)=>`<line class="${c}" x1="${x}" x2="${x+24}" y1="${y+i*18}" y2="${y+i*18}"/><text x="${x+30}" y="${y+4+i*18}">${l}</text>`).join('');
+// ortak PA çekirdeği: besleme şoku ve transistör, çıkış düğümü (78,70)
+const core=(l='')=>{const m=Z.mos(60,100,false,false,'');return Z.rail(62,94,18)+ZR.lv(78,18,48,'')+Z.w([78,66],m.top)+m.s+Z.gnd(...m.bot)+Z.dot(78,70)+Z.t(8,96,'V'+sb('gs'))+(l?Z.t(6,150,l,'cap'):'')};
+
+// ================================================================ 1. iletim açısı
+const four=(q,p,st=1)=>{let a=0,b1=0;for(let i=0;i<NF;i+=st){const c=Math.cos(TH[i]),v=Math.max(q+p*c,0);a+=v;b1+=v*c}return[a*st/NF,2*b1*st/NF]};
+function bo_eff(q,p0,bo,V1,Vdd){const f0=four(q,p0,8)[1],tg=f0*10**(-bo/20);let lo=0,hi=p0;for(let k=0;k<24;k++){const m=(lo+hi)/2;four(q,m,8)[1]<tg?lo=m:hi=m}const [a,b]=four(q,hi,8);return{eta:0.5*b*b*V1/f0/(a*Vdd),pdc:a*Vdd,pout:0.5*b*b*V1/f0}}
+function aci(){const Vd=P('#aV',5),Vk=P('#aVk',0),Im=P('#aI',500)/1e3,Iq=Math.min(P('#aIq',125)/1e3,Im*0.5),bo=Math.max(0,P('#aBo',6)),V1=Vd-Vk,p=Im-Iq,al=Iq>=Im/2?TAU:2*Math.acos(clamp(-Iq/p,-1,1));
+ const k=1-Math.cos(al/2),hI0=Im/TAU*(2*Math.sin(al/2)-al*Math.cos(al/2))/k,hI1=Im/TAU*(al-Math.sin(al))/k,[I0,I1]=four(Iq,p),R=V1/I1,Pm=V1*I1/2,eta=Pm/(I0*Vd);
+ const x=every(TH,8).map(deg),i=every(TH,8).map(a=>1e3*Math.max(Iq+p*Math.cos(a),0)),v=every(TH,8).map(a=>Vd-V1*Math.cos(a));
+ plot($('#aciP1'),{x0:-180,x1:180,y0:0,y1:Im*1400,xl:T('faz (°)','phase (°)'),yl:'i_D (mA)',y2:{y0:0,y1:2.8*Vd,l:'v_DS (V)'},lgl:1,s:[{x,y:i,c:'s1',l:'i_D'},{x,y:v,c:'s2',l:'v_DS',ax:2}],h:[{v:I0*1e3,c:'vm'}]});
+ const b=rng(0,14,43),cur=(q)=>b.map(z=>100*bo_eff(q,Im-q,z,V1,Vd).eta);const me=cur(Iq);
+ plot($('#aciP2'),{x0:-14,x1:0,y0:0,y1:85,xl:T('tepe güce göre çıkış (dB)','output relative to peak (dB)'),yl:T('drain verimi (%)','drain efficiency (%)'),lgl:1,s:[{x:b.map(z=>-z),y:me,c:'s2',l:T('seçilen','selected')},{x:b.map(z=>-z),y:cur(0),c:'s1',l:T('B sınıfı','class B')},{x:b.map(z=>-z),y:cur(Im/2),c:'s3',l:T('A sınıfı','class A')}],v:[{v:-bo,c:'vm'}]});
+ let hot=0,hp=0;for(let z=0;z<=14;z+=0.1){const e=bo_eff(Iq,p,z,V1,Vd),h=e.pdc-e.pout;if(h>hp){hp=h;hot=z}}if(Iq*Vd>hp){hp=Iq*Vd;hot=99}
+ const cls=al>TAU-1e-6?'A':al>PI+1e-3?'AB':al>PI-1e-3?'B':'C',e=bo_eff(Iq,p,bo,V1,Vd);
+ $$('#aS button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===cls));
+ draw('#aciSch',190,core()+Z.w([78,70],[120,70])+Z.ch(120,70,30,'')+Z.w([150,70],[250,70])+Z.dot(190,70)+Z.w([190,70],[190,82])+Z.box(166,82,48,34,'f₀')+Z.w([190,116],[190,130])+Z.gnd(190,130)+Z.w([250,70],[250,80])+Z.rv(250,80,46,'')+Z.w([250,126],[250,130])+Z.gnd(250,130)+Z.t(206,58,'R = '+fx(R,1)+' Ω')+Z.t(104,176,T('harmonikler kısa devre','harmonics shorted'),'cap')+Z.t(8,176,T(cls+' sınıfı','class '+cls),'ttl'));
+ $('#aciOut').innerHTML=kv(T('Sınıf ve iletim açısı','Class and conduction angle'),cls+' · '+fx(deg(al),0)+'°')+kv2('I<sub>DC</sub>',fx(hI0*1e3,1)+' mA',fx(I0*1e3,1)+' mA')+kv2('I₁',fx(hI1*1e3,1)+' mA',fx(I1*1e3,1)+' mA')+kv('R<sub>opt</sub> = (V<sub>DD</sub> − V<sub>k</sub>)/I₁',fx(R,1)+' Ω')
+  +kv('P<sub>out</sub>',fx(dbm(Pm),2)+' dBm · '+eng(Pm,'W'))+kv2(T('Drain verimi','Drain efficiency'),pct(V1*hI1/2/(hI0*Vd)),pct(eta))+kv(fx(bo,1)+' dB '+T('geride verim','back-off efficiency'),pct(e.eta))+kv(T('En çok ısındığı yer','Hottest point'),(hot>90?T('sürüş yokken','with no drive'):fx(hot,1)+' dB '+T('geride','back-off'))+' · '+eng(hp,'W'))}
+// sınıf düğmeleri I_Q'yu yazar; I_max değişince I_Q/I_max oranı (ve sınıf) korunur
+let aQ=0.25;const aSet=()=>{$('#aIq').value=+(aQ*P('#aI',500)).toFixed(2)};
+$$('#aS button').forEach(x=>x.addEventListener('click',()=>{aQ={A:0.5,AB:0.25,B:0,C:-0.25}[x.dataset.v];aSet();aci()}));
+$('#aIq').addEventListener('input',()=>{aQ=P('#aIq',125)/P('#aI',500)});$('#aI').addEventListener('input',()=>{if(P('#aI',0)>0)aSet()});
+on('aV aVk aI aIq aBo',aci);
+
+// ================================================================ 2. F sınıfı
+const fcache={};
+function fopt(m){if(fcache[m])return fcache[m];const n=241,c=[...Array(m)].map((_,k)=>rng(0,PI,n).map(a=>Math.cos((2*k+1)*a)));const pk=b=>{let mx=-9;for(let i=0;i<n;i++){let s=c[0][i];for(let k=1;k<m;k++)s+=b[k-1]*c[k][i];if(s>mx)mx=s}return mx};
+ let b=Array(m-1).fill(0);if(m>1){let D=[[]];for(let k=1;k<m;k++)D=D.flatMap(d=>[-1,-.5,0,.5,1].map(v=>[...d,v]));let st=0.2,f=pk(b);while(st>1e-5){let bi=null,bf=f-1e-12;for(const d of D){const q=b.map((v,k)=>v+st*d[k]),g=pk(q);if(g<bf){bf=g;bi=q}}if(bi){b=bi;f=bf}else st/=2}}
+ return fcache[m]={g:1/pk(b),b}}
+function fsin(){const m=+segv('#fsM'),Vd=P('#fV',5),Vk=P('#fVk',0),Im=P('#fI',500)/1e3,V=Vd-Vk,o=fopt(m),h=2*m-1,gh=n=>{const k=(n+1)/2;return 2/((k+1)*Math.tan(PI/(2*(k+1))))},V1=o.g*V,I1=Im/2,I0=Im/PI,R1=V1/I1,Po=V1*I1/2,eta=Po/(Vd*I0);
+ const A=every(TH,8),x=A.map(deg),v=A.map(a=>Vd-V1*(Math.cos(a)+o.b.reduce((s,q,k)=>s+q*Math.cos((2*k+3)*a),0))),i=A.map(a=>1e3*Im*Math.max(Math.cos(a),0));
+ plot($('#fsinP1'),{x0:-180,x1:180,y0:0,y1:Im*1400,xl:T('faz (°)','phase (°)'),yl:'i_D (mA)',y2:{y0:0,y1:2.8*Vd,l:'v_DS (V)'},lgl:1,s:[{x,y:i,c:'s1',l:'i_D'},{x,y:v,c:'s2',l:'v_DS',ax:2}]});
+ const hs=[1,3,5,7,9,11,13,15];plot($('#fsinP2'),{x0:1,x1:15,y0:70,y1:112,xl:T('en yüksek harmonik','highest harmonic'),yl:T('ideal verim (%)','ideal efficiency (%)'),lgl:0,s:[{x:hs,y:hs.map(n=>100*PI/4*gh(n)),c:'s1',l:T('kapalı formül','closed form')},{x:[1,3,5,7],y:[1,2,3,4].map(k=>100*PI/4*fopt(k).g),c:'s2d',l:T('arama sonucu','search result')}],h:[{v:100,c:'ref'}],v:[{v:h+1e-6,c:'vz'}]});
+ draw('#fsinSch',190,core()+Z.w([78,70],[104,70])+(m>1?Z.box(104,54,58,32,m>2?'3f₀…':'3f₀'):Z.w([104,70],[162,70]))+Z.w([162,70],[258,70])+Z.dot(200,70)+Z.w([200,70],[200,82])+Z.box(176,82,48,34,'f₀')+Z.w([200,116],[200,130])+Z.gnd(200,130)+Z.w([258,70],[258,80])+Z.rv(258,80,46,'')+Z.w([258,126],[258,130])+Z.gnd(258,130)+(m>1?Z.t(104,44,T('tek: açık','odd: open'),'cap'):'')+Z.t(168,170,T('çift: kısa','even: short'),'cap')+Z.t(206,58,'R₁ = '+fx(R1,1)+' Ω'));
+ $('#fsinOut').innerHTML=kv2('V₁/(V<sub>DD</sub> − V<sub>k</sub>)',fx(gh(h),3),fx(o.g,3))+kv(T('Harmonik oranları (V₁\'e göre)','Harmonic ratios (to V₁)'),o.b.length?o.b.map((q,k)=>(2*k+3)+'f₀: '+fx(q,3)).join(' · '):'—')+kv('R₁ = V₁/(I<sub>max</sub>/2)',fx(R1,1)+' Ω')+kv('P<sub>out</sub>',fx(dbm(Po),2)+' dBm')
+  +kv2(T('Drain verimi','Drain efficiency'),pct(PI/4*gh(h)*V/Vd),pct(eta))+kv(T('B sınıfına göre güç','Power over class B'),'+'+fx(p10(o.g),2)+' dB')+kv(T('Sınır (sonsuz harmonik)','Limit (infinite harmonics)'),'4/π = 1.273 · 100 %')}
+seg('#fsM',fsin);on('fV fVk fI',fsin);
+
+// ================================================================ 3. E sınıfı
+function clsE(dg,n=1201){const al=dg*PI/180,ph=Math.atan((Math.cos(al)-1)/(TAU-al+Math.sin(al))),a=-1/Math.sin(ph),th=rng(0,TAU,n),d=th[1];
+ const q=th.map(x=>x>al?(x-al)+a*(Math.cos(al+ph)-Math.cos(x+ph)):0),isw=th.map(x=>x<=al?1+a*Math.sin(x+ph):0),mn=y=>{let s=0;for(let i=1;i<n;i++)s+=(y[i]+y[i-1])/2;return s*d/TAU},wC=mn(q),v=q.map(z=>z/wC);
+ const vr=2*mn(v.map((z,i)=>z*Math.cos(th[i]))),vi=-2*mn(v.map((z,i)=>z*Math.sin(th[i]))),Io=cs(cexp([0,ph-PI/2]),-a),Zl=cdiv([vr,vi],Io);
+ return{th,v,isw,a,ph,wC,R:2/a/a,Zl,vpk:Math.max(...v),ipk:Math.max(...isw),i2:mn(isw.map(z=>z*z))}}
+let eCurve;
+function esin(){const dg=clamp(P('#eA',160),60,240),Vd=P('#eV',28),Po=P('#eP',50),f=P('#eF',1)*1e9,Cd=P('#eC',4)*1e-12,w=TAU*f,o=clsE(dg),Id=Po/Vd,k=Vd*Vd/Po,R=o.R*k,C=o.wC/k/w,X=o.Zl[1]*k,fm=o.wC/k/TAU/Cd;
+ plot($('#esinP1'),{x0:0,x1:360,y0:0,y1:Math.max(4,o.ipk*1.15),xl:T('faz (°)','phase (°)'),yl:'i_S / I_DC',y2:{y0:0,y1:Math.max(4,o.vpk*1.15),l:'v / V_DD'},s:[{x:o.th.map(deg),y:o.isw,c:'s1',l:'i_S'},{x:o.th.map(deg),y:o.v,c:'s2',l:'v',ax:2}]});
+ if(!eCurve){const d=rng(80,230,51);eCurve={d,o:d.map(z=>clsE(z,601))}}
+ plot($('#esinP2'),{x0:80,x1:230,y0:1,y1:8,xl:T('kapalı kalma açısı (°)','closed angle (°)'),yl:T('tepe / DC','peak / DC'),y2:{y0:0,y1:2.5,l:'ωC·V²/P'},s:[{x:eCurve.d,y:eCurve.o.map(z=>z.vpk),c:'s2',l:T('gerilim tepesi','voltage peak')},{x:eCurve.d,y:eCurve.o.map(z=>z.ipk),c:'s1',l:T('akım tepesi','current peak')},{x:eCurve.d,y:cl(eCurve.o.map(z=>z.wC),0,2.5),c:'s3',l:'ωC·V²/P',ax:2}],v:[{v:dg,c:'vm'}]});
+ draw('#esinSch',190,Z.rail(56,88,18)+ZR.lv(72,18,46,'')+Z.w([72,64],[72,84])+Z.dot(72,70)+`<path d="M72 84L${72+16} 110M72 114V130"/>`+Z.dot(72,84)+Z.dot(72,114)+Z.gnd(72,130)+Z.t(32,104,'S')+Z.w([72,70],[122,70])+Z.dot(122,70)+Z.cv(122,70,60,'C')+Z.gnd(122,130)+Z.w([122,70],[132,70])+ZR.lh(132,70,44,'L₀')+Z.ch(176,70,30,'C₀')+ZR.lh(206,70,44,'jX')+Z.rv(250,70,60,'R')+Z.gnd(250,130)+Z.t(8,176,'C = '+eng(C,'F')+' · R = '+fx(R,1)+' Ω'));
+ $('#esinOut').innerHTML=kv('φ · a',fx(deg(o.ph),1)+'° · '+fx(o.a,3))+kv2('R = 2V²/(a²P)',T('%50 klasik: ','50% classic: ')+fx(0.577*k,2)+' Ω',fx(R,2)+' Ω')+kv2('C',T('%50 klasik: ','50% classic: ')+eng(0.1836/(w*0.5768*k),'F'),eng(C,'F'))+kv('X/R · L<sub>X</sub>',fx(X/R,2)+' · '+eng(X/w,'H'))
+  +kv(T('Gerilim tepesi','Voltage peak'),fx(o.vpk,2)+' × V<sub>DD</sub> = '+fx(o.vpk*Vd,1)+' V')+kv(T('Akım tepesi','Current peak'),fx(o.ipk,2)+' × I<sub>DC</sub> = '+fx(o.ipk*Id,2)+' A')+kv(T('R<sub>on</sub> kaybı (1 Ω başına)','R<sub>on</sub> loss (per 1 Ω)'),eng(o.i2*Id*Id,'W'))+kv(T('C<sub>out</sub> ile en yüksek frekans','Highest frequency with C<sub>out</sub>'),eng(fm,'Hz'),fm<f?'bad':'good')}
+on('eA eV eP eF eC',esin);
+
+// ================================================================ 4. J sınıfı
+const jback=(x1,x2)=>{let mx=0;const a=0.5*2,b=2/(3*PI)*2;for(let i=0;i<NF;i+=4){const t=TH[i],v=a*(Math.cos(t)-x1*Math.sin(t))-b*x2*Math.sin(2*t);if(v>mx)mx=v}return Math.min(1,1/mx)};
+function jsin(){const al=clamp(P('#jA',1),-1,1),k=P('#jK',1),Vd=P('#jV',28),Im=P('#jI',2),f=P('#jF',2)*1e9,Ro=2*Vd/Im,x2i=-al*3*PI/8,x2=x2i*k,s=jback(al,x2);
+ const A=every(TH,8),v=A.map(t=>Vd*(1-s*((Math.cos(t)-al*Math.sin(t))-2/(3*PI)*2*x2*Math.sin(2*t)))),i=A.map(t=>s*Im*Math.max(Math.cos(t),0));
+ const vf=TH.map(t=>1-s*((Math.cos(t)-al*Math.sin(t))-2/(3*PI)*2*x2*Math.sin(2*t))),cf_=TH.map(t=>s*Math.max(Math.cos(t),0)),V1=harm(vf,1),I1=harm(cf_,1),Pn=-(V1[0]*I1[0]+V1[1]*I1[1])/2,eta=Pn/mean(cf_),Po=Pn*Vd*Im;
+ plot($('#jsinP1'),{x0:-180,x1:180,y0:0,y1:Im*1.8,xl:T('faz (°)','phase (°)'),yl:'i_D (A)',y2:{y0:0,y1:3.3*Vd,l:'v_DS (V)'},lgl:1,s:[{x:A.map(deg),y:i,c:'s1',l:'i_D'},{x:A.map(deg),y:v,c:'s2',l:'v_DS',ax:2}]});
+ const a=rng(-1,1,81);plot($('#jsinP2'),{x0:-1,x1:1,y0:0,y1:110,xl:T('temel bileşende X₁/R_opt','X₁/R_opt at the fundamental'),yl:T('verim (%)','efficiency (%)'),lgl:1,s:[{x:a,y:a.map(z=>78.54*jback(z,-z*3*PI/8)),c:'s1',l:T('X₂ birlikte','X₂ tracks')},{x:a,y:a.map(z=>78.54*jback(z,x2)),c:'s2',l:T('X₂ sabit','X₂ fixed')},{x:a,y:a.map(z=>78.54*jback(z,0)),c:'s3',l:T('X₂ = 0','X₂ = 0')}],v:[{v:al+(al===-1?1e-6:al===1?-1e-6:0),c:'vm'}]});
+ draw('#jsinSch',190,core()+Z.w([78,70],[130,70])+Z.dot(130,70)+Z.cv(130,70,60,'C'+sb('ds'),'par')+Z.gnd(130,130)+Z.w([130,70],[190,70])+Z.box(190,50,66,42,'Z(f)')+Z.w([223,92],[223,130])+Z.gnd(223,130)+Z.t(8,168,'Z₁ = '+cf([Ro,al*Ro],1)+' Ω')+Z.t(8,184,'Z₂ = '+cf([0,x2*Ro],1)+' Ω'));
+ $('#jsinOut').innerHTML=kv('R<sub>opt</sub> = 2V<sub>DD</sub>/I<sub>max</sub>',fx(Ro,1)+' Ω')+kv('Z₁ = R<sub>opt</sub>(1 + jα)',cf([Ro,al*Ro],1)+' Ω')+kv2('Z₂','−jα(3π/8)R = '+cf([0,x2i*Ro],1)+' Ω',cf([0,x2*Ro],1)+' Ω')+kv(T('Gerilim tepesi','Voltage peak'),fx(Math.max(...vf),2)+' × V<sub>DD</sub>')
+  +kv(T('İzin verilen sürüş','Allowed drive'),pct(s,0),s<0.97?'bad':'good')+kv2(T('Drain verimi','Drain efficiency'),'78.5 %',pct(eta))+kv('P<sub>out</sub>',fx(dbm(Po),1)+' dBm')+kv(T('Z₂\'yi tek başına veren C','C that alone gives Z₂'),x2<0?eng(1/(2*TAU*f*-x2*Ro),'F'):'—')}
+on('jA jK jV jI jF',jsin);
+
+// ================================================================ 5. yük çekme
+function yuk(){const V=P('#yV',24),Im=P('#yI',2.4),C=P('#yC',1.5)*1e-12,L=P('#yL',0.2)*1e-9,w=TAU*P('#yF',6)*1e9,D=Math.max(0.05,P('#yD',1)),ZL=[P('#yR',12),P('#yX',0)],z0=P('#yZ',20),Ro=2*V/Im,Pm=V*Im/4;
+ const out=z=>csub(cinv(csub(cinv(z),[0,w*C])),[0,w*L]),inn=z=>cinv(cadd(cinv(cadd(z,[0,w*L])),[0,w*C]));
+ const cont=d=>{const k=10**(-d/10),s=rng(-1,1,40).map(x=>x*Math.sqrt(1-k*k));return[...s.map(x=>[k,x]),...s.map(x=>cinv([k,x])),[k,s[0]]].map(z=>cs(z,Ro))};
+ const pw=z=>{const a=cabs(z);return a<=Ro?(Im/2)**2*z[0]/2:V*V/2*z[0]/a/a},zi=inn(ZL),Pg=pw(zi),zb=out([Ro,0]);
+ const R=138,cy=172,c1=180,c2=540;let s=smg(c1,cy,R,'yS1',T('akım kaynağı düzlemi','current-generator plane'))+smg(c2,cy,R,'yS2',T('paket düzlemi','package plane'));
+ for(const [d,c] of [[D,'s2'],[2*D,'s1'],[3*D,'s3']]){const z=cont(d);s+=spath(z.map(q=>z2g(q,z0)),c1,cy,R,c)+spath(z.map(q=>z2g(out(q),z0)),c2,cy,R,c)}
+ s+=spt(z2g([Ro,0],z0),c1,cy,R,'ph','R'+sb('opt'))+spt(z2g(zb,z0),c2,cy,R,'ph','')+spt(z2g(zi,z0),c1,cy,R,'pz','')+spt(z2g(ZL,z0),c2,cy,R,'pz','Z'+sb('L'))+lgd(330,280,[['s2','−'+fx(D,1)+' dB'],['s1','−'+fx(2*D,1)+' dB'],['s3','−'+fx(3*D,1)+' dB']]);
+ $('#yukP1').innerHTML=s;const k=10**(-D/10);
+ draw('#yukSch',190,Z.isrc(50,50,80,'')+Z.w([50,50],[50,40],[110,40])+Z.w([50,130],[50,140],[250,140])+Z.dot(110,40)+Z.cv(110,40,100,'C'+sb('out'),'par')+Z.w([110,40],[140,40])+ZR.lh(140,40,60,'L','par')+Z.w([200,40],[250,40],[250,60])+Z.rv(250,60,50,'')+Z.w([250,110],[250,140])+Z.t(214,30,'Z'+sb('L'))+Z.t(20,164,T('kesikli: paket düzlemi','dashed: package plane'),'cap')+'<path class="dash" d="M212 20V150"/>'+Z.t(66,180,'Z'+sb(T('iç','int'))+' = '+cf(zi,1)+' Ω'));
+ $('#yukOut').innerHTML=kv('R<sub>opt</sub> = 2V/I<sub>max</sub>',fx(Ro,1)+' Ω')+kv(T('Paket düzleminde en iyi yük','Best load at the package plane'),cf(zb,1)+' Ω')+kv(T('En yüksek güç VI<sub>max</sub>/4','Maximum power VI<sub>max</sub>/4'),fx(dbm(Pm),1)+' dBm')+kv(T('Akım kaynağının gördüğü yük','Load seen by the current source'),cf(zi,1)+' Ω')+kv(T('Bu yükle güç','Power with this load'),fx(dbm(Pg),1)+' dBm',p10(Pm/Pg)>1?'bad':'good')
+  +kv(T('Kayıp','Loss'),fx(p10(Pm/Pg),2)+' dB')+kv(cabs(zi)<=Ro?T('Sınır: akım','Limit: current'):T('Sınır: gerilim','Limit: voltage'),'|Z| = '+fx(cabs(zi)/Ro,2)+' R<sub>opt</sub>')+kv(T('−'+fx(D,1)+' dB için reaktans payı','Reactance margin for −'+fx(D,1)+' dB'),'±'+fx(Math.sqrt(1-k*k),2)+' R<sub>opt</sub>')}
+on('yV yI yC yL yF yD yR yX yZ',yuk);
+
+// ================================================================ 6. transistör
+function trz(){const Pw=P('#tP',30),V=P('#tV',28),Vk=P('#tVk',5),J=P('#tJ',1),Cm=P('#tC',0.25)*1e-12,w=TAU*P('#tF',6)*1e9,n=Math.max(1,Math.round(P('#tN',4))),a=P('#tA',0.1),b=P('#tB',0.4)/100;
+ const I=4*Pw/(V-Vk),R=2*(V-Vk)/I,pd=(V-Vk)*J/4,W=Pw/pd,pt=v=>Math.max(0,(v-Vk-a*v)*J*(1-b*v)/4),Wt=Pw/pt(V),vk=Vk+a*V,Rt=2*(V-vk)/(J*(1-b*V)*Wt),Q=w*Cm*Wt*Rt;
+ const v=logsp(Math.max(3,Vk*1.3),100,80);plot($('#trzP1'),{x0:v[0],x1:100,xlog:1,xf:z=>fx(z,0),y0:0,y1:75,xl:'V_DD (V)',yl:'R_opt (Ω)',lgl:1,s:[[Pw/3,'s3'],[Pw,'s2'],[Pw*3,'s1']].map(([p,c])=>({x:v,y:cl(v.map(z=>z>Vk?(z-Vk)**2/(2*p):NaN),0,75),c,l:eng(p,'W',2)})),h:[{v:50,c:'ref'}],v:[{v:V,c:'vm'}]});
+ const u=rng(Vk+1,60,80);plot($('#trzP2'),{x0:0,x1:60,y0:0,y1:Math.max(4,(60-Vk)*J/4*1.05),xl:'V_DD (V)',yl:'W/mm',lgl:1,s:[{x:u,y:u.map(z=>(z-Vk)*J/4),c:'s1',l:T('DC eğrisinden','from DC curves')},{x:u,y:u.map(pt),c:'s2',l:T('tuzaklarla','with traps')}],v:[{v:V,c:'vm'}]});
+ const m1=Z.mos(36,96),m2=Z.mos(86,96),s1=Z.mos(200,126),s2=Z.mos(200,74);
+ draw('#trzSch',190,m1.s+m2.s+Z.w(m1.top,[54,60],[104,60],m2.top)+Z.dot(78,60)+Z.w([78,60],[78,40])+Z.gnd(...m1.bot)+Z.gnd(...m2.bot)+Z.t(36,30,T('paralel','parallel'),'ttl')+s1.s+s2.s+Z.w(s1.top,s2.bot)+Z.w(s2.top,[218,40])+Z.gnd(...s1.bot)+Z.t(186,30,T('yığın','stack'),'ttl')+Z.t(20,172,'R = '+fx(R/n,2)+' Ω')+Z.t(180,184,'R = '+fx(R*n,1)+' Ω'));
+ $('#trzOut').innerHTML=kv('I<sub>max</sub> = 4P/(V<sub>DD</sub> − V<sub>k</sub>)',fx(I,2)+' A')+kv('R<sub>opt</sub>',fx(R,2)+' Ω · 50 Ω : '+fx(50/R,1))+kv2(T('Güç yoğunluğu','Power density'),fx(pd,2)+' W/mm',fx(pt(V),2)+' W/mm')+kv2(T('Gereken çevre','Required periphery'),fx(W,2)+' mm',fx(Wt,2)+' mm')
+  +kv(T('B sınıfı verim, tuzaklarla','Class B efficiency with traps'),pct(PI/4*(1-vk/V)))+kv(T('Çıkış Q\'su ωC<sub>ds</sub>R','Output Q, ωC<sub>ds</sub>R'),fx(Q,2))+kv(n+T(' transistör paralel',' devices in parallel'),fx(n*Pw,0)+' W · '+fx(R/n,2)+' Ω')+kv(n+T(' transistör yığın',' devices stacked'),fx(n*Pw,0)+' W · '+fx(R*n,1)+' Ω')}
+on('tP tV tVk tJ tC tF tN tA tB',trz);
+
+// ================================================================ 7. uyum
+const ladder=(x,up,f)=>{const w=TAU*f;let z=[50,0];for(let k=0;k<x.length-1;k+=2){const L=[0,w*x[k]],C=[0,w*x[k+1]];if(up){z=cadd(cinv(cadd(cinv(z),C)),L)}else{z=cinv(cadd(cinv(cadd(z,L)),C))}}return cadd(z,[0,w*x[x.length-1]])};
+const mc={};
+function mopt(o,n,up,f1,f2,Rp,Cp){const key=[n,f1,f2,Rp,Cp].join();if(mc[key])return mc[key];const F=rng(f1,f2,15),T_=F.map(f=>cinv([1/Rp,-TAU*f*Cp])),J=x=>{let m=0;for(let i=0;i<15;i++){const z=ladder(x,up,F[i]),t=T_[i];m=Math.max(m,cabs(cdiv(csub(z,t),cadd(z,[t[0],-t[1]]))))}return m};
+ let s=7;const rn=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};let x=[...o.ph.flat(),o.Lx],c=J(x),st=.3;for(let i=0;i<5000;i++){const y=x.map(v=>rn()<.5?v*Math.exp(st*(2*rn()-1)):v),d=J(y);if(d<c){x=y;c=d;st=Math.min(.5,st*1.3)}else st=Math.max(1e-3,st*.985);if(i%1000===999)st=.3}return mc[key]=x}
+function uyum(){const Rp=P('#uR',40),Cp=P('#uC',0.6)*1e-12,f1=P('#u1',6)*1e9,f2=Math.max(P('#u2',12)*1e9,f1*1.01),n=clamp(Math.round(P('#uN',2)),1,8),QL=P('#uQ',15),RL=50,f0=Math.sqrt(f1*f2),w0=TAU*f0;
+ const tgt=f=>cinv([1/Rp,-TAU*f*Cp]),z0=tgt(f0),Rs=z0[0],up=RL>=Rs,rt=up?RL/Rs:Rs/RL,r1=rt**(1/n),q=Math.sqrt(Math.max(0,r1-1));
+ const net=(f,ql)=>{const w=TAU*f;let z=[RL,0],e=1,ph=[];let R=RL;for(let k=0;k<n;k++){const hi=up?R:R*r1,lo=up?R/r1:R,L=q*lo/w0,C=q/hi/w0;const ser=()=>{const y=cadd(z,[w*L/ql,w*L]);e*=z[0]/y[0];z=y},sh=()=>{z=cinv(cadd(cinv(z),[0,w*C]))};if(up){sh();ser();R=lo}else{ser();sh();R=hi}ph.push([L,C])}const es=e,Lx=z0[1]/w0,y=cadd(z,[w*Lx/ql,w*Lx]);e*=z[0]/y[0];return{z:y,e,es,ph,Lx}};
+ const G=(z,t)=>cabs(cdiv(csub(z,t),cadd(z,[t[0],-t[1]]))),F=rng(f1*0.8,f2*1.15,161),A=F.map(f=>db(Math.max(1e-3,G(net(f,1e9).z,tgt(f))))),O=mopt(net(f0,1e9),n,up,f1,f2,Rp,Cp),Co=F.map(f=>db(Math.max(1e-3,G(ladder(O,up,f),tgt(f))))),B=F.map(f=>db(Math.max(1e-3,G(net(f,1e9).z,z0)))),inb=F.map(f=>f>=f1&&f<=f2),wr=(a)=>Math.max(...a.filter((_,i)=>inb[i])),BF=-PI/((f2-f1)*TAU*Rp*Cp)*20/Math.LN10;
+ plot($('#uyumP1'),{x0:F[0]/1e9,x1:F[160]/1e9,y0:-45,y1:15,xl:'f (GHz)',yl:T('yansıma (dB)','reflection (dB)'),lgl:1,s:[{x:F.map(z=>z/1e9),y:B,c:'s1d',l:T('sabit hedef','fixed target')},{x:F.map(z=>z/1e9),y:A,c:'s2d',l:T('RC transistör','RC device')},{x:F.map(z=>z/1e9),y:Co,c:'s2',l:T('RC\'ye iyileştirilmiş','optimized for RC')}],h:[{v:BF,c:'vz'}],v:[{v:f1/1e9,c:'vm'},{v:f2/1e9,c:'vm'}]});
+ const K=[1,2,3,4,5,6],eh=(r,k,Q)=>1/(1+Math.sqrt(Math.max(0,r**(1/k)-1))/Q)**k;
+ const lo=Math.floor(100*Math.min(eh(20,1,QL),eh(rt,1,QL))/10)*10;plot($('#uyumP2'),{x0:1,x1:6,y0:lo,y1:100,xl:T('L kesimi sayısı','number of L sections'),yl:T('ağ verimi (%)','network efficiency (%)'),s:[[rt,'s2',T('bu oran ','this ratio ')+fx(rt,1)],[10,'s1',T('oran 10','ratio 10')],[20,'s3',T('oran 20','ratio 20')]].map(([r,c,l])=>({x:K,y:K.map(k=>100*eh(r,k,QL)),c,l})),v:[{v:Math.min(n,6)+(n===1?1e-6:0),c:'vm'}]});
+ const o=net(f0,QL),x=o.ph[0];
+ let sc=Z.isrc(30,56,64,'')+Z.w([30,56],[30,44],[66,44])+Z.w([30,120],[30,134],[262,134])+Z.dot(66,44)+Z.cv(66,44,90,'C'+sb('p'),'par')+Z.w([66,44],[84,44])+ZR.lh(84,44,44,'')+Z.w([128,44],[140,44])+ZR.lh(140,44,44,'L')+Z.w([184,44],[262,44],[262,60])+Z.dot(200,44)+Z.cv(200,44,90,'C')+Z.rv(262,60,50,'')+Z.w([262,110],[262,134])+Z.t(240,36,'50 Ω')+`<rect class="unit" x="136" y="20" width="98" height="122" rx="6"/>`+Z.t(170,158,'× '+n,'ttl')+Z.t(8,180,T('istenen: ','target: ')+cf(z0,1)+' Ω');draw('#uyumSch',190,sc);
+ $('#uyumOut').innerHTML=kv(T('İstenen yük, f₀ = ','Target load, f₀ = ')+fx(f0/1e9,2)+' GHz',cf(z0,1)+' Ω')+kv(T('Dönüşüm oranı · kesim Q\'su','Transformation ratio · section Q'),fx(rt,2)+' · '+fx(q,2))+kv(T('Yüke en yakın kesim','Section nearest the load'),eng(x[0],'H')+' · '+eng(x[1],'F'))+kv2(T('L kesimlerinin verimi','L-section efficiency'),pct(eh(rt,n,QL)),pct(o.es))
+  +kv(T('Telafi bobiniyle ağ kaybı','Network loss with compensation coil'),fx(-p10(o.e),2)+' dB')+kv2(T('Bant içi en kötü yansıma','Worst in-band reflection'),T('sabit hedef ','fixed target ')+fx(wr(B),1)+' dB',fx(wr(A),1)+' dB')+kv(T('RC hedefine iyileştirilince','After optimizing for the RC target'),fx(wr(Co),1)+' dB','good')+kv(T('Bode-Fano sınırı','Bode-Fano limit'),fx(BF,1)+' dB')+kv(T('En kötü uyumsuzluk kaybı','Worst mismatch loss'),fx(-p10(1-10**(wr(A)/10)),2)+' → '+fx(-p10(1-10**(wr(Co)/10)),2)+' dB')}
+on('uR uC u1 u2 uN uQ',uyum);
+
+// ================================================================ 8. Doherty
+const eD=(v,b)=>v<=b?PI/4*v/b:PI/4*v*v/(v*b+v-b);
+const ray=(papr,pdc)=>{const g=10**(papr/20),n=4000;let po=0,pd=0;for(let i=0;i<n;i++){const e=(i+0.5)*5/n,p=2*e*Math.exp(-e*e),v=Math.min(e/g,1);po+=p*v*v;pd+=p*pdc(v)}return[po/pd,po*5/n]};
+function doh(){const b=clamp(P('#oB',0.5),0.2,0.9),pa=clamp(P('#oP',8),0,14),R=P('#oR',50),Pw=P('#oW',5),dA=()=>2,dB=v=>4/PI*v,dD=v=>v<=b?4/PI*b*v:4/PI*(v*b+v-b),mA=ray(pa,dA)[0],mB=ray(pa,dB)[0],[mD,pn]=ray(pa,dD);
+ const z=rng(0,14,113),x=z.map(q=>-q),V=z.map(q=>10**(-q/20));plot($('#dohP1'),{x0:-14,x1:0,y0:0,y1:85,xl:T('tepe güce göre çıkış (dB)','output relative to peak (dB)'),yl:T('drain verimi (%)','drain efficiency (%)'),lgl:1,s:[{x,y:V.map(v=>100*eD(v,b)),c:'s2',l:'Doherty'},{x,y:V.map(v=>25*PI*v),c:'s1',l:T('B sınıfı','class B')},{x,y:V.map(v=>50*v*v),c:'s3',l:T('A sınıfı','class A')}],v:[{v:-pa,c:'vm',l:T('ortalama','average')},{v:20*Math.log10(b),c:'vz'}]});
+ const u=rng(0.01,1,120);plot($('#dohP2'),{x0:0,x1:1,y0:0,y1:1.5,xl:T('çıkış genliği (tepe = 1)','output amplitude (peak = 1)'),yl:T('gerilim, akım (göreli)','voltage, current (relative)'),y2:{y0:0,y1:R/b*1.5,l:T('ana yük (Ω)','main load (Ω)')},lgl:1,s:[{x:u,y:u.map(v=>Math.min(1,v/b)),c:'s1',l:T('ana gerilim','main voltage')},{x:u,y:u,c:'s1d',l:T('ana akım','main current')},{x:u,y:u.map(v=>Math.max(0,(v-b)/(1-b))),c:'s3',l:T('yardımcı akım','auxiliary current')},{x:u,y:u.map(v=>R*Math.min(1/b,1/v)),c:'s2',l:T('ana yük','main load'),ax:2}]});
+ draw('#dohSch',190,Z.w([6,95],[26,95])+Z.dot(26,95)+Z.w([26,95],[26,50],[50,50])+Z.w([26,95],[26,140],[36,140])+ZR.tl(36,140,34,'λ/4')+Z.w([70,140],[84,140])+Z.box(50,32,62,36,T('ana','main'))+Z.box(84,122,62,36,T('yard.','aux.'))+Z.w([112,50],[136,50])+ZR.tl(136,50,54,'λ/4')+Z.w([190,50],[214,50],[214,140],[146,140])+Z.dot(214,95)+Z.w([214,95],[262,95],[262,100])+Z.rv(262,100,46,'')+Z.gnd(262,146)+Z.t(244,86,'R'+sb('L'))+Z.t(30,182,T('yardımcı '+fx(20*Math.log10(b),1)+' dB\'de açılır','auxiliary turns on at '+fx(20*Math.log10(b),1)+' dB'),'cap'));
+ const vm=10**(-pa/20);
+ $('#dohOut').innerHTML=kv(T('İkinci verim tepesi','Second efficiency peak'),fx(20*Math.log10(b),1)+' dB')+kv(T('Güç payı ana : yardımcı','Power split main : auxiliary'),fx(b/(1-b)<1?1:b/(1-b),2)+' : '+fx(b/(1-b)<1?(1-b)/b:1,2))+kv(T('Ana yük: tepe → geri çekilme','Main load: peak → back-off'),fx(R,0)+' → '+fx(R/b,0)+' Ω')+kv2(T('Doherty ortalama verim','Doherty average efficiency'),pct(eD(vm,b))+T(' (tek nokta)',' (one point)'),pct(mD))
+  +kv2(T('B sınıfı ortalama','Class B average'),pct(PI/4*vm),pct(mB))+kv2(T('A sınıfı ortalama','Class A average'),pct(0.5*vm*vm),pct(mA))+kv(T('Doherty ısısı','Doherty heat'),fx(Pw/mD-Pw,1)+' W')+kv(T('B sınıfı ısısı','Class B heat'),fx(Pw/mB-Pw,1)+' W')}
+on('oB oP oR oW',doh);
+
+// ================================================================ 9. LMBA
+function cpl(r,ph,Z0){const k=-1/Math.SQRT2,S=[[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]].map((a,i)=>a.map((v,j)=>[k*v,k*([[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]][i][j])])),q=1/Math.sqrt(Z0);
+ const A=[1,2,3].map(i=>[1,2,3].map(j=>cs(csub([i===j?1:0,0],S[i][j]),q))),I=[[1,0],[0,1],cs(cexp([0,ph]),r)],B=I.map(z=>z.slice());
+ for(let c=0;c<3;c++){let p=c;for(let i=c+1;i<3;i++)if(cabs(A[i][c])>cabs(A[p][c]))p=i;[A[c],A[p]]=[A[p],A[c]];[B[c],B[p]]=[B[p],B[c]];for(let i=c+1;i<3;i++){const f=cdiv(A[i][c],A[c][c]);for(let j=c;j<3;j++)A[i][j]=csub(A[i][j],cmul(f,A[c][j]));B[i]=csub(B[i],cmul(f,B[c]))}}
+ const a=[[0,0],[0,0],[0,0],[0,0]];for(let i=2;i>=0;i--){let s=B[i];for(let j=i+1;j<3;j++)s=csub(s,cmul(A[i][j],a[j+1]));a[i+1]=cdiv(s,A[i][i])}
+ const bb=S.map(r=>r.reduce((s,v,j)=>cadd(s,cmul(v,a[j])),[0,0])),V=a.map((v,i)=>cs(cadd(v,bb[i]),Math.sqrt(Z0))),pw=(v,i)=>0.5*(v[0]*i[0]+v[1]*i[1]);
+ return{za:cdiv(V[1],I[0]),zb:cdiv(V[2],I[1]),pb:pw(V[1],I[0])+pw(V[2],I[1]),pc:pw(V[3],I[2]),po:0.5*cabs(bb[0])**2}}
+function lmba(){const k=clamp(P('#lK',0.3),0,2),ph=P('#lF',0)*PI/180,Z0=P('#lZ',50),ec=P('#lE',50)/100,o=cpl(k,ph,Z0),hz=[Z0*(1-Math.SQRT2*k*Math.cos(ph)),-Z0*Math.SQRT2*k*Math.sin(ph)],g=z2g(o.za,Z0),g2=cabs(g)**2,R=145,cx=250,cy=172;
+ let s=smg(cx,cy,R,'lmS','');for(const [m,c] of [[k,'s2'],[k/2,'s1'],[k*1.5,'s3']])s+=spath(rng(0,TAU,73).map(a=>z2g([Z0*(1-Math.SQRT2*m*Math.cos(a)),-Z0*Math.SQRT2*m*Math.sin(a)],Z0)).filter(q=>cabs(q)<1.02),cx,cy,R,c);
+ s+=spt(g,cx,cy,R,'ph','Z'+sb('A'))+lgd(450,40,[['s1','I'+sb('c')+'/I'+sb('b')+' = '+fx(k/2,2)],['s2',fx(k,2)],['s3',fx(1.5*k,2)]])+`<text x="450" y="110" class="vl">${T('eğri: faz 0–360°','curve: phase 0–360°')}</text>`;$('#lmbaP1').innerHTML=s;
+ const i=rng(0.04,1,240),bz=i.map(v=>Math.min(0.5/v,2)),v=i.map((q,j)=>q*bz[j]/0.5),pb=i.map((q,j)=>q*q*bz[j]),pc=bz.map((z,j)=>(z-1)**2/(4*z)*pb[j]),P0=pb[239]+pc[239],bo=pb.map((p,j)=>p10((p+pc[j])/P0)),eb=v.map(q=>PI/4*q),et=pb.map((p,j)=>100*(p+pc[j])/(p/eb[j]+pc[j]/ec)),at=x=>{let j=0;while(j<239&&bo[j]<x)j++;return et[j]};
+ plot($('#lmbaP2'),{x0:-14,x1:0,y0:0,y1:90,xl:T('tepe güce göre çıkış (dB)','output relative to peak (dB)'),yl:T('verim (%)','efficiency (%)'),lgl:1,s:[{x:bo.map(q=>Math.max(q,-14)),y:cl(bo,-14,0.01).map((q,j)=>isNaN(q)?NaN:et[j]),c:'s2',l:T('LMBA, kontrol dahil','LMBA with control')},{x:bo.map(q=>Math.max(q,-14)),y:bo.map((q,j)=>q<-14?NaN:100*eb[j]),c:'s2d',l:T('yalnız ana çift','main pair only')},{x:rng(-14,0,60),y:rng(-14,0,60).map(q=>78.54*10**(q/20)),c:'s1',l:T('B sınıfı','class B')}]});
+ draw('#lmbaSch',190,Z.box(10,44,36,90,'90°')+Z.w([0,60],[10,60])+Z.box(84,42,40,36,'A')+Z.box(84,100,40,36,'B')+Z.w([46,60],[84,60])+Z.w([46,118],[84,118])+Z.w([124,60],[166,60])+Z.w([124,118],[166,118])+Z.box(166,44,36,90,'90°')+Z.w([202,118],[270,118])+Z.out(270,118)+Z.w([202,60],[236,60],[236,40])+Z.box(204,6,64,34,'CSP')+Z.t(208,78,'I'+sb('c')+'∠φ')+Z.t(20,166,'Z'+sb('A')+' = Z'+sb('B')+' = '+cf(o.za,1)+' Ω'));
+ $('#lmbaOut').innerHTML=kv2('Z<sub>A</sub>','Z₀(1 − √2·I<sub>c</sub>/I<sub>b</sub>·e<sup>jφ</sup>) = '+cf(hz,1)+' Ω',cf(o.za,1)+' Ω')+kv('Z<sub>B</sub>',cf(o.zb,1)+' Ω')+kv('|Γ|',fx(Math.sqrt(g2),3)+' · '+fx(p10(Math.max(g2,1e-9)),1)+' dB')+kv2('P<sub>csp</sub>/P<sub>'+T('ana','main')+'</sub>',g2<1?fx(g2/(1-g2),4):'—',fx(o.pc/o.pb,4))
+  +kv(T('Güç dengesi: çıkış / toplam','Power balance: output / total'),fx(o.po/(o.pb+o.pc),4),Math.abs(o.po/(o.pb+o.pc)-1)<1e-6?'good':'bad')+kv(T('Tepede verim','Efficiency at peak'),fx(et[239],1)+' %')+kv(T('−6 dB ve −8 dB\'de','At −6 dB and −8 dB'),fx(at(-6),1)+' % · '+fx(at(-8),1)+' %')}
+on('lK lF lZ lE',lmba);
+
+// ================================================================ 10. outphasing
+const oY=(p,xr)=>[2*Math.sin(p)**2,Math.sin(2*p)-(isFinite(xr)&&xr>0?1/xr:0)],oE=(bo,xr)=>{const y=oY(Math.asin(10**(-bo/20)),xr);return PI/4*y[0]/cabs(y)};
+function ofz(){const xr=P('#xX',1.3),bo=Math.max(0,P('#xB',8)),tl=P('#xT',20)/100,G=10**(P('#xG',12)/10),ph=Math.asin(10**(-bo/20)),y=oY(ph,xr),e=oE(bo,xr),z=rng(0,14,141),x=z.map(q=>-q);
+ plot($('#ofzP1'),{x0:-14,x1:0,y0:0,y1:130,xl:T('tepe güce göre çıkış (dB)','output relative to peak (dB)'),yl:T('verim (%)','efficiency (%)'),lgl:1,s:[{x,y:z.map(q=>100*oE(q,xr)),c:'s2',l:'X/R = '+fx(xr,2)},{x,y:z.map(q=>100*oE(q,xr*(1-tl))),c:'s4',l:'−'+fx(100*tl,0)+' %'},{x,y:z.map(q=>100*oE(q,xr*(1+tl))),c:'s2d',l:'+'+fx(100*tl,0)+' %'},{x,y:z.map(q=>78.54*10**(-q/20)),c:'s1',l:T('B sınıfı','class B')},{x,y:cl(z.map(q=>100*oE(q,xr)*(1-10**(q/10)/G)),0,100),c:'s3',l:T('PAE, sabit sürüş','PAE, fixed drive')}],v:[{v:-bo,c:'vm'}]});
+ const gm=q=>cdiv(csub([1,0],q),cadd([1,0],q)),R=145,cx=250,cy=172,pp=rng(0.02,PI/2,120);let s=smg(cx,cy,R,'ofS','')+spath(pp.map(p=>gm(oY(p,xr))),cx,cy,R,'s1')+spath(pp.map(p=>{const q=oY(p,xr);return gm([q[0],-q[1]])}),cx,cy,R,'s2')+spt(gm(y),cx,cy,R,'pz','1')+spt(gm([y[0],-y[1]]),cx,cy,R,'ph','2')+lgd(450,40,[['s1',T('1. transistör','transistor 1')],['s2',T('2. transistör','transistor 2')]])+`<text x="450" y="96" class="vl">${T('Z₀ = R, eğri: faz','Z₀ = R, curve: phase')}</text>`;$('#ofzP2').innerHTML=s;
+ const sn=1/xr,r1=sn<=1?[Math.asin(sn)/2,PI/2-Math.asin(sn)/2].map(p=>20*Math.log10(Math.sin(p))):null;
+ draw('#ofzSch',190,Z.vsrc(30,90,'+φ')+Z.w([30,80],[30,40],[116,40])+Z.w([30,100],[30,120])+Z.gnd(30,120)+Z.dot(84,40)+ZR.lv(84,40,56,'')+Z.gnd(84,96)+Z.t(96,84,'jX')+Z.rh(116,40,68,'R'+sb('L'))+Z.w([184,40],[268,40],[268,80])+Z.dot(216,40)+Z.cv(216,40,56,'')+Z.gnd(216,96)+Z.t(180,84,'−jX')+Z.vsrc(268,90,'−φ')+Z.w([268,100],[268,120])+Z.gnd(268,120)+Z.t(20,168,'φ = '+fx(deg(ph),1)+'° · Y₁R = '+cf(y,2)));
+ $('#ofzOut').innerHTML=kv2(T('Verim, ','Efficiency, ')+fx(bo,1)+T(' dB geride',' dB back-off'),T('reaktanssız ','no reactance ')+pct(PI/4*Math.sin(ph)),pct(e))+kv(T('Tepe güçte','At peak power'),pct(oE(0,xr)))+kv(T('Yükün gerçel olduğu güçler','Powers with a real load'),r1?fx(r1[1],1)+' · '+fx(r1[0],1)+' dB':T('yok (X < R)','none (X < R)'))+kv(T('Transistörün gördüğü yük','Load seen by a transistor'),cf(cinv(y),2)+' × R')
+  +kv(T('−%','−')+fx(100*tl,0)+T(' reaktansla','% reactance'),pct(oE(bo,xr*(1-tl))))+kv(T('+%','+')+fx(100*tl,0)+T(' reaktansla','% reactance'),pct(oE(bo,xr*(1+tl))))+kv(T('PAE, sabit sürüş','PAE, fixed drive'),pct(e*(1-10**(bo/10)/G)))+kv(T('PAE, B sınıfı','PAE, class B'),pct(PI/4*Math.sin(ph)*(1-1/G)))}
+on('xX xB xT xG',ofz);
+
+// ================================================================ 11. zarf izleme
+const NE=1024,ENV=(()=>{let s=20261;const rn=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648},g=()=>Math.sqrt(-2*Math.log(rn()+1e-12))*Math.cos(TAU*rn());const re=new Float64Array(NE),im=new Float64Array(NE);for(let k=-32;k<32;k++){const a=g(),b=g();for(let i=0;i<NE;i++){const t=TAU*(k+0.5)*i/NE,c=Math.cos(t),d=Math.sin(t);re[i]+=a*c-b*d;im[i]+=a*d+b*c}}const e=[...re].map((v,i)=>Math.hypot(v,im[i])),r=Math.sqrt(mean(e.map(v=>v*v)));return e.map(v=>v/r)})();
+const CT=[...Array(NE)].map((_,i)=>Math.cos(TAU*i/NE)),ST=[...Array(NE)].map((_,i)=>Math.sin(TAU*i/NE));
+const lowp=(x,K)=>{const y=new Float64Array(NE).fill(mean(x));for(let k=1;k<=K;k++){let a=0,b=0;for(let i=0;i<NE;i++){const j=(k*i)%NE;a+=x[i]*CT[j];b+=x[i]*ST[j]}a*=2/NE;b*=2/NE;for(let i=0;i<NE;i++){const j=(k*i)%NE;y[i]+=a*CT[j]+b*ST[j]}}return[...y]};
+const slowE=(e,B)=>{const K=Math.round(B*64);if(K<1)return e.map(()=>Math.max(...e));let s=lowp(e,K);for(let n=0;n<50;n++){const d=lowp(e.map((v,i)=>Math.max(v-s[i],0)),K);s=s.map((v,i)=>v+1.6*d[i])}let m=0;e.forEach((v,i)=>{m=Math.max(m,v-s[i])});return s.map(v=>v+m)};
+function zarf(){const pa=clamp(P('#zP',9),3,14),b=Math.max(0.001,P('#zT',10)/100),V=P('#zV',28),mo=P('#zM',70)/100,B=clamp(P('#zB',0.2),0,2),e=ENV.map(v=>Math.min(v/10**(pa/20),1)),v=e.map(q=>q+b*Math.exp(-q/b)),sl=slowE(e,B),e2=mean(e.map(q=>q*q)),eta=s=>PI/4*e2/mean(s.map((q,i)=>q*e[i])),eF=PI/4*e2/mean(e),eS=eta(v),eL=eta(sl);
+ const ix=rng(0,319,320),x=ix.map(i=>i/16),sg=a=>ix.map(i=>a[i+300]*V);plot($('#zarfP1'),{x0:0,x1:20,y0:0,y1:V*1.45,xl:T('zaman (1 / işaret bandı)','time (1 / signal bandwidth)'),yl:'V',s:[{x,y:sg(e),c:'s3',l:T('RF zarfı','RF envelope')},{x,y:sg(v),c:'s1',l:T('biçimli besleme','shaped supply')},{x,y:sg(sl),c:'s2',l:T('yavaş besleme','slow supply')}],h:[{v:V,c:'ref'}]});
+ const bb=[0.02,0.05,0.1,0.2,0.35,0.5,0.7,1,1.5],k=bb.map(q=>100*eta(slowE(e,q)));plot($('#zarfP2'),{x0:0.02,x1:1.5,xlog:1,xf:q=>fx(q,2),y0:0,y1:120,xl:T('yavaş zarf bandı / işaret bandı','slow bandwidth / signal bandwidth'),yl:T('PA drain verimi (%)','PA drain efficiency (%)'),lgl:1,s:[{x:bb,y:k,c:'s2',l:T('yavaş zarf','slow envelope')},{x:bb,y:bb.map(()=>100*eS),c:'s1',l:T('biçimli zarf','shaped envelope')},{x:bb,y:bb.map(()=>100*eF),c:'s3',l:T('sabit besleme','fixed supply')}],v:[{v:B,c:'vm'}]});
+ const be=eF/eS;draw('#zarfSch',190,Z.w([6,110],[34,110])+Z.dot(24,110)+Z.w([24,110],[24,46],[44,46])+Z.box(44,28,54,36,'|x|')+Z.ar(98,46,120,46)+Z.box(122,28,76,36,T('modül.','modul.'))+Z.w([198,46],[214,46],[214,76])+Z.box(80,94,54,32,'DRV')+Z.w([34,110],[80,110])+Z.w([134,110],[188,110])+`<path class="blk" d="M188 82V138L240 110Z"/>`+Z.t(196,114,'PA','bt')+Z.w([214,76],[214,96])+Z.w([240,110],[280,110])+Z.out(280,110,'')+Z.t(222,66,'V'+sb('DD')+'(t)')+Z.t(20,172,T('ortalama besleme ','average supply ')+fx(V*mean(v),1)+' V'));
+ $('#zarfOut').innerHTML=kv(T('Sabit besleme','Fixed supply'),pct(eF))+kv2(T('Biçimli zarf','Shaped envelope'),T('ideal izleme 78.5 %','ideal tracking 78.5%'),pct(eS))+kv(T('Yavaş zarf','Slow envelope'),pct(eL)+' · k = '+fx(eL/(PI/4),2))+kv(T('Modülatörle toplam, biçimli','Total with modulator, shaped'),pct(eS*mo),eS*mo>eF?'good':'bad')
+  +kv(T('Modülatörle toplam, yavaş','Total with modulator, slow'),pct(eL*mo),eL*mo>eF?'good':'bad')+kv(T('Başa baş modülatör verimi','Break-even modulator efficiency'),pct(be))+kv(T('Ortalama besleme','Average supply'),fx(V*mean(v),1)+' V')+kv(T('Zarf gücünün DC\'deki payı','Share of envelope power at DC'),pct(mean(v)**2/mean(v.map(q=>q*q)),0))}
+on('zP zT zV zM zB',zarf);
+
+// ================================================================ 12. ön bozma
+function dpd(){const p=Math.max(0.3,P('#pP',1.2)),ph=P('#pF',35)*PI/180,bo=Math.max(0,P('#pB',5)),ge=10**(P('#pG',0.5)/20),te=P('#pT',3)*PI/180;
+ const am=r=>r/(1+r**(2*p))**(1/(2*p)),pm=r=>ph*r*r/(1+r*r),top=0.97,cor=r=>{const q=Math.min(r,top);return[q,0]},pa=r=>cs(cexp([0,pm(r)]),am(r)),rt=cexp([0,te]),dp=r=>{const y=pa(r),d=csub(y,cor(r));return csub(y,cs(cmul(rt,d),ge))},lim=r=>[Math.min(r,1),0];
+ const M=256,cc=[...Array(M)].map((_,i)=>Math.cos(TAU*(i+0.5)/M)),c3=[...Array(M)].map((_,i)=>Math.cos(3*TAU*(i+0.5)/M));
+ const tone=(f,a)=>{let c=[0,0],d=[0,0];for(let i=0;i<M;i++){const x=a*cc[i],y=cs(f(Math.abs(x)),Math.sign(x));c=cadd(c,cs(y,cc[i]));d=cadd(d,cs(y,c3[i]))}const C=2*cabs(cs(c,1/M))**2,I=2*cabs(cs(d,1/M))**2;return[p10(C),p10(C/Math.max(I,1e-14))]};
+ const dr=logsp(0.05,20,130),cv=f=>dr.map(a=>tone(f,a)),A=cv(pa),B=cv(dp),L=cv(lim),pr=cv(cor);
+ const at=(c,b)=>{for(let i=1;i<c.length;i++)if(c[i][0]>=-b){const t=(-b-c[i-1][0])/(c[i][0]-c[i-1][0]);return c[i-1][1]+t*(c[i][1]-c[i-1][1])}return NaN},need=(c,v)=>{for(let i=c.length-1;i>0;i--)if(c[i][1]<v&&c[i-1][1]>=v){const t=(v-c[i][1])/(c[i-1][1]-c[i][1]);return -(c[i][0]+t*(c[i-1][0]-c[i][0]))}return NaN};
+ const r=rng(0,3,121);plot($('#dpdP1'),{x0:0,x1:3,y0:0,y1:1.6,xl:T('giriş genliği','input amplitude'),yl:T('çıkış genliği','output amplitude'),y2:{y0:0,y1:80,l:'AM-PM (°)'},lgl:0,s:[{x:r,y:r.map(am),c:'s1',l:T('PA genliği','PA amplitude')},{x:r,y:r.map(q=>Math.min(q,1)),c:'s1d',l:T('ideal sınırlayıcı','ideal limiter')},{x:r,y:r.map(q=>deg(pm(q))),c:'s2',l:T('faz kayması','phase shift'),ax:2}]});
+ const sr=(c,k,l)=>({x:c.map(q=>q[0]),y:cl(c.map(q=>q[1]),0,75),c:k,l});plot($('#dpdP2'),{x0:-15,x1:0,y0:0,y1:90,xl:T('çıkış geri çekilmesi (dB)','output back-off (dB)'),yl:'C/I (dB)',s:[sr(A.filter(q=>q[0]>-15),'s1',T('PA tek başına','PA alone')),sr(B.filter(q=>q[0]>-15),'s2',T('ön bozma, hatalı','DPD with error')),sr(L.filter(q=>q[0]>-15),'s3',T('ideal sınırlayıcı','ideal limiter'))],v:[{v:-bo,c:'vm'}],h:[{v:30,c:'ref'}]});
+ const hc=-p10(Math.max(1e-9,1+ge*ge-2*ge*Math.cos(te))),a=at(A,bo),b=at(B,bo),im=(f,x)=>{const q=tone(f,x);return q[0]-q[1]},da=(()=>{let lo=0.01,hi=top;for(let i=0;i<30;i++){const m=(lo+hi)/2;tone(pa,m)[0]<-bo?lo=m:hi=m}return lo})(),imp=im(pa,da)-im(dp,da);
+ draw('#dpdSch',190,Z.w([6,80],[30,80])+Z.box(30,60,70,40,T('ters','inverse'))+Z.ar(100,80,140,80)+`<path class="blk" d="M142 48V112L200 80Z"/>`+Z.t(150,85,'PA','bt')+Z.w([200,80],[276,80])+Z.out(276,80,'')+Z.dot(236,80)+Z.w([236,80],[236,142],[178,142])+Z.box(94,124,84,36,T('karşılaştır','compare'))+Z.w([94,142],[64,142])+Z.ar(64,142,64,102)+Z.t(20,182,T('hata: ','error: ')+fx(20*Math.log10(ge),1)+' dB, '+fx(deg(te),1)+'°','cap'));
+ $('#dpdOut').innerHTML=kv(T('C/I, PA tek başına','C/I, PA alone'),fx(a,1)+' dB')+kv(T('C/I, ön bozma ile','C/I with predistortion'),fx(b,1)+' dB',b>a?'good':'bad')+kv2(T('Bozulmadaki azalma, aynı sürüşte','Distortion reduction at the same drive'),'−10log(1 + g² − 2g cosθ) = '+fx(hc,1)+' dB',fx(imp,1)+' dB')+kv(T('C/I iyileşmesi, aynı çıkışta','C/I improvement at the same output'),fx(b-a,1)+' dB')+kv(T('30 dB için geri çekilme, PA','Back-off for 30 dB, PA'),fx(need(A,30),1)+' dB')
+  +kv(T('30 dB için, kusursuz ön bozma','For 30 dB, perfect DPD'),fx(need(pr,30),1)+' dB')+kv(T('30 dB için, ideal sınır','For 30 dB, ideal limit'),fx(need(L,30),1)+' dB')+kv(T('B sınıfı verim karşılığı','Class B efficiency'),pct(PI/4*10**(-need(A,30)/20),0)+' → '+pct(PI/4*10**(-need(pr,30)/20),0))}
+on('pP pF pB pG pT',dpd);
+
+// ================================================================ 13. dağıtılmış PA
+function dag(){const n=clamp(Math.round(P('#nN',6)),2,12),V=P('#nV',20),Z1=P('#nZ',100),RL=P('#nR',50),kz=P('#nK',1.2),td=P('#nD',3)*1e-12,tg=P('#nG',4)*1e-12,f0=P('#nF',10)*1e9,rm=80*V/20,pm=2.5*V/20,cm=0.25e-12;
+ const W=rm/RL,w1=Math.min(rm/Z1,W*0.9),w=[w1,...Array(n-1).fill((W-w1)/(n-1))],cum=w.map((_,i)=>w.slice(0,i+1).reduce((a,b)=>a+b)),Zk=cum.map(c=>rm/c),Zu=Zk.map((z,i)=>i===n-1?z:z*kz);
+ const loads=f=>{const o=TAU*f,els=[];for(let k=0;k<n;k++){els.push({t:'Y',a:k+1,b:0,y:[0,o*cm*w[k]]});const c=[0,-1/(Zu[k]*Math.tan(o*td))],s=[0,1/(Zu[k]*Math.sin(o*td))];if(k<n-1){els.push({t:'Y',a:k+1,b:k+2,y:cs(s,-1)},{t:'Y',a:k+1,b:0,y:cadd(c,s)},{t:'Y',a:k+2,b:0,y:cadd(c,s)})}else els.push({t:'R',a:k+1,b:0,v:RL})}
+  const I=w.map((q,k)=>cs(cexp([0,-o*tg*k]),q)),v=solve(n,els,I.map((q,k)=>[k+1,q]),o);return I.map((q,k)=>cs(cdiv(v[k+1],q),w[k]/rm))};
+ const ptot=f=>{const z=loads(f);let mx=Math.max(1,...z.map(cabs));return z.reduce((s,q,k)=>s+q[0]*w[k],0)/W/mx/mx},F=rng(1,24,93),pw=F.map(f=>p10(Math.max(1e-3,ptot(f*1e9)))),z=loads(f0);
+ const K=[...Array(n)].map((_,i)=>i+1),stp=(a)=>{const x=[],y=[];a.forEach((v,i)=>{x.push(i+0.5,i+1.5);y.push(v,v)});return{x,y}},s1=stp(z.map(q=>q[0])),s2=stp(Zk),sw=stp(w.map(q=>q*1e3));
+ plot($('#dagP1'),{x0:0.5,x1:n+0.5,y0:0,y1:Math.max(130,Z1*1.3),xl:T('hücre','cell'),yl:T('ideal hat empedansı (Ω)','ideal line impedance (Ω)'),y2:{y0:-0.5,y1:1.5,l:T('Re Z / R_opt','Re Z / R_opt')},s:[{...s2,c:'s1',l:T('hat Z_k','line Z_k')},{...s1,c:'s2',l:T('hücre yükü','cell load'),ax:2}]});
+ plot($('#dagP2'),{x0:1,x1:24,y0:-12,y1:1,xl:'f (GHz)',yl:T('ideal güce göre (dB)','relative to ideal power (dB)'),s:[{x:F,y:pw,c:'s2',l:T('toplam güç','total power')}],h:[{v:-3,c:'ref'}],v:[{v:f0/1e9,c:'vm'}]});
+ let sc='';for(let k=0;k<4;k++){const x=30+k*58;sc+=Z.box(x,78,30,30,k===3?'Q'+n:k===2?'…':'Q'+(k+1))+Z.w([x+15,78],[x+15,50])+Z.w([x+15,108],[x+15,136])+Z.dot(x+15,50);if(k<3)sc+=ZR.tl(x+21,50,46,'')+Z.w([x+15,136],[x+73,136])}
+ sc+=Z.w([219,50],[262,50],[262,62])+Z.rv(262,62,46,'')+Z.gnd(262,108)+Z.t(240,40,fx(RL,0)+' Ω')+Z.w([14,136],[45,136])+Z.t(6,156,T('giriş hattı','gate line'),'cap')+Z.t(52,30,fx(Zk[0],0)+' Ω → '+fx(Zk[n-1],0)+' Ω')+Z.t(6,180,'W = '+fx(W,2)+' mm');draw('#dagSch',190,sc);
+ const Pi=W*pm,Pa=Pi*ptot(f0),bw=(()=>{let a=0;for(let i=0;i<F.length;i++)if(pw[i]>=-3)a=F[i];else if(a)break;return a})();
+ $('#dagOut').innerHTML=kv(T('Toplam çevre','Total periphery'),fx(W,2)+' mm')+kv(T('İlk hücre · diğerleri','First cell · the others'),fx(w[0],2)+' mm · '+fx(w[1]*1e3,0)+' µm')+kv(T('Hat empedansları (ideal)','Line impedances (ideal)'),Zk.map(q=>fx(q,0)).join(' · ')+' Ω')+kv2(T('Çıkış gücü, ','Output power, ')+fx(f0/1e9,1)+' GHz','V²/2R → '+fx(Pi,1)+' W',fx(Pa,1)+' W')
+  +kv(T('En zayıf hücre Re Z/R<sub>opt</sub>','Weakest cell Re Z/R<sub>opt</sub>'),fx(Math.min(...z.map(q=>q[0])),2),Math.min(...z.map(q=>q[0]))<0.3?'bad':'good')+kv(T('−3 dB üst frekans','−3 dB upper frequency'),bw?fx(bw,1)+' GHz':'—')+kv(T('Gerilim sınırındaki sürüş','Drive at the voltage limit'),pct(1/Math.max(1,...z.map(cabs)),0))}
+on('nN nV nZ nR nK nD nG nF',dag);
+
+// ================================================================ 14. nötrleme
+const yfet=(o,f,cn)=>{const w=TAU*f,gg=1/o.R,yi=[0,w*(o.S+o.D+cn)],D=cadd([gg,0],yi),m=[0,w*(o.D-cn)],gm=[o.G,0],a=csub([gg,0],cdiv([gg*gg,0],D)),b=cs(cdiv(m,D),-gg),c=cs(cdiv(csub(gm,m),D),gg),d=cadd([o.O,w*(40e-15+o.D+cn)],cdiv(cmul(csub(gm,m),m),D));return[a,b,c,d]};
+const kgu=y=>{const pr=cmul(y[1],y[2]),K=(2*y[0][0]*y[3][0]-pr[0])/cabs(pr),m=cabs(y[2])/cabs(y[1]),U=cabs(csub(y[2],y[1]))**2/(4*(y[0][0]*y[3][0]-y[1][0]*y[2][0]));return{K,g:K>1?m*(K-Math.sqrt(K*K-1)):m,U}};
+function notr(){const o={G:P('#qG',60)/1e3,S:P('#qS',60)*1e-15,D:P('#qD',20)*1e-15,R:P('#qR',8),O:P('#qO',5)/1e3},f=P('#qF',28)*1e9,cn=P('#qN',18)*1e-15,a=kgu(yfet(o,f,cn)),z=kgu(yfet(o,f,0)),U=z.U,ft=o.G/(TAU*(o.S+o.D)),gl=U>1?2*U-1+2*Math.sqrt(U*(U-1)):NaN;
+ const x=rng(0,2*o.D*1e15,161).map(q=>q+0.001),k=x.map(q=>kgu(yfet(o,f,q*1e-15)));plot($('#notrP1'),{x0:0,x1:2*o.D*1e15,y0:0,y1:35,xl:'C_N (fF)',yl:T('kazanç, MAG ya da MSG (dB)','gain, MAG or MSG (dB)'),y2:{y0:0,y1:5,l:'K'},lgl:1,s:[{x,y:k.map(q=>p10(q.g)),c:'s1',l:T('kazanç','gain')},{x,y:cl(k.map(q=>q.K),0,5),c:'s2',l:'K',ax:2}],h:[{v:1,c:'ref2',ax:2}],v:[{v:cn*1e15,c:'vm'}]});
+ const F=logsp(5e9,500e9,140),s0=F.map(q=>kgu(yfet(o,q,0))),s1=F.map(q=>kgu(yfet(o,q,cn)));plot($('#notrP2'),{x0:5e9,x1:500e9,xlog:1,xf:q=>fx(q/1e9,0)+'G',y0:-5,y1:40,xl:'f (Hz)',yl:'dB',s:[{x:F,y:cl(s0.map(q=>p10(q.g)),-5,40),c:'s3',l:T('nötrsüz','no neutralization')},{x:F,y:cl(s1.map(q=>p10(q.g)),-5,40),c:'s1',l:T('C_N ile','with C_N')},{x:F,y:cl(s0.map(q=>p10(q.U)),-5,40),c:'s2',l:'U'}],h:[{v:0,c:'ref'}],v:[{v:f,c:'vm'}]});
+ let fm=NaN;for(let i=1;i<F.length;i++)if(s0[i].U<1&&s0[i-1].U>=1){fm=F[i-1]*(F[i]/F[i-1])**(p10(s0[i-1].U)/(p10(s0[i-1].U)-p10(s0[i].U)));break}
+ const m1=Z.mos(80,110),m2=Z.mos(220,110,false,true);draw('#notrSch',190,m1.s+m2.s+Z.w(m1.bot,[98,150],[202,150],m2.bot)+Z.dot(150,150)+Z.w([150,150],[150,156])+Z.gnd(150,156)+Z.w(m1.top,[98,26])+Z.w(m2.top,[202,26])+Z.w([20,110],m1.g)+Z.w([280,110],m2.g)+Z.dot(46,110)+Z.dot(254,110)+Z.w([46,110],[46,62],[120,62])+Z.ch(120,62,24,'')+Z.w([144,62],[202,62])+Z.dot(202,62)+Z.w([254,110],[254,44],[180,44])+Z.ch(156,44,24,'')+Z.w([156,44],[98,44])+Z.dot(98,44)+Z.t(136,24,'C'+sb('N'))+Z.t(120,92,'2 × C'+sb('N')));
+ $('#notrOut').innerHTML=kv(T('Nötrsüz: K · kazanç','Without: K · gain'),fx(z.K,2)+' · '+fx(p10(z.g),1)+' dB ('+(z.K>1?'MAG':'MSG')+')')+kv(T('C<sub>N</sub> ile K','K with C<sub>N</sub>'),a.K>99?'> 99':fx(a.K,2),a.K>1?'good':'bad')+kv(T('C<sub>N</sub> ile kazanç','Gain with C<sub>N</sub>'),fx(p10(a.g),1)+' dB ('+(a.K>1?'MAG':'MSG')+')')+kv(T('Tek taraflı kazanç U','Unilateral gain U'),fx(p10(U),1)+' dB')
+  +kv('G<sub>'+T('sınır','lim')+'</sub> = 2U − 1 + 2√(U(U−1))',isFinite(gl)?fx(p10(gl),1)+' dB':'—')+kv2('f<sub>max</sub> (U = 1)','f<sub>T</sub>/2√(R<sub>g</sub>(g<sub>ds</sub> + 2πf<sub>T</sub>C<sub>gd</sub>)) = '+eng(ft/2/Math.sqrt(o.R*(o.O+TAU*ft*o.D)),'Hz'),isFinite(fm)?eng(fm,'Hz'):'> 500 GHz')}
+on('qG qS qD qR qO qF qN',notr);
+
+// ================================================================ 15. zincir
+function zinc(){const fm=P('#cM',250),f=P('#cF',60),sq=P('#cS',3),e=P('#cE',35)/100,n=clamp(Math.round(P('#cN',4)),1,12),Li=P('#cI',1),Lo=P('#cO',0.7),N=Math.max(1,P('#cK',8)),lv=P('#cL',0.5),Gs=10**(-sq/10)*(fm/f)**2;
+ const ch=(q,k)=>{let p=1,dc=0;const l=10**(-Li/10);for(let i=0;i<k;i++){dc+=p/e;p=p/q/l}return(10**(-Lo/10)-p)/dc},pae=(q)=>e*(1-1/q);
+ const x=rng(0.03,0.95,140);plot($('#zincP1'),{x0:0,x1:1,y0:0,y1:Math.max(10,100*e*1.1),xl:'f / f_max',yl:'PAE (%)',s:[{x,y:x.map(r=>Math.max(0,100*pae(1/r/r))),c:'s1',l:T('tek kat, kayıpsız','one stage, lossless')},{x,y:x.map(r=>Math.max(0,100*pae(10**(-sq/10)/r/r))),c:'s1d',l:T('sıkışmayla','with compression')},{x,y:x.map(r=>Math.max(0,100*ch(10**(-sq/10)/r/r,n))),c:'s2',l:n+T(' kat, kayıplı',' stages, with loss')}],v:[{v:f/fm,c:'vm'}]});
+ const k=rng(0,10,11);plot($('#zincP2'),{x0:0,x1:10,y0:0,y1:100,xl:T('birleştirilen PA sayısı','number of combined PAs'),xf:v=>2**v===Math.round(2**v)?''+2**v:'',yl:T('birleştirme verimi (%)','combining efficiency (%)'),lgl:0,s:[[0.2,'s1'],[lv,'s2'],[1,'s3']].map(([q,c])=>({x:k,y:k.map(v=>100*10**(-q*v/10)),c,l:fx(q,1)+T(' dB/seviye',' dB/level')})),v:[{v:Math.max(1e-6,Math.log2(N)),c:'vm'}]});
+ const lev=Math.ceil(Math.log2(N)-1e-9),ec=10**(-lv*lev/10),c=ch(Gs,n),g=p10(Gs),net=n*g-(n-1)*Li-Lo;
+ let s='';const w=Math.min(3,n);for(let i=0;i<w;i++){const x=24+i*70,h=14+i*7;s+=`<path class="blk" d="M${x} ${80-h}V${80+h}L${x+34} 80Z"/>`+(i<w-1?Z.w([x+34,80],[x+42,80])+Z.box(x+42,70,18,20,'')+Z.w([x+60,80],[x+70,80]):Z.w([x+34,80],[x+46,80])+Z.box(x+46,68,24,24,'')+Z.w([x+70,80],[x+90,80]))}s+=Z.w([6,80],[24,80])+Z.t(20,126,T('kat kazancı ','stage gain ')+fx(g,1)+' dB')+Z.t(20,146,T('ara kayıp ','interstage ')+fx(Li,1)+' dB')+Z.t(20,166,n+T(' kat',' stages'),'ttl');draw('#zincSch',190,s);
+ $('#zincOut').innerHTML=kv2(T('Kat kazancı','Stage gain'),'(f<sub>max</sub>/f)² = '+fx(p10((fm/f)**2),1)+' dB',fx(g,1)+' dB',g<3?'bad':'')+kv(T('Tek kat PAE = η<sub>D</sub>(1 − 1/G)','Single-stage PAE = η<sub>D</sub>(1 − 1/G)'),pct(Math.max(0,pae(Gs))),pae(Gs)<=0?'bad':'')+kv2(n+T(' kat, kayıplı PAE',' stages, PAE with loss'),T('çıkış katı: ','last stage: ')+pct(ch(Gs,1)),pct(c),c<=0?'bad':'')+kv(T('Zincirin net kazancı','Net chain gain'),fx(net,1)+' dB')
+  +kv(T('Çıkış kaybı için gereken fazla güç','Extra power for the output loss'),'+'+pct(10**(Lo/10)-1,0))+kv(fx(N,0)+T(' PA birleştirme verimi',' PAs combining efficiency'),pct(ec)+' · '+lev+T(' seviye',' levels'))+kv(T('Net güç artışı','Net power gain'),fx(p10(N*ec),1)+' dB')+kv(T('Birleştirme sonrası PAE','PAE after combining'),pct(Math.max(0,c)*ec))}
+on('cM cF cS cE cN cI cO cK cL',zinc);
+
+// ================================================================ 16. dizi
+function dizi(){const E=P('#rE',60),N=Math.max(1,Math.round(P('#rN',256))),G=P('#rG',5),h=P('#rH',20)/100,Po=Math.max(1e-4,P('#rO',0.15)),A=10**((E-G-30)/10),pe=n=>A/n/n,dc=n=>n*(pe(n)/h+Po),hN=Math.sqrt(A/h/Po);let bn=1,bd=dc(1);for(let n=2;n<=20000;n++){const d=dc(n);if(d<bd){bd=d;bn=n}}
+ const x=logsp(4,4096,120);plot($('#diziP1'),{x0:4,x1:4096,xlog:1,xf:v=>fx(v,0),y0:Math.floor((E-G-72)/10)*10,y1:Math.ceil((E-G-6)/10)*10,xl:'N',yl:'dBm',s:[{x,y:x.map(n=>dbm(pe(n))),c:'s2',l:T('PA başına','per PA')},{x,y:x.map(n=>dbm(pe(n)*n)),c:'s1',l:T('toplam RF','total RF')}],v:[{v:N,c:'vm'}]});
+ plot($('#diziP2'),{x0:4,x1:4096,xlog:1,xf:v=>fx(v,0),y0:0,y1:bd*7,xl:'N',yl:T('DC güç (W)','DC power (W)'),lgl:0,s:[{x,y:cl(x.map(n=>dc(n)),0,bd*7),c:'s2',l:T('toplam','total')},{x,y:cl(x.map(n=>n*pe(n)/h),0,bd*7),c:'s1',l:T('PA\'lar','PAs')},{x,y:cl(x.map(n=>n*Po),0,bd*7),c:'s3',l:T('ek devreler','overhead')}],v:[{v:N,c:'vm'},{v:bn,c:'vz'}]});
+ const p=pe(N),sq=Math.sqrt(N);let s='';for(let i=0;i<5;i++){const x=40+i*52;s+=ZR.ant(x,60)+`<path class="blk" d="M${x-11} 88H${x+11}L${x} 64Z"/>`+Z.w([x,60],[x,64])+Z.w([x,88],[x,98])+`<circle cx="${x}" cy="108" r="10"/><path d="M${x-9} 117L${x+10} 98"/>`+Z.w([x,118],[x,132])}s+=Z.w([40,132],[248,132])+Z.w([144,132],[144,146])+Z.t(8,166,'N = '+N)+Z.t(8,184,T('PA başına ','per PA ')+fx(dbm(p),1)+' dBm');draw('#diziSch',190,s);
+ $('#diziOut').innerHTML=kv('P<sub>PA</sub> = EIRP − 20log N − G<sub>e</sub>',fx(dbm(p),1)+' dBm')+kv(T('Toplam RF güç','Total RF power'),eng(p*N,'W'))+kv(T('Toplam DC güç','Total DC power'),fx(dc(N),1)+' W',dc(N)>1.5*bd?'bad':'good')+kv2(T('En iyi N','Best N'),T('√(A/ηP<sub>ek</sub>) = ','√(A/ηP<sub>ov</sub>) = ')+fx(hN,0),''+bn)
+  +kv(T('En iyide PA gücü · DC','PA power · DC at the best N'),fx(dbm(pe(bn)),1)+' dBm · '+fx(bd,1)+' W')+kv(T('Hüzme genişliği, doğrusal dizi','Beamwidth, linear array'),fx(101.5/N,2)+'°')+kv(T('Hüzme genişliği, kare panel','Beamwidth, square panel'),fx(101.5/sq,1)+'°')}
+on('rE rN rG rH rO',dizi);
+
+const all=()=>{for(const fn of [aci,fsin,esin,jsin,yuk,trz,uyum,doh,lmba,ofz,zarf,dpd,dag,notr,zinc,dizi]){try{fn()}catch(e){console.error(fn.name,e)}}};document.addEventListener('langchange',all);all();
+}</script>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>

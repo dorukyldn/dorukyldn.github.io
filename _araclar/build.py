@@ -816,6 +816,10 @@ TOOLS = [
      ("Mikrodalga Tezgâhı", "Microwave Bench"),
      ("Mikrodalga Mühendisliği dersinin 54 bölümüne bağlı on dört modül: düzlem dalga, polarizasyon, arayüz ve katman, hat parametreleri, empedans dönüşümü, çok parçalı uydurma, mikroşerit, Smith abağı, dalga kılavuzu, ağ parametreleri, rezonatörler, bölücü ve kuplörler, Luneburg merceği ve kablosuz bağlantı.",
       "Fourteen modules tied to all 54 lectures of the Microwave Engineering course: plane waves, polarization, interfaces and layers, line parameters, impedance transformation, multisection matching, microstrip, Smith chart, waveguides, network parameters, resonators, dividers and couplers, the Luneburg lens and the wireless link.")),
+    ("araclar/pa/", t("Ders eşlikçisi", "Lecture companion"),
+     ("PA Tezgâhı", "PA Bench"),
+     ("Güç kuvvetlendiricisi serisinin 22 dersine bağlı on altı modül: iletim açısı, F, E ve J sınıfları, yük çekme, transistör seçimi, geniş bant uyum, Doherty, LMBA, outphasing, zarf izleme, ön bozma, dağıtılmış PA, nötrleme, kazanç zinciri ve dizi.",
+      "Sixteen modules tied to all 22 lectures of the power amplifier series: conduction angle, classes F, E and J, load pull, device choice, broadband matching, Doherty, LMBA, outphasing, envelope tracking, predistortion, distributed amplifiers, neutralization, gain chains and arrays.")),
     ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
      ("Faz dizisi oyun alanı", "Phased-array playground"),
      ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
@@ -861,6 +865,9 @@ page("araclar/rfic/index.html", ("RFIC Tezgâhı · Doruk Yıldön", "RFIC Bench
 import mikrodalga_tezgah as MT  # noqa: E402
 page("araclar/mikrodalga/index.html", ("Mikrodalga Tezgâhı · Doruk Yıldön", "Microwave Bench · Doruk Yıldön"),
      "Mikrodalga Mühendisliği derslerine bağlı etkileşimli modüller: düzlem dalga, polarizasyon, arayüz, iletim hattı, çok parçalı uydurma, mikroşerit, Smith abağı, dalga kılavuzu, ağ parametreleri, rezonatörler, bölücü ve kuplörler, Luneburg merceği, kablosuz bağlantı.", MT.tezgah(t, b), "araclar")
+import pa_tezgah as PT  # noqa: E402
+page("araclar/pa/index.html", ("PA Tezgâhı · Doruk Yıldön", "PA Bench · Doruk Yıldön"),
+     "Güç kuvvetlendiricisi derslerine bağlı etkileşimli modüller: A, AB, B, C, E, F ve J sınıfları, yük çekme, transistör seçimi, geniş bant uyum, Doherty, LMBA, outphasing, zarf izleme, ön bozma, dağıtılmış PA, nötrleme, kazanç zinciri, dizi ve EIRP.", PT.tezgah(t, b), "araclar")
 _css = (ROOT / "assets/site.css").read_text()
 if "/* mikrodalga tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + MT.CSS)

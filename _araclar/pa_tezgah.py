@@ -434,6 +434,3 @@ on('rE rN rG rH rO',dizi);
 const all=()=>{for(const fn of [aci,fsin,esin,jsin,yuk,trz,uyum,doh,lmba,ofz,zarf,dpd,dag,notr,zinc,dizi]){try{fn()}catch(e){console.error(fn.name,e)}}};document.addEventListener('langchange',all);all();
 """
 
-CSS = """
-/* pa tezgahı */
-"""
