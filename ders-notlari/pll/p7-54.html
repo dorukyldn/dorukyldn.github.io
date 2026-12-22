@@ -1,0 +1,5704 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Devre Düzeyinde Yük Pompası, Bölüm IV: Uyumsuzluk ve Referans Çıkıntısı · Ders Notları" data-title-en="Circuit-Level Charge Pump, Part IV: Mismatch and the Reference Spur · Lecture Notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devre Düzeyinde Yük Pompası, Bölüm IV: Uyumsuzluk ve Referans Çıkıntısı · Ders Notları</title>
+<meta name="description" content="Kaçak yükü ayrı yoldan boşaltma, statik ve dinamik akım uyumsuzluğunun kaynakları, döngünün kurduğu faz kayması ve çıkıntı hesabı; kendi hesabımızda i">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Devre Düzeyinde Yük Pompası, Bölüm IV: Uyumsuzluk ve Referans Çıkıntısı · Ders Notları">
+<meta property="og:description" content="Kaçak yükü ayrı yoldan boşaltma, statik ve dinamik akım uyumsuzluğunun kaynakları, döngünün kurduğu faz kayması ve çıkıntı hesabı; kendi hesabımızda i">
+<meta property="og:url" content="https://dorukyldn.github.io/ders-notlari/pll/p7-54.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/ders-notlari/pll/p7-54.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261220a">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html" aria-current="page"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">Saxena · Faz Kilitlemeli Döngüler (PLL)</span><span class="en">Saxena · Phase-Locked Loops</span></a> · <span class="tr">7 · Devre düzeyinde tasarım</span><span class="en">7 · Circuit-level design</span> · <span class="tr">Ders</span><span class="en">Lecture</span> 54 · <span class="tr">52 dk</span><span class="en">52 min</span></div>
+  <h1><span class="tr">Devre Düzeyinde Yük Pompası, Bölüm IV: Uyumsuzluk ve Referans Çıkıntısı</span><span class="en">Circuit-Level Charge Pump, Part IV: Mismatch and the Reference Spur</span></h1>
+  <p class="lead"><span class="tr">Kaçak yükü ayrı yoldan boşaltma, statik ve dinamik akım uyumsuzluğunun kaynakları, döngünün kurduğu faz kayması ve çıkıntı hesabı; kendi hesabımızda iki darbenin birlikte ele alınmasının sonucu 34 dB değiştirmesi.</span><span class="en">Discharging stray charge through a separate path, the sources of static and dynamic current mismatch, the phase offset set up by the loop and the spur calculation; in our own calculation, taking both pulses together changes the result by 34 dB.</span></p>
+  <div class="tags"><a href="https://www.youtube.com/watch?v=K3Th6oapDLI">▶ <span class="tr">Videoyu YouTube'da izle</span><span class="en">Watch on YouTube</span></a><a href="https://www.youtube.com/playlist?list=PLyqSpQzTE6M8Axqvu8_1UdSWXmaJutr2k"><span class="tr">Oynatma listesi</span><span class="en">Playlist</span></a></div>
+</header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/K3Th6oapDLI" title="Circuit-level Design of Charge Pump: Part IV" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="meta"><span class="tr">Orijinal başlık</span><span class="en">Original title</span>: <i>Circuit-level Design of Charge Pump: Part IV</i></p>
+<nav class="toc tr"><strong>Başlıklar</strong><ol><li><a href="#dersin-konusu">Dersin konusu</a></li><li><a href="#once-kuyrugu-kesmek">Önce kuyruğu kesmek</a></li><li><a href="#uyumsuzlugun-kaynaklari">Uyumsuzluğun kaynakları</a></li><li><a href="#dongu-ne-yapar">Döngü ne yapar?</a></li><li><a href="#cikinti">Çıkıntı</a></li><li><a href="#kendi-notumuz">Kendi notumuz</a></li><li><a href="#ozet">Özet</a></li><li><a href="#kendini-sina">Kendini sına</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#en-topic-of-the-lecture">Topic of the lecture</a></li><li><a href="#en-first-cut-the-tail">First, cut the tail</a></li><li><a href="#en-sources-of-mismatch">Sources of mismatch</a></li><li><a href="#en-what-does-the-loop-do">What does the loop do?</a></li><li><a href="#en-the-spur">The spur</a></li><li><a href="#en-our-own-notes">Our own notes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-test-yourself">Test yourself</a></li></ol></nav>
+<div class="prose tr"><h2 id="dersin-konusu">Dersin konusu</h2>
+<p>UP ve DN akımları eşit değilse kilitli PLL ne yapar ve çıkışta hangi büyüklükte <a href="p4-30.html">referans çıkıntısı</a> görülür?</p>
+<h2 id="once-kuyrugu-kesmek">Önce kuyruğu kesmek</h2>
+<p><a href="p7-51.html">Kaynaktan anahtarlamada</a> anahtar kapanınca \(V_x\) ve \(V_y\) düğümleri çıkıştan akım çekerek doluyordu. Her düğüme küçük bir transistör eklenir: anahtar kapandığı anda \(V_x\)'i yukarı, \(V_y\)'yi aşağı çeker. Akım kaynağı hemen kesilir ve kuyruk çıkışa değil bu transistöre gider.</p>
+<h2 id="uyumsuzlugun-kaynaklari">Uyumsuzluğun kaynakları</h2>
+<table>
+<thead>
+<tr>
+<th>Tür</th>
+<th>Neden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statik</td>
+<td>Transistörlerin üretim farkı: kopya, ara dal ve pompa birbirinin aynısı değildir</td>
+</tr>
+<tr>
+<td>\(V_{ctrl}\)'ye bağlı</td>
+<td>Kanal boyu modülasyonu: savak gerilimi değişince akım değişir</td>
+</tr>
+<tr>
+<td>Dinamik</td>
+<td>PMOS ve NMOS'un açılma ve kapanma süreleri farklıdır</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dongu-ne-yapar">Döngü ne yapar?</h2>
+<p>Örtüşme sırasında \(\Delta I=I_{UP}-I_{DN}\) süzgece akar. Kilitte net yük sıfır olmak zorundadır; döngü bunun için bir faz kayması kurar:</p>
+<p>$$I_{CP}\,T_{kayma}=\Delta I\,T_{örtüşme}\quad\Rightarrow\quad T_{kayma}=\frac{\Delta I}{I_{CP}}\,T_{örtüşme}$$</p>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 593.04375 391.68" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p7-54-dalga-figure_1">
+  <g id="p7-54-dalga-patch_1">
+   <path d="M 0 391.68 
+L 593.04375 391.68 
+L 593.04375 0 
+L 0 0 
+L 0 391.68 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p7-54-dalga-axes_1">
+   <g id="p7-54-dalga-patch_2">
+    <path d="M 57.437188 73.970588 
+L 585.84375 73.970588 
+L 585.84375 7.2 
+L 57.437188 7.2 
+L 57.437188 73.970588 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-dalga-matplotlib.axis_1">
+    <g id="p7-54-dalga-xtick_1">
+     <g id="p7-54-dalga-line2d_1">
+      <defs>
+       <path id="p7-54-dalga-m73813565d5" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="81.455668" y="73.970588" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_2">
+     <g id="p7-54-dalga-line2d_2">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="161.517268" y="73.970588" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_3">
+     <g id="p7-54-dalga-line2d_3">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="241.578868" y="73.970588" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_4">
+     <g id="p7-54-dalga-line2d_4">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="321.640469" y="73.970588" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_5">
+     <g id="p7-54-dalga-line2d_5">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="401.702069" y="73.970588" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_6">
+     <g id="p7-54-dalga-line2d_6">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="481.76367" y="73.970588" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_7">
+     <g id="p7-54-dalga-line2d_7">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="561.82527" y="73.970588" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-matplotlib.axis_2">
+    <g id="p7-54-dalga-text_1">
+     <!-- UP -->
+     <g transform="translate(50.554375 48.594356) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-DejaVuSans-38" d="M 556 4666 
+L 1191 4666 
+L 1191 1831 
+Q 1191 1081 1462 751 
+Q 1734 422 2344 422 
+Q 2950 422 3222 751 
+Q 3494 1081 3494 1831 
+L 3494 4666 
+L 4128 4666 
+L 4128 1753 
+Q 4128 841 3676 375 
+Q 3225 -91 2344 -91 
+Q 1459 -91 1007 375 
+Q 556 841 556 1753 
+L 556 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-33" d="M 1259 4147 
+L 1259 2394 
+L 2053 2394 
+Q 2494 2394 2734 2622 
+Q 2975 2850 2975 3272 
+Q 2975 3691 2734 3919 
+Q 2494 4147 2053 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2053 4666 
+Q 2838 4666 3239 4311 
+Q 3641 3956 3641 3272 
+Q 3641 2581 3239 2228 
+Q 2838 1875 2053 1875 
+L 1259 1875 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-38"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-33" transform="translate(73.1875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-line2d_8">
+    <path d="M 81.455668 66.816596 
+L 181.374147 66.816596 
+L 181.574384 19.123319 
+L 281.492863 19.123319 
+L 281.693101 66.816596 
+L 561.82527 66.816596 
+L 561.82527 66.816596 
+" clip-path="url(#p7-54-dalga-pdfa2c447c1)" style="fill: none; stroke: #2f62ff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-patch_3">
+    <path d="M 57.437188 73.970588 
+L 57.437188 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-patch_4">
+    <path d="M 57.437187 73.970588 
+L 585.84375 73.970588 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-text_2">
+    <!-- örtüşme 250 ps -->
+    <g style="fill: #888888" transform="translate(184.415856 50.123949) scale(0.12 -0.12)">
+     <defs>
+      <path id="p7-54-dalga-DejaVuSans-b8" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+M 2253 4850 
+L 2887 4850 
+L 2887 4219 
+L 2253 4219 
+L 2253 4850 
+z
+M 1031 4850 
+L 1665 4850 
+L 1665 4219 
+L 1031 4219 
+L 1031 4850 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-be" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+M 2278 4850 
+L 2912 4850 
+L 2912 4219 
+L 2278 4219 
+L 2278 4850 
+z
+M 1056 4850 
+L 1690 4850 
+L 1690 4219 
+L 1056 4219 
+L 1056 4850 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-121" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+M 1935 0 
+Q 2106 -194 2190 -358 
+Q 2275 -522 2275 -672 
+Q 2275 -950 2087 -1092 
+Q 1900 -1234 1531 -1234 
+Q 1388 -1234 1252 -1215 
+Q 1116 -1197 981 -1159 
+L 981 -750 
+Q 1088 -803 1203 -826 
+Q 1319 -850 1466 -850 
+Q 1650 -850 1744 -775 
+Q 1838 -700 1838 -556 
+Q 1838 -463 1770 -327 
+Q 1703 -191 1563 0 
+L 1935 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-3" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-b8"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-55" transform="translate(61.1875 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-57" transform="translate(102.296875 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-be" transform="translate(141.5 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-121" transform="translate(204.875 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-50" transform="translate(256.96875 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-48" transform="translate(354.375 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(415.90625 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-15" transform="translate(447.6875 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-18" transform="translate(511.3125 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(574.9375 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(638.5625 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-53" transform="translate(670.34375 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-56" transform="translate(733.828125 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="p7-54-dalga-axes_2">
+   <g id="p7-54-dalga-patch_5">
+    <path d="M 57.437188 165.807058 
+L 585.84375 165.807058 
+L 585.84375 99.036471 
+L 57.437188 99.036471 
+L 57.437188 165.807058 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-dalga-matplotlib.axis_3">
+    <g id="p7-54-dalga-xtick_8">
+     <g id="p7-54-dalga-line2d_9">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="81.455668" y="165.807058" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_9">
+     <g id="p7-54-dalga-line2d_10">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="161.517268" y="165.807058" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_10">
+     <g id="p7-54-dalga-line2d_11">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="241.578868" y="165.807058" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_11">
+     <g id="p7-54-dalga-line2d_12">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="321.640469" y="165.807058" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_12">
+     <g id="p7-54-dalga-line2d_13">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="401.702069" y="165.807058" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_13">
+     <g id="p7-54-dalga-line2d_14">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="481.76367" y="165.807058" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_14">
+     <g id="p7-54-dalga-line2d_15">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="561.82527" y="165.807058" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-matplotlib.axis_4">
+    <g id="p7-54-dalga-text_3">
+     <!-- DN -->
+     <g transform="translate(50.554375 141.530515) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-DejaVuSans-27" d="M 1259 4147 
+L 1259 519 
+L 2022 519 
+Q 2988 519 3436 956 
+Q 3884 1394 3884 2338 
+Q 3884 3275 3436 3711 
+Q 2988 4147 2022 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 1925 4666 
+Q 3281 4666 3915 4102 
+Q 4550 3538 4550 2338 
+Q 4550 1131 3912 565 
+Q 3275 0 1925 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-31" d="M 628 4666 
+L 1478 4666 
+L 3547 763 
+L 3547 4666 
+L 4159 4666 
+L 4159 0 
+L 3309 0 
+L 1241 3903 
+L 1241 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-27"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-31" transform="translate(77 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-line2d_16">
+    <path d="M 81.455668 158.653067 
+L 161.350403 158.653067 
+L 161.550641 110.95979 
+L 281.492863 110.95979 
+L 281.693101 158.653067 
+L 561.82527 158.653067 
+L 561.82527 158.653067 
+" clip-path="url(#p7-54-dalga-p4acde5fb10)" style="fill: none; stroke: #ff4a1c; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-patch_6">
+    <path d="M 57.437188 165.807058 
+L 57.437188 99.036471 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-patch_7">
+    <path d="M 57.437187 165.807058 
+L 585.84375 165.807058 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="p7-54-dalga-axes_3">
+   <g id="p7-54-dalga-patch_8">
+    <path d="M 57.437188 257.643529 
+L 585.84375 257.643529 
+L 585.84375 190.872942 
+L 57.437188 190.872942 
+L 57.437188 257.643529 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-dalga-matplotlib.axis_5">
+    <g id="p7-54-dalga-xtick_15">
+     <g id="p7-54-dalga-line2d_17">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="81.455668" y="257.643529" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_16">
+     <g id="p7-54-dalga-line2d_18">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="161.517268" y="257.643529" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_17">
+     <g id="p7-54-dalga-line2d_19">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="241.578868" y="257.643529" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_18">
+     <g id="p7-54-dalga-line2d_20">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="321.640469" y="257.643529" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_19">
+     <g id="p7-54-dalga-line2d_21">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="401.702069" y="257.643529" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_20">
+     <g id="p7-54-dalga-line2d_22">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="481.76367" y="257.643529" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_21">
+     <g id="p7-54-dalga-line2d_23">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="561.82527" y="257.643529" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-matplotlib.axis_6">
+    <g id="p7-54-dalga-ytick_1">
+     <g id="p7-54-dalga-line2d_24">
+      <defs>
+       <path id="p7-54-dalga-mba7cb37a37" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p7-54-dalga-mba7cb37a37" x="57.437188" y="254.608503" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_4">
+      <!-- -100 -->
+      <g transform="translate(23.202813 259.167096) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-dalga-DejaVuSans-10" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+        <path id="p7-54-dalga-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-ytick_2">
+     <g id="p7-54-dalga-line2d_25">
+      <g>
+       <use xlink:href="#p7-54-dalga-mba7cb37a37" x="57.437188" y="204.024724" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_5">
+      <!-- 0 -->
+      <g transform="translate(42.802188 208.583318) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-text_6">
+     <!-- $i_{CP}$ (µA) -->
+     <g transform="translate(16.32 246.098235) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-DejaVuSans-Oblique-4c" d="M 1172 4863 
+L 1747 4863 
+L 1606 4134 
+L 1031 4134 
+L 1172 4863 
+z
+M 909 3500 
+L 1484 3500 
+L 800 0 
+L 225 0 
+L 909 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-Oblique-26" d="M 4447 4306 
+L 4319 3641 
+Q 4019 3944 3683 4091 
+Q 3347 4238 2956 4238 
+Q 2422 4238 2017 3981 
+Q 1613 3725 1319 3200 
+Q 1131 2863 1032 2486 
+Q 934 2109 934 1728 
+Q 934 1091 1264 756 
+Q 1594 422 2222 422 
+Q 2656 422 3056 561 
+Q 3456 700 3834 978 
+L 3688 231 
+Q 3316 72 2936 -9 
+Q 2556 -91 2175 -91 
+Q 1278 -91 773 396 
+Q 269 884 269 1753 
+Q 269 2309 461 2846 
+Q 653 3384 1013 3828 
+Q 1394 4300 1883 4525 
+Q 2372 4750 3022 4750 
+Q 3422 4750 3780 4639 
+Q 4138 4528 4447 4306 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-Oblique-33" d="M 1081 4666 
+L 2541 4666 
+Q 3178 4666 3512 4369 
+Q 3847 4072 3847 3500 
+Q 3847 2731 3353 2303 
+Q 2859 1875 1966 1875 
+L 1172 1875 
+L 806 0 
+L 172 0 
+L 1081 4666 
+z
+M 1613 4147 
+L 1275 2394 
+L 2069 2394 
+Q 2606 2394 2893 2669 
+Q 3181 2944 3181 3456 
+Q 3181 3784 2986 3965 
+Q 2791 4147 2438 4147 
+L 1613 4147 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-77" d="M 544 -1331 
+L 544 3500 
+L 1119 3500 
+L 1119 1325 
+Q 1119 872 1334 640 
+Q 1550 409 1972 409 
+Q 2434 409 2667 671 
+Q 2900 934 2900 1459 
+L 2900 3500 
+L 3475 3500 
+L 3475 806 
+Q 3475 619 3529 530 
+Q 3584 441 3700 441 
+Q 3728 441 3778 458 
+Q 3828 475 3916 513 
+L 3916 50 
+Q 3788 -22 3673 -56 
+Q 3559 -91 3450 -91 
+Q 3234 -91 3106 31 
+Q 2978 153 2931 403 
+Q 2775 156 2548 32 
+Q 2322 -91 2016 -91 
+Q 1697 -91 1473 31 
+Q 1250 153 1119 397 
+L 1119 -1331 
+L 544 -1331 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-24" d="M 2188 4044 
+L 1331 1722 
+L 3047 1722 
+L 2188 4044 
+z
+M 1831 4666 
+L 2547 4666 
+L 4325 0 
+L 3669 0 
+L 3244 1197 
+L 1141 1197 
+L 716 0 
+L 50 0 
+L 1831 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-Oblique-4c" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-Oblique-26" transform="translate(27.783203 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-Oblique-33" transform="translate(76.660156 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(121.606445 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-b" transform="translate(153.393555 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-77" transform="translate(192.407227 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-24" transform="translate(256.030273 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-c" transform="translate(324.438477 0.015625)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-line2d_26">
+    <path d="M 81.455668 204.024724 
+L 161.350403 204.024724 
+L 161.550641 254.608503 
+L 181.374147 254.608503 
+L 181.574384 193.907968 
+L 281.492863 193.907968 
+L 281.693101 204.024724 
+L 561.82527 204.024724 
+L 561.82527 204.024724 
+" clip-path="url(#p7-54-dalga-p23f613e2ea)" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-patch_9">
+    <path d="M 57.437188 257.643529 
+L 57.437188 190.872942 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-patch_10">
+    <path d="M 57.437187 257.643529 
+L 585.84375 257.643529 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-text_7">
+    <!-- kayma 50 ps -->
+    <g style="fill: #ff4a1c" transform="translate(185.535748 239.433369) scale(0.12 -0.12)">
+     <defs>
+      <path id="p7-54-dalga-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-4e"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-44" transform="translate(56.15625 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-5c" transform="translate(117.4375 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-50" transform="translate(176.625 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-44" transform="translate(274.03125 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(335.3125 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-18" transform="translate(367.09375 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(430.71875 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(494.34375 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-53" transform="translate(526.125 0)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-56" transform="translate(589.609375 0)"/>
+    </g>
+   </g>
+   <g id="p7-54-dalga-text_8">
+    <!-- $\Delta I$ = 20 µA -->
+    <g style="fill: #2f62ff" transform="translate(289.615829 191.378779) scale(0.12 -0.12)">
+     <defs>
+      <path id="p7-54-dalga-DejaVuSans-329" d="M 2188 4044 
+L 906 525 
+L 3472 525 
+L 2188 4044 
+z
+M 50 0 
+L 1831 4666 
+L 2547 4666 
+L 4325 0 
+L 50 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-Oblique-2c" d="M 1081 4666 
+L 1716 4666 
+L 806 0 
+L 172 0 
+L 1081 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-DejaVuSans-20" d="M 678 2906 
+L 4684 2906 
+L 4684 2381 
+L 678 2381 
+L 678 2906 
+z
+M 678 1631 
+L 4684 1631 
+L 4684 1100 
+L 678 1100 
+L 678 1631 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-329" transform="translate(0 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-Oblique-2c" transform="translate(68.408203 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(97.900391 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-20" transform="translate(129.6875 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(213.476562 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-15" transform="translate(245.263672 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(308.886719 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(372.509766 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-77" transform="translate(404.296875 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-DejaVuSans-24" transform="translate(467.919922 0.78125)"/>
+    </g>
+   </g>
+  </g>
+  <g id="p7-54-dalga-axes_4">
+   <g id="p7-54-dalga-patch_11">
+    <path d="M 57.437188 349.48 
+L 585.84375 349.48 
+L 585.84375 282.709412 
+L 57.437188 282.709412 
+L 57.437188 349.48 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-dalga-matplotlib.axis_7">
+    <g id="p7-54-dalga-xtick_22">
+     <g id="p7-54-dalga-line2d_27">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="81.455668" y="349.48" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_9">
+      <!-- -200 -->
+      <g transform="translate(67.83848 365.597187) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-15" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_23">
+     <g id="p7-54-dalga-line2d_28">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="161.517268" y="349.48" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_10">
+      <!-- 0 -->
+      <g transform="translate(157.699768 365.597187) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_24">
+     <g id="p7-54-dalga-line2d_29">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="241.578868" y="349.48" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_11">
+      <!-- 200 -->
+      <g transform="translate(230.126368 365.597187) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-DejaVuSans-15"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_25">
+     <g id="p7-54-dalga-line2d_30">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="321.640469" y="349.48" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_12">
+      <!-- 400 -->
+      <g transform="translate(310.187969 365.597187) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-dalga-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-17"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_26">
+     <g id="p7-54-dalga-line2d_31">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="401.702069" y="349.48" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_13">
+      <!-- 600 -->
+      <g transform="translate(390.249569 365.597187) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-dalga-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-19"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_27">
+     <g id="p7-54-dalga-line2d_32">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="481.76367" y="349.48" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_14">
+      <!-- 800 -->
+      <g transform="translate(470.31117 365.597187) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-dalga-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-1b"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-xtick_28">
+     <g id="p7-54-dalga-line2d_33">
+      <g>
+       <use xlink:href="#p7-54-dalga-m73813565d5" x="561.82527" y="349.48" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_15">
+      <!-- 1000 -->
+      <g transform="translate(546.55527 365.597187) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-DejaVuSans-14"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(127.25 0)"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13" transform="translate(190.875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-text_16">
+     <!-- zaman (ps) -->
+     <g transform="translate(287.967344 381.597187) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-5d"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-44" transform="translate(52.484375 0)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-50" transform="translate(113.765625 0)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-44" transform="translate(211.171875 0)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-51" transform="translate(272.453125 0)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(335.828125 0)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-b" transform="translate(367.609375 0)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-53" transform="translate(406.625 0)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-56" transform="translate(470.109375 0)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-c" transform="translate(522.203125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-matplotlib.axis_8">
+    <g id="p7-54-dalga-ytick_3">
+     <g id="p7-54-dalga-line2d_34">
+      <g>
+       <use xlink:href="#p7-54-dalga-mba7cb37a37" x="57.437188" y="343.191325" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_17">
+      <!-- -1 -->
+      <g transform="translate(38.472813 347.749919) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-dalga-DejaVuSans-14" transform="translate(36.078125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-ytick_4">
+     <g id="p7-54-dalga-line2d_35">
+      <g>
+       <use xlink:href="#p7-54-dalga-mba7cb37a37" x="57.437188" y="286.012486" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-text_18">
+      <!-- 0 -->
+      <g transform="translate(42.802188 290.57108) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-text_19">
+     <!-- $V_{ctrl}$ (mV) -->
+     <g transform="translate(31.59 343.754706) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-DejaVuSans-Oblique-39" d="M 1319 0 
+L 500 4666 
+L 1119 4666 
+L 1797 653 
+L 4063 4666 
+L 4750 4666 
+L 2053 0 
+L 1319 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-Oblique-46" d="M 3431 3366 
+L 3316 2797 
+Q 3109 2947 2876 3022 
+Q 2644 3097 2394 3097 
+Q 2119 3097 1870 3000 
+Q 1622 2903 1453 2725 
+Q 1184 2453 1037 2087 
+Q 891 1722 891 1331 
+Q 891 859 1127 628 
+Q 1363 397 1844 397 
+Q 2081 397 2348 469 
+Q 2616 541 2906 684 
+L 2797 116 
+Q 2547 13 2283 -39 
+Q 2019 -91 1741 -91 
+Q 1044 -91 669 257 
+Q 294 606 294 1253 
+Q 294 1797 489 2255 
+Q 684 2713 1069 3078 
+Q 1331 3328 1684 3456 
+Q 2038 3584 2456 3584 
+Q 2700 3584 2940 3529 
+Q 3181 3475 3431 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-Oblique-57" d="M 2706 3500 
+L 2619 3053 
+L 1472 3053 
+L 1100 1153 
+Q 1081 1047 1072 975 
+Q 1063 903 1063 863 
+Q 1063 663 1183 572 
+Q 1303 481 1569 481 
+L 2150 481 
+L 2053 0 
+L 1503 0 
+Q 991 0 739 200 
+Q 488 400 488 806 
+Q 488 878 497 964 
+Q 506 1050 525 1153 
+L 897 3053 
+L 409 3053 
+L 500 3500 
+L 978 3500 
+L 1172 4494 
+L 1747 4494 
+L 1556 3500 
+L 2706 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-Oblique-55" d="M 2853 2969 
+Q 2766 3016 2653 3041 
+Q 2541 3066 2413 3066 
+Q 1953 3066 1609 2717 
+Q 1266 2369 1153 1784 
+L 800 0 
+L 225 0 
+L 909 3500 
+L 1484 3500 
+L 1375 2956 
+Q 1603 3259 1920 3421 
+Q 2238 3584 2597 3584 
+Q 2691 3584 2781 3573 
+Q 2872 3563 2963 3538 
+L 2853 2969 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-Oblique-4f" d="M 1172 4863 
+L 1747 4863 
+L 800 0 
+L 225 0 
+L 1172 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-DejaVuSans-39" d="M 1831 0 
+L 50 4666 
+L 709 4666 
+L 2188 738 
+L 3669 4666 
+L 4325 4666 
+L 2547 0 
+L 1831 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-Oblique-39" transform="translate(0 0.125)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-Oblique-46" transform="translate(68.408203 -14.874951) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-Oblique-57" transform="translate(106.894531 -14.874951) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-Oblique-55" transform="translate(134.34082 -14.874951) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-Oblique-4f" transform="translate(163.120117 -14.874951) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-3" transform="translate(185.302734 0.125)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-b" transform="translate(217.089844 0.125)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-50" transform="translate(256.103516 0.125)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-39" transform="translate(353.515625 0.125)"/>
+      <use xlink:href="#p7-54-dalga-DejaVuSans-c" transform="translate(421.923828 0.125)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-line2d_36">
+    <path d="M 81.455668 286.012486 
+L 155.966178 285.971292 
+L 157.339643 286.016949 
+L 158.713109 286.089991 
+L 160.429941 285.827761 
+L 160.773307 285.923288 
+L 161.116674 286.15319 
+L 161.46004 286.545536 
+L 162.146773 287.858318 
+L 162.833506 289.780672 
+L 165.923804 299.353404 
+L 167.640636 304.627524 
+L 169.700834 310.856731 
+L 171.761032 317.166505 
+L 174.164597 324.353417 
+L 179.315093 340.080763 
+L 180.688559 344.441525 
+L 181.375292 345.856335 
+L 181.718658 346.253523 
+L 182.062025 346.442114 
+L 182.405391 346.444973 
+L 183.092124 346.053851 
+L 184.808956 344.685442 
+L 187.555887 343.132216 
+L 189.272719 342.043887 
+L 191.332918 340.827011 
+L 193.736482 339.346458 
+L 196.483414 337.642347 
+L 247.645008 306.449333 
+L 265.156695 295.785384 
+L 279.234718 287.233266 
+L 280.95155 286.169965 
+L 281.981649 285.815905 
+L 283.011748 285.744439 
+L 286.788779 285.771108 
+L 301.553534 285.785113 
+L 327.306014 285.784706 
+L 415.551181 285.787196 
+L 561.82527 285.790611 
+L 561.82527 285.790611 
+" clip-path="url(#p7-54-dalga-p44bdc0cf15)" style="fill: none; stroke: #2f62ff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-patch_12">
+    <path d="M 57.437188 349.48 
+L 57.437188 282.709412 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-patch_13">
+    <path d="M 57.437187 349.48 
+L 585.84375 349.48 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7-54-dalga-pdfa2c447c1">
+   <rect x="57.437188" y="7.2" width="528.406562" height="66.770588"/>
+  </clipPath>
+  <clipPath id="p7-54-dalga-p4acde5fb10">
+   <rect x="57.437188" y="99.036471" width="528.406562" height="66.770588"/>
+  </clipPath>
+  <clipPath id="p7-54-dalga-p23f613e2ea">
+   <rect x="57.437188" y="190.872942" width="528.406562" height="66.770588"/>
+  </clipPath>
+  <clipPath id="p7-54-dalga-p44bdc0cf15">
+   <rect x="57.437188" y="282.709412" width="528.406562" height="66.770588"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 1. %20 uyumsuzlukta bir çevrim. DN erken gelir, ardından örtüşmede fark akar.</figcaption></figure>
+
+<h2 id="cikinti">Çıkıntı</h2>
+<p>\(V_{ctrl}\)'deki \(\beta\) genlikli, \(m\omega_R\) frekanslı dalgalanma VCO'yu modüle eder. Küçük sapmada taşıyıcının iki yanında</p>
+<p>$$\frac{A_{çıkıntı}}{A_{taşıyıcı}}=\frac{K_{VCO}\,\beta}{2m\omega_R}$$</p>
+<p>oranında iki çizgi belirir. Derste \(\beta\), yalnız büyük ve kısa darbeden hesaplanıyor: \(I_{CP}R\) yüksekliğinde, \(T_{kayma}\) süreli.</p>
+<p>$$\beta=\frac{2I_{CP}R}{T_R\,m\omega_R}\sin(m\omega_RT_{kayma})\approx2I_{CP}R\,\frac{T_{kayma}}{T_R}$$</p>
+<h2 id="kendi-notumuz">Kendi notumuz</h2>
+<blockquote>
+<p><strong>1. İkinci darbe atılamaz.</strong> Kısa darbe yüksektir ama alçak darbe uzundur ve <strong>alanları eşittir</strong>; döngü zaten bunu sağlıyor. Darbeler periyoda göre çok kısa olduğundan ilk harmoniklerde önemli olan alandır ve ikisi birbirini neredeyse götürür. Geriye kalan:</p>
+<p>$$\beta\approx2I_{CP}\lvert Z\rvert\frac{T_{kayma}}{T_R}\cdot\frac{m\omega_R(T_{kayma}+T_{örtüşme})}{2}$$</p>
+</blockquote>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 578.88375 269.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p7-54-cikinti-figure_1">
+  <g id="p7-54-cikinti-patch_1">
+   <path d="M -0 269.28 
+L 578.88375 269.28 
+L 578.88375 0 
+L -0 0 
+L -0 269.28 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p7-54-cikinti-axes_1">
+   <g id="p7-54-cikinti-patch_2">
+    <path d="M 57.435313 226.775312 
+L 571.68375 226.775312 
+L 571.68375 7.2 
+L 57.435313 7.2 
+L 57.435313 226.775312 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-cikinti-matplotlib.axis_1">
+    <g id="p7-54-cikinti-xtick_1">
+     <g id="p7-54-cikinti-line2d_1">
+      <defs>
+       <path id="p7-54-cikinti-m533ece7e11" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p7-54-cikinti-m533ece7e11" x="80.810241" y="226.775312" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_1">
+      <!-- 0,5 -->
+      <g transform="translate(71.268366 242.8925) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+        <path id="p7-54-cikinti-DejaVuSans-f" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+        <path id="p7-54-cikinti-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-18" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-xtick_2">
+     <g id="p7-54-cikinti-line2d_2">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m533ece7e11" x="159.954856" y="226.775312" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_2">
+      <!-- 1 -->
+      <g transform="translate(156.137356 242.8925) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-14"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-xtick_3">
+     <g id="p7-54-cikinti-line2d_3">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m533ece7e11" x="239.099471" y="226.775312" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_3">
+      <!-- 2 -->
+      <g transform="translate(235.281971 242.8925) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-15"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-xtick_4">
+     <g id="p7-54-cikinti-line2d_4">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m533ece7e11" x="343.72296" y="226.775312" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_4">
+      <!-- 5 -->
+      <g transform="translate(339.90546 242.8925) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-18"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-xtick_5">
+     <g id="p7-54-cikinti-line2d_5">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m533ece7e11" x="422.867575" y="226.775312" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_5">
+      <!-- 10 -->
+      <g transform="translate(415.232575 242.8925) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-14"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-xtick_6">
+     <g id="p7-54-cikinti-line2d_6">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m533ece7e11" x="502.012189" y="226.775312" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_6">
+      <!-- 20 -->
+      <g transform="translate(494.377189 242.8925) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-15"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-text_7">
+     <!-- akım uyumsuzluğu (%) -->
+     <g transform="translate(245.541719 259.197187) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-cikinti-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-f3" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 891 3584 
+L 891 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-e1" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+M 1056 5025 
+L 1425 5025 
+Q 1459 4791 1610 4673 
+Q 1762 4556 2034 4556 
+Q 2303 4556 2453 4672 
+Q 2603 4788 2643 5025 
+L 3012 5025 
+Q 2981 4578 2734 4353 
+Q 2487 4128 2034 4128 
+Q 1581 4128 1334 4353 
+Q 1087 4578 1056 5025 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-8" d="M 4653 2053 
+Q 4381 2053 4226 1822 
+Q 4072 1591 4072 1178 
+Q 4072 772 4226 539 
+Q 4381 306 4653 306 
+Q 4919 306 5073 539 
+Q 5228 772 5228 1178 
+Q 5228 1588 5073 1820 
+Q 4919 2053 4653 2053 
+z
+M 4653 2450 
+Q 5147 2450 5437 2106 
+Q 5728 1763 5728 1178 
+Q 5728 594 5436 251 
+Q 5144 -91 4653 -91 
+Q 4153 -91 3862 251 
+Q 3572 594 3572 1178 
+Q 3572 1766 3864 2108 
+Q 4156 2450 4653 2450 
+z
+M 1428 4353 
+Q 1159 4353 1004 4120 
+Q 850 3888 850 3481 
+Q 850 3069 1003 2837 
+Q 1156 2606 1428 2606 
+Q 1700 2606 1854 2837 
+Q 2009 3069 2009 3481 
+Q 2009 3884 1853 4118 
+Q 1697 4353 1428 4353 
+z
+M 4250 4750 
+L 4750 4750 
+L 1831 -91 
+L 1331 -91 
+L 4250 4750 
+z
+M 1428 4750 
+Q 1922 4750 2215 4408 
+Q 2509 4066 2509 3481 
+Q 2509 2891 2217 2550 
+Q 1925 2209 1428 2209 
+Q 931 2209 642 2551 
+Q 353 2894 353 3481 
+Q 353 4063 643 4406 
+Q 934 4750 1428 4750 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-44"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4e" transform="translate(61.28125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-f3" transform="translate(119.1875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-50" transform="translate(146.96875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-3" transform="translate(244.375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-58" transform="translate(276.15625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-5c" transform="translate(339.53125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-58" transform="translate(398.71875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-50" transform="translate(462.09375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-56" transform="translate(559.5 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-58" transform="translate(611.59375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-5d" transform="translate(674.96875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4f" transform="translate(727.453125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-58" transform="translate(755.234375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-e1" transform="translate(818.609375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-58" transform="translate(882.09375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-3" transform="translate(945.46875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-b" transform="translate(977.25 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-8" transform="translate(1016.265625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-c" transform="translate(1111.28125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-cikinti-matplotlib.axis_2">
+    <g id="p7-54-cikinti-ytick_1">
+     <g id="p7-54-cikinti-line2d_7">
+      <defs>
+       <path id="p7-54-cikinti-m71c12f0cd4" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p7-54-cikinti-m71c12f0cd4" x="57.435313" y="216.493028" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_8">
+      <!-- -120 -->
+      <g transform="translate(23.200938 221.051622) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-DejaVuSans-10" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-15" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-ytick_2">
+     <g id="p7-54-cikinti-line2d_8">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m71c12f0cd4" x="57.435313" y="187.837335" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_9">
+      <!-- -110 -->
+      <g transform="translate(23.200938 192.395929) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-14" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-ytick_3">
+     <g id="p7-54-cikinti-line2d_9">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m71c12f0cd4" x="57.435313" y="159.181643" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_10">
+      <!-- -100 -->
+      <g transform="translate(23.200938 163.740236) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-ytick_4">
+     <g id="p7-54-cikinti-line2d_10">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m71c12f0cd4" x="57.435313" y="130.52595" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_11">
+      <!-- -90 -->
+      <g transform="translate(30.835938 135.084544) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-DejaVuSans-1c" d="M 703 97 
+L 703 672 
+Q 941 559 1184 500 
+Q 1428 441 1663 441 
+Q 2288 441 2617 861 
+Q 2947 1281 2994 2138 
+Q 2813 1869 2534 1725 
+Q 2256 1581 1919 1581 
+Q 1219 1581 811 2004 
+Q 403 2428 403 3163 
+Q 403 3881 828 4315 
+Q 1253 4750 1959 4750 
+Q 2769 4750 3195 4129 
+Q 3622 3509 3622 2328 
+Q 3622 1225 3098 567 
+Q 2575 -91 1691 -91 
+Q 1453 -91 1209 -44 
+Q 966 3 703 97 
+z
+M 1959 2075 
+Q 2384 2075 2632 2365 
+Q 2881 2656 2881 3163 
+Q 2881 3666 2632 3958 
+Q 2384 4250 1959 4250 
+Q 1534 4250 1286 3958 
+Q 1038 3666 1038 3163 
+Q 1038 2656 1286 2365 
+Q 1534 2075 1959 2075 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-1c" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-ytick_5">
+     <g id="p7-54-cikinti-line2d_11">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m71c12f0cd4" x="57.435313" y="101.870257" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_12">
+      <!-- -80 -->
+      <g transform="translate(30.835938 106.428851) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-1b" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-ytick_6">
+     <g id="p7-54-cikinti-line2d_12">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m71c12f0cd4" x="57.435313" y="73.214565" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_13">
+      <!-- -70 -->
+      <g transform="translate(30.835938 77.773158) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-DejaVuSans-1a" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-1a" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-ytick_7">
+     <g id="p7-54-cikinti-line2d_13">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m71c12f0cd4" x="57.435313" y="44.558872" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_14">
+      <!-- -60 -->
+      <g transform="translate(30.835938 49.117466) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-19" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-ytick_8">
+     <g id="p7-54-cikinti-line2d_14">
+      <g>
+       <use xlink:href="#p7-54-cikinti-m71c12f0cd4" x="57.435313" y="15.903179" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-text_15">
+      <!-- -50 -->
+      <g transform="translate(30.835938 20.461773) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-18" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-text_16">
+     <!-- referans çıkıntısı (dBc) -->
+     <g transform="translate(16.318125 184.331094) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-cikinti-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-49" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-a9" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+M 2310 0 
+Q 2481 -194 2565 -358 
+Q 2650 -522 2650 -672 
+Q 2650 -950 2462 -1092 
+Q 2275 -1234 1906 -1234 
+Q 1763 -1234 1627 -1215 
+Q 1491 -1197 1356 -1159 
+L 1356 -750 
+Q 1463 -803 1578 -826 
+Q 1694 -850 1841 -850 
+Q 2025 -850 2119 -775 
+Q 2213 -700 2213 -556 
+Q 2213 -463 2145 -327 
+Q 2078 -191 1938 0 
+L 2310 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-25" d="M 1259 2228 
+L 1259 519 
+L 2272 519 
+Q 2781 519 3026 730 
+Q 3272 941 3272 1375 
+Q 3272 1813 3026 2020 
+Q 2781 2228 2272 2228 
+L 1259 2228 
+z
+M 1259 4147 
+L 1259 2741 
+L 2194 2741 
+Q 2656 2741 2882 2914 
+Q 3109 3088 3109 3444 
+Q 3109 3797 2882 3972 
+Q 2656 4147 2194 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2241 4666 
+Q 2963 4666 3353 4366 
+Q 3744 4066 3744 3513 
+Q 3744 3084 3544 2831 
+Q 3344 2578 2956 2516 
+Q 3422 2416 3680 2098 
+Q 3938 1781 3938 1306 
+Q 3938 681 3513 340 
+Q 3088 0 2303 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-55"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-48" transform="translate(38.90625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-49" transform="translate(100.4375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-48" transform="translate(135.640625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-55" transform="translate(197.171875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-44" transform="translate(238.28125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-51" transform="translate(299.5625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-56" transform="translate(362.9375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-3" transform="translate(415.03125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-a9" transform="translate(446.8125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-f3" transform="translate(501.796875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4e" transform="translate(529.578125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-f3" transform="translate(587.484375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-51" transform="translate(615.265625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-57" transform="translate(678.640625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-f3" transform="translate(717.84375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-56" transform="translate(745.625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-f3" transform="translate(797.71875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-3" transform="translate(825.5 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-b" transform="translate(857.28125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-47" transform="translate(896.296875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-25" transform="translate(959.78125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-46" transform="translate(1028.390625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-c" transform="translate(1083.375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-cikinti-line2d_15">
+    <path d="M 80.810241 119.088863 
+L 92.797385 116.47583 
+L 104.784528 113.862796 
+L 116.771671 111.249763 
+L 128.758814 108.636729 
+L 140.745957 106.023695 
+L 152.7331 103.410662 
+L 164.720243 100.797628 
+L 176.707386 98.184595 
+L 188.694529 95.571561 
+L 200.681672 92.958527 
+L 212.668815 90.345494 
+L 224.655958 87.73246 
+L 236.643101 85.119427 
+L 248.630244 82.506393 
+L 260.617387 79.89336 
+L 272.604531 77.280327 
+L 284.591674 74.667293 
+L 296.578817 72.05426 
+L 308.56596 69.441227 
+L 320.553103 66.828194 
+L 332.540246 64.215161 
+L 344.527389 61.602128 
+L 356.514532 58.989095 
+L 368.501675 56.376063 
+L 380.488818 53.76303 
+L 392.475961 51.149999 
+L 404.463104 48.536967 
+L 416.450247 45.923936 
+L 428.43739 43.310906 
+L 440.424533 40.697876 
+L 452.411677 38.084848 
+L 464.39882 35.471821 
+L 476.385963 32.858795 
+L 488.373106 30.245771 
+L 500.360249 27.632749 
+L 512.347392 25.01973 
+L 524.334535 22.406714 
+L 536.321678 19.793702 
+L 548.308821 17.180696 
+" clip-path="url(#p7-54-cikinti-p8d45efe483)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #888888; stroke-width: 2"/>
+   </g>
+   <g id="p7-54-cikinti-line2d_16">
+    <path d="M 80.810241 216.794616 
+L 92.797385 214.16788 
+L 104.784528 211.539636 
+L 116.771671 208.909719 
+L 128.758814 206.277946 
+L 140.745957 203.644116 
+L 152.7331 201.008004 
+L 164.720243 198.369363 
+L 176.707386 195.727917 
+L 188.694529 193.083365 
+L 200.681672 190.435371 
+L 212.668815 187.783564 
+L 224.655958 185.127537 
+L 236.643101 182.466837 
+L 248.630244 179.800967 
+L 260.617387 177.12938 
+L 272.604531 174.451473 
+L 284.591674 171.766583 
+L 296.578817 169.073981 
+L 308.56596 166.372869 
+L 320.553103 163.662371 
+L 332.540246 160.941531 
+L 344.527389 158.209301 
+L 356.514532 155.464544 
+L 368.501675 152.706019 
+L 380.488818 149.932379 
+L 392.475961 147.142169 
+L 404.463104 144.333814 
+L 416.450247 141.50562 
+L 428.43739 138.655771 
+L 440.424533 135.782323 
+L 452.411677 132.883208 
+L 464.39882 129.956234 
+L 476.385963 126.99909 
+L 488.373106 124.009353 
+L 500.360249 120.984495 
+L 512.347392 117.921902 
+L 524.334535 114.818885 
+L 536.321678 111.672707 
+L 548.308821 108.480604 
+" clip-path="url(#p7-54-cikinti-p8d45efe483)" style="fill: none; stroke: #2f62ff; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-cikinti-patch_3">
+    <path d="M 57.435313 226.775312 
+L 57.435313 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-cikinti-patch_4">
+    <path d="M 57.435312 226.775312 
+L 571.68375 226.775312 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-cikinti-legend_1">
+    <g id="p7-54-cikinti-line2d_17">
+     <path d="M 68.235313 22.918125 
+L 80.235313 22.918125 
+L 92.235313 22.918125 
+" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #888888; stroke-width: 2"/>
+    </g>
+    <g id="p7-54-cikinti-text_17">
+     <!-- yalnız kayma darbesi -->
+     <g transform="translate(101.835313 27.118125) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-cikinti-DejaVuSans-45" d="M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+M 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2969 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-5c"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-44" transform="translate(59.1875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4f" transform="translate(120.46875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-51" transform="translate(148.25 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-f3" transform="translate(211.625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-5d" transform="translate(239.40625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-3" transform="translate(291.890625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4e" transform="translate(323.671875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-44" transform="translate(379.828125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-5c" transform="translate(441.109375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-50" transform="translate(500.296875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-44" transform="translate(597.703125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-3" transform="translate(658.984375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-47" transform="translate(690.765625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-44" transform="translate(754.25 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-55" transform="translate(815.53125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-45" transform="translate(856.640625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-48" transform="translate(920.125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-56" transform="translate(981.65625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4c" transform="translate(1033.75 0)"/>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-line2d_18">
+     <path d="M 68.235313 40.919062 
+L 80.235313 40.919062 
+L 92.235313 40.919062 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.4; stroke-linecap: square"/>
+    </g>
+    <g id="p7-54-cikinti-text_18">
+     <!-- iki darbe birlikte -->
+     <g transform="translate(101.835313 45.119062) scale(0.12 -0.12)">
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4c"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4e" transform="translate(27.78125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4c" transform="translate(85.6875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-3" transform="translate(113.46875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-47" transform="translate(145.25 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-44" transform="translate(208.734375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-55" transform="translate(270.015625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-45" transform="translate(311.125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-48" transform="translate(374.609375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-3" transform="translate(436.140625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-45" transform="translate(467.921875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4c" transform="translate(531.40625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-55" transform="translate(559.1875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4f" transform="translate(600.296875 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4c" transform="translate(628.078125 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-4e" transform="translate(655.859375 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-57" transform="translate(713.765625 0)"/>
+      <use xlink:href="#p7-54-cikinti-DejaVuSans-48" transform="translate(752.96875 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7-54-cikinti-p8d45efe483">
+   <rect x="57.435313" y="7.2" width="514.248437" height="219.575312"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 2. 25 MHz referans, 250 ps örtüşme. Kesikli: yalnız kayma darbesi. Düz: ikisi birlikte.</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Uyumsuzluk</th>
+<th>Kayma</th>
+<th>Yalnız kayma darbesi</th>
+<th>İkisi birlikte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>%1</td>
+<td>2,5 ps</td>
+<td>−80 dBc</td>
+<td>−114 dBc</td>
+</tr>
+<tr>
+<td>%5</td>
+<td>12,5 ps</td>
+<td>−66 dBc</td>
+<td>−100 dBc</td>
+</tr>
+<tr>
+<td>%20</td>
+<td>50 ps</td>
+<td>−54 dBc</td>
+<td>−87 dBc</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Fark 34 dB. Dersteki formül güvenli tarafta kalan bir üst sınırdır; gerçek çıkıntı bu mekanizmada çok daha küçüktür.</p>
+<p><strong>2. Örtüşme iki kez sayılır.</strong> Kayma örtüşmeyle orantılı, artakalan da örtüşmeyle orantılıdır. Örtüşmeyi iki katına çıkarmak bu çıkıntıyı 12 dB yükseltir (−100'den −88 dBc'ye).</p>
+<p><strong>3. \(C_2\)'nin payı.</strong> Hesapta \(\lvert Z\rvert=1{,}34\) kΩ aldık; direnç tek başına 8,4 kΩ olurdu. İkinci sığaç bu tasarımda 16 dB kazandırıyor.</p>
+<p><strong>4. Sızıntı daha tehlikeli.</strong> Aynı döngüde yalnız 10 nA sızıntı −76 dBc verir. Sızıntının karşı darbesi bütün periyoda yayılır, bu yüzden götürme olmaz. Ölçülen çıkıntı büyükse önce sızıntıya ve <a href="p7-51.html">yük fazlasına</a> bakılır.</p>
+</blockquote>
+<h2 id="ozet">Özet</h2>
+<ul>
+<li>Uyumsuzluk kilitte faz kaymasına dönüşür: \(T_{kayma}=(\Delta I/I_{CP})T_{örtüşme}\).</li>
+<li>Çıkıntı \(K_{VCO}\), süzgeç empedansı ve net akım bileşeniyle orantılıdır.</li>
+<li>Eşit alanlı iki ters darbe düşük harmoniklerde birbirini büyük ölçüde götürür.</li>
+</ul>
+<h2 id="kendini-sina">Kendini sına</h2>
+<ol>
+<li>%4 uyumsuzluk, 500 ps örtüşme: kayma?
+   <em>Cevap:</em> 20 ps.</li>
+<li>\(I_{UP}&lt;I_{DN}\) ise hangi işaret önce gelir?
+   <em>Cevap:</em> UP; döngü eksik yükü önceden verir.</li>
+<li>\(K_{VCO}\)'yu yarıya indirmek çıkıntıyı?
+   <em>Cevap:</em> 6 dB düşürür (süzgeç aynı kalırsa).</li>
+<li>\(K_{VCO}=300\) MHz/V, \(\beta=10\) µV, \(f_R=25\) MHz: çıkıntı?
+   <em>Cevap:</em> \(20\log(3000/50\cdot10^6)=-84\) dBc.</li>
+<li>Statik uyumsuzluk hangi boyutla azalır?
+   <em>Cevap:</em> Transistör alanıyla; fark yaklaşık \(1/\sqrt{WL}\) ile azalır.</li>
+</ol></div>
+<div class="prose en"><h2 id="en-topic-of-the-lecture">Topic of the lecture</h2>
+<p>If the UP and DN currents are not equal, what does a locked PLL do, and how large is the <a href="p4-30.html">reference spur</a> at the output?</p>
+<h2 id="en-first-cut-the-tail">First, cut the tail</h2>
+<p>With <a href="p7-51.html">source switching</a> the nodes \(V_x\) and \(V_y\) were charged by drawing current from the output after the switch turned off. A small transistor is added to each node: the moment the switch opens it pulls \(V_x\) up and \(V_y\) down. The current source cuts off at once and the tail goes to this transistor, not to the output.</p>
+<h2 id="en-sources-of-mismatch">Sources of mismatch</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static</td>
+<td>Manufacturing differences: the replica, the middle branch and the pump are not identical</td>
+</tr>
+<tr>
+<td>Dependent on \(V_{ctrl}\)</td>
+<td>Channel-length modulation: the current changes with the drain voltage</td>
+</tr>
+<tr>
+<td>Dynamic</td>
+<td>PMOS and NMOS turn on and off in different times</td>
+</tr>
+</tbody>
+</table>
+<h2 id="en-what-does-the-loop-do">What does the loop do?</h2>
+<p>During the overlap \(\Delta I=I_{UP}-I_{DN}\) flows into the filter. In lock the net charge must be zero; for this the loop sets up a phase offset:</p>
+<p>$$I_{CP}\,T_{offset}=\Delta I\,T_{overlap}\quad\Rightarrow\quad T_{offset}=\frac{\Delta I}{I_{CP}}\,T_{overlap}$$</p>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 593.04375 391.68" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p7-54-dalga-en-figure_1">
+  <g id="p7-54-dalga-en-patch_1">
+   <path d="M 0 391.68 
+L 593.04375 391.68 
+L 593.04375 0 
+L 0 0 
+L 0 391.68 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p7-54-dalga-en-axes_1">
+   <g id="p7-54-dalga-en-patch_2">
+    <path d="M 57.437188 73.970353 
+L 585.84375 73.970353 
+L 585.84375 7.2 
+L 57.437188 7.2 
+L 57.437188 73.970353 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-dalga-en-matplotlib.axis_1">
+    <g id="p7-54-dalga-en-xtick_1">
+     <g id="p7-54-dalga-en-line2d_1">
+      <defs>
+       <path id="p7-54-dalga-en-m2270248af3" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="81.455668" y="73.970353" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_2">
+     <g id="p7-54-dalga-en-line2d_2">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="161.517268" y="73.970353" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_3">
+     <g id="p7-54-dalga-en-line2d_3">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="241.578868" y="73.970353" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_4">
+     <g id="p7-54-dalga-en-line2d_4">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="321.640469" y="73.970353" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_5">
+     <g id="p7-54-dalga-en-line2d_5">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="401.702069" y="73.970353" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_6">
+     <g id="p7-54-dalga-en-line2d_6">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="481.76367" y="73.970353" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_7">
+     <g id="p7-54-dalga-en-line2d_7">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="561.82527" y="73.970353" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-en-matplotlib.axis_2">
+    <g id="p7-54-dalga-en-text_1">
+     <!-- UP -->
+     <g transform="translate(50.554375 48.594239) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-en-DejaVuSans-38" d="M 556 4666 
+L 1191 4666 
+L 1191 1831 
+Q 1191 1081 1462 751 
+Q 1734 422 2344 422 
+Q 2950 422 3222 751 
+Q 3494 1081 3494 1831 
+L 3494 4666 
+L 4128 4666 
+L 4128 1753 
+Q 4128 841 3676 375 
+Q 3225 -91 2344 -91 
+Q 1459 -91 1007 375 
+Q 556 841 556 1753 
+L 556 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-33" d="M 1259 4147 
+L 1259 2394 
+L 2053 2394 
+Q 2494 2394 2734 2622 
+Q 2975 2850 2975 3272 
+Q 2975 3691 2734 3919 
+Q 2494 4147 2053 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2053 4666 
+Q 2838 4666 3239 4311 
+Q 3641 3956 3641 3272 
+Q 3641 2581 3239 2228 
+Q 2838 1875 2053 1875 
+L 1259 1875 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-38"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-33" transform="translate(73.1875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-en-line2d_8">
+    <path d="M 81.455668 66.816387 
+L 181.374147 66.816387 
+L 181.574384 19.123277 
+L 281.492863 19.123277 
+L 281.693101 66.816387 
+L 561.82527 66.816387 
+L 561.82527 66.816387 
+" clip-path="url(#p7-54-dalga-en-pa0dc06b5c0)" style="fill: none; stroke: #2f62ff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-patch_3">
+    <path d="M 57.437188 73.970353 
+L 57.437188 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-patch_4">
+    <path d="M 57.437187 73.970353 
+L 585.84375 73.970353 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-text_2">
+    <!-- overlap 250 ps -->
+    <g style="fill: #888888" transform="translate(186.836481 50.123799) scale(0.12 -0.12)">
+     <defs>
+      <path id="p7-54-dalga-en-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-59" d="M 191 3500 
+L 800 3500 
+L 1894 563 
+L 2988 3500 
+L 3597 3500 
+L 2284 0 
+L 1503 0 
+L 191 3500 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-3" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-52"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-59" transform="translate(61.1875 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-48" transform="translate(120.375 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-55" transform="translate(181.90625 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-4f" transform="translate(223.015625 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-44" transform="translate(250.796875 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-53" transform="translate(312.078125 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(375.5625 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-15" transform="translate(407.34375 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-18" transform="translate(470.96875 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(534.59375 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(598.21875 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-53" transform="translate(630 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-56" transform="translate(693.484375 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="p7-54-dalga-en-axes_2">
+   <g id="p7-54-dalga-en-patch_5">
+    <path d="M 57.437188 165.80659 
+L 585.84375 165.80659 
+L 585.84375 99.036236 
+L 57.437188 99.036236 
+L 57.437188 165.80659 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-dalga-en-matplotlib.axis_3">
+    <g id="p7-54-dalga-en-xtick_8">
+     <g id="p7-54-dalga-en-line2d_9">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="81.455668" y="165.80659" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_9">
+     <g id="p7-54-dalga-en-line2d_10">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="161.517268" y="165.80659" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_10">
+     <g id="p7-54-dalga-en-line2d_11">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="241.578868" y="165.80659" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_11">
+     <g id="p7-54-dalga-en-line2d_12">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="321.640469" y="165.80659" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_12">
+     <g id="p7-54-dalga-en-line2d_13">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="401.702069" y="165.80659" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_13">
+     <g id="p7-54-dalga-en-line2d_14">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="481.76367" y="165.80659" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_14">
+     <g id="p7-54-dalga-en-line2d_15">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="561.82527" y="165.80659" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-en-matplotlib.axis_4">
+    <g id="p7-54-dalga-en-text_3">
+     <!-- DN -->
+     <g transform="translate(50.554375 141.530163) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-en-DejaVuSans-27" d="M 1259 4147 
+L 1259 519 
+L 2022 519 
+Q 2988 519 3436 956 
+Q 3884 1394 3884 2338 
+Q 3884 3275 3436 3711 
+Q 2988 4147 2022 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 1925 4666 
+Q 3281 4666 3915 4102 
+Q 4550 3538 4550 2338 
+Q 4550 1131 3912 565 
+Q 3275 0 1925 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-31" d="M 628 4666 
+L 1478 4666 
+L 3547 763 
+L 3547 4666 
+L 4159 4666 
+L 4159 0 
+L 3309 0 
+L 1241 3903 
+L 1241 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-27"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-31" transform="translate(77 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-en-line2d_16">
+    <path d="M 81.455668 158.652623 
+L 161.350403 158.652623 
+L 161.550641 110.959514 
+L 281.492863 110.959514 
+L 281.693101 158.652623 
+L 561.82527 158.652623 
+L 561.82527 158.652623 
+" clip-path="url(#p7-54-dalga-en-p65b4fc68bb)" style="fill: none; stroke: #ff4a1c; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-patch_6">
+    <path d="M 57.437188 165.80659 
+L 57.437188 99.036236 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-patch_7">
+    <path d="M 57.437187 165.80659 
+L 585.84375 165.80659 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="p7-54-dalga-en-axes_3">
+   <g id="p7-54-dalga-en-patch_8">
+    <path d="M 57.437188 257.642826 
+L 585.84375 257.642826 
+L 585.84375 190.872473 
+L 57.437188 190.872473 
+L 57.437188 257.642826 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-dalga-en-matplotlib.axis_5">
+    <g id="p7-54-dalga-en-xtick_15">
+     <g id="p7-54-dalga-en-line2d_17">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="81.455668" y="257.642826" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_16">
+     <g id="p7-54-dalga-en-line2d_18">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="161.517268" y="257.642826" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_17">
+     <g id="p7-54-dalga-en-line2d_19">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="241.578868" y="257.642826" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_18">
+     <g id="p7-54-dalga-en-line2d_20">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="321.640469" y="257.642826" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_19">
+     <g id="p7-54-dalga-en-line2d_21">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="401.702069" y="257.642826" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_20">
+     <g id="p7-54-dalga-en-line2d_22">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="481.76367" y="257.642826" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_21">
+     <g id="p7-54-dalga-en-line2d_23">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="561.82527" y="257.642826" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-en-matplotlib.axis_6">
+    <g id="p7-54-dalga-en-ytick_1">
+     <g id="p7-54-dalga-en-line2d_24">
+      <defs>
+       <path id="p7-54-dalga-en-mde9827f03c" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p7-54-dalga-en-mde9827f03c" x="57.437188" y="254.60781" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_4">
+      <!-- -100 -->
+      <g transform="translate(23.202813 259.166404) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-dalga-en-DejaVuSans-10" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+        <path id="p7-54-dalga-en-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-ytick_2">
+     <g id="p7-54-dalga-en-line2d_25">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-mde9827f03c" x="57.437188" y="204.024209" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_5">
+      <!-- 0 -->
+      <g transform="translate(42.802188 208.582803) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-text_6">
+     <!-- $i_{CP}$ (µA) -->
+     <g transform="translate(16.32 246.097649) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-en-DejaVuSans-Oblique-4c" d="M 1172 4863 
+L 1747 4863 
+L 1606 4134 
+L 1031 4134 
+L 1172 4863 
+z
+M 909 3500 
+L 1484 3500 
+L 800 0 
+L 225 0 
+L 909 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-Oblique-26" d="M 4447 4306 
+L 4319 3641 
+Q 4019 3944 3683 4091 
+Q 3347 4238 2956 4238 
+Q 2422 4238 2017 3981 
+Q 1613 3725 1319 3200 
+Q 1131 2863 1032 2486 
+Q 934 2109 934 1728 
+Q 934 1091 1264 756 
+Q 1594 422 2222 422 
+Q 2656 422 3056 561 
+Q 3456 700 3834 978 
+L 3688 231 
+Q 3316 72 2936 -9 
+Q 2556 -91 2175 -91 
+Q 1278 -91 773 396 
+Q 269 884 269 1753 
+Q 269 2309 461 2846 
+Q 653 3384 1013 3828 
+Q 1394 4300 1883 4525 
+Q 2372 4750 3022 4750 
+Q 3422 4750 3780 4639 
+Q 4138 4528 4447 4306 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-Oblique-33" d="M 1081 4666 
+L 2541 4666 
+Q 3178 4666 3512 4369 
+Q 3847 4072 3847 3500 
+Q 3847 2731 3353 2303 
+Q 2859 1875 1966 1875 
+L 1172 1875 
+L 806 0 
+L 172 0 
+L 1081 4666 
+z
+M 1613 4147 
+L 1275 2394 
+L 2069 2394 
+Q 2606 2394 2893 2669 
+Q 3181 2944 3181 3456 
+Q 3181 3784 2986 3965 
+Q 2791 4147 2438 4147 
+L 1613 4147 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-77" d="M 544 -1331 
+L 544 3500 
+L 1119 3500 
+L 1119 1325 
+Q 1119 872 1334 640 
+Q 1550 409 1972 409 
+Q 2434 409 2667 671 
+Q 2900 934 2900 1459 
+L 2900 3500 
+L 3475 3500 
+L 3475 806 
+Q 3475 619 3529 530 
+Q 3584 441 3700 441 
+Q 3728 441 3778 458 
+Q 3828 475 3916 513 
+L 3916 50 
+Q 3788 -22 3673 -56 
+Q 3559 -91 3450 -91 
+Q 3234 -91 3106 31 
+Q 2978 153 2931 403 
+Q 2775 156 2548 32 
+Q 2322 -91 2016 -91 
+Q 1697 -91 1473 31 
+Q 1250 153 1119 397 
+L 1119 -1331 
+L 544 -1331 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-24" d="M 2188 4044 
+L 1331 1722 
+L 3047 1722 
+L 2188 4044 
+z
+M 1831 4666 
+L 2547 4666 
+L 4325 0 
+L 3669 0 
+L 3244 1197 
+L 1141 1197 
+L 716 0 
+L 50 0 
+L 1831 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-Oblique-4c" transform="translate(0 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-Oblique-26" transform="translate(27.783203 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-Oblique-33" transform="translate(76.660156 -14.984326) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(121.606445 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-b" transform="translate(153.393555 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-77" transform="translate(192.407227 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-24" transform="translate(256.030273 0.015625)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-c" transform="translate(324.438477 0.015625)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-en-line2d_26">
+    <path d="M 81.455668 204.024209 
+L 161.350403 204.024209 
+L 161.550641 254.60781 
+L 181.374147 254.60781 
+L 181.574384 193.907489 
+L 281.492863 193.907489 
+L 281.693101 204.024209 
+L 561.82527 204.024209 
+L 561.82527 204.024209 
+" clip-path="url(#p7-54-dalga-en-p8d396e59bd)" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-patch_9">
+    <path d="M 57.437188 257.642826 
+L 57.437188 190.872473 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-patch_10">
+    <path d="M 57.437187 257.642826 
+L 585.84375 257.642826 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-text_7">
+    <!-- offset 50 ps -->
+    <g style="fill: #ff4a1c" transform="translate(185.535748 239.43273) scale(0.12 -0.12)">
+     <defs>
+      <path id="p7-54-dalga-en-DejaVuSans-13ae" d="M 4531 4863 
+L 4531 4384 
+L 3981 4384 
+Q 3672 4384 3551 4259 
+Q 3431 4134 3431 3809 
+L 3431 3500 
+L 4378 3500 
+L 4378 3053 
+L 3431 3053 
+L 3431 0 
+L 2853 0 
+L 2853 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1394 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2853 3500 
+L 2853 3744 
+Q 2853 4328 3125 4595 
+Q 3397 4863 3988 4863 
+L 4531 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-52"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-13ae" transform="translate(61.1875 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-56" transform="translate(130.078125 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-48" transform="translate(182.171875 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-57" transform="translate(243.703125 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(282.90625 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-18" transform="translate(314.6875 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(378.3125 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(441.9375 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-53" transform="translate(473.71875 0)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-56" transform="translate(537.203125 0)"/>
+    </g>
+   </g>
+   <g id="p7-54-dalga-en-text_8">
+    <!-- $\Delta I$ = 20 µA -->
+    <g style="fill: #2f62ff" transform="translate(289.615829 191.378309) scale(0.12 -0.12)">
+     <defs>
+      <path id="p7-54-dalga-en-DejaVuSans-329" d="M 2188 4044 
+L 906 525 
+L 3472 525 
+L 2188 4044 
+z
+M 50 0 
+L 1831 4666 
+L 2547 4666 
+L 4325 0 
+L 50 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-Oblique-2c" d="M 1081 4666 
+L 1716 4666 
+L 806 0 
+L 172 0 
+L 1081 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="p7-54-dalga-en-DejaVuSans-20" d="M 678 2906 
+L 4684 2906 
+L 4684 2381 
+L 678 2381 
+L 678 2906 
+z
+M 678 1631 
+L 4684 1631 
+L 4684 1100 
+L 678 1100 
+L 678 1631 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-329" transform="translate(0 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-Oblique-2c" transform="translate(68.408203 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(97.900391 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-20" transform="translate(129.6875 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(213.476562 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-15" transform="translate(245.263672 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(308.886719 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(372.509766 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-77" transform="translate(404.296875 0.78125)"/>
+     <use xlink:href="#p7-54-dalga-en-DejaVuSans-24" transform="translate(467.919922 0.78125)"/>
+    </g>
+   </g>
+  </g>
+  <g id="p7-54-dalga-en-axes_4">
+   <g id="p7-54-dalga-en-patch_11">
+    <path d="M 57.437188 349.479062 
+L 585.84375 349.479062 
+L 585.84375 282.708709 
+L 57.437188 282.708709 
+L 57.437188 349.479062 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-dalga-en-matplotlib.axis_7">
+    <g id="p7-54-dalga-en-xtick_22">
+     <g id="p7-54-dalga-en-line2d_27">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="81.455668" y="349.479062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_9">
+      <!-- -200 -->
+      <g transform="translate(67.83848 365.59625) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-15" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_23">
+     <g id="p7-54-dalga-en-line2d_28">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="161.517268" y="349.479062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_10">
+      <!-- 0 -->
+      <g transform="translate(157.699768 365.59625) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_24">
+     <g id="p7-54-dalga-en-line2d_29">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="241.578868" y="349.479062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_11">
+      <!-- 200 -->
+      <g transform="translate(230.126368 365.59625) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-15"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_25">
+     <g id="p7-54-dalga-en-line2d_30">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="321.640469" y="349.479062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_12">
+      <!-- 400 -->
+      <g transform="translate(310.187969 365.59625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-dalga-en-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-17"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_26">
+     <g id="p7-54-dalga-en-line2d_31">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="401.702069" y="349.479062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_13">
+      <!-- 600 -->
+      <g transform="translate(390.249569 365.59625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-dalga-en-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-19"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_27">
+     <g id="p7-54-dalga-en-line2d_32">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="481.76367" y="349.479062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_14">
+      <!-- 800 -->
+      <g transform="translate(470.31117 365.59625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-dalga-en-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-1b"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-xtick_28">
+     <g id="p7-54-dalga-en-line2d_33">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-m2270248af3" x="561.82527" y="349.479062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_15">
+      <!-- 1000 -->
+      <g transform="translate(546.55527 365.59625) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-14"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13" transform="translate(190.875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-text_16">
+     <!-- time (ps) -->
+     <g transform="translate(294.561719 381.597188) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-en-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-57"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-4c" transform="translate(39.203125 0)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-50" transform="translate(66.984375 0)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-48" transform="translate(164.390625 0)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(225.921875 0)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-b" transform="translate(257.703125 0)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-53" transform="translate(296.71875 0)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-56" transform="translate(360.203125 0)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-c" transform="translate(412.296875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-en-matplotlib.axis_8">
+    <g id="p7-54-dalga-en-ytick_3">
+     <g id="p7-54-dalga-en-line2d_34">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-mde9827f03c" x="57.437188" y="343.19041" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_17">
+      <!-- -1 -->
+      <g transform="translate(38.472813 347.749004) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-ytick_4">
+     <g id="p7-54-dalga-en-line2d_35">
+      <g>
+       <use xlink:href="#p7-54-dalga-en-mde9827f03c" x="57.437188" y="286.011771" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-dalga-en-text_18">
+      <!-- 0 -->
+      <g transform="translate(42.802188 290.570365) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-dalga-en-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-dalga-en-text_19">
+     <!-- $V_{ctrl}$ (mV) -->
+     <g transform="translate(31.59 343.753886) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-dalga-en-DejaVuSans-Oblique-39" d="M 1319 0 
+L 500 4666 
+L 1119 4666 
+L 1797 653 
+L 4063 4666 
+L 4750 4666 
+L 2053 0 
+L 1319 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-Oblique-46" d="M 3431 3366 
+L 3316 2797 
+Q 3109 2947 2876 3022 
+Q 2644 3097 2394 3097 
+Q 2119 3097 1870 3000 
+Q 1622 2903 1453 2725 
+Q 1184 2453 1037 2087 
+Q 891 1722 891 1331 
+Q 891 859 1127 628 
+Q 1363 397 1844 397 
+Q 2081 397 2348 469 
+Q 2616 541 2906 684 
+L 2797 116 
+Q 2547 13 2283 -39 
+Q 2019 -91 1741 -91 
+Q 1044 -91 669 257 
+Q 294 606 294 1253 
+Q 294 1797 489 2255 
+Q 684 2713 1069 3078 
+Q 1331 3328 1684 3456 
+Q 2038 3584 2456 3584 
+Q 2700 3584 2940 3529 
+Q 3181 3475 3431 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-Oblique-57" d="M 2706 3500 
+L 2619 3053 
+L 1472 3053 
+L 1100 1153 
+Q 1081 1047 1072 975 
+Q 1063 903 1063 863 
+Q 1063 663 1183 572 
+Q 1303 481 1569 481 
+L 2150 481 
+L 2053 0 
+L 1503 0 
+Q 991 0 739 200 
+Q 488 400 488 806 
+Q 488 878 497 964 
+Q 506 1050 525 1153 
+L 897 3053 
+L 409 3053 
+L 500 3500 
+L 978 3500 
+L 1172 4494 
+L 1747 4494 
+L 1556 3500 
+L 2706 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-Oblique-55" d="M 2853 2969 
+Q 2766 3016 2653 3041 
+Q 2541 3066 2413 3066 
+Q 1953 3066 1609 2717 
+Q 1266 2369 1153 1784 
+L 800 0 
+L 225 0 
+L 909 3500 
+L 1484 3500 
+L 1375 2956 
+Q 1603 3259 1920 3421 
+Q 2238 3584 2597 3584 
+Q 2691 3584 2781 3573 
+Q 2872 3563 2963 3538 
+L 2853 2969 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-Oblique-4f" d="M 1172 4863 
+L 1747 4863 
+L 800 0 
+L 225 0 
+L 1172 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-dalga-en-DejaVuSans-39" d="M 1831 0 
+L 50 4666 
+L 709 4666 
+L 2188 738 
+L 3669 4666 
+L 4325 4666 
+L 2547 0 
+L 1831 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-Oblique-39" transform="translate(0 0.125)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-Oblique-46" transform="translate(68.408203 -14.874951) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-Oblique-57" transform="translate(106.894531 -14.874951) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-Oblique-55" transform="translate(134.34082 -14.874951) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-Oblique-4f" transform="translate(163.120117 -14.874951) scale(0.7)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-3" transform="translate(185.302734 0.125)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-b" transform="translate(217.089844 0.125)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-50" transform="translate(256.103516 0.125)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-39" transform="translate(353.515625 0.125)"/>
+      <use xlink:href="#p7-54-dalga-en-DejaVuSans-c" transform="translate(421.923828 0.125)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-dalga-en-line2d_36">
+    <path d="M 81.455668 286.011771 
+L 155.966178 285.970577 
+L 157.339643 286.016235 
+L 158.713109 286.089276 
+L 160.429941 285.827047 
+L 160.773307 285.922574 
+L 161.116674 286.152475 
+L 161.46004 286.544819 
+L 162.146773 287.857597 
+L 162.833506 289.779944 
+L 165.923804 299.352642 
+L 167.640636 304.626744 
+L 169.700834 310.855929 
+L 171.761032 317.165681 
+L 174.164597 324.352568 
+L 179.315093 340.079859 
+L 180.688559 344.440605 
+L 181.375292 345.85541 
+L 181.718658 346.252596 
+L 182.062025 346.441188 
+L 182.405391 346.444046 
+L 183.092124 346.052926 
+L 184.808956 344.684521 
+L 187.555887 343.131301 
+L 189.272719 342.042975 
+L 191.332918 340.826104 
+L 193.736482 339.345556 
+L 196.483414 337.641451 
+L 247.645008 306.448547 
+L 265.156695 295.784635 
+L 279.234718 287.232547 
+L 280.95155 286.16925 
+L 281.981649 285.815191 
+L 283.011748 285.743725 
+L 286.788779 285.770394 
+L 301.553534 285.784399 
+L 327.306014 285.783992 
+L 415.551181 285.786482 
+L 561.82527 285.789897 
+L 561.82527 285.789897 
+" clip-path="url(#p7-54-dalga-en-pc5dd4fd9c4)" style="fill: none; stroke: #2f62ff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-patch_12">
+    <path d="M 57.437188 349.479062 
+L 57.437188 282.708709 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-dalga-en-patch_13">
+    <path d="M 57.437187 349.479062 
+L 585.84375 349.479062 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7-54-dalga-en-pa0dc06b5c0">
+   <rect x="57.437188" y="7.2" width="528.406562" height="66.770353"/>
+  </clipPath>
+  <clipPath id="p7-54-dalga-en-p65b4fc68bb">
+   <rect x="57.437188" y="99.036236" width="528.406562" height="66.770353"/>
+  </clipPath>
+  <clipPath id="p7-54-dalga-en-p8d396e59bd">
+   <rect x="57.437188" y="190.872473" width="528.406562" height="66.770353"/>
+  </clipPath>
+  <clipPath id="p7-54-dalga-en-pc5dd4fd9c4">
+   <rect x="57.437188" y="282.708709" width="528.406562" height="66.770353"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 1. One cycle with 20% mismatch. DN comes early, then the difference flows during the overlap.</figcaption></figure>
+
+<h2 id="en-the-spur">The spur</h2>
+<p>A ripple of amplitude \(\beta\) at \(m\omega_R\) on \(V_{ctrl}\) modulates the VCO. For small deviation two lines appear on both sides of the carrier with the ratio</p>
+<p>$$\frac{A_{spur}}{A_{carrier}}=\frac{K_{VCO}\,\beta}{2m\omega_R}$$</p>
+<p>In the lecture \(\beta\) is calculated only from the tall, short pulse: height \(I_{CP}R\), duration \(T_{offset}\).</p>
+<p>$$\beta=\frac{2I_{CP}R}{T_R\,m\omega_R}\sin(m\omega_RT_{offset})\approx2I_{CP}R\,\frac{T_{offset}}{T_R}$$</p>
+<h2 id="en-our-own-notes">Our own notes</h2>
+<blockquote>
+<p><strong>1. The second pulse cannot be dropped.</strong> The short pulse is tall, but the low one is long and <strong>their areas are equal</strong>; the loop makes sure of it. Since the pulses are very short compared with the period, what matters for the first harmonics is the area, and the two almost cancel. What remains is:</p>
+<p>$$\beta\approx2I_{CP}\lvert Z\rvert\frac{T_{offset}}{T_R}\cdot\frac{m\omega_R(T_{offset}+T_{overlap})}{2}$$</p>
+</blockquote>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 578.88375 269.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p7-54-cikinti-en-figure_1">
+  <g id="p7-54-cikinti-en-patch_1">
+   <path d="M -0 269.28 
+L 578.88375 269.28 
+L 578.88375 0 
+L -0 0 
+L -0 269.28 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p7-54-cikinti-en-axes_1">
+   <g id="p7-54-cikinti-en-patch_2">
+    <path d="M 57.435313 227.079062 
+L 571.68375 227.079062 
+L 571.68375 7.2 
+L 57.435313 7.2 
+L 57.435313 227.079062 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p7-54-cikinti-en-matplotlib.axis_1">
+    <g id="p7-54-cikinti-en-xtick_1">
+     <g id="p7-54-cikinti-en-line2d_1">
+      <defs>
+       <path id="p7-54-cikinti-en-m05f3e97e26" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-m05f3e97e26" x="80.810241" y="227.079062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_1">
+      <!-- 0.5 -->
+      <g transform="translate(71.268366 243.19625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-en-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+        <path id="p7-54-cikinti-en-DejaVuSans-11" d="M 684 794 
+L 1344 794 
+L 1344 0 
+L 684 0 
+L 684 794 
+z
+" transform="scale(0.015625)"/>
+        <path id="p7-54-cikinti-en-DejaVuSans-18" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-18" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-xtick_2">
+     <g id="p7-54-cikinti-en-line2d_2">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-m05f3e97e26" x="159.954856" y="227.079062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_2">
+      <!-- 1 -->
+      <g transform="translate(156.137356 243.19625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-en-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-14"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-xtick_3">
+     <g id="p7-54-cikinti-en-line2d_3">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-m05f3e97e26" x="239.099471" y="227.079062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_3">
+      <!-- 2 -->
+      <g transform="translate(235.281971 243.19625) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-en-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-15"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-xtick_4">
+     <g id="p7-54-cikinti-en-line2d_4">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-m05f3e97e26" x="343.72296" y="227.079062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_4">
+      <!-- 5 -->
+      <g transform="translate(339.90546 243.19625) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-18"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-xtick_5">
+     <g id="p7-54-cikinti-en-line2d_5">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-m05f3e97e26" x="422.867575" y="227.079062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_5">
+      <!-- 10 -->
+      <g transform="translate(415.232575 243.19625) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-14"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-xtick_6">
+     <g id="p7-54-cikinti-en-line2d_6">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-m05f3e97e26" x="502.012189" y="227.079062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_6">
+      <!-- 20 -->
+      <g transform="translate(494.377189 243.19625) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-15"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-text_7">
+     <!-- current mismatch (%) -->
+     <g transform="translate(249.107031 259.197187) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-cikinti-en-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-4b" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-8" d="M 4653 2053 
+Q 4381 2053 4226 1822 
+Q 4072 1591 4072 1178 
+Q 4072 772 4226 539 
+Q 4381 306 4653 306 
+Q 4919 306 5073 539 
+Q 5228 772 5228 1178 
+Q 5228 1588 5073 1820 
+Q 4919 2053 4653 2053 
+z
+M 4653 2450 
+Q 5147 2450 5437 2106 
+Q 5728 1763 5728 1178 
+Q 5728 594 5436 251 
+Q 5144 -91 4653 -91 
+Q 4153 -91 3862 251 
+Q 3572 594 3572 1178 
+Q 3572 1766 3864 2108 
+Q 4156 2450 4653 2450 
+z
+M 1428 4353 
+Q 1159 4353 1004 4120 
+Q 850 3888 850 3481 
+Q 850 3069 1003 2837 
+Q 1156 2606 1428 2606 
+Q 1700 2606 1854 2837 
+Q 2009 3069 2009 3481 
+Q 2009 3884 1853 4118 
+Q 1697 4353 1428 4353 
+z
+M 4250 4750 
+L 4750 4750 
+L 1831 -91 
+L 1331 -91 
+L 4250 4750 
+z
+M 1428 4750 
+Q 1922 4750 2215 4408 
+Q 2509 4066 2509 3481 
+Q 2509 2891 2217 2550 
+Q 1925 2209 1428 2209 
+Q 931 2209 642 2551 
+Q 353 2894 353 3481 
+Q 353 4063 643 4406 
+Q 934 4750 1428 4750 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-46"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-58" transform="translate(54.984375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-55" transform="translate(118.359375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-55" transform="translate(157.71875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-48" transform="translate(196.625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-51" transform="translate(258.15625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-57" transform="translate(321.53125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-3" transform="translate(360.734375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-50" transform="translate(392.515625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-4c" transform="translate(489.921875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-56" transform="translate(517.703125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-50" transform="translate(569.796875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-44" transform="translate(667.203125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-57" transform="translate(728.484375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-46" transform="translate(767.6875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-4b" transform="translate(822.671875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-3" transform="translate(886.046875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-b" transform="translate(917.828125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-8" transform="translate(956.84375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-c" transform="translate(1051.859375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-cikinti-en-matplotlib.axis_2">
+    <g id="p7-54-cikinti-en-ytick_1">
+     <g id="p7-54-cikinti-en-line2d_7">
+      <defs>
+       <path id="p7-54-cikinti-en-mf95dc05688" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-mf95dc05688" x="57.435313" y="216.782554" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_8">
+      <!-- -120 -->
+      <g transform="translate(23.200938 221.341147) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-en-DejaVuSans-10" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-15" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-ytick_2">
+     <g id="p7-54-cikinti-en-line2d_8">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-mf95dc05688" x="57.435313" y="188.08722" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_9">
+      <!-- -110 -->
+      <g transform="translate(23.200938 192.645814) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-14" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-ytick_3">
+     <g id="p7-54-cikinti-en-line2d_9">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-mf95dc05688" x="57.435313" y="159.391887" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_10">
+      <!-- -100 -->
+      <g transform="translate(23.200938 163.95048) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-ytick_4">
+     <g id="p7-54-cikinti-en-line2d_10">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-mf95dc05688" x="57.435313" y="130.696553" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_11">
+      <!-- -90 -->
+      <g transform="translate(30.835938 135.255147) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-en-DejaVuSans-1c" d="M 703 97 
+L 703 672 
+Q 941 559 1184 500 
+Q 1428 441 1663 441 
+Q 2288 441 2617 861 
+Q 2947 1281 2994 2138 
+Q 2813 1869 2534 1725 
+Q 2256 1581 1919 1581 
+Q 1219 1581 811 2004 
+Q 403 2428 403 3163 
+Q 403 3881 828 4315 
+Q 1253 4750 1959 4750 
+Q 2769 4750 3195 4129 
+Q 3622 3509 3622 2328 
+Q 3622 1225 3098 567 
+Q 2575 -91 1691 -91 
+Q 1453 -91 1209 -44 
+Q 966 3 703 97 
+z
+M 1959 2075 
+Q 2384 2075 2632 2365 
+Q 2881 2656 2881 3163 
+Q 2881 3666 2632 3958 
+Q 2384 4250 1959 4250 
+Q 1534 4250 1286 3958 
+Q 1038 3666 1038 3163 
+Q 1038 2656 1286 2365 
+Q 1534 2075 1959 2075 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-1c" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-ytick_5">
+     <g id="p7-54-cikinti-en-line2d_11">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-mf95dc05688" x="57.435313" y="102.00122" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_12">
+      <!-- -80 -->
+      <g transform="translate(30.835938 106.559813) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-en-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-1b" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-ytick_6">
+     <g id="p7-54-cikinti-en-line2d_12">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-mf95dc05688" x="57.435313" y="73.305886" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_13">
+      <!-- -70 -->
+      <g transform="translate(30.835938 77.86448) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-en-DejaVuSans-1a" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-1a" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-ytick_7">
+     <g id="p7-54-cikinti-en-line2d_13">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-mf95dc05688" x="57.435313" y="44.610553" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_14">
+      <!-- -60 -->
+      <g transform="translate(30.835938 49.169146) scale(0.12 -0.12)">
+       <defs>
+        <path id="p7-54-cikinti-en-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-19" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-ytick_8">
+     <g id="p7-54-cikinti-en-line2d_14">
+      <g>
+       <use xlink:href="#p7-54-cikinti-en-mf95dc05688" x="57.435313" y="15.915219" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p7-54-cikinti-en-text_15">
+      <!-- -50 -->
+      <g transform="translate(30.835938 20.473813) scale(0.12 -0.12)">
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-10"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-18" transform="translate(36.078125 0)"/>
+       <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-text_16">
+     <!-- reference spur (dBc) -->
+     <g transform="translate(16.318125 178.713594) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-cikinti-en-DejaVuSans-49" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-25" d="M 1259 2228 
+L 1259 519 
+L 2272 519 
+Q 2781 519 3026 730 
+Q 3272 941 3272 1375 
+Q 3272 1813 3026 2020 
+Q 2781 2228 2272 2228 
+L 1259 2228 
+z
+M 1259 4147 
+L 1259 2741 
+L 2194 2741 
+Q 2656 2741 2882 2914 
+Q 3109 3088 3109 3444 
+Q 3109 3797 2882 3972 
+Q 2656 4147 2194 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2241 4666 
+Q 2963 4666 3353 4366 
+Q 3744 4066 3744 3513 
+Q 3744 3084 3544 2831 
+Q 3344 2578 2956 2516 
+Q 3422 2416 3680 2098 
+Q 3938 1781 3938 1306 
+Q 3938 681 3513 340 
+Q 3088 0 2303 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-55"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-48" transform="translate(38.90625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-49" transform="translate(100.4375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-48" transform="translate(135.640625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-55" transform="translate(197.171875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-48" transform="translate(236.078125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-51" transform="translate(297.609375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-46" transform="translate(360.984375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-48" transform="translate(415.96875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-3" transform="translate(477.5 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-56" transform="translate(509.28125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-53" transform="translate(561.375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-58" transform="translate(624.859375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-55" transform="translate(688.234375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-3" transform="translate(729.34375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-b" transform="translate(761.125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-47" transform="translate(800.140625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-25" transform="translate(863.625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-46" transform="translate(932.234375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-c" transform="translate(987.21875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="p7-54-cikinti-en-line2d_15">
+    <path d="M 80.810241 119.243645 
+L 92.797385 116.626997 
+L 104.784528 114.010348 
+L 116.771671 111.3937 
+L 128.758814 108.777052 
+L 140.745957 106.160403 
+L 152.7331 103.543755 
+L 164.720243 100.927107 
+L 176.707386 98.310458 
+L 188.694529 95.69381 
+L 200.681672 93.077162 
+L 212.668815 90.460513 
+L 224.655958 87.843865 
+L 236.643101 85.227217 
+L 248.630244 82.610569 
+L 260.617387 79.99392 
+L 272.604531 77.377272 
+L 284.591674 74.760624 
+L 296.578817 72.143976 
+L 308.56596 69.527328 
+L 320.553103 66.91068 
+L 332.540246 64.294033 
+L 344.527389 61.677385 
+L 356.514532 59.060738 
+L 368.501675 56.44409 
+L 380.488818 53.827443 
+L 392.475961 51.210797 
+L 404.463104 48.594151 
+L 416.450247 45.977505 
+L 428.43739 43.36086 
+L 440.424533 40.744216 
+L 452.411677 38.127573 
+L 464.39882 35.51093 
+L 476.385963 32.89429 
+L 488.373106 30.277651 
+L 500.360249 27.661014 
+L 512.347392 25.044381 
+L 524.334535 22.42775 
+L 536.321678 19.811124 
+L 548.308821 17.194503 
+" clip-path="url(#p7-54-cikinti-en-p60a63546d2)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #888888; stroke-width: 2"/>
+   </g>
+   <g id="p7-54-cikinti-en-line2d_16">
+    <path d="M 80.810241 217.08456 
+L 92.797385 214.45419 
+L 104.784528 211.82231 
+L 116.771671 209.188754 
+L 128.758814 206.553341 
+L 140.745957 203.915867 
+L 152.7331 201.276109 
+L 164.720243 198.633817 
+L 176.707386 195.988718 
+L 188.694529 193.340507 
+L 200.681672 190.68885 
+L 212.668815 188.033375 
+L 224.655958 185.373673 
+L 236.643101 182.709292 
+L 248.630244 180.039735 
+L 260.617387 177.364453 
+L 272.604531 174.682841 
+L 284.591674 171.994237 
+L 296.578817 169.29791 
+L 308.56596 166.593061 
+L 320.553103 163.878814 
+L 332.540246 161.154209 
+L 344.527389 158.4182 
+L 356.514532 155.669646 
+L 368.501675 152.907305 
+L 380.488818 150.129828 
+L 392.475961 147.335758 
+L 404.463104 144.523518 
+L 416.450247 141.691412 
+L 428.43739 138.83762 
+L 440.424533 135.960197 
+L 452.411677 133.057072 
+L 464.39882 130.126049 
+L 476.385963 127.164815 
+L 488.373106 124.170941 
+L 500.360249 121.141899 
+L 512.347392 118.075069 
+L 524.334535 114.96776 
+L 536.321678 111.81723 
+L 548.308821 108.620711 
+" clip-path="url(#p7-54-cikinti-en-p60a63546d2)" style="fill: none; stroke: #2f62ff; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-cikinti-en-patch_3">
+    <path d="M 57.435313 227.079062 
+L 57.435313 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-cikinti-en-patch_4">
+    <path d="M 57.435312 227.079062 
+L 571.68375 227.079062 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p7-54-cikinti-en-legend_1">
+    <g id="p7-54-cikinti-en-line2d_17">
+     <path d="M 68.235313 22.918125 
+L 80.235313 22.918125 
+L 92.235313 22.918125 
+" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #888888; stroke-width: 2"/>
+    </g>
+    <g id="p7-54-cikinti-en-text_17">
+     <!-- offset pulse only -->
+     <g transform="translate(101.835313 27.118125) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-cikinti-en-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-13ae" d="M 4531 4863 
+L 4531 4384 
+L 3981 4384 
+Q 3672 4384 3551 4259 
+Q 3431 4134 3431 3809 
+L 3431 3500 
+L 4378 3500 
+L 4378 3053 
+L 3431 3053 
+L 3431 0 
+L 2853 0 
+L 2853 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1394 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2853 3500 
+L 2853 3744 
+Q 2853 4328 3125 4595 
+Q 3397 4863 3988 4863 
+L 4531 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="p7-54-cikinti-en-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-52"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-13ae" transform="translate(61.1875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-56" transform="translate(130.078125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-48" transform="translate(182.171875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-57" transform="translate(243.703125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-3" transform="translate(282.90625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-53" transform="translate(314.6875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-58" transform="translate(378.171875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-4f" transform="translate(441.546875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-56" transform="translate(469.328125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-48" transform="translate(521.421875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-3" transform="translate(582.953125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-52" transform="translate(614.734375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-51" transform="translate(675.921875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-4f" transform="translate(739.296875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-5c" transform="translate(767.078125 0)"/>
+     </g>
+    </g>
+    <g id="p7-54-cikinti-en-line2d_18">
+     <path d="M 68.235313 40.919063 
+L 80.235313 40.919063 
+L 92.235313 40.919063 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.4; stroke-linecap: square"/>
+    </g>
+    <g id="p7-54-cikinti-en-text_18">
+     <!-- both pulses -->
+     <g transform="translate(101.835313 45.119063) scale(0.12 -0.12)">
+      <defs>
+       <path id="p7-54-cikinti-en-DejaVuSans-45" d="M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+M 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2969 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-45"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-52" transform="translate(63.484375 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-57" transform="translate(124.671875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-4b" transform="translate(163.875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-3" transform="translate(227.25 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-53" transform="translate(259.03125 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-58" transform="translate(322.515625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-4f" transform="translate(385.890625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-56" transform="translate(413.671875 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-48" transform="translate(465.765625 0)"/>
+      <use xlink:href="#p7-54-cikinti-en-DejaVuSans-56" transform="translate(527.296875 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7-54-cikinti-en-p60a63546d2">
+   <rect x="57.435313" y="7.2" width="514.248437" height="219.879062"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 2. 25 MHz reference, 250 ps overlap. Dashed: the offset pulse only. Solid: both together.</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Mismatch</th>
+<th>Offset</th>
+<th>Offset pulse only</th>
+<th>Both together</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1%</td>
+<td>2.5 ps</td>
+<td>−80 dBc</td>
+<td>−114 dBc</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>12.5 ps</td>
+<td>−66 dBc</td>
+<td>−100 dBc</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>50 ps</td>
+<td>−54 dBc</td>
+<td>−87 dBc</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The difference is 34 dB. The formula in the lecture is an upper bound on the safe side; the real spur from this mechanism is much smaller.</p>
+<p><strong>2. The overlap counts twice.</strong> The offset is proportional to the overlap, and so is the remainder. Doubling the overlap raises this spur by 12 dB (from −100 to −88 dBc).</p>
+<p><strong>3. The share of \(C_2\).</strong> We used \(\lvert Z\rvert=1.34\) kΩ; the resistor alone would be 8.4 kΩ. The second capacitor gains 16 dB in this design.</p>
+<p><strong>4. Leakage is more dangerous.</strong> In the same loop only 10 nA of leakage gives −76 dBc. The opposing pulse of the leakage is spread over the whole period, so there is no cancellation. If the measured spur is large, look first at leakage and at <a href="p7-51.html">excess charge</a>.</p>
+</blockquote>
+<h2 id="en-summary">Summary</h2>
+<ul>
+<li>In lock, mismatch turns into a phase offset: \(T_{offset}=(\Delta I/I_{CP})T_{overlap}\).</li>
+<li>The spur is proportional to \(K_{VCO}\), the filter impedance and the net current component.</li>
+<li>Two opposite pulses of equal area largely cancel at low harmonics.</li>
+</ul>
+<h2 id="en-test-yourself">Test yourself</h2>
+<ol>
+<li>4% mismatch, 500 ps overlap: the offset?
+   <em>Answer:</em> 20 ps.</li>
+<li>If \(I_{UP}&lt;I_{DN}\), which signal comes first?
+   <em>Answer:</em> UP; the loop gives the missing charge in advance.</li>
+<li>Halving \(K_{VCO}\) changes the spur by?
+   <em>Answer:</em> 6 dB lower (if the filter stays the same).</li>
+<li>\(K_{VCO}=300\) MHz/V, \(\beta=10\) µV, \(f_R=25\) MHz: the spur?
+   <em>Answer:</em> \(20\log(3000/50\cdot10^6)=-84\) dBc.</li>
+<li>Which dimension reduces static mismatch?
+   <em>Answer:</em> Transistor area; the difference falls roughly as \(1/\sqrt{WL}\).</li>
+</ol></div>
+<p class="meta credit"><span class="tr">Bu notlar Prof. Saurabh Saxena'nın (IIT Madras) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.</span><span class="en">These are my own study notes written while watching Prof. Saurabh Saxena's (IIT Madras) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video.</span></p>
+<div class="post-nav"><a href="p7-53.html">← <span class="tr">Devre Düzeyinde Yük Pompası, Bölüm III: Kapıdan Anahtarlama</span><span class="en">Circuit-Level Charge Pump, Part III: Gate Switching</span></a><a href="p7-55.html"><span class="tr">Devre Düzeyinde Yük Pompası, Bölüm V: Geçiş Süresi Farkı</span><span class="en">Circuit-Level Charge Pump, Part V: Transition-Time Difference</span> →</a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
