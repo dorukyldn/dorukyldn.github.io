@@ -1,0 +1,8 @@
+from k6_52 import *
+
+if __name__ == '__main__':
+    t = np.linspace(0, 2, 500); J = np.sqrt(15); fig, a = plt.subplots(figsize=(8, 3.9)); a.plot(t, np.sin(np.pi*t/2)**2, color=COB, lw=2.4, label=T('denetim 1: hedef döner', 'control 1: target flips')); G = np.sqrt(1 + J**2); y = np.sin(np.pi*G*t/2)**2/G**2; a.plot(t, y, color=ACC, lw=2.2, label=T('denetim 0: hedef yerinde kalır', 'control 0: target stays')); a.axvline(1, color=GR, lw=1.1, ls='--'); a.text(1.03, .52, T('CNOT anı', 'CNOT moment'), fontsize=10.5); fmt(a); a.set_ylim(0, 1.3); a.set_xlabel(T('darbe süresi / π darbesi süresi', 'pulse duration / π-pulse duration')); a.set_ylabel(T('hedefin dönme olasılığı', 'flip probability of target')); a.legend(frameon=False, fontsize=10.5, ncol=2, loc='upper center'); out(fig, 'k6-53-cnot'); print('en büyük', y.max())
+    N = 4.**np.arange(1, 11); fig, a = plt.subplots(figsize=(8, 4))
+    for v, c, l in ((5*N, ACC, T('kübit başına 5 hat', '5 lines per qubit')), (4*np.sqrt(N), COB, T('satır–sütun (√N ile)', 'row–column (as √N)')), (4*np.log2(N), MOR, T('kodlu seçici (log N ile)', 'coded multiplexer (as log N)'))): a.loglog(N, v, 'o-', color=c, lw=2.2, ms=4, label=l); print(l, dict(zip(N[[0, 4, 9]], v[[0, 4, 9]])))
+    fmt(a); a.set_xticks([10, 1e3, 1e5]); a.set_xticklabels(['10', '10³', '10⁵']); a.set_yticks([10, 1e3, 1e5]); a.set_yticklabels(['10', '10³', '10⁵']); a.minorticks_off(); a.set_xlabel(T('kübit sayısı', 'number of qubits')); a.set_ylabel(T('hat sayısı', 'number of lines')); a.legend(frameon=False, fontsize=10.5); out(fig, 'k6-53-hat')
+    print('Zeeman 1 T GHz', 28.02, 'K', h6*28.02e9/kb, 'RC 100k 500p', 1/(2*np.pi*1e5*5e-10), '100k 1p', 1/(2*np.pi*1e5*1e-12))
