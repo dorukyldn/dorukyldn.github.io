@@ -1,0 +1,12 @@
+"""K3-20 şekilleri: düz bant diyagramı, eşiğin bileşenleri, aşma gerilimi ile hareketlilik yarışı."""
+from k3_19 import *
+
+if __name__ == '__main__':
+    NA = 1e17; fig, ax = plt.subplots(1, 2, figsize=(9.4, 4.1), sharey=True)
+    for a, t in zip(ax, (298, 4.2)):
+        Eg = aralik(t); kt = k*t/q; n1 = np.log(nler(t)[1]/4) - .045/kt; fr = iyon(NA, t) if t > 20 else 0.; ef = kt*np.log(nler(t)[1]/(NA*fr)) if fr else .0225 + kt/2*np.log(4*NA/nler(t)[1]*1)*-1; a.plot([0, 10], [Eg, Eg], color=ACC, lw=2.4); a.plot([0, 10], [0, 0], color=COB, lw=2.4); a.plot([0, 10], [Eg/2]*2, color=GR, lw=1, ls=':'); a.plot([0, 10], [ef, ef], color=BK, lw=1.4, ls='--')
+        for x in np.linspace(.6, 9.4, 9): a.plot(x, .045, 'o', ms=6, mfc=MOR if t > 20 else 'none', mec=MOR)
+        a.text(10.2, Eg - .02, '$E_C$'); a.text(10.2, -.05, '$E_V$'); a.text(10.2, Eg/2 - .02, '$E_i$', color=GR); a.text(10.2, ef + (.0 if t > 20 else .06), '$E_F$'); a.set_xlim(0, 11.4); a.set_ylim(-.12, 1.3); a.set_title(dec(t) + ' K'); a.axis('off'); print(t, 'Eg', Eg, 'EF-EV', ef, 'iyon', fr, 'phiF', Eg/2 - ef)
+    ax[0].text(5, .28, T('alıcılar dolu (iyonlaşmış)', 'acceptors filled (ionised)'), ha='center', fontsize=10.5); ax[1].text(5, .16, T('alıcılar boş (nötr)', 'acceptors empty (neutral)'), ha='center', fontsize=10.5); out(fig, 'k3-20-duzbant')
+    fig, ax = plt.subplots(1, 2, figsize=(9.8, 4)); a = ax[0]; t = np.linspace(4.2, 300, 200); E = [esik(1e18, x) for x in t]; V = np.array([sum(e) for e in E]); a.plot(t, (V - V[-1])*1e3, color=ACC, lw=2.4, label=T('toplam', 'total')); g = np.array([(aralik(x) - aralik(300))/2 for x in t]); a.plot(t, g*1e3, color=COB, lw=1.7, ls='--', label=T('yalnız bant aralığı', 'band gap only')); a.set_xlabel(T('sıcaklık (K)', 'temperature (K)')); a.set_ylabel('$\\Delta V_{TN}$ (mV)'); a.legend(frameon=False); fmt(a); print('dVT', V[0] - V[-1], 'gap/2', g[0])
+    a = ax[1]; v = np.linspace(.3, 1.2, 300); i3 = np.clip(v - .4, 0, None)**2; i4 = 2*np.clip(v - .5, 0, None)**2; r = i3.max(); a.plot(v, i3/r, color=ACC, lw=2.3, label='300 K'); a.plot(v, i4/r, color=COB, lw=2.3, label=dec(4.2) + ' K'); z = (np.sqrt(2)*.5 - .4)/(np.sqrt(2) - 1); a.axvline(z, color=GR, lw=.9, ls=':'); a.text(z - .02, 1.2, dec(round(z, 2)) + ' V', ha='right'); a.set_xlabel('$V_{GS}=V_{DD}$ (V)'); a.set_ylabel(T('akım (göreli)', 'current (relative)')); a.legend(frameon=False); fmt(a); out(fig, 'k3-20-yaris'); print('kesişme', z, [(x, 2*(x - .5)**2/(x - .4)**2) for x in (.6, .7, .8, .9, 1.1)])
