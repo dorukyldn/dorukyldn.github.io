@@ -1,0 +1,8 @@
+from k6_55 import *
+
+if __name__ == '__main__':
+    f = np.geomspace(1e8, 1e13, 500); fig, a = plt.subplots(figsize=(8, 4.2))
+    for t, c, l in ((300, ACC, '300 K'), (4.2, MOR, T('4,2 K', '4.2 K')), (.02, COB, '20 mK')): x = h6*f/(2*kb*t); y = h6*f/2/np.tanh(x)/kb; a.loglog(f, y, color=c, lw=2.3, label=l); print(l, 'kT/h GHz', kb*t/h6/1e9)
+    a.loglog(f, h6*f/2/kb, color=GR, lw=1.3, ls='--', label=T('kuantum tabanı hf/2', 'quantum floor hf/2')); fmt(a); a.set_xticks([1e8, 1e9, 1e10, 1e11, 1e12, 1e13]); a.set_xticklabels(['100 MHz', '1 GHz', '10 GHz', '100 GHz', '1 THz', '10 THz']); a.set_yticks([.01, 1, 100]); a.set_yticklabels([dec(.01), '1', '100']); a.set_xlabel(T('frekans', 'frequency')); a.set_ylabel(T('gürültü sıcaklığı eşdeğeri (K)', 'equivalent noise temperature (K)')); a.legend(frameon=False, fontsize=10.5, loc='lower right'); out(fig, 'k6-56-gurultu')
+    N = np.geomspace(1, 1e6, 50); fig, a = plt.subplots(figsize=(8, 3.9)); a.loglog(N, 1/np.sqrt(N), color=ACC, lw=2.4, label=T('bağımsız algılayıcılar: $1/\\sqrt{N}$', 'independent sensors: $1/\\sqrt{N}$')); a.loglog(N, 1/N, color=COB, lw=2.4, label=T('dolanık algılayıcılar: $1/N$', 'entangled sensors: $1/N$')); fmt(a); a.set_xticks([1, 100, 1e4, 1e6]); a.set_xticklabels(['1', '100', '10⁴', '10⁶']); a.set_yticks([1, 1e-2, 1e-4, 1e-6]); a.set_yticklabels(['1', '10⁻²', '10⁻⁴', '10⁻⁶']); a.minorticks_off(); a.set_xlabel(T('algılayıcı sayısı', 'number of sensors')); a.set_ylabel(T('faz belirsizliği (rad)', 'phase uncertainty (rad)')); a.legend(frameon=False, fontsize=10.5); out(fig, 'k6-56-olcek')
+    q = 1.602176634e-19; print('KJ', 2*q/h6/1e9, 'RK', h6/q**2, '70 GHz adim uV', h6*70e9/2/q*1e6, '1V icin', 2*q/h6/70e9, 'Ramsey', 1/(2*np.pi*28.02e9*1e-3), 1/(2*np.pi*28.02e9*np.sqrt(1e-3)))
