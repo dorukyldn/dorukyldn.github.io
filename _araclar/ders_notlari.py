@@ -103,6 +103,22 @@ COURSES = [
         credit=("Bu notlar Prof. Girish Kumar'ın (IIT Bombay) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
                 "These are my own study notes written while watching Prof. Girish Kumar's (IIT Bombay) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video."),
     ),
+    dict(
+        slug="kriyo",
+        title=("Dasgupta · Kübitler için Kriyojenik Elektronik", "Dasgupta · Cryogenic Electronics for Qubits"),
+        lead=("Prof. Sudeb Dasgupta'nın (IIT Roorkee, NPTEL) kuantum hesaplama için kriyojenik elektronik dersinden ders ders çalışma notları: kuantum ve katıhal temelleri, MOSFET, malzeme ve aygıtın düşük sıcaklıktaki davranışı, kriyojenik MOS modelleri, soğukta çalışan ADC, LNA ve osilatör, kübitler ve okuma arayüzü.",
+              "Lecture-by-lecture study notes from Prof. Sudeb Dasgupta's (IIT Roorkee, NPTEL) course on cryogenic electronics for quantum computing: quantum and solid-state basics, the MOSFET, materials and devices at low temperature, cryogenic MOS models, cold ADCs, LNAs and oscillators, qubits and the readout interface."),
+        playlist="https://www.youtube.com/playlist?list=PLLy_2iUCG87DCtRg90ZdWSbQQkprF8mHS",
+        parts={"K1": ("1 · Kuantum ve katıhal temelleri", "1 · Quantum and solid-state basics"),
+               "K2": ("2 · MOSFET temelleri", "2 · MOSFET basics"),
+               "K3": ("3 · Düşük sıcaklıkta malzeme ve aygıt", "3 · Materials and devices at low temperature"),
+               "K4": ("4 · Kriyojenik MOS modelleri", "4 · Cryogenic MOS models"),
+               "K5": ("5 · Kriyojenik devreler", "5 · Cryogenic circuits"),
+               "K6": ("6 · Kübitler ve arayüz", "6 · Qubits and their interface"),
+               "K7": ("7 · Kriyojenik RF CMOS ve yeni aygıtlar", "7 · Cryogenic RF CMOS and new devices")},
+        credit=("Bu notlar Prof. Sudeb Dasgupta'nın (IIT Roorkee) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
+                "These are my own study notes written while watching Prof. Sudeb Dasgupta's (IIT Roorkee) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video."),
+    ),
 ]
 
 CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin kaynak kitabını (Razavi, <i>Fundamentals of Microelectronics</i>) esas alın.",
@@ -131,6 +147,9 @@ def figure(m, course, lang="tr"):
     word = "Figure" if lang == "en" else "Şekil"
     name, _, w = m.group(1).strip().partition("@")
     svg = (IMG / course / "img" / name).read_text(encoding="utf-8")
+    # Koyu temada görünsün: siyah çizgi ve yazı metin rengini izler (Razavi'de açık dolgu üstündeki yazı siyah kalır)
+    if not name.startswith("m5-04-kipler"):  # oklar açık renkli alan haritasının üstünde
+        svg = re.sub(r"(stroke: *)#111111" if course == "razavi" else r"((?:stroke|fill)(?:: *|=\"))#111111", r"\1currentColor", svg)
     if w:  # '::sekil dosya.svg@60 | ...' -> şekli sütun genişliğinin %60'ına sınırla
         svg = svg.replace("<svg ", f'<svg style="max-width:{int(w)}%;margin:0 auto" ', 1)
     cap = m.group(2).strip()
