@@ -1,0 +1,4354 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Kriyojenik Salıngaçlar · Ders Notları" data-title-en="Cryogenic Oscillators · Lecture Notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kriyojenik Salıngaçlar · Ders Notları</title>
+<meta name="description" content="Barkhausen ölçütü, salıngaç türleri, seğirme ve faz gürültüsü, çapraz bağlı LC yapı ile ikinci ve üçüncü harmonik biçimlendirme, 4,2 K ölçümleri; kend">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Kriyojenik Salıngaçlar · Ders Notları">
+<meta property="og:description" content="Barkhausen ölçütü, salıngaç türleri, seğirme ve faz gürültüsü, çapraz bağlı LC yapı ile ikinci ve üçüncü harmonik biçimlendirme, 4,2 K ölçümleri; kend">
+<meta property="og:url" content="https://dorukyldn.github.io/ders-notlari/kriyo/k5-46.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/ders-notlari/kriyo/k5-46.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261220a">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html" aria-current="page"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">Dasgupta · Kübitler için Kriyojenik Elektronik</span><span class="en">Dasgupta · Cryogenic Electronics for Qubits</span></a> · <span class="tr">5 · Kriyojenik devreler</span><span class="en">5 · Cryogenic circuits</span> · <span class="tr">Ders</span><span class="en">Lecture</span> 46 · <span class="tr">26 dk</span><span class="en">26 min</span></div>
+  <h1><span class="tr">Kriyojenik Salıngaçlar</span><span class="en">Cryogenic Oscillators</span></h1>
+  <p class="lead"><span class="tr">Barkhausen ölçütü, salıngaç türleri, seğirme ve faz gürültüsü, çapraz bağlı LC yapı ile ikinci ve üçüncü harmonik biçimlendirme, 4,2 K ölçümleri; kendi hesabımızla faz gürültüsünün neden beklenenden az iyileştiği.</span><span class="en">The Barkhausen criterion, types of oscillator, jitter and phase noise, the cross-coupled LC structure with second- and third-harmonic shaping, measurements at 4.2 K; with our own calculation of why phase noise improves less than expected.</span></p>
+  <div class="tags"><a href="https://www.youtube.com/watch?v=Vpfhghge7yw">▶ <span class="tr">Videoyu YouTube'da izle</span><span class="en">Watch on YouTube</span></a><a href="https://www.youtube.com/playlist?list=PLLy_2iUCG87DCtRg90ZdWSbQQkprF8mHS"><span class="tr">Oynatma listesi</span><span class="en">Playlist</span></a></div>
+</header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Vpfhghge7yw" title="Multiplexers and Circulators" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="meta"><span class="tr">Orijinal başlık</span><span class="en">Original title</span>: <i>Multiplexers and Circulators</i></p>
+<nav class="toc tr"><strong>Başlıklar</strong><ol><li><a href="#dersin-konusu">Dersin konusu</a></li><li><a href="#1-salinim-kosulu">1. Salınım koşulu</a></li><li><a href="#2-segirme-ve-faz-gurultusu">2. Seğirme ve faz gürültüsü</a></li><li><a href="#3-capraz-bagli-lc">3. Çapraz bağlı LC</a></li><li><a href="#4-sogukta">4. Soğukta</a></li><li><a href="#kendi-notumuz">Kendi notumuz</a></li><li><a href="#ozet">Özet</a></li><li><a href="#kendini-sina">Kendini sına</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#en-what-the-lecture-is-about">What the lecture is about</a></li><li><a href="#en-1-condition-for-oscillation">1. Condition for oscillation</a></li><li><a href="#en-2-jitter-and-phase-noise">2. Jitter and phase noise</a></li><li><a href="#en-3-cross-coupled-lc">3. Cross-coupled LC</a></li><li><a href="#en-4-in-the-cold">4. In the cold</a></li><li><a href="#en-our-own-notes">Our own notes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-test-yourself">Test yourself</a></li></ol></nav>
+<div class="prose tr"><h2 id="dersin-konusu">Dersin konusu</h2>
+<p>Okuma ve denetim devresinin her karıştırıcısı bir yerel salıngaç, her dönüştürücüsü bir saat ister. Bu ders salıngacı ve soğuktaki davranışını anlatıyor.</p>
+<h2 id="1-salinim-kosulu">1. Salınım koşulu</h2>
+<p>Salıngaç DC gücü AC sinyale çevirir. Artı geri beslemeli kuvvetlendiricide kazanç \(A/(1 - A\beta)\)'dır; payda sıfır olunca girişsiz çıkış alınır:</p>
+<p>$$
+\lvert A\beta \rvert = 1, \qquad \angle A\beta = 0^\circ \text{ ya da } 360^\circ
+$$</p>
+<p>Başlangıç sinyali gürültüdür. Türler: RC, LC, kuvars, halka ve gevşeme salıngaçları.</p>
+<h2 id="2-segirme-ve-faz-gurultusu">2. Seğirme ve faz gürültüsü</h2>
+<p>İdeal salıngacın tayfı tek çizgidir. Gerçekte çizgi yayılır. Aynı olay zamanda <strong>seğirme</strong> (jitter), frekansta <strong>faz gürültüsü</strong> adını alır. Rezonatörün niteliği \(Q = f_0/\Delta f\) büyüdükçe yayılma azalır. Kaynaklar: transistörün ısıl, atış ve 1/f gürültüsü, besleme ve toprak dalgalanması.</p>
+<h2 id="3-capraz-bagli-lc">3. Çapraz bağlı LC</h2>
+
+<figure><svg style="max-width:55%;margin:0 auto" fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 455.36 319.68" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="k5-46-lc-figure_1">
+  <g id="k5-46-lc-patch_1">
+   <path d="M 0 319.68 
+L 455.36 319.68 
+L 455.36 0 
+L 0 0 
+L 0 319.68 
+z
+" style="fill: none"/>
+  </g>
+  <g id="k5-46-lc-axes_1">
+   <g id="k5-46-lc-line2d_1">
+    <path d="M 108.96 29.813333 
+L 346.4 29.813333 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_2">
+    <path d="M 142.88 29.813333 
+L 142.88 52.426667 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_3">
+    <path d="M 142.88 52.426667 
+L 137.955166 54.472094 
+L 135.433485 55.750486 
+L 133.936518 56.773199 
+L 133.182385 57.540235 
+L 132.775245 58.30727 
+L 132.704317 58.818626 
+L 132.79548 59.329983 
+L 133.232268 60.097018 
+L 134.014265 60.864054 
+L 135.113491 61.631089 
+L 137.003145 62.653802 
+L 139.873262 63.932194 
+L 142.719359 65.210586 
+L 137.815205 67.256013 
+L 135.324929 68.534405 
+L 133.861 69.557119 
+L 133.134918 70.324154 
+L 132.757529 71.091189 
+L 132.706853 71.602546 
+L 132.818228 72.113903 
+L 133.284556 72.880938 
+L 134.094222 73.647973 
+L 135.218255 74.415008 
+L 137.13502 75.437722 
+L 140.027105 76.716114 
+L 142.558758 77.738827 
+L 142.558758 77.994506 
+L 137.676506 80.039933 
+L 135.218255 81.318325 
+L 133.78773 82.341039 
+L 133.08988 83.108074 
+L 132.742335 83.875109 
+L 132.711924 84.386466 
+L 132.843484 84.897822 
+L 133.339235 85.664858 
+L 134.176368 86.431893 
+L 135.324929 87.198928 
+L 137.268328 88.221642 
+L 140.806212 89.755712 
+L 142.719359 90.522747 
+L 142.398238 90.778425 
+L 137.539104 92.823853 
+L 135.113491 94.102245 
+L 133.716725 95.124958 
+L 133.047282 95.891993 
+L 132.729667 96.659028 
+L 132.71953 97.170385 
+L 132.871241 97.681742 
+L 133.396292 98.448777 
+L 134.260683 99.215812 
+L 135.885993 100.238526 
+L 137.955166 101.26124 
+L 141.598234 102.79531 
+L 142.88 103.306667 
+L 142.88 103.306667 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_4">
+    <path d="M 142.88 103.306667 
+L 142.88 199.413333 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_5">
+    <path d="M 142.88 199.413333 
+L 165.493333 199.413333 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_6">
+    <path d="M 142.88 244.64 
+L 165.493333 244.64 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_7">
+    <path d="M 165.493333 190.933333 
+L 165.493333 253.12 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_8">
+    <path d="M 173.408 199.413333 
+L 173.408 244.64 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_9">
+    <path d="M 142.88 244.64 
+L 142.88 278.56 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_10">
+    <path d="M 312.48 29.813333 
+L 312.48 52.426667 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_11">
+    <path d="M 312.48 52.426667 
+L 317.404834 54.472094 
+L 319.926515 55.750486 
+L 321.423482 56.773199 
+L 322.177615 57.540235 
+L 322.584755 58.30727 
+L 322.655683 58.818626 
+L 322.56452 59.329983 
+L 322.127732 60.097018 
+L 321.345735 60.864054 
+L 320.246509 61.631089 
+L 318.356855 62.653802 
+L 315.486738 63.932194 
+L 312.640641 65.210586 
+L 317.544795 67.256013 
+L 320.035071 68.534405 
+L 321.499 69.557119 
+L 322.225082 70.324154 
+L 322.602471 71.091189 
+L 322.653147 71.602546 
+L 322.541772 72.113903 
+L 322.075444 72.880938 
+L 321.265778 73.647973 
+L 320.141745 74.415008 
+L 318.22498 75.437722 
+L 315.332895 76.716114 
+L 312.801242 77.738827 
+L 312.801242 77.994506 
+L 317.683494 80.039933 
+L 320.141745 81.318325 
+L 321.57227 82.341039 
+L 322.27012 83.108074 
+L 322.617665 83.875109 
+L 322.648076 84.386466 
+L 322.516516 84.897822 
+L 322.020765 85.664858 
+L 321.183632 86.431893 
+L 320.035071 87.198928 
+L 318.091672 88.221642 
+L 314.553788 89.755712 
+L 312.640641 90.522747 
+L 312.961762 90.778425 
+L 317.820896 92.823853 
+L 320.246509 94.102245 
+L 321.643275 95.124958 
+L 322.312718 95.891993 
+L 322.630333 96.659028 
+L 322.64047 97.170385 
+L 322.488759 97.681742 
+L 321.963708 98.448777 
+L 321.099317 99.215812 
+L 319.474007 100.238526 
+L 317.404834 101.26124 
+L 313.761766 102.79531 
+L 312.48 103.306667 
+L 312.48 103.306667 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_12">
+    <path d="M 312.48 103.306667 
+L 312.48 199.413333 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_13">
+    <path d="M 312.48 199.413333 
+L 289.866667 199.413333 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_14">
+    <path d="M 312.48 244.64 
+L 289.866667 244.64 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_15">
+    <path d="M 289.866667 190.933333 
+L 289.866667 253.12 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_16">
+    <path d="M 281.952 199.413333 
+L 281.952 244.64 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_17">
+    <path d="M 312.48 244.64 
+L 312.48 278.56 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_18">
+    <path d="M 142.88 278.56 
+L 312.48 278.56 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_19">
+    <path d="M 227.68 278.56 
+L 227.68 295.52 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_20">
+    <path d="M 207.893333 295.52 
+L 247.466667 295.52 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_21">
+    <path d="M 142.88 125.92 
+L 219.765333 125.92 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_22">
+    <path d="M 312.48 125.92 
+L 235.594667 125.92 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_23">
+    <path d="M 219.765333 142.88 
+L 219.765333 108.96 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_24">
+    <path d="M 235.594667 142.88 
+L 235.594667 108.96 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_25">
+    <path d="M 173.408 222.026667 
+L 193.76 222.026667 
+L 312.48 159.84 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_26">
+    <path d="M 281.952 222.026667 
+L 261.6 222.026667 
+L 142.88 159.84 
+" clip-path="url(#k5-46-lc-p5402d5466f)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-line2d_27">
+    <defs>
+     <path id="k5-46-lc-m8203202686" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: currentColor"/>
+    </defs>
+    <g clip-path="url(#k5-46-lc-p5402d5466f)">
+     <use xlink:href="#k5-46-lc-m8203202686" x="142.88" y="159.84" style="fill: currentColor; stroke: currentColor"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-line2d_28">
+    <g clip-path="url(#k5-46-lc-p5402d5466f)">
+     <use xlink:href="#k5-46-lc-m8203202686" x="312.48" y="159.84" style="fill: currentColor; stroke: currentColor"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-line2d_29">
+    <g clip-path="url(#k5-46-lc-p5402d5466f)">
+     <use xlink:href="#k5-46-lc-m8203202686" x="142.88" y="125.92" style="fill: currentColor; stroke: currentColor"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-line2d_30">
+    <g clip-path="url(#k5-46-lc-p5402d5466f)">
+     <use xlink:href="#k5-46-lc-m8203202686" x="312.48" y="125.92" style="fill: currentColor; stroke: currentColor"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-text_1">
+    <!-- $V_{DD}$ -->
+    <g style="fill: currentColor" transform="translate(365.269167 32.540872) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-DejaVuSans-Oblique-39" d="M 1319 0 
+L 500 4666 
+L 1119 4666 
+L 1797 653 
+L 4063 4666 
+L 4750 4666 
+L 2053 0 
+L 1319 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="k5-46-lc-DejaVuSans-Oblique-27" d="M 1081 4666 
+L 2438 4666 
+Q 3519 4666 4070 4208 
+Q 4622 3750 4622 2847 
+Q 4622 2250 4412 1698 
+Q 4203 1147 3834 769 
+Q 3463 381 2891 190 
+Q 2319 0 1538 0 
+L 172 0 
+L 1081 4666 
+z
+M 1613 4147 
+L 909 519 
+L 1734 519 
+Q 2794 519 3375 1128 
+Q 3956 1738 3956 2847 
+Q 3956 3519 3581 3833 
+Q 3206 4147 2406 4147 
+L 1613 4147 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-DejaVuSans-Oblique-39" transform="translate(0 0.09375)"/>
+     <use xlink:href="#k5-46-lc-DejaVuSans-Oblique-27" transform="translate(68.408203 -14.906201) scale(0.7)"/>
+     <use xlink:href="#k5-46-lc-DejaVuSans-Oblique-27" transform="translate(122.30957 -14.906201) scale(0.7)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-text_2">
+    <!-- $C$ -->
+    <g style="fill: currentColor" transform="translate(224.005 89.074206) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-DejaVuSans-Oblique-26" d="M 4447 4306 
+L 4319 3641 
+Q 4019 3944 3683 4091 
+Q 3347 4238 2956 4238 
+Q 2422 4238 2017 3981 
+Q 1613 3725 1319 3200 
+Q 1131 2863 1032 2486 
+Q 934 2109 934 1728 
+Q 934 1091 1264 756 
+Q 1594 422 2222 422 
+Q 2656 422 3056 561 
+Q 3456 700 3834 978 
+L 3688 231 
+Q 3316 72 2936 -9 
+Q 2556 -91 2175 -91 
+Q 1278 -91 773 396 
+Q 269 884 269 1753 
+Q 269 2309 461 2846 
+Q 653 3384 1013 3828 
+Q 1394 4300 1883 4525 
+Q 2372 4750 3022 4750 
+Q 3422 4750 3780 4639 
+Q 4138 4528 4447 4306 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-DejaVuSans-Oblique-26" transform="translate(0 0.78125)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-text_3">
+    <!-- $L$ -->
+    <g style="fill: currentColor" transform="translate(100.366667 80.594206) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-DejaVuSans-Oblique-2f" d="M 1075 4666 
+L 1709 4666 
+L 909 525 
+L 3181 525 
+L 3078 0 
+L 172 0 
+L 1075 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-DejaVuSans-Oblique-2f" transform="translate(0 0.09375)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-text_4">
+    <!-- $L$ -->
+    <g style="fill: currentColor" transform="translate(349.113333 80.594206) scale(0.105 -0.105)">
+     <use xlink:href="#k5-46-lc-DejaVuSans-Oblique-2f" transform="translate(0 0.09375)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-text_5">
+    <!-- $M_1$ -->
+    <g style="fill: #2f62ff" transform="translate(96.271667 224.754206) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-DejaVuSans-Oblique-30" d="M 1081 4666 
+L 2028 4666 
+L 2572 1522 
+L 4378 4666 
+L 5350 4666 
+L 4441 0 
+L 3828 0 
+L 4622 4091 
+L 2791 897 
+L 2175 897 
+L 1581 4103 
+L 788 0 
+L 172 0 
+L 1081 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="k5-46-lc-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-DejaVuSans-Oblique-30" transform="translate(0 0.09375)"/>
+     <use xlink:href="#k5-46-lc-DejaVuSans-14" transform="translate(86.279297 -14.906201) scale(0.7)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-text_6">
+    <!-- $M_2$ -->
+    <g style="fill: #2f62ff" transform="translate(345.018333 224.754206) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-DejaVuSans-Oblique-30" transform="translate(0 0.09375)"/>
+     <use xlink:href="#k5-46-lc-DejaVuSans-15" transform="translate(86.279297 -14.906201) scale(0.7)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="k5-46-lc-p5402d5466f">
+   <rect x="7.2" y="7.2" width="440.96" height="305.28"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 1. Her transistörün kapısı ötekinin savağına bağlıdır; çift, tanka eksi direnç gösterir (kendi çizimimiz).</figcaption></figure>
+
+<p>Derste anlatılan F sınıfı türevlerde kapasiteler iki parçaya ayrılır. Ayrık parça fark kipini, ortak parça ortak kipi ayarlar. Böylece:</p>
+<ul>
+<li>Ortak kip rezonansı <strong>ikinci harmoniğe</strong> getirilir; dalganın yükselme ve düşme süreleri eşitlenir, 1/f gürültüsünün taşıyıcı çevresine taşınması azalır.</li>
+<li><strong>Üçüncü harmonik</strong> eklenince geçişler dikleşir, gürültünün faza dönüşmesi azalır.</li>
+</ul>
+<h2 id="4-sogukta">4. Soğukta</h2>
+<p>Isıl gürültü düşer, metalin direnci azaldığı için \(Q\) büyür, \(g_m\) artar. Ölçülen faz gürültüsü 4,2 K'de her uzaklıkta 300 K'dekinden düşüktür. Bedeli: aygıt parametreleri kayar, model eksiktir, paket ve ısıl gerilme sorunları vardır. Derste 4,2 K'de faz gürültüsünün yaklaşık %90'ının <strong>atış gürültüsünden</strong> geldiği aktarılıyor.</p>
+<h2 id="kendi-notumuz">Kendi notumuz</h2>
+<blockquote>
+<p><strong>1. Sıcaklık 71 kat düştü, gürültü neden düşmedi?</strong> Leeson bağıntısıyla 6 GHz, 1 mW'lık bir salıngacı hesapladık:</p>
+</blockquote>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 562.327231 298.08" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="k5-46-faz-figure_1">
+  <g id="k5-46-faz-patch_1">
+   <path d="M 0 298.08 
+L 562.327231 298.08 
+L 562.327231 0 
+L 0 0 
+L 0 298.08 
+z
+" style="fill: none"/>
+  </g>
+  <g id="k5-46-faz-axes_1">
+   <g id="k5-46-faz-patch_2">
+    <path d="M 57.435313 255.878125 
+L 551.381847 255.878125 
+L 551.381847 7.2 
+L 57.435313 7.2 
+L 57.435313 255.878125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="k5-46-faz-matplotlib.axis_1">
+    <g id="k5-46-faz-xtick_1">
+     <g id="k5-46-faz-line2d_1">
+      <defs>
+       <path id="k5-46-faz-mbf1a88248b" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#k5-46-faz-mbf1a88248b" x="79.887428" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_1">
+      <!-- 1 kHz -->
+      <g transform="translate(63.027428 271.99625) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-DejaVuSans-3" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-DejaVuSans-2b" d="M 628 4666 
+L 1259 4666 
+L 1259 2753 
+L 3553 2753 
+L 3553 4666 
+L 4184 4666 
+L 4184 0 
+L 3553 0 
+L 3553 2222 
+L 1259 2222 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-4e" transform="translate(95.40625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-2b" transform="translate(153.3125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(228.515625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_2">
+     <g id="k5-46-faz-line2d_2">
+      <g>
+       <use xlink:href="#k5-46-faz-mbf1a88248b" x="169.695888" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_2">
+      <!-- 10 kHz -->
+      <g transform="translate(149.018388 271.99625) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(127.25 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-4e" transform="translate(159.03125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-2b" transform="translate(216.9375 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(292.140625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_3">
+     <g id="k5-46-faz-line2d_3">
+      <g>
+       <use xlink:href="#k5-46-faz-mbf1a88248b" x="259.504349" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_3">
+      <!-- 100 kHz -->
+      <g transform="translate(235.009349 271.99625) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(127.25 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(190.875 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-4e" transform="translate(222.65625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-2b" transform="translate(280.5625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(355.765625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_4">
+     <g id="k5-46-faz-line2d_4">
+      <g>
+       <use xlink:href="#k5-46-faz-mbf1a88248b" x="349.31281" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_4">
+      <!-- 1 MHz -->
+      <g transform="translate(330.75031 271.995312) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-DejaVuSans-30" d="M 628 4666 
+L 1569 4666 
+L 2759 1491 
+L 3956 4666 
+L 4897 4666 
+L 4897 0 
+L 4281 0 
+L 4281 4097 
+L 3078 897 
+L 2444 897 
+L 1241 4097 
+L 1241 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-30" transform="translate(95.40625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-2b" transform="translate(181.6875 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(256.890625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_5">
+     <g id="k5-46-faz-line2d_5">
+      <g>
+       <use xlink:href="#k5-46-faz-mbf1a88248b" x="439.121271" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_5">
+      <!-- 10 MHz -->
+      <g transform="translate(416.741271 271.995312) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(127.25 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-30" transform="translate(159.03125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-2b" transform="translate(245.3125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(320.515625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_6">
+     <g id="k5-46-faz-line2d_6">
+      <g>
+       <use xlink:href="#k5-46-faz-mbf1a88248b" x="528.929731" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_6">
+      <!-- 100 MHz -->
+      <g transform="translate(502.732231 271.995312) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(127.25 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(190.875 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-30" transform="translate(222.65625 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-2b" transform="translate(308.9375 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(384.140625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_7">
+     <g id="k5-46-faz-line2d_7">
+      <defs>
+       <path id="k5-46-faz-mb427d34a86" d="M 0 0 
+L 0 2 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="59.963533" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_8">
+     <g id="k5-46-faz-line2d_8">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="65.975921" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_9">
+     <g id="k5-46-faz-line2d_9">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="71.184089" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_10">
+     <g id="k5-46-faz-line2d_10">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="75.778018" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_11">
+     <g id="k5-46-faz-line2d_11">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="106.922468" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_12">
+     <g id="k5-46-faz-line2d_12">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="122.736953" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_13">
+     <g id="k5-46-faz-line2d_13">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="133.957509" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_14">
+     <g id="k5-46-faz-line2d_14">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="142.660848" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_15">
+     <g id="k5-46-faz-line2d_15">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="149.771994" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_16">
+     <g id="k5-46-faz-line2d_16">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="155.784382" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_17">
+     <g id="k5-46-faz-line2d_17">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="160.992549" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_18">
+     <g id="k5-46-faz-line2d_18">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="165.586479" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_19">
+     <g id="k5-46-faz-line2d_19">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="196.730929" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_20">
+     <g id="k5-46-faz-line2d_20">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="212.545414" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_21">
+     <g id="k5-46-faz-line2d_21">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="223.76597" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_22">
+     <g id="k5-46-faz-line2d_22">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="232.469309" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_23">
+     <g id="k5-46-faz-line2d_23">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="239.580454" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_24">
+     <g id="k5-46-faz-line2d_24">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="245.592843" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_25">
+     <g id="k5-46-faz-line2d_25">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="250.80101" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_26">
+     <g id="k5-46-faz-line2d_26">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="255.394939" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_27">
+     <g id="k5-46-faz-line2d_27">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="286.53939" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_28">
+     <g id="k5-46-faz-line2d_28">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="302.353875" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_29">
+     <g id="k5-46-faz-line2d_29">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="313.57443" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_30">
+     <g id="k5-46-faz-line2d_30">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="322.277769" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_31">
+     <g id="k5-46-faz-line2d_31">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="329.388915" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_32">
+     <g id="k5-46-faz-line2d_32">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="335.401303" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_33">
+     <g id="k5-46-faz-line2d_33">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="340.609471" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_34">
+     <g id="k5-46-faz-line2d_34">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="345.2034" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_35">
+     <g id="k5-46-faz-line2d_35">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="376.34785" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_36">
+     <g id="k5-46-faz-line2d_36">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="392.162335" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_37">
+     <g id="k5-46-faz-line2d_37">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="403.382891" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_38">
+     <g id="k5-46-faz-line2d_38">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="412.08623" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_39">
+     <g id="k5-46-faz-line2d_39">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="419.197376" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_40">
+     <g id="k5-46-faz-line2d_40">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="425.209764" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_41">
+     <g id="k5-46-faz-line2d_41">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="430.417932" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_42">
+     <g id="k5-46-faz-line2d_42">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="435.011861" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_43">
+     <g id="k5-46-faz-line2d_43">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="466.156311" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_44">
+     <g id="k5-46-faz-line2d_44">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="481.970796" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_45">
+     <g id="k5-46-faz-line2d_45">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="493.191352" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_46">
+     <g id="k5-46-faz-line2d_46">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="501.894691" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_47">
+     <g id="k5-46-faz-line2d_47">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="509.005837" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_48">
+     <g id="k5-46-faz-line2d_48">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="515.018225" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_49">
+     <g id="k5-46-faz-line2d_49">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="520.226392" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-xtick_50">
+     <g id="k5-46-faz-line2d_50">
+      <g>
+       <use xlink:href="#k5-46-faz-mb427d34a86" x="524.820322" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-text_7">
+     <!-- taşıyıcıdan uzaklık -->
+     <g transform="translate(249.296705 287.997187) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-121" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+M 1935 0 
+Q 2106 -194 2190 -358 
+Q 2275 -522 2275 -672 
+Q 2275 -950 2087 -1092 
+Q 1900 -1234 1531 -1234 
+Q 1388 -1234 1252 -1215 
+Q 1116 -1197 981 -1159 
+L 981 -750 
+Q 1088 -803 1203 -826 
+Q 1319 -850 1466 -850 
+Q 1650 -850 1744 -775 
+Q 1838 -700 1838 -556 
+Q 1838 -463 1770 -327 
+Q 1703 -191 1563 0 
+L 1935 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-f3" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 891 3584 
+L 891 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-DejaVuSans-57"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-44" transform="translate(39.203125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-121" transform="translate(100.484375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f3" transform="translate(152.578125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-5c" transform="translate(180.359375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f3" transform="translate(239.546875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-46" transform="translate(267.328125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f3" transform="translate(322.3125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-47" transform="translate(350.09375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-44" transform="translate(413.578125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-51" transform="translate(474.859375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(538.234375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-58" transform="translate(570.015625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(633.390625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-44" transform="translate(685.875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4e" transform="translate(747.15625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4f" transform="translate(805.0625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f3" transform="translate(832.84375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4e" transform="translate(860.625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="k5-46-faz-matplotlib.axis_2">
+    <g id="k5-46-faz-ytick_1">
+     <g id="k5-46-faz-line2d_51">
+      <defs>
+       <path id="k5-46-faz-m81631903a8" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#k5-46-faz-m81631903a8" x="57.435313" y="244.540244" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_8">
+      <!-- -180 -->
+      <g transform="translate(23.200938 249.098837) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-DejaVuSans-10" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-1b" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-ytick_2">
+     <g id="k5-46-faz-line2d_52">
+      <g>
+       <use xlink:href="#k5-46-faz-m81631903a8" x="57.435313" y="213.687877" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_9">
+      <!-- -160 -->
+      <g transform="translate(23.200938 218.246471) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-19" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-ytick_3">
+     <g id="k5-46-faz-line2d_53">
+      <g>
+       <use xlink:href="#k5-46-faz-m81631903a8" x="57.435313" y="182.83551" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_10">
+      <!-- -140 -->
+      <g transform="translate(23.200938 187.394104) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-17" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-ytick_4">
+     <g id="k5-46-faz-line2d_54">
+      <g>
+       <use xlink:href="#k5-46-faz-m81631903a8" x="57.435313" y="151.983143" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_11">
+      <!-- -120 -->
+      <g transform="translate(23.200938 156.541737) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-15" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-ytick_5">
+     <g id="k5-46-faz-line2d_55">
+      <g>
+       <use xlink:href="#k5-46-faz-m81631903a8" x="57.435313" y="121.130777" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_12">
+      <!-- -100 -->
+      <g transform="translate(23.200938 125.689371) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-ytick_6">
+     <g id="k5-46-faz-line2d_56">
+      <g>
+       <use xlink:href="#k5-46-faz-m81631903a8" x="57.435313" y="90.27841" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_13">
+      <!-- -80 -->
+      <g transform="translate(30.835938 94.837004) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-1b" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-ytick_7">
+     <g id="k5-46-faz-line2d_57">
+      <g>
+       <use xlink:href="#k5-46-faz-m81631903a8" x="57.435313" y="59.426043" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_14">
+      <!-- -60 -->
+      <g transform="translate(30.835938 63.984637) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-19" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-ytick_8">
+     <g id="k5-46-faz-line2d_58">
+      <g>
+       <use xlink:href="#k5-46-faz-m81631903a8" x="57.435313" y="28.573677" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-text_15">
+      <!-- -40 -->
+      <g transform="translate(30.835938 33.13227) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-17" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-text_16">
+     <!-- faz gürültüsü (dBc/Hz) -->
+     <g transform="translate(16.318125 198.510312) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-DejaVuSans-49" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-4a" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-be" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+M 2278 4850 
+L 2912 4850 
+L 2912 4219 
+L 2278 4219 
+L 2278 4850 
+z
+M 1056 4850 
+L 1690 4850 
+L 1690 4219 
+L 1056 4219 
+L 1056 4850 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-25" d="M 1259 2228 
+L 1259 519 
+L 2272 519 
+Q 2781 519 3026 730 
+Q 3272 941 3272 1375 
+Q 3272 1813 3026 2020 
+Q 2781 2228 2272 2228 
+L 1259 2228 
+z
+M 1259 4147 
+L 1259 2741 
+L 2194 2741 
+Q 2656 2741 2882 2914 
+Q 3109 3088 3109 3444 
+Q 3109 3797 2882 3972 
+Q 2656 4147 2194 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2241 4666 
+Q 2963 4666 3353 4366 
+Q 3744 4066 3744 3513 
+Q 3744 3084 3544 2831 
+Q 3344 2578 2956 2516 
+Q 3422 2416 3680 2098 
+Q 3938 1781 3938 1306 
+Q 3938 681 3513 340 
+Q 3088 0 2303 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-DejaVuSans-49"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-44" transform="translate(35.203125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(96.484375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(148.96875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4a" transform="translate(180.75 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-be" transform="translate(244.234375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-55" transform="translate(307.609375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-be" transform="translate(348.71875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4f" transform="translate(412.09375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-57" transform="translate(439.875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-be" transform="translate(479.078125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-56" transform="translate(542.453125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-be" transform="translate(594.546875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(657.921875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-b" transform="translate(689.703125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-47" transform="translate(728.71875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-25" transform="translate(792.203125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-46" transform="translate(860.8125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-12" transform="translate(915.796875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-2b" transform="translate(949.484375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(1024.6875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-c" transform="translate(1077.171875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="k5-46-faz-line2d_59">
+    <path d="M 79.887428 18.503551 
+L 154.165102 56.591205 
+L 190.17852 74.826594 
+L 216.063164 87.690392 
+L 236.320711 97.514882 
+L 253.202001 105.471804 
+L 268.957871 112.662974 
+L 283.588322 119.109513 
+L 298.218773 125.322085 
+L 312.849224 131.305444 
+L 328.605095 137.51508 
+L 346.611804 144.361166 
+L 366.869351 151.817269 
+L 391.628576 160.688336 
+L 425.391155 172.534217 
+L 471.533347 188.480003 
+L 504.170507 199.558078 
+L 522.177216 205.452405 
+L 528.929731 207.57566 
+L 528.929731 207.57566 
+" clip-path="url(#k5-46-faz-pff66ebe924)" style="fill: none; stroke: #ff4a1c; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-faz-line2d_60">
+    <path d="M 79.887428 93.195795 
+L 461.404573 224.148352 
+L 483.912959 231.64382 
+L 498.54341 236.30031 
+L 509.797603 239.654556 
+L 518.800958 242.118458 
+L 526.678893 244.061716 
+L 528.929731 244.574574 
+L 528.929731 244.574574 
+" clip-path="url(#k5-46-faz-pff66ebe924)" style="fill: none; stroke-dasharray: 2.4,3.96; stroke-dashoffset: 0; stroke: #888888; stroke-width: 2.4"/>
+   </g>
+   <g id="k5-46-faz-line2d_61">
+    <path d="M 79.887428 28.77018 
+L 216.063164 98.801326 
+L 258.829098 120.558597 
+L 286.96458 134.634899 
+L 308.347547 145.096322 
+L 326.354256 153.670218 
+L 342.110126 160.944034 
+L 357.865997 167.968118 
+L 372.496448 174.249222 
+L 387.126899 180.297374 
+L 402.882769 186.567241 
+L 419.764059 193.040259 
+L 438.896187 200.124842 
+L 459.153734 207.385235 
+L 478.285863 214.011899 
+L 492.916314 218.865666 
+L 504.170507 222.39616 
+L 514.29928 225.344498 
+L 523.302635 227.714775 
+L 528.929731 229.048644 
+L 528.929731 229.048644 
+" clip-path="url(#k5-46-faz-pff66ebe924)" style="fill: none; stroke: #2f62ff; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-faz-patch_3">
+    <path d="M 57.435313 255.878125 
+L 57.435313 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-faz-patch_4">
+    <path d="M 57.435313 255.878125 
+L 551.381847 255.878125 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-faz-legend_1">
+    <g id="k5-46-faz-line2d_62">
+     <path d="M 330.034347 22.918125 
+L 342.034347 22.918125 
+L 354.034347 22.918125 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 2.4; stroke-linecap: square"/>
+    </g>
+    <g id="k5-46-faz-text_17">
+     <!-- 300 K -->
+     <g transform="translate(363.634347 27.118125) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-DejaVuSans-16" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-2e" d="M 628 4666 
+L 1259 4666 
+L 1259 2694 
+L 3353 4666 
+L 4166 4666 
+L 1850 2491 
+L 4331 0 
+L 3500 0 
+L 1259 2247 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-DejaVuSans-16"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(63.625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-13" transform="translate(127.25 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(190.875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-2e" transform="translate(222.65625 0)"/>
+     </g>
+    </g>
+    <g id="k5-46-faz-line2d_63">
+     <path d="M 330.034347 40.919062 
+L 342.034347 40.919062 
+L 354.034347 40.919062 
+" style="fill: none; stroke-dasharray: 2.4,3.96; stroke-dashoffset: 0; stroke: #888888; stroke-width: 2.4"/>
+    </g>
+    <g id="k5-46-faz-text_18">
+     <!-- 4,2 K, beklenen (yalnız ısıl) -->
+     <g transform="translate(363.634347 45.119062) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-DejaVuSans-f" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-45" d="M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+M 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2969 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-DejaVuSans-17"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f" transform="translate(63.625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(159.03125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-2e" transform="translate(190.8125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f" transform="translate(256.390625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(288.171875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-45" transform="translate(319.953125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-48" transform="translate(383.4375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4e" transform="translate(444.96875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4f" transform="translate(502.875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-48" transform="translate(530.65625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-51" transform="translate(592.1875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-48" transform="translate(655.5625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-51" transform="translate(717.09375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(780.46875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-b" transform="translate(812.25 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-5c" transform="translate(851.265625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-44" transform="translate(910.453125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4f" transform="translate(971.734375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-51" transform="translate(999.515625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f3" transform="translate(1062.890625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-5d" transform="translate(1090.671875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(1143.15625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f3" transform="translate(1174.9375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-56" transform="translate(1202.71875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f3" transform="translate(1254.8125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4f" transform="translate(1282.59375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-c" transform="translate(1310.375 0)"/>
+     </g>
+    </g>
+    <g id="k5-46-faz-line2d_64">
+     <path d="M 330.034347 58.92 
+L 342.034347 58.92 
+L 354.034347 58.92 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.4; stroke-linecap: square"/>
+    </g>
+    <g id="k5-46-faz-text_19">
+     <!-- 4,2 K, atış ve 1/f gürültüsüyle -->
+     <g transform="translate(363.634347 63.12) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-DejaVuSans-59" d="M 191 3500 
+L 800 3500 
+L 1894 563 
+L 2988 3500 
+L 3597 3500 
+L 2284 0 
+L 1503 0 
+L 191 3500 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-DejaVuSans-17"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f" transform="translate(63.625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(159.03125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-2e" transform="translate(190.8125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f" transform="translate(256.390625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(288.171875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-44" transform="translate(319.953125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-57" transform="translate(381.234375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-f3" transform="translate(420.4375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-121" transform="translate(448.21875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(500.3125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-59" transform="translate(532.09375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-48" transform="translate(591.28125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(652.8125 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-14" transform="translate(684.59375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-12" transform="translate(748.21875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-49" transform="translate(781.90625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-3" transform="translate(817.109375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4a" transform="translate(848.890625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-be" transform="translate(912.375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-55" transform="translate(975.75 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-be" transform="translate(1016.859375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4f" transform="translate(1080.234375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-57" transform="translate(1108.015625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-be" transform="translate(1147.21875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-56" transform="translate(1210.59375 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-be" transform="translate(1262.6875 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-5c" transform="translate(1326.0625 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-4f" transform="translate(1385.25 0)"/>
+      <use xlink:href="#k5-46-faz-DejaVuSans-48" transform="translate(1413.03125 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="k5-46-faz-pff66ebe924">
+   <rect x="57.435313" y="7.2" width="493.946534" height="248.678125"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 2. 300 K: \(Q = 10\); 4,2 K: \(Q = 22\) (kendi hesabımız, temsilî değerler).</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Uzaklık</th>
+<th>300 K</th>
+<th>4,2 K, yalnız ısıl</th>
+<th>4,2 K, gerçekçi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 MHz</td>
+<td>−116</td>
+<td>−142</td>
+<td>−128</td>
+</tr>
+<tr>
+<td>10 MHz</td>
+<td>−136</td>
+<td>−162</td>
+<td>−151</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Yalnız ısıl gürültü olsaydı kazanç 25 dB dolayında olurdu. Atış gürültüsü sıcaklığa bağlı olmadığı için etkin gürültü sıcaklığı 40 K dolayında kalır ve kazanç 12–15 dB'ye iner.</p>
+<p><strong>2. Yakın uzaklıkta kazanç daha da küçük.</strong> 1/f köşesi soğukta yukarı kaçar (<a href="k4-42.html">K4-42</a>). 10 kHz'te kazanç yalnız 7 dB. Kübitin gördüğü yavaş frekans kayması tam da bu bölgededir; bu yüzden salıngaç bir faz kilitli döngüyle (<a href="k5-47.html">K5-47</a>) temiz bir referansa bağlanır.</p>
+<p><strong>3. Atış gürültüsü tuzaklanma değildir.</strong> Derste atış gürültüsü tuzaklanmaya, 1/f ise "durağana yakın hareket"e bağlanıyor. Atış gürültüsü, yükün tanecikli olmasındandır; kısa kanalda elektronlar ısınmadan savağa vardığı için ortaya çıkar. Tuzaklardan gelen 1/f'dir.</p>
+<p><strong>4. Hareketlilik soğukta artar.</strong> Üstünlükler sayılırken "daha düşük hareketlilik" deniyor; doğrusu daha <strong>yüksek</strong>. \(Q\) ile \(g_m\) birlikte arttığı için aynı salınım daha az akımla başlar: tank direnci \(\omega LQ\), 0,5 nH'de 190 Ω'dan 415 Ω'a çıkar.</p>
+</blockquote>
+<h2 id="ozet">Özet</h2>
+<ul>
+<li>Salınım için döngü kazancı en az bir, faz 360° olmalıdır.</li>
+<li>Yüksek \(Q\) ve büyük genlik faz gürültüsünü düşürür.</li>
+<li>Soğukta faz gürültüsü iyileşir ama atış ve 1/f gürültüsü kazancı sınırlar.</li>
+<li>Harmonik biçimlendirme 1/f'nin taşınmasını azaltır.</li>
+</ul>
+<h2 id="kendini-sina">Kendini sına</h2>
+<ol>
+<li>Çapraz bağlı çift tanka hangi direnci gösterir?
+   <em>Cevap:</em> \(-2/g_m\).</li>
+<li>Faz gürültüsü \(1/f^2\) bölgesinde uzaklık 10 kat artınca kaç dB düşer?
+   <em>Cevap:</em> 20 dB.</li>
+<li>\(1/f^3\) bölgesi nereden gelir?
+   <em>Cevap:</em> 1/f gürültüsünün taşıyıcının çevresine taşınmasından.</li>
+<li>\(Q\) iki katına çıkarsa faz gürültüsü kaç dB iyileşir (aynı genlik)?
+   <em>Cevap:</em> 6 dB.</li>
+<li>Kriyojenik salıngaçta frekans neden 300 K'dekinden farklı çıkar?
+   <em>Cevap:</em> Transistör kapasiteleri ve bobinin iç indüktansı değişir.</li>
+</ol></div>
+<div class="prose en"><h2 id="en-what-the-lecture-is-about">What the lecture is about</h2>
+<p>Every mixer of the readout and control circuit needs a local oscillator and every converter needs a clock. This lecture explains the oscillator and its behaviour in the cold.</p>
+<h2 id="en-1-condition-for-oscillation">1. Condition for oscillation</h2>
+<p>An oscillator turns DC power into an AC signal. The gain of an amplifier with positive feedback is \(A/(1 - A\beta)\); when the denominator is zero there is output without input:</p>
+<p>$$
+\lvert A\beta \rvert = 1, \qquad \angle A\beta = 0^\circ \text{ or } 360^\circ
+$$</p>
+<p>The starting signal is noise. Types: RC, LC, crystal, ring and relaxation oscillators.</p>
+<h2 id="en-2-jitter-and-phase-noise">2. Jitter and phase noise</h2>
+<p>The spectrum of an ideal oscillator is a single line. In reality the line spreads. The same effect is called <strong>jitter</strong> in time and <strong>phase noise</strong> in frequency. As the quality of the resonator \(Q = f_0/\Delta f\) grows the spread decreases. Sources: thermal, shot and 1/f noise of the transistor, supply and ground fluctuations.</p>
+<h2 id="en-3-cross-coupled-lc">3. Cross-coupled LC</h2>
+
+<figure><svg style="max-width:55%;margin:0 auto" fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 455.36 319.68" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="k5-46-lc-en-figure_1">
+  <g id="k5-46-lc-en-patch_1">
+   <path d="M 0 319.68 
+L 455.36 319.68 
+L 455.36 0 
+L 0 0 
+L 0 319.68 
+z
+" style="fill: none"/>
+  </g>
+  <g id="k5-46-lc-en-axes_1">
+   <g id="k5-46-lc-en-line2d_1">
+    <path d="M 108.96 29.813333 
+L 346.4 29.813333 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_2">
+    <path d="M 142.88 29.813333 
+L 142.88 52.426667 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_3">
+    <path d="M 142.88 52.426667 
+L 137.955166 54.472094 
+L 135.433485 55.750486 
+L 133.936518 56.773199 
+L 133.182385 57.540235 
+L 132.775245 58.30727 
+L 132.704317 58.818626 
+L 132.79548 59.329983 
+L 133.232268 60.097018 
+L 134.014265 60.864054 
+L 135.113491 61.631089 
+L 137.003145 62.653802 
+L 139.873262 63.932194 
+L 142.719359 65.210586 
+L 137.815205 67.256013 
+L 135.324929 68.534405 
+L 133.861 69.557119 
+L 133.134918 70.324154 
+L 132.757529 71.091189 
+L 132.706853 71.602546 
+L 132.818228 72.113903 
+L 133.284556 72.880938 
+L 134.094222 73.647973 
+L 135.218255 74.415008 
+L 137.13502 75.437722 
+L 140.027105 76.716114 
+L 142.558758 77.738827 
+L 142.558758 77.994506 
+L 137.676506 80.039933 
+L 135.218255 81.318325 
+L 133.78773 82.341039 
+L 133.08988 83.108074 
+L 132.742335 83.875109 
+L 132.711924 84.386466 
+L 132.843484 84.897822 
+L 133.339235 85.664858 
+L 134.176368 86.431893 
+L 135.324929 87.198928 
+L 137.268328 88.221642 
+L 140.806212 89.755712 
+L 142.719359 90.522747 
+L 142.398238 90.778425 
+L 137.539104 92.823853 
+L 135.113491 94.102245 
+L 133.716725 95.124958 
+L 133.047282 95.891993 
+L 132.729667 96.659028 
+L 132.71953 97.170385 
+L 132.871241 97.681742 
+L 133.396292 98.448777 
+L 134.260683 99.215812 
+L 135.885993 100.238526 
+L 137.955166 101.26124 
+L 141.598234 102.79531 
+L 142.88 103.306667 
+L 142.88 103.306667 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_4">
+    <path d="M 142.88 103.306667 
+L 142.88 199.413333 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_5">
+    <path d="M 142.88 199.413333 
+L 165.493333 199.413333 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_6">
+    <path d="M 142.88 244.64 
+L 165.493333 244.64 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_7">
+    <path d="M 165.493333 190.933333 
+L 165.493333 253.12 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_8">
+    <path d="M 173.408 199.413333 
+L 173.408 244.64 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_9">
+    <path d="M 142.88 244.64 
+L 142.88 278.56 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_10">
+    <path d="M 312.48 29.813333 
+L 312.48 52.426667 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_11">
+    <path d="M 312.48 52.426667 
+L 317.404834 54.472094 
+L 319.926515 55.750486 
+L 321.423482 56.773199 
+L 322.177615 57.540235 
+L 322.584755 58.30727 
+L 322.655683 58.818626 
+L 322.56452 59.329983 
+L 322.127732 60.097018 
+L 321.345735 60.864054 
+L 320.246509 61.631089 
+L 318.356855 62.653802 
+L 315.486738 63.932194 
+L 312.640641 65.210586 
+L 317.544795 67.256013 
+L 320.035071 68.534405 
+L 321.499 69.557119 
+L 322.225082 70.324154 
+L 322.602471 71.091189 
+L 322.653147 71.602546 
+L 322.541772 72.113903 
+L 322.075444 72.880938 
+L 321.265778 73.647973 
+L 320.141745 74.415008 
+L 318.22498 75.437722 
+L 315.332895 76.716114 
+L 312.801242 77.738827 
+L 312.801242 77.994506 
+L 317.683494 80.039933 
+L 320.141745 81.318325 
+L 321.57227 82.341039 
+L 322.27012 83.108074 
+L 322.617665 83.875109 
+L 322.648076 84.386466 
+L 322.516516 84.897822 
+L 322.020765 85.664858 
+L 321.183632 86.431893 
+L 320.035071 87.198928 
+L 318.091672 88.221642 
+L 314.553788 89.755712 
+L 312.640641 90.522747 
+L 312.961762 90.778425 
+L 317.820896 92.823853 
+L 320.246509 94.102245 
+L 321.643275 95.124958 
+L 322.312718 95.891993 
+L 322.630333 96.659028 
+L 322.64047 97.170385 
+L 322.488759 97.681742 
+L 321.963708 98.448777 
+L 321.099317 99.215812 
+L 319.474007 100.238526 
+L 317.404834 101.26124 
+L 313.761766 102.79531 
+L 312.48 103.306667 
+L 312.48 103.306667 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_12">
+    <path d="M 312.48 103.306667 
+L 312.48 199.413333 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_13">
+    <path d="M 312.48 199.413333 
+L 289.866667 199.413333 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_14">
+    <path d="M 312.48 244.64 
+L 289.866667 244.64 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_15">
+    <path d="M 289.866667 190.933333 
+L 289.866667 253.12 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_16">
+    <path d="M 281.952 199.413333 
+L 281.952 244.64 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_17">
+    <path d="M 312.48 244.64 
+L 312.48 278.56 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_18">
+    <path d="M 142.88 278.56 
+L 312.48 278.56 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_19">
+    <path d="M 227.68 278.56 
+L 227.68 295.52 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_20">
+    <path d="M 207.893333 295.52 
+L 247.466667 295.52 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_21">
+    <path d="M 142.88 125.92 
+L 219.765333 125.92 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_22">
+    <path d="M 312.48 125.92 
+L 235.594667 125.92 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_23">
+    <path d="M 219.765333 142.88 
+L 219.765333 108.96 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_24">
+    <path d="M 235.594667 142.88 
+L 235.594667 108.96 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_25">
+    <path d="M 173.408 222.026667 
+L 193.76 222.026667 
+L 312.48 159.84 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_26">
+    <path d="M 281.952 222.026667 
+L 261.6 222.026667 
+L 142.88 159.84 
+" clip-path="url(#k5-46-lc-en-p1401fb89a6)" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-lc-en-line2d_27">
+    <defs>
+     <path id="k5-46-lc-en-m3830f9cc5b" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: currentColor"/>
+    </defs>
+    <g clip-path="url(#k5-46-lc-en-p1401fb89a6)">
+     <use xlink:href="#k5-46-lc-en-m3830f9cc5b" x="142.88" y="159.84" style="fill: currentColor; stroke: currentColor"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-en-line2d_28">
+    <g clip-path="url(#k5-46-lc-en-p1401fb89a6)">
+     <use xlink:href="#k5-46-lc-en-m3830f9cc5b" x="312.48" y="159.84" style="fill: currentColor; stroke: currentColor"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-en-line2d_29">
+    <g clip-path="url(#k5-46-lc-en-p1401fb89a6)">
+     <use xlink:href="#k5-46-lc-en-m3830f9cc5b" x="142.88" y="125.92" style="fill: currentColor; stroke: currentColor"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-en-line2d_30">
+    <g clip-path="url(#k5-46-lc-en-p1401fb89a6)">
+     <use xlink:href="#k5-46-lc-en-m3830f9cc5b" x="312.48" y="125.92" style="fill: currentColor; stroke: currentColor"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-en-text_1">
+    <!-- $V_{DD}$ -->
+    <g style="fill: currentColor" transform="translate(365.269167 32.540872) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-en-DejaVuSans-Oblique-39" d="M 1319 0 
+L 500 4666 
+L 1119 4666 
+L 1797 653 
+L 4063 4666 
+L 4750 4666 
+L 2053 0 
+L 1319 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="k5-46-lc-en-DejaVuSans-Oblique-27" d="M 1081 4666 
+L 2438 4666 
+Q 3519 4666 4070 4208 
+Q 4622 3750 4622 2847 
+Q 4622 2250 4412 1698 
+Q 4203 1147 3834 769 
+Q 3463 381 2891 190 
+Q 2319 0 1538 0 
+L 172 0 
+L 1081 4666 
+z
+M 1613 4147 
+L 909 519 
+L 1734 519 
+Q 2794 519 3375 1128 
+Q 3956 1738 3956 2847 
+Q 3956 3519 3581 3833 
+Q 3206 4147 2406 4147 
+L 1613 4147 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-Oblique-39" transform="translate(0 0.09375)"/>
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-Oblique-27" transform="translate(68.408203 -14.906201) scale(0.7)"/>
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-Oblique-27" transform="translate(122.30957 -14.906201) scale(0.7)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-en-text_2">
+    <!-- $C$ -->
+    <g style="fill: currentColor" transform="translate(224.005 89.074206) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-en-DejaVuSans-Oblique-26" d="M 4447 4306 
+L 4319 3641 
+Q 4019 3944 3683 4091 
+Q 3347 4238 2956 4238 
+Q 2422 4238 2017 3981 
+Q 1613 3725 1319 3200 
+Q 1131 2863 1032 2486 
+Q 934 2109 934 1728 
+Q 934 1091 1264 756 
+Q 1594 422 2222 422 
+Q 2656 422 3056 561 
+Q 3456 700 3834 978 
+L 3688 231 
+Q 3316 72 2936 -9 
+Q 2556 -91 2175 -91 
+Q 1278 -91 773 396 
+Q 269 884 269 1753 
+Q 269 2309 461 2846 
+Q 653 3384 1013 3828 
+Q 1394 4300 1883 4525 
+Q 2372 4750 3022 4750 
+Q 3422 4750 3780 4639 
+Q 4138 4528 4447 4306 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-Oblique-26" transform="translate(0 0.78125)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-en-text_3">
+    <!-- $L$ -->
+    <g style="fill: currentColor" transform="translate(100.366667 80.594206) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-en-DejaVuSans-Oblique-2f" d="M 1075 4666 
+L 1709 4666 
+L 909 525 
+L 3181 525 
+L 3078 0 
+L 172 0 
+L 1075 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-Oblique-2f" transform="translate(0 0.09375)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-en-text_4">
+    <!-- $L$ -->
+    <g style="fill: currentColor" transform="translate(349.113333 80.594206) scale(0.105 -0.105)">
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-Oblique-2f" transform="translate(0 0.09375)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-en-text_5">
+    <!-- $M_1$ -->
+    <g style="fill: #2f62ff" transform="translate(96.271667 224.754206) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-en-DejaVuSans-Oblique-30" d="M 1081 4666 
+L 2028 4666 
+L 2572 1522 
+L 4378 4666 
+L 5350 4666 
+L 4441 0 
+L 3828 0 
+L 4622 4091 
+L 2791 897 
+L 2175 897 
+L 1581 4103 
+L 788 0 
+L 172 0 
+L 1081 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="k5-46-lc-en-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-Oblique-30" transform="translate(0 0.09375)"/>
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-14" transform="translate(86.279297 -14.906201) scale(0.7)"/>
+    </g>
+   </g>
+   <g id="k5-46-lc-en-text_6">
+    <!-- $M_2$ -->
+    <g style="fill: #2f62ff" transform="translate(345.018333 224.754206) scale(0.105 -0.105)">
+     <defs>
+      <path id="k5-46-lc-en-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-Oblique-30" transform="translate(0 0.09375)"/>
+     <use xlink:href="#k5-46-lc-en-DejaVuSans-15" transform="translate(86.279297 -14.906201) scale(0.7)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="k5-46-lc-en-p1401fb89a6">
+   <rect x="7.2" y="7.2" width="440.96" height="305.28"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 1. The gate of each transistor is connected to the drain of the other; the pair shows a negative resistance to the tank (our own drawing).</figcaption></figure>
+
+<p>In the class-F variants explained in the lecture the capacitors are split in two. One part tunes the differential mode, the other the common mode. In this way:</p>
+<ul>
+<li>The common-mode resonance is placed at the <strong>second harmonic</strong>; the rise and fall times of the wave become equal and less 1/f noise is carried around the carrier.</li>
+<li>Adding the <strong>third harmonic</strong> makes the transitions steeper, so less noise turns into phase.</li>
+</ul>
+<h2 id="en-4-in-the-cold">4. In the cold</h2>
+<p>Thermal noise falls, \(Q\) grows because the resistance of the metal decreases, and \(g_m\) rises. The measured phase noise at 4.2 K is lower than at 300 K at every offset. The price: device parameters shift, models are missing, and there are packaging and thermal-stress problems. The lecture reports that at 4.2 K about 90% of the phase noise comes from <strong>shot noise</strong>.</p>
+<h2 id="en-our-own-notes">Our own notes</h2>
+<blockquote>
+<p><strong>1. The temperature fell 71 times, why not the noise?</strong> We calculated a 6 GHz, 1 mW oscillator with Leeson's relation:</p>
+</blockquote>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 562.327231 298.08" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="k5-46-faz-en-figure_1">
+  <g id="k5-46-faz-en-patch_1">
+   <path d="M 0 298.08 
+L 562.327231 298.08 
+L 562.327231 0 
+L 0 0 
+L 0 298.08 
+z
+" style="fill: none"/>
+  </g>
+  <g id="k5-46-faz-en-axes_1">
+   <g id="k5-46-faz-en-patch_2">
+    <path d="M 57.435313 255.878125 
+L 551.381847 255.878125 
+L 551.381847 7.2 
+L 57.435313 7.2 
+L 57.435313 255.878125 
+z
+" style="fill: none"/>
+   </g>
+   <g id="k5-46-faz-en-matplotlib.axis_1">
+    <g id="k5-46-faz-en-xtick_1">
+     <g id="k5-46-faz-en-line2d_1">
+      <defs>
+       <path id="k5-46-faz-en-m0fd9be5da1" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#k5-46-faz-en-m0fd9be5da1" x="79.887428" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_1">
+      <!-- 1 kHz -->
+      <g transform="translate(63.027428 271.99625) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-en-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-en-DejaVuSans-3" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-en-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-en-DejaVuSans-2b" d="M 628 4666 
+L 1259 4666 
+L 1259 2753 
+L 3553 2753 
+L 3553 4666 
+L 4184 4666 
+L 4184 0 
+L 3553 0 
+L 3553 2222 
+L 1259 2222 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-en-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-4e" transform="translate(95.40625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-2b" transform="translate(153.3125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-5d" transform="translate(228.515625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_2">
+     <g id="k5-46-faz-en-line2d_2">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m0fd9be5da1" x="169.695888" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_2">
+      <!-- 10 kHz -->
+      <g transform="translate(149.018388 271.99625) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-en-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(127.25 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-4e" transform="translate(159.03125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-2b" transform="translate(216.9375 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-5d" transform="translate(292.140625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_3">
+     <g id="k5-46-faz-en-line2d_3">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m0fd9be5da1" x="259.504349" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_3">
+      <!-- 100 kHz -->
+      <g transform="translate(235.009349 271.99625) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(190.875 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-4e" transform="translate(222.65625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-2b" transform="translate(280.5625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-5d" transform="translate(355.765625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_4">
+     <g id="k5-46-faz-en-line2d_4">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m0fd9be5da1" x="349.31281" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_4">
+      <!-- 1 MHz -->
+      <g transform="translate(330.75031 271.995312) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-en-DejaVuSans-30" d="M 628 4666 
+L 1569 4666 
+L 2759 1491 
+L 3956 4666 
+L 4897 4666 
+L 4897 0 
+L 4281 0 
+L 4281 4097 
+L 3078 897 
+L 2444 897 
+L 1241 4097 
+L 1241 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-30" transform="translate(95.40625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-2b" transform="translate(181.6875 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-5d" transform="translate(256.890625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_5">
+     <g id="k5-46-faz-en-line2d_5">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m0fd9be5da1" x="439.121271" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_5">
+      <!-- 10 MHz -->
+      <g transform="translate(416.741271 271.995312) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(127.25 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-30" transform="translate(159.03125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-2b" transform="translate(245.3125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-5d" transform="translate(320.515625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_6">
+     <g id="k5-46-faz-en-line2d_6">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m0fd9be5da1" x="528.929731" y="255.878125" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_6">
+      <!-- 100 MHz -->
+      <g transform="translate(502.732231 271.995312) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(190.875 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-30" transform="translate(222.65625 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-2b" transform="translate(308.9375 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-5d" transform="translate(384.140625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_7">
+     <g id="k5-46-faz-en-line2d_7">
+      <defs>
+       <path id="k5-46-faz-en-m6d78d4e7d6" d="M 0 0 
+L 0 2 
+" style="stroke: currentColor; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="59.963533" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_8">
+     <g id="k5-46-faz-en-line2d_8">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="65.975921" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_9">
+     <g id="k5-46-faz-en-line2d_9">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="71.184089" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_10">
+     <g id="k5-46-faz-en-line2d_10">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="75.778018" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_11">
+     <g id="k5-46-faz-en-line2d_11">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="106.922468" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_12">
+     <g id="k5-46-faz-en-line2d_12">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="122.736953" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_13">
+     <g id="k5-46-faz-en-line2d_13">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="133.957509" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_14">
+     <g id="k5-46-faz-en-line2d_14">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="142.660848" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_15">
+     <g id="k5-46-faz-en-line2d_15">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="149.771994" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_16">
+     <g id="k5-46-faz-en-line2d_16">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="155.784382" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_17">
+     <g id="k5-46-faz-en-line2d_17">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="160.992549" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_18">
+     <g id="k5-46-faz-en-line2d_18">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="165.586479" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_19">
+     <g id="k5-46-faz-en-line2d_19">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="196.730929" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_20">
+     <g id="k5-46-faz-en-line2d_20">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="212.545414" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_21">
+     <g id="k5-46-faz-en-line2d_21">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="223.76597" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_22">
+     <g id="k5-46-faz-en-line2d_22">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="232.469309" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_23">
+     <g id="k5-46-faz-en-line2d_23">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="239.580454" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_24">
+     <g id="k5-46-faz-en-line2d_24">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="245.592843" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_25">
+     <g id="k5-46-faz-en-line2d_25">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="250.80101" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_26">
+     <g id="k5-46-faz-en-line2d_26">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="255.394939" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_27">
+     <g id="k5-46-faz-en-line2d_27">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="286.53939" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_28">
+     <g id="k5-46-faz-en-line2d_28">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="302.353875" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_29">
+     <g id="k5-46-faz-en-line2d_29">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="313.57443" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_30">
+     <g id="k5-46-faz-en-line2d_30">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="322.277769" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_31">
+     <g id="k5-46-faz-en-line2d_31">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="329.388915" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_32">
+     <g id="k5-46-faz-en-line2d_32">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="335.401303" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_33">
+     <g id="k5-46-faz-en-line2d_33">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="340.609471" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_34">
+     <g id="k5-46-faz-en-line2d_34">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="345.2034" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_35">
+     <g id="k5-46-faz-en-line2d_35">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="376.34785" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_36">
+     <g id="k5-46-faz-en-line2d_36">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="392.162335" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_37">
+     <g id="k5-46-faz-en-line2d_37">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="403.382891" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_38">
+     <g id="k5-46-faz-en-line2d_38">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="412.08623" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_39">
+     <g id="k5-46-faz-en-line2d_39">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="419.197376" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_40">
+     <g id="k5-46-faz-en-line2d_40">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="425.209764" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_41">
+     <g id="k5-46-faz-en-line2d_41">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="430.417932" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_42">
+     <g id="k5-46-faz-en-line2d_42">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="435.011861" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_43">
+     <g id="k5-46-faz-en-line2d_43">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="466.156311" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_44">
+     <g id="k5-46-faz-en-line2d_44">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="481.970796" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_45">
+     <g id="k5-46-faz-en-line2d_45">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="493.191352" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_46">
+     <g id="k5-46-faz-en-line2d_46">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="501.894691" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_47">
+     <g id="k5-46-faz-en-line2d_47">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="509.005837" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_48">
+     <g id="k5-46-faz-en-line2d_48">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="515.018225" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_49">
+     <g id="k5-46-faz-en-line2d_49">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="520.226392" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-xtick_50">
+     <g id="k5-46-faz-en-line2d_50">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m6d78d4e7d6" x="524.820322" y="255.878125" style="stroke: currentColor; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-text_7">
+     <!-- offset from carrier -->
+     <g transform="translate(250.028892 287.997187) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-en-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-13ae" d="M 4531 4863 
+L 4531 4384 
+L 3981 4384 
+Q 3672 4384 3551 4259 
+Q 3431 4134 3431 3809 
+L 3431 3500 
+L 4378 3500 
+L 4378 3053 
+L 3431 3053 
+L 3431 0 
+L 2853 0 
+L 2853 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1394 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2853 3500 
+L 2853 3744 
+Q 2853 4328 3125 4595 
+Q 3397 4863 3988 4863 
+L 4531 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-49" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-52"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-13ae" transform="translate(61.1875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-56" transform="translate(130.078125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-48" transform="translate(182.171875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-57" transform="translate(243.703125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(282.90625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-49" transform="translate(314.6875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-55" transform="translate(349.890625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-52" transform="translate(388.796875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-50" transform="translate(449.984375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(547.390625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-46" transform="translate(579.171875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-44" transform="translate(634.15625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-55" transform="translate(695.4375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-55" transform="translate(734.796875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4c" transform="translate(775.90625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-48" transform="translate(803.6875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-55" transform="translate(865.21875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="k5-46-faz-en-matplotlib.axis_2">
+    <g id="k5-46-faz-en-ytick_1">
+     <g id="k5-46-faz-en-line2d_51">
+      <defs>
+       <path id="k5-46-faz-en-m44093f4e29" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#k5-46-faz-en-m44093f4e29" x="57.435313" y="244.540244" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_8">
+      <!-- -180 -->
+      <g transform="translate(23.200938 249.098837) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-en-DejaVuSans-10" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+        <path id="k5-46-faz-en-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-1b" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-ytick_2">
+     <g id="k5-46-faz-en-line2d_52">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m44093f4e29" x="57.435313" y="213.687877" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_9">
+      <!-- -160 -->
+      <g transform="translate(23.200938 218.246471) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-en-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-19" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-ytick_3">
+     <g id="k5-46-faz-en-line2d_53">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m44093f4e29" x="57.435313" y="182.83551" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_10">
+      <!-- -140 -->
+      <g transform="translate(23.200938 187.394104) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-en-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-17" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-ytick_4">
+     <g id="k5-46-faz-en-line2d_54">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m44093f4e29" x="57.435313" y="151.983143" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_11">
+      <!-- -120 -->
+      <g transform="translate(23.200938 156.541737) scale(0.12 -0.12)">
+       <defs>
+        <path id="k5-46-faz-en-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-15" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-ytick_5">
+     <g id="k5-46-faz-en-line2d_55">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m44093f4e29" x="57.435313" y="121.130777" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_12">
+      <!-- -100 -->
+      <g transform="translate(23.200938 125.689371) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-14" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(163.328125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-ytick_6">
+     <g id="k5-46-faz-en-line2d_56">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m44093f4e29" x="57.435313" y="90.27841" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_13">
+      <!-- -80 -->
+      <g transform="translate(30.835938 94.837004) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-1b" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-ytick_7">
+     <g id="k5-46-faz-en-line2d_57">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m44093f4e29" x="57.435313" y="59.426043" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_14">
+      <!-- -60 -->
+      <g transform="translate(30.835938 63.984637) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-19" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-ytick_8">
+     <g id="k5-46-faz-en-line2d_58">
+      <g>
+       <use xlink:href="#k5-46-faz-en-m44093f4e29" x="57.435313" y="28.573677" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="k5-46-faz-en-text_15">
+      <!-- -40 -->
+      <g transform="translate(30.835938 33.13227) scale(0.12 -0.12)">
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-10"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-17" transform="translate(36.078125 0)"/>
+       <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(99.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-text_16">
+     <!-- phase noise (dBc/Hz) -->
+     <g transform="translate(16.318125 195.005937) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-en-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-4b" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-25" d="M 1259 2228 
+L 1259 519 
+L 2272 519 
+Q 2781 519 3026 730 
+Q 3272 941 3272 1375 
+Q 3272 1813 3026 2020 
+Q 2781 2228 2272 2228 
+L 1259 2228 
+z
+M 1259 4147 
+L 1259 2741 
+L 2194 2741 
+Q 2656 2741 2882 2914 
+Q 3109 3088 3109 3444 
+Q 3109 3797 2882 3972 
+Q 2656 4147 2194 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2241 4666 
+Q 2963 4666 3353 4366 
+Q 3744 4066 3744 3513 
+Q 3744 3084 3544 2831 
+Q 3344 2578 2956 2516 
+Q 3422 2416 3680 2098 
+Q 3938 1781 3938 1306 
+Q 3938 681 3513 340 
+Q 3088 0 2303 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-53"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4b" transform="translate(63.484375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-44" transform="translate(126.859375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-56" transform="translate(188.140625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-48" transform="translate(240.234375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(301.765625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-51" transform="translate(333.546875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-52" transform="translate(396.921875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4c" transform="translate(458.109375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-56" transform="translate(485.890625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-48" transform="translate(537.984375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(599.515625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-b" transform="translate(631.296875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-47" transform="translate(670.3125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-25" transform="translate(733.796875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-46" transform="translate(802.40625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-12" transform="translate(857.390625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-2b" transform="translate(891.078125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-5d" transform="translate(966.28125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-c" transform="translate(1018.765625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="k5-46-faz-en-line2d_59">
+    <path d="M 79.887428 18.503551 
+L 154.165102 56.591205 
+L 190.17852 74.826594 
+L 216.063164 87.690392 
+L 236.320711 97.514882 
+L 253.202001 105.471804 
+L 268.957871 112.662974 
+L 283.588322 119.109513 
+L 298.218773 125.322085 
+L 312.849224 131.305444 
+L 328.605095 137.51508 
+L 346.611804 144.361166 
+L 366.869351 151.817269 
+L 391.628576 160.688336 
+L 425.391155 172.534217 
+L 471.533347 188.480003 
+L 504.170507 199.558078 
+L 522.177216 205.452405 
+L 528.929731 207.57566 
+L 528.929731 207.57566 
+" clip-path="url(#k5-46-faz-en-pd7507955c6)" style="fill: none; stroke: #ff4a1c; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-faz-en-line2d_60">
+    <path d="M 79.887428 93.195795 
+L 461.404573 224.148352 
+L 483.912959 231.64382 
+L 498.54341 236.30031 
+L 509.797603 239.654556 
+L 518.800958 242.118458 
+L 526.678893 244.061716 
+L 528.929731 244.574574 
+L 528.929731 244.574574 
+" clip-path="url(#k5-46-faz-en-pd7507955c6)" style="fill: none; stroke-dasharray: 2.4,3.96; stroke-dashoffset: 0; stroke: #888888; stroke-width: 2.4"/>
+   </g>
+   <g id="k5-46-faz-en-line2d_61">
+    <path d="M 79.887428 28.77018 
+L 216.063164 98.801326 
+L 258.829098 120.558597 
+L 286.96458 134.634899 
+L 308.347547 145.096322 
+L 326.354256 153.670218 
+L 342.110126 160.944034 
+L 357.865997 167.968118 
+L 372.496448 174.249222 
+L 387.126899 180.297374 
+L 402.882769 186.567241 
+L 419.764059 193.040259 
+L 438.896187 200.124842 
+L 459.153734 207.385235 
+L 478.285863 214.011899 
+L 492.916314 218.865666 
+L 504.170507 222.39616 
+L 514.29928 225.344498 
+L 523.302635 227.714775 
+L 528.929731 229.048644 
+L 528.929731 229.048644 
+" clip-path="url(#k5-46-faz-en-pd7507955c6)" style="fill: none; stroke: #2f62ff; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-faz-en-patch_3">
+    <path d="M 57.435313 255.878125 
+L 57.435313 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-faz-en-patch_4">
+    <path d="M 57.435313 255.878125 
+L 551.381847 255.878125 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="k5-46-faz-en-legend_1">
+    <g id="k5-46-faz-en-line2d_62">
+     <path d="M 323.837472 22.918125 
+L 335.837472 22.918125 
+L 347.837472 22.918125 
+" style="fill: none; stroke: #ff4a1c; stroke-width: 2.4; stroke-linecap: square"/>
+    </g>
+    <g id="k5-46-faz-en-text_17">
+     <!-- 300 K -->
+     <g transform="translate(357.437472 27.118125) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-en-DejaVuSans-16" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-2e" d="M 628 4666 
+L 1259 4666 
+L 1259 2694 
+L 3353 4666 
+L 4166 4666 
+L 1850 2491 
+L 4331 0 
+L 3500 0 
+L 1259 2247 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-16"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(190.875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-2e" transform="translate(222.65625 0)"/>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-line2d_63">
+     <path d="M 323.837472 40.919062 
+L 335.837472 40.919062 
+L 347.837472 40.919062 
+" style="fill: none; stroke-dasharray: 2.4,3.96; stroke-dashoffset: 0; stroke: #888888; stroke-width: 2.4"/>
+    </g>
+    <g id="k5-46-faz-en-text_18">
+     <!-- 4.2 K, expected (thermal only) -->
+     <g transform="translate(357.437472 45.119062) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-en-DejaVuSans-11" d="M 684 794 
+L 1344 794 
+L 1344 0 
+L 684 0 
+L 684 794 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-f" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-5b" d="M 3513 3500 
+L 2247 1797 
+L 3578 0 
+L 2900 0 
+L 1881 1375 
+L 863 0 
+L 184 0 
+L 1544 1831 
+L 300 3500 
+L 978 3500 
+L 1906 2253 
+L 2834 3500 
+L 3513 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="k5-46-faz-en-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-17"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(159.03125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-2e" transform="translate(190.8125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-f" transform="translate(256.390625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(288.171875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-48" transform="translate(319.953125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-5b" transform="translate(379.734375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-53" transform="translate(438.921875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-48" transform="translate(502.40625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-46" transform="translate(563.9375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-57" transform="translate(618.921875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-48" transform="translate(658.125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-47" transform="translate(719.65625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(783.140625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-b" transform="translate(814.921875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-57" transform="translate(853.9375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4b" transform="translate(893.140625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-48" transform="translate(956.515625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-55" transform="translate(1018.046875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-50" transform="translate(1057.40625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-44" transform="translate(1154.8125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4f" transform="translate(1216.09375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(1243.875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-52" transform="translate(1275.65625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-51" transform="translate(1336.84375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4f" transform="translate(1400.21875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-5c" transform="translate(1428 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-c" transform="translate(1487.1875 0)"/>
+     </g>
+    </g>
+    <g id="k5-46-faz-en-line2d_64">
+     <path d="M 323.837472 58.92 
+L 335.837472 58.92 
+L 347.837472 58.92 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.4; stroke-linecap: square"/>
+    </g>
+    <g id="k5-46-faz-en-text_19">
+     <!-- 4.2 K, with shot and 1/f noise -->
+     <g transform="translate(357.437472 63.12) scale(0.12 -0.12)">
+      <defs>
+       <path id="k5-46-faz-en-DejaVuSans-5a" d="M 269 3500 
+L 844 3500 
+L 1563 769 
+L 2278 3500 
+L 2956 3500 
+L 3675 769 
+L 4391 3500 
+L 4966 3500 
+L 4050 0 
+L 3372 0 
+L 2619 2869 
+L 1863 0 
+L 1184 0 
+L 269 3500 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-17"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(159.03125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-2e" transform="translate(190.8125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-f" transform="translate(256.390625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(288.171875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-5a" transform="translate(319.953125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4c" transform="translate(401.734375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-57" transform="translate(429.515625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4b" transform="translate(468.71875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(532.09375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-56" transform="translate(563.875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4b" transform="translate(615.96875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-52" transform="translate(679.34375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-57" transform="translate(740.53125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(779.734375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-44" transform="translate(811.515625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-51" transform="translate(872.796875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-47" transform="translate(936.171875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(999.65625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-14" transform="translate(1031.4375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-12" transform="translate(1095.0625 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-49" transform="translate(1128.75 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-3" transform="translate(1163.953125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-51" transform="translate(1195.734375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-52" transform="translate(1259.109375 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-4c" transform="translate(1320.296875 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-56" transform="translate(1348.078125 0)"/>
+      <use xlink:href="#k5-46-faz-en-DejaVuSans-48" transform="translate(1400.171875 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="k5-46-faz-en-pd7507955c6">
+   <rect x="57.435313" y="7.2" width="493.946534" height="248.678125"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 2. 300 K: \(Q = 10\); 4.2 K: \(Q = 22\) (our own calculation, typical values).</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>300 K</th>
+<th>4.2 K, thermal only</th>
+<th>4.2 K, realistic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 MHz</td>
+<td>−116</td>
+<td>−142</td>
+<td>−128</td>
+</tr>
+<tr>
+<td>10 MHz</td>
+<td>−136</td>
+<td>−162</td>
+<td>−151</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>With thermal noise only the gain would be around 25 dB. Shot noise does not depend on temperature, so the effective noise temperature stays around 40 K and the gain drops to 12–15 dB.</p>
+<p><strong>2. Close to the carrier the gain is even smaller.</strong> The 1/f corner runs upwards in the cold (<a href="k4-42.html">K4-42</a>). At 10 kHz the gain is only 7 dB. The slow frequency drift seen by the qubit is exactly in this region, so the oscillator is tied to a clean reference by a phase-locked loop (<a href="k5-47.html">K5-47</a>).</p>
+<p><strong>3. Shot noise is not trapping.</strong> The lecture attributes shot noise to trapping and 1/f to "quasi-static movement". Shot noise comes from the graininess of charge; it appears in a short channel because electrons reach the drain without thermalising. It is 1/f that comes from traps.</p>
+<p><strong>4. Mobility rises in the cold.</strong> When the advantages are listed "lower mobility" is said; the correct word is <strong>higher</strong>. Since \(Q\) and \(g_m\) grow together the same oscillation starts with less current: the tank resistance \(\omega LQ\) at 0.5 nH goes from 190 Ω to 415 Ω.</p>
+</blockquote>
+<h2 id="en-summary">Summary</h2>
+<ul>
+<li>Oscillation needs a loop gain of at least one and a phase of 360°.</li>
+<li>High \(Q\) and large amplitude lower the phase noise.</li>
+<li>In the cold phase noise improves, but shot and 1/f noise limit the gain.</li>
+<li>Harmonic shaping reduces the transport of 1/f noise.</li>
+</ul>
+<h2 id="en-test-yourself">Test yourself</h2>
+<ol>
+<li>Which resistance does the cross-coupled pair show to the tank?
+   <em>Answer:</em> \(-2/g_m\).</li>
+<li>By how many dB does phase noise fall in the \(1/f^2\) region when the offset grows 10 times?
+   <em>Answer:</em> 20 dB.</li>
+<li>Where does the \(1/f^3\) region come from?
+   <em>Answer:</em> From 1/f noise carried around the carrier.</li>
+<li>By how many dB does phase noise improve if \(Q\) doubles (same amplitude)?
+   <em>Answer:</em> 6 dB.</li>
+<li>Why does the frequency of a cryogenic oscillator differ from its value at 300 K?
+   <em>Answer:</em> The transistor capacitances and the internal inductance of the coil change.</li>
+</ol></div>
+<p class="meta credit"><span class="tr">Bu notlar Prof. Sudeb Dasgupta'nın (IIT Roorkee) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.</span><span class="en">These are my own study notes written while watching Prof. Sudeb Dasgupta's (IIT Roorkee) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video.</span></p>
+<div class="post-nav"><a href="k5-45.html">← <span class="tr">Seçiciler ve Dolaştırıcılar</span><span class="en">Multiplexers and Circulators</span></a><a href="k5-47.html"><span class="tr">Güç Yönetimi, Algılayıcılar ve Kriyojenik Faz Kilitli Döngü</span><span class="en">Power Management, Sensors and the Cryogenic Phase-Locked Loop</span> →</a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
