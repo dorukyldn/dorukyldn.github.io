@@ -824,6 +824,10 @@ TOOLS = [
      ("PLL Tezgâhı", "PLL Bench"),
      ("65 PLL ders notuna bağlı 22 etkileşimli modül: titreme, kilitlenme ve çekme, faz algılayıcılar, yük pompalı döngü tasarımı, örnekleme sınırı, ölü bölge, referans çıkıntısı, gürültü bütçesi, halka osilatör, besleme düzenleyicisi, TDC, sayısal ve karma PLL, delta-sigma DAC.",
       "Twenty-two interactive modules tied to 65 PLL lecture notes: jitter, locking and pull-in, phase detectors, charge-pump loop design, sampling limit, dead zone, reference spurs, noise budget, ring oscillator, supply regulator, TDC, digital and hybrid PLLs, delta-sigma DAC.")),
+    ("araclar/anten/", t("Ders eşlikçisi", "Lecture companion"),
+     ("Anten Tezgâhı", "Antenna Bench"),
+     ("57 anten ders notuna bağlı 29 etkileşimli modül: bağlantı bütçesi, hüzme ve yönlülük, polarizasyon, dipol, monopol, halka ve yarık antenler, diziler, mikroşerit yamalar, heliks, horn, Yagi, log-periyodik dizi, köşe reflektör, parabol ve ölçüm.",
+      "Twenty-nine interactive modules tied to 57 antenna lecture notes: link budget, beam and directivity, polarization, dipole, monopole, loop and slot antennas, arrays, microstrip patches, helix, horn, Yagi, log-periodic array, corner reflector, parabolic dish and measurement.")),
     ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
      ("Faz dizisi oyun alanı", "Phased-array playground"),
      ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
@@ -875,6 +879,9 @@ page("araclar/pa/index.html", ("PA Tezgâhı · Doruk Yıldön", "PA Bench · Do
 import pll_tezgah as PL  # noqa: E402
 page("araclar/pll/index.html", ("PLL Tezgâhı · Doruk Yıldön", "PLL Bench · Doruk Yıldön"),
      "PLL derslerine bağlı etkileşimli modüller: titreme, kilitlenme, frekans yakalama, faz algılayıcılar, yük pompalı döngü tasarımı, ölü bölge, referans çıkıntısı, gürültü bütçesi, halka osilatör, TDC, sayısal ve karma PLL, delta-sigma DAC.", PL.tezgah(t, b), "araclar")
+import anten_tezgah as AT  # noqa: E402
+page("araclar/anten/index.html", ("Anten Tezgâhı · Doruk Yıldön", "Antenna Bench · Doruk Yıldön"),
+     "Anten derslerine bağlı etkileşimli modüller: bağlantı bütçesi, yönlülük, polarizasyon, dipol, monopol, halka, yarık, diziler, mikroşerit yama, heliks, horn, Yagi, log-periyodik dizi, köşe reflektör, parabol ve ölçüm.", AT.tezgah(t, b), "araclar")
 _css = (ROOT / "assets/site.css").read_text()
 if "/* mikrodalga tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + MT.CSS)
