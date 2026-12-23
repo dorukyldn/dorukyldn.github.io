@@ -131,6 +131,18 @@ COURSES = [
         credit=("Bu notlar Prof. Davood Shahrjerdi'nin New York Üniversitesi'ndeki grubunun YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahiplerine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
                 "These are my own study notes written while watching the lectures published on YouTube by Prof. Davood Shahrjerdi's group at New York University; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owners. For exact statements refer to the video."),
     ),
+    dict(
+        slug="kuantum",
+        title=("Sarma · Kuantum Devreler ve Optomekanik", "Sarma · Quantum Circuits and Optomechanics"),
+        lead=("Prof. Amarendra Kumar Sarma'nın (IIT Guwahati) makroskopik sistemlerde kuantum teknolojisi dersinden ders ders çalışma notları: kuantum mekaniğinin temelleri, iki düzeyli sistemler, alanın kuantumlanması, süperiletken devreler ve transmon, sönüm, oyuk optomekaniği.",
+              "Lecture-by-lecture study notes from the course on quantum technology in macroscopic systems by Prof. Amarendra Kumar Sarma (IIT Guwahati): foundations of quantum mechanics, two-level systems, quantisation of the field, superconducting circuits and the transmon, dissipation, cavity optomechanics."),
+        playlist="https://www.youtube.com/playlist?list=PLwdnzlV3ogoVGGv52O5biztwOcUewLEf5",
+        parts={"Q1": ("1 · Kuantum temelleri", "1 · Quantum foundations"),
+               "Q2": ("2 · Süperiletken devreler", "2 · Superconducting circuits"),
+               "Q3": ("3 · Oyuk optomekaniği", "3 · Cavity optomechanics")},
+        credit=("Bu notlar Prof. Amarendra Kumar Sarma'nın (IIT Guwahati, NPTEL) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahiplerine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
+                "These are my own study notes written while watching the lectures by Prof. Amarendra Kumar Sarma (IIT Guwahati, NPTEL) published on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owners. For exact statements refer to the video."),
+    ),
 ]
 
 CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin kaynak kitabını (Razavi, <i>Fundamentals of Microelectronics</i>) esas alın.",
