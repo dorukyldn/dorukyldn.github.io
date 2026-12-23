@@ -119,6 +119,18 @@ COURSES = [
         credit=("Bu notlar Prof. Sudeb Dasgupta'nın (IIT Roorkee) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
                 "These are my own study notes written while watching Prof. Sudeb Dasgupta's (IIT Roorkee) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video."),
     ),
+    dict(
+        slug="rezonator",
+        title=("Shahrjerdi · Süperiletken Rezonatörler", "Shahrjerdi · Superconducting Resonators"),
+        lead=("Prof. Davood Shahrjerdi'nin NYU'daki grubunun süperiletken mikrodalga rezonatörler dizisinden ders ders çalışma notları: elektriksel rezonans, iletim hattı ve eşdüzlemsel dalga kılavuzu rezonatörleri, kinetik endüktans, tasarım ve benzetim, kriyojenik ölçüm ve kayıp kaynakları.",
+              "Lecture-by-lecture study notes from the superconducting microwave resonator series by Prof. Davood Shahrjerdi's group at NYU: electrical resonance, transmission-line and coplanar waveguide resonators, kinetic inductance, design and simulation, cryogenic measurement and sources of loss."),
+        playlist="https://www.youtube.com/playlist?list=PLGlyoYYcG7gD5o5cx2g5c_EkcxhC6WyG_",
+        parts={"R1": ("1 · Temel kavramlar", "1 · Foundations"),
+               "R2": ("2 · Tasarım ve benzetim", "2 · Design and simulation"),
+               "R3": ("3 · Ölçüm ve kayıplar", "3 · Measurement and loss")},
+        credit=("Bu notlar Prof. Davood Shahrjerdi'nin New York Üniversitesi'ndeki grubunun YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahiplerine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
+                "These are my own study notes written while watching the lectures published on YouTube by Prof. Davood Shahrjerdi's group at New York University; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owners. For exact statements refer to the video."),
+    ),
 ]
 
 CREDIT = ("Bu notlar Prof. Behzad Razavi'nin (UCLA) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu ve dersin kaynak kitabını (Razavi, <i>Fundamentals of Microelectronics</i>) esas alın.",
