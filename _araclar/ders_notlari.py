@@ -131,6 +131,9 @@ def figure(m, course, lang="tr"):
     word = "Figure" if lang == "en" else "Şekil"
     name, _, w = m.group(1).strip().partition("@")
     svg = (IMG / course / "img" / name).read_text(encoding="utf-8")
+    # Koyu temada görünsün: siyah çizgi ve yazı metin rengini izler (Razavi'de açık dolgu üstündeki yazı siyah kalır)
+    if not name.startswith("m5-04-kipler"):  # oklar açık renkli alan haritasının üstünde
+        svg = re.sub(r"(stroke: *)#111111" if course == "razavi" else r"((?:stroke|fill)(?:: *|=\"))#111111", r"\1currentColor", svg)
     if w:  # '::sekil dosya.svg@60 | ...' -> şekli sütun genişliğinin %60'ına sınırla
         svg = svg.replace("<svg ", f'<svg style="max-width:{int(w)}%;margin:0 auto" ', 1)
     cap = m.group(2).strip()
