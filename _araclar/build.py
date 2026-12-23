@@ -828,6 +828,10 @@ TOOLS = [
      ("Anten Tezgâhı", "Antenna Bench"),
      ("57 anten ders notuna bağlı 29 etkileşimli modül: bağlantı bütçesi, hüzme ve yönlülük, polarizasyon, dipol, monopol, halka ve yarık antenler, diziler, mikroşerit yamalar, heliks, horn, Yagi, log-periyodik dizi, köşe reflektör, parabol ve ölçüm.",
       "Twenty-nine interactive modules tied to 57 antenna lecture notes: link budget, beam and directivity, polarization, dipole, monopole, loop and slot antennas, arrays, microstrip patches, helix, horn, Yagi, log-periodic array, corner reflector, parabolic dish and measurement.")),
+    ("araclar/kriyo/", t("Ders eşlikçisi", "Lecture companion"),
+     ("Kriyojenik Tezgâhı", "Cryogenic Bench"),
+     ("68 kriyojenik elektronik dersine bağlı 35 etkileşimli modül: taşıyıcı donması, kuantum kuyusu, soğukta eşik gerilimi ve eşik altı eğim, hareketlilik, gürültü, ADC, okuma zinciri, salıngaç, kübit kapıları, çoklama, hata düzeltme, spin okuma, FDSOI ve nano levha transistörler.",
+      "Thirty-five interactive modules tied to 68 cryogenic electronics lectures: carrier freeze-out, quantum wells, threshold voltage and subthreshold slope in the cold, mobility, noise, ADC, readout chain, oscillator, qubit gates, multiplexing, error correction, spin readout, FDSOI and nanosheet transistors.")),
     ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
      ("Faz dizisi oyun alanı", "Phased-array playground"),
      ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
@@ -882,6 +886,9 @@ page("araclar/pll/index.html", ("PLL Tezgâhı · Doruk Yıldön", "PLL Bench ·
 import anten_tezgah as AT  # noqa: E402
 page("araclar/anten/index.html", ("Anten Tezgâhı · Doruk Yıldön", "Antenna Bench · Doruk Yıldön"),
      "Anten derslerine bağlı etkileşimli modüller: bağlantı bütçesi, yönlülük, polarizasyon, dipol, monopol, halka, yarık, diziler, mikroşerit yama, heliks, horn, Yagi, log-periyodik dizi, köşe reflektör, parabol ve ölçüm.", AT.tezgah(t, b), "araclar")
+import kriyo_tezgah as KT  # noqa: E402
+page("araclar/kriyo/index.html", ("Kriyojenik Tezgâhı · Doruk Yıldön", "Cryogenic Bench · Doruk Yıldön"),
+     "Kriyojenik elektronik derslerine bağlı etkileşimli modüller: taşıyıcı donması, kuantum kuyusu, eşik gerilimi, eşik altı eğim, hareketlilik, gürültü, soğuk ADC, okuma zinciri, kübit kapıları, çoklama, hata düzeltme, spin okuma ve FDSOI.", KT.tezgah(t, b), "araclar")
 _css = (ROOT / "assets/site.css").read_text()
 if "/* mikrodalga tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + MT.CSS)
