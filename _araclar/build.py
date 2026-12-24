@@ -832,6 +832,10 @@ TOOLS = [
      ("Kriyojenik Tezgâhı", "Cryogenic Bench"),
      ("68 kriyojenik elektronik dersine bağlı 35 etkileşimli modül: taşıyıcı donması, kuantum kuyusu, soğukta eşik gerilimi ve eşik altı eğim, hareketlilik, gürültü, ADC, okuma zinciri, salıngaç, kübit kapıları, çoklama, hata düzeltme, spin okuma, FDSOI ve nano levha transistörler.",
       "Thirty-five interactive modules tied to 68 cryogenic electronics lectures: carrier freeze-out, quantum wells, threshold voltage and subthreshold slope in the cold, mobility, noise, ADC, readout chain, oscillator, qubit gates, multiplexing, error correction, spin readout, FDSOI and nanosheet transistors.")),
+    ("araclar/kuantum/", t("Ders eşlikçisi", "Lecture companion"),
+     ("Kuantum Devre Tezgâhı", "Quantum Circuit Bench"),
+     ("57 kuantum devre, rezonatör ve optomekanik dersine bağlı 36 etkileşimli modül: Rabi sürüşü, yankı dizileri, transmon, kübit okuma, dağıtıcı kayma, rezonatör ölçümü ve daire uydurma, parametrik yükselteç, optik yay, yan bant soğutması ve Wigner haritası.",
+      "Thirty-six interactive modules tied to 57 quantum circuit, resonator and optomechanics lectures: Rabi drive, echo sequences, transmon, qubit readout, dispersive shift, resonator measurement and circle fitting, parametric amplifier, optical spring, sideband cooling and the Wigner map.")),
     ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
      ("Faz dizisi oyun alanı", "Phased-array playground"),
      ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
@@ -889,6 +893,9 @@ page("araclar/anten/index.html", ("Anten Tezgâhı · Doruk Yıldön", "Antenna 
 import kriyo_tezgah as KT  # noqa: E402
 page("araclar/kriyo/index.html", ("Kriyojenik Tezgâhı · Doruk Yıldön", "Cryogenic Bench · Doruk Yıldön"),
      "Kriyojenik elektronik derslerine bağlı etkileşimli modüller: taşıyıcı donması, kuantum kuyusu, eşik gerilimi, eşik altı eğim, hareketlilik, gürültü, soğuk ADC, okuma zinciri, kübit kapıları, çoklama, hata düzeltme, spin okuma ve FDSOI.", KT.tezgah(t, b), "araclar")
+import kuantum_tezgah as QT  # noqa: E402
+page("araclar/kuantum/index.html", ("Kuantum Devre Tezgâhı · Doruk Yıldön", "Quantum Circuit Bench · Doruk Yıldön"),
+     "Kuantum devre, rezonatör ve optomekanik derslerine bağlı etkileşimli modüller: Rabi sürüşü, transmon, kübit okuma, dağıtıcı kayma, rezonatör ölçümü, daire uydurma, parametrik yükselteç, optik yay, yan bant soğutması ve Wigner haritası.", QT.tezgah(t, b), "araclar")
 _css = (ROOT / "assets/site.css").read_text()
 if "/* mikrodalga tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + MT.CSS)
