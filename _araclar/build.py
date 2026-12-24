@@ -836,6 +836,10 @@ TOOLS = [
      ("Kuantum Devre Tezgâhı", "Quantum Circuit Bench"),
      ("57 kuantum devre, rezonatör ve optomekanik dersine bağlı 36 etkileşimli modül: Rabi sürüşü, yankı dizileri, transmon, kübit okuma, dağıtıcı kayma, rezonatör ölçümü ve daire uydurma, parametrik yükselteç, optik yay, yan bant soğutması ve Wigner haritası.",
       "Thirty-six interactive modules tied to 57 quantum circuit, resonator and optomechanics lectures: Rabi drive, echo sequences, transmon, qubit readout, dispersive shift, resonator measurement and circle fitting, parametric amplifier, optical spring, sideband cooling and the Wigner map.")),
+    ("araclar/transistor/", t("Ders eşlikçisi", "Lecture companion"),
+     ("Transistör Tezgâhı", "Transistor Bench"),
+     ("60 mikrodalga transistörü dersine bağlı 38 etkileşimli modül: Johnson sınırı, kuantum kuyusu, GaN elektron gazı, Gunn ve IMPATT diyotları, MESFET, HEMT, akım çökmesi, alan plakası, LDMOS, HBT, Smith abağı, çip üstü bobin, ped ayıklama ve kalibrasyon.",
+      "Thirty-eight interactive modules tied to 60 microwave transistor lectures: the Johnson limit, quantum wells, the GaN electron gas, Gunn and IMPATT diodes, MESFET, HEMT, current collapse, field plates, LDMOS, HBT, the Smith chart, on-chip inductors, pad de-embedding and calibration.")),
     ("araclar/faz-dizisi/", t("Etkileşimli", "Interactive"),
      ("Faz dizisi oyun alanı", "Phased-array playground"),
      ("Eleman sayısı, aralık, tarama açısı ve genlik ağırlığıyla oyna; dizi faktörü, HPBW, yan lob ve grating lob canlı izlenir.",
@@ -896,6 +900,9 @@ page("araclar/kriyo/index.html", ("Kriyojenik Tezgâhı · Doruk Yıldön", "Cry
 import kuantum_tezgah as QT  # noqa: E402
 page("araclar/kuantum/index.html", ("Kuantum Devre Tezgâhı · Doruk Yıldön", "Quantum Circuit Bench · Doruk Yıldön"),
      "Kuantum devre, rezonatör ve optomekanik derslerine bağlı etkileşimli modüller: Rabi sürüşü, transmon, kübit okuma, dağıtıcı kayma, rezonatör ölçümü, daire uydurma, parametrik yükselteç, optik yay, yan bant soğutması ve Wigner haritası.", QT.tezgah(t, b), "araclar")
+import transistor_tezgah as TT  # noqa: E402
+page("araclar/transistor/index.html", ("Transistör Tezgâhı · Doruk Yıldön", "Transistor Bench · Doruk Yıldön"),
+     "Mikrodalga transistörleri derslerine bağlı etkileşimli modüller: Johnson sınırı, kuantum kuyusu, GaN elektron gazı, mikrodalga diyotları, MESFET, HEMT, akım çökmesi, alan plakası, LDMOS, HBT, Smith abağı, çip üstü bobin, ped ayıklama ve kalibrasyon.", TT.tezgah(t, b), "araclar")
 _css = (ROOT / "assets/site.css").read_text()
 if "/* mikrodalga tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + MT.CSS)
