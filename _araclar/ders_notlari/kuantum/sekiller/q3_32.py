@@ -1,0 +1,9 @@
+"""Q3-32 şekilleri: Bloch yuvarındaki kayıp yolları ve dolanıklığın indirgenmiş durumda bıraktığı iz."""
+from q3_31 import *
+if __name__ == '__main__':
+    fig, ax = plt.subplots(1, 2, figsize=(10.4, 4.5)); a = ax[0]; q = np.linspace(0, 2*np.pi, 300); a.plot(np.cos(q), np.sin(q), color=BK, lw=1.2); t = np.linspace(0, 8, 400)
+    for r, c, l in ((2., COB, r'$T_2=2T_1$'), (1., ACC, r'$T_2=T_1$'), (.3, GR, r'$T_2=0{,}3\,T_1$' if LANG == 'tr' else r'$T_2=0.3\,T_1$')): X, Z = np.exp(-t/r), -1 + np.exp(-t); a.plot(X, Z, color=c, lw=2.5, label=l); print(r, 'en küçük uzunluk²', (X**2 + Z**2).min())
+    s = np.array([[0, 1], [0, 0]], complex); e = np.diag([0, 1.]).astype(complex); tt, Y = lind(0*s, [s, np.sqrt(2*.5)*e], np.full((2, 2), .5, complex), 2); print('ana denklem x,z', 2*Y[-1][0, 1].real, (Y[-1][1, 1] - Y[-1][0, 0]).real, 'formül', np.exp(-2.), -1 + np.exp(-2.))
+    a.set_aspect('equal'); a.set_xlim(-1.08, 1.08); a.set_ylim(-1.12, 1.12); a.set_xticks([-1, 0, 1]); a.set_yticks([-1, 0, 1]); a.set_xlabel(T('eşevre', 'coherence')); a.set_ylabel(T('evirme (−1: taban)', 'inversion (−1: ground)')); a.legend(frameon=False, loc='center left', bbox_to_anchor=(.17, .68), fontsize=10)
+    th = np.linspace(0, 90, 181); p = np.cos(np.radians(th))**2; w = np.clip(np.c_[p, 1 - p], 1e-12, 1); S = -(w*np.log2(w)).sum(1); b = ax[1]; b.plot(th, S, color=COB, lw=2.6, label=T('entropi (bit)', 'entropy (bits)')); b.plot(th, (w**2).sum(1), color=ACC, lw=2.6, label=T('saflık', 'purity')); b.set_xticks([0, 45, 90]); b.set_xlabel(T('karışım açısı (derece)', 'mixing angle (degrees)')); b.legend(frameon=False, loc='lower center'); b.margins(x=0); b.set_ylim(0, 1.04); fmt(*ax); out(fig, 'q3-32-dolanik')
+    print('22.5°', np.interp(22.5, th, S), 'δk', np.pi/2/15000/.01, 'δf MHz', c0*np.pi/2/15000/.01/2/np.pi/1e6, 'Q', 2e4*15000, 'k0', 2*np.pi/1e-6)
