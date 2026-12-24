@@ -121,6 +121,7 @@ COURSES = [
     ),
     dict(
         slug="rezonator",
+        merged_into="kuantum",  # dersler kendi adresinde kalır, liste Kuantum Devreler serisinde
         title=("Shahrjerdi · Süperiletken Rezonatörler", "Shahrjerdi · Superconducting Resonators"),
         lead=("Prof. Davood Shahrjerdi'nin NYU'daki grubunun süperiletken mikrodalga rezonatörler dizisinden ders ders çalışma notları: elektriksel rezonans, iletim hattı ve eşdüzlemsel dalga kılavuzu rezonatörleri, kinetik endüktans, tasarım ve benzetim, kriyojenik ölçüm ve kayıp kaynakları.",
               "Lecture-by-lecture study notes from the superconducting microwave resonator series by Prof. Davood Shahrjerdi's group at NYU: electrical resonance, transmission-line and coplanar waveguide resonators, kinetic inductance, design and simulation, cryogenic measurement and sources of loss."),
@@ -133,13 +134,17 @@ COURSES = [
     ),
     dict(
         slug="kuantum",
-        title=("Sarma · Kuantum Devreler ve Optomekanik", "Sarma · Quantum Circuits and Optomechanics"),
-        lead=("Prof. Amarendra Kumar Sarma'nın (IIT Guwahati) makroskopik sistemlerde kuantum teknolojisi dersinden ders ders çalışma notları: kuantum mekaniğinin temelleri, iki düzeyli sistemler, alanın kuantumlanması, süperiletken devreler ve transmon, sönüm, oyuk optomekaniği.",
-              "Lecture-by-lecture study notes from the course on quantum technology in macroscopic systems by Prof. Amarendra Kumar Sarma (IIT Guwahati): foundations of quantum mechanics, two-level systems, quantisation of the field, superconducting circuits and the transmon, dissipation, cavity optomechanics."),
+        title=("Kuantum Devreler, Rezonatörler ve Optomekanik", "Quantum Circuits, Resonators and Optomechanics"),
+        lead=("İki ders serisinden tek yol: kuantum mekaniğinin temelleri, süperiletken devreler ve transmon, süperiletken mikrodalga rezonatörler, oyuk optomekaniği. Rezonatör bölümü Prof. Davood Shahrjerdi'nin NYU'daki grubunun, öbür bölümler Prof. Amarendra Kumar Sarma'nın (IIT Guwahati) derslerinden.",
+              "One path through two lecture series: foundations of quantum mechanics, superconducting circuits and the transmon, superconducting microwave resonators, cavity optomechanics. The resonator part follows the lectures of Prof. Davood Shahrjerdi's group at NYU, the other parts those of Prof. Amarendra Kumar Sarma (IIT Guwahati)."),
         playlist="https://www.youtube.com/playlist?list=PLwdnzlV3ogoVGGv52O5biztwOcUewLEf5",
         parts={"Q1": ("1 · Kuantum temelleri", "1 · Quantum foundations"),
                "Q2": ("2 · Süperiletken devreler", "2 · Superconducting circuits"),
-               "Q3": ("3 · Oyuk optomekaniği", "3 · Cavity optomechanics")},
+               "R": ("3 · Süperiletken rezonatörler", "3 · Superconducting resonators"),
+               "Q3": ("4 · Oyuk optomekaniği", "4 · Cavity optomechanics")},
+        list_names=["Sarma", "Shahrjerdi"],
+        part_by={"Q1": "Amarendra Kumar Sarma, IIT Guwahati", "Q2": "Amarendra Kumar Sarma, IIT Guwahati",
+                 "R": "Davood Shahrjerdi, New York University", "Q3": "Amarendra Kumar Sarma, IIT Guwahati"},
         credit=("Bu notlar Prof. Amarendra Kumar Sarma'nın (IIT Guwahati, NPTEL) YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahiplerine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.",
                 "These are my own study notes written while watching the lectures by Prof. Amarendra Kumar Sarma (IIT Guwahati, NPTEL) published on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owners. For exact statements refer to the video."),
     ),
@@ -224,34 +229,60 @@ def add_ids(h, pre=""):
     return re.sub(r"<h2>(.+?)</h2>", rep, h), toc
 
 
+def course_rows(c):
+    """Serinin (video, kod, başlık, kaynak seri) satırları; birleşik seride bölüm sırasıyla."""
+    srcs = [c] + [x for x in COURSES if x.get("merged_into") == c["slug"]]
+    rows = [(*l.split("\t"), x) for x in srcs
+            for l in (SRC / x["slug"] / "videolar.tsv").read_text(encoding="utf-8").splitlines() if l.strip()]
+    if len(srcs) == 1:
+        return rows
+    return [r for p in c["parts"] for r in rows if r[1].startswith(p)]
+
+
 def build(page, t, b, katex):
     katex2 = katex.replace('"../assets', '"../../assets')
     course_cards = []
     for c in COURSES:
-        d = SRC / c["slug"]
-        rows = [l.split("\t") for l in (d / "videolar.tsv").read_text(encoding="utf-8").splitlines() if l.strip()]
+        if c.get("merged_into"):
+            (IMG / c["slug"] / "index.html").write_text(
+                f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>{c["title"][0]}</title>'
+                f'<meta http-equiv="refresh" content="0; url=../{c["merged_into"]}/index.html#r">'
+                f'<link rel="canonical" href="https://dorukyldn.github.io/ders-notlari/{c["merged_into"]}/"></head>'
+                f'<body><a href="../{c["merged_into"]}/index.html#r">{c["title"][0]}</a></body></html>\n', encoding="utf-8")
+            continue
+        rows = course_rows(c)
+        merged = any(x is not c for *_, x in rows)
+        # Birleşik seride ders numarası baştan sona sürer; tek seride koddaki numaradır
+        number = {kod: i + 1 if merged else int(kod.split("-")[1]) for i, (_, kod, _, _) in enumerate(rows)}
         lectures = []
-        for vid, kod, en_title in rows:
+        for vid, kod, en_title, src in rows:
+            d = SRC / src["slug"]
             f = d / f"{kod}.md"
             if f.exists():
                 meta, body = parse(f)
                 fe = d / f"{kod}.en.md"
                 meta_en, body_en = parse(fe) if fe.exists() else ({}, None)
                 lectures.append(dict(vid=vid, kod=kod, en=en_title, meta=meta, body=body, meta_en=meta_en, body_en=body_en,
-                                     url=f"{kod.lower()}.html"))
+                                     src=src, url=f"{kod.lower()}.html"))
         for i, L in enumerate(lectures):
-            part, no = L["kod"].split("-")
+            src, no = L["src"], number[L["kod"]]
+            part = next(p for p in c["parts"] if L["kod"].startswith(p))
             ptr, pen = c["parts"][part]
+            home = "index.html" if src is c else f"../{c['slug']}/index.html"
+
+            def href(M):
+                return M["url"] if M["src"] is src else f"../{M['src']['slug']}/{M['url']}"
+
             def TT(L, key):
                 return t(L["meta"].get(key, ""), L["meta_en"].get(key) or L["meta"].get(key, ""))
 
             def plain(L, lang):
                 return html.escape((L["meta_en"].get("baslik") if lang == "en" else None) or L["meta"]["baslik"])
 
-            h, toc = add_ids(md_to_html(L["body"], c["slug"], "tr"))
+            h, toc = add_ids(md_to_html(L["body"], src["slug"], "tr"))
             toc_html = "".join(f'<li><a href="#{a}">{x}</a></li>' for a, x in toc)
             if L["body_en"]:
-                he, toce = add_ids(md_to_html(L["body_en"], c["slug"], "en"), "en-")
+                he, toce = add_ids(md_to_html(L["body_en"], src["slug"], "en"), "en-")
                 toce_html = "".join(f'<li><a href="#{a}">{x}</a></li>' for a, x in toce)
                 tocs = (f'<nav class="toc tr"><strong>Başlıklar</strong><ol>{toc_html}</ol></nav>\n'
                         f'<nav class="toc en"><strong>Contents</strong><ol>{toce_html}</ol></nav>')
@@ -261,49 +292,53 @@ def build(page, t, b, katex):
                 prose = f'<div class="prose">{h}</div>'
             prev = lectures[i - 1] if i else None
             nxt = lectures[i + 1] if i + 1 < len(lectures) else None
-            nav = (f'<a href="{prev["url"]}">← {t(plain(prev, "tr"), plain(prev, "en"))}</a>' if prev else '<span></span>') + \
-                  (f'<a href="{nxt["url"]}">{t(plain(nxt, "tr"), plain(nxt, "en"))} →</a>' if nxt else '<a href="index.html">' + t("Ders listesi", "Lecture list") + '</a>')
+            nav = (f'<a href="{href(prev)}">← {t(plain(prev, "tr"), plain(prev, "en"))}</a>' if prev else '<span></span>') + \
+                  (f'<a href="{href(nxt)}">{t(plain(nxt, "tr"), plain(nxt, "en"))} →</a>' if nxt else f'<a href="{home}">' + t("Ders listesi", "Lecture list") + '</a>')
             yt = f'https://www.youtube.com/watch?v={L["vid"]}'
             body = f"""<article>
 <header class="post-header">
-  <div class="meta"><a href="index.html">{t(*c["title"])}</a> · {t(ptr, pen)} · {t("Ders", "Lecture")} {int(no)}{(" · " + TT(L, "sure")) if L["meta"].get("sure") else ""}</div>
+  <div class="meta"><a href="{home}">{t(*c["title"])}</a> · {t(ptr, pen)} · {t("Ders", "Lecture")} {no}{(" · " + TT(L, "sure")) if L["meta"].get("sure") else ""}</div>
   <h1>{t(plain(L, "tr"), plain(L, "en"))}</h1>
   <p class="lead">{TT(L, "ozet")}</p>
-  <div class="tags"><a href="{yt}">▶ {t("Videoyu YouTube'da izle", "Watch on YouTube")}</a><a href="{c.get("part_playlist", {}).get(part, c["playlist"])}">{t(*c.get("playlist_lbl", ("Oynatma listesi", "Playlist")))}</a></div>
+  <div class="tags"><a href="{yt}">▶ {t("Videoyu YouTube'da izle", "Watch on YouTube")}</a><a href="{c.get("part_playlist", {}).get(part, src["playlist"])}">{t(*c.get("playlist_lbl", ("Oynatma listesi", "Playlist")))}</a></div>
 </header>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{L["vid"]}" title="{html.escape(L["en"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <p class="meta">{t("Orijinal başlık", "Original title")}: <i>{html.escape(L["en"])}</i></p>
 {tocs}
 {prose}
-<p class="meta credit">{t(*c.get("credit", CREDIT))}</p>
+<p class="meta credit">{t(*src.get("credit", CREDIT))}</p>
 <div class="post-nav">{nav}</div>
 </article>"""
-            page(f"ders-notlari/{c['slug']}/{L['url']}",
+            page(f"ders-notlari/{src['slug']}/{L['url']}",
                  (f"{L['meta']['baslik']} · Ders Notları", f"{L['meta_en'].get('baslik') or L['en']} · Lecture Notes"),
                  L["meta"].get("ozet", "")[:150].replace('"', "'"), body, "ders", katex2, og=OGI.get(c["slug"], "assets/og/site.png"))
 
         groups = []
         for part, (ptr, pen) in c["parts"].items():
             items = []
-            for vid, kod, en_title in rows:
+            for vid, kod, en_title, src in rows:
                 if not kod.startswith(part):
                     continue
                 L = next((x for x in lectures if x["kod"] == kod), None)
-                no = int(kod.split("-")[1])
+                no = number[kod]
                 if L:
-                    items.append(f'<li><span class="no">{no:02d}</span><div><a class="title" href="{L["url"]}">{t(html.escape(L["meta"]["baslik"]), html.escape(L["meta_en"].get("baslik") or L["meta"]["baslik"]))}</a>'
+                    items.append(f'<li><span class="no">{no:02d}</span><div><a class="title" href="{L["url"] if src is c else "../" + src["slug"] + "/" + L["url"]}">{t(html.escape(L["meta"]["baslik"]), html.escape(L["meta_en"].get("baslik") or L["meta"]["baslik"]))}</a>'
                                  f'<p>{t(L["meta"].get("ozet", ""), L["meta_en"].get("ozet") or L["meta"].get("ozet", ""))}</p></div></li>')
                 else:
                     items.append(f'<li class="soon"><span class="no">{no:02d}</span><div><span class="title">{html.escape(en_title)}</span>'
                                  f'<p>{t("Notlar hazırlanıyor.", "Notes in progress.")}</p></div></li>')
             done = sum(1 for x in lectures if x["kod"].startswith(part))
             total = sum(1 for r in rows if r[1].startswith(part))
-            groups.append(f'<h2 class="area-title" id="{part.lower()}">{t(ptr, pen)} <small>{done}/{total}</small></h2>\n<ol class="lecture-list">{"".join(items)}</ol>')
+            by = f'<p class="meta">{c["part_by"][part]}</p>\n' if c.get("part_by") else ""
+            groups.append(f'<h2 class="area-title" id="{part.lower()}">{t(ptr, pen)} <small>{done}/{total}</small></h2>\n{by}<ol class="lecture-list">{"".join(items)}</ol>')
+        srcs = list({x["slug"]: x for *_, x in rows}.values())
+        credits = "\n".join(f'<p class="meta credit">{t(*x.get("credit", CREDIT))}</p>' for x in srcs)
+        lists = (f'<a href="{x["playlist"]}">{t("Oynatma listesi", "Playlist")} · {n}</a>' for x, n in zip(srcs, c.get("list_names", [])))
         idx = f"""<div class="page-head"><h1 class="page-title">{t(*c["title"])}</h1>
 {b("p", c["lead"][0], c["lead"][1], 'class="intro"')}</div>
-<nav class="jump">{"".join(f'<a href="#{p.lower()}">{t(*n)}</a>' for p, n in c["parts"].items())}{"".join(f'<a href="{u}">{t("Oynatma listesi", "Playlist")} {i + 1}</a>' for i, u in enumerate(c["part_playlist"].values())) if c.get("part_playlist") else f'<a href="{c["playlist"]}">{t(*c.get("playlist_lbl", ("YouTube oynatma listesi", "YouTube playlist")))}</a>'}</nav>
+<nav class="jump">{"".join(f'<a href="#{p.lower()}">{t(*n)}</a>' for p, n in c["parts"].items())}{"".join(f'<a href="{u}">{t("Oynatma listesi", "Playlist")} {i + 1}</a>' for i, u in enumerate(c["part_playlist"].values())) if c.get("part_playlist") else "".join(lists) if merged else f'<a href="{c["playlist"]}">{t(*c.get("playlist_lbl", ("YouTube oynatma listesi", "YouTube playlist")))}</a>'}</nav>
 {"".join(groups)}
-<p class="meta credit">{t(*c.get("credit", CREDIT))}</p>"""
+{credits}"""
         page(f"ders-notlari/{c['slug']}/index.html", (c["title"][0] + " · Ders Notları", c["title"][1] + " · Lecture Notes"),
              c["lead"][1][:150], idx, "ders", og=OGI.get(c["slug"], "assets/og/site.png"))
         n = len(lectures)
