@@ -1,0 +1,4512 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-title-tr="Mikrodalga HEMT Tasarımı · Ders Notları" data-title-en="Designing a Microwave HEMT · Lecture Notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikrodalga HEMT Tasarımı · Ders Notları</title>
+<meta name="description" content="HEMT katmanlarının görevleri, güç ve düşük gürültü için ayrı öncelikler, omik temas, tampona kaçan elektronu durdurmak, aşındırma durdurucu, kapıya ve">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Yıldön">
+<meta property="og:title" content="Mikrodalga HEMT Tasarımı · Ders Notları">
+<meta property="og:description" content="HEMT katmanlarının görevleri, güç ve düşük gürültü için ayrı öncelikler, omik temas, tampona kaçan elektronu durdurmak, aşındırma durdurucu, kapıya ve">
+<meta property="og:url" content="https://dorukyldn.github.io/ders-notlari/transistor/t4-23.html">
+<meta property="og:image" content="https://dorukyldn.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dorukyldn.github.io/ders-notlari/transistor/t4-23.html">
+<link rel="alternate" type="application/rss+xml" title="Doruk Yıldön · Blog" href="https://dorukyldn.github.io/feed.xml">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en'){l=q;localStorage.setItem('lang',q)}}catch(e){}
+if(l!=='tr'&&l!=='en'){l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en'}
+document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+var th;try{th=localStorage.getItem('theme')}catch(e){}if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#1240e0">
+<link rel="stylesheet" href="../../assets/site.css?v=20261220a">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script data-goatcounter="https://dorukyldn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">doruk<span>.</span>yıldön</a>
+    <nav class="nav">
+      <a href="../../projeler/index.html"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="../../araclar/index.html"><span class="tr">Araçlar</span><span class="en">Tools</span></a>
+      <a href="../../blog/index.html"><span class="tr">Blog</span><span class="en">Blog</span></a>
+      <a href="../../ders-notlari/index.html" aria-current="page"><span class="tr">Ders Notları</span><span class="en">Notes</span></a>
+      <a href="../../hakkimda.html"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a class="theme srch" href="../../ara/index.html" aria-label="Ara / Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <span class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<article>
+<header class="post-header">
+  <div class="meta"><a href="index.html"><span class="tr">Nath · Mikrodalga Transistörleri ve Diyotları</span><span class="en">Nath · Microwave Transistors and Diodes</span></a> · <span class="tr">4 · HEMT</span><span class="en">4 · HEMT</span> · <span class="tr">Ders</span><span class="en">Lecture</span> 23 · <span class="tr">45 dk</span><span class="en">45 min</span></div>
+  <h1><span class="tr">Mikrodalga HEMT Tasarımı</span><span class="en">Designing a Microwave HEMT</span></h1>
+  <p class="lead"><span class="tr">HEMT katmanlarının görevleri, güç ve düşük gürültü için ayrı öncelikler, omik temas, tampona kaçan elektronu durdurmak, aşındırma durdurucu, kapıya ve kaynağa bağlı alan plakaları; kendi hesabımızla plaka uzunluğunun tepe alanı nasıl düşürdüğü ve frekansa bedeli.</span><span class="en">The job of each HEMT layer, different priorities for power and low noise, ohmic contact, stopping electrons that escape into the buffer, the etch stop, gate- and source-connected field plates; with our own calculation of how plate length lowers the peak field and what it costs in frequency.</span></p>
+  <div class="tags"><a href="https://www.youtube.com/watch?v=NiAQoCBxRRQ">▶ <span class="tr">Videoyu YouTube'da izle</span><span class="en">Watch on YouTube</span></a><a href="https://www.youtube.com/playlist?list=PLgMDNELGJ1CbQ-I36zJiYQU0g9oyRod1T"><span class="tr">Oynatma listesi</span><span class="en">Playlist</span></a></div>
+</header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/NiAQoCBxRRQ" title="Design Issues and Methodology for Microwave HEMTs" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="meta"><span class="tr">Orijinal başlık</span><span class="en">Original title</span>: <i>Design Issues and Methodology for Microwave HEMTs</i></p>
+<nav class="toc tr"><strong>Başlıklar</strong><ol><li><a href="#dersin-konusu">Dersin konusu</a></li><li><a href="#1-katmanlar">1. Katmanlar</a></li><li><a href="#2-ne-buyutulur-ne-kucultulur">2. Ne büyütülür, ne küçültülür?</a></li><li><a href="#3-omik-temas">3. Omik temas</a></li><li><a href="#4-tampona-kacan-elektron">4. Tampona kaçan elektron</a></li><li><a href="#5-alan-plakasi">5. Alan plakası</a></li><li><a href="#kendi-notumuz">Kendi notumuz</a></li><li><a href="#ozet">Özet</a></li><li><a href="#kendini-sina">Kendini sına</a></li></ol></nav>
+<nav class="toc en"><strong>Contents</strong><ol><li><a href="#en-what-the-lecture-is-about">What the lecture is about</a></li><li><a href="#en-1-layers">1. Layers</a></li><li><a href="#en-2-what-to-raise-what-to-lower">2. What to raise, what to lower?</a></li><li><a href="#en-3-ohmic-contact">3. Ohmic contact</a></li><li><a href="#en-4-electrons-escaping-into-the-buffer">4. Electrons escaping into the buffer</a></li><li><a href="#en-5-the-field-plate">5. The field plate</a></li><li><a href="#en-our-own-note">Our own note</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-test-yourself">Test yourself</a></li></ol></nav>
+<div class="prose tr"><h2 id="dersin-konusu">Dersin konusu</h2>
+<p>Elektron gazını kurduk. Şimdi onu çalışan bir mikrodalga transistörüne çeviren katmanlar ve kararlar.</p>
+<h2 id="1-katmanlar">1. Katmanlar</h2>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 590.429148 305.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t4-23-katman-figure_1">
+  <g id="t4-23-katman-patch_1">
+   <path d="M 0 305.28 
+L 590.429148 305.28 
+L 590.429148 0 
+L 0 0 
+L 0 305.28 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t4-23-katman-axes_1">
+   <g id="t4-23-katman-FillBetweenPolyCollection_1">
+    <defs>
+     <path id="t4-23-katman-m5ff3383b3a" d="M 7.2 -56.711489 
+L 7.2 -7.2 
+L 443.585718 -7.2 
+L 443.585718 -56.711489 
+L 443.585718 -56.711489 
+L 7.2 -56.711489 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-m5ff3383b3a" x="0" y="305.28" style="fill: #888888; fill-opacity: 0.35"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_2">
+    <defs>
+     <path id="t4-23-katman-m3c39bc0602" d="M 7.2 -112.411915 
+L 7.2 -56.711489 
+L 443.585718 -56.711489 
+L 443.585718 -112.411915 
+L 443.585718 -112.411915 
+L 7.2 -112.411915 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-m3c39bc0602" x="0" y="305.28" style="fill: #2f62ff; fill-opacity: 0.15"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_3">
+    <defs>
+     <path id="t4-23-katman-mb5c131f4ae" d="M 7.2 -124.789787 
+L 7.2 -112.411915 
+L 443.585718 -112.411915 
+L 443.585718 -124.789787 
+L 443.585718 -124.789787 
+L 7.2 -124.789787 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-mb5c131f4ae" x="0" y="305.28" style="fill: #2f62ff; fill-opacity: 0.85"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_4">
+    <defs>
+     <path id="t4-23-katman-m72a7dab530" d="M 7.2 -137.16766 
+L 7.2 -124.789787 
+L 443.585718 -124.789787 
+L 443.585718 -137.16766 
+L 443.585718 -137.16766 
+L 7.2 -137.16766 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-m72a7dab530" x="0" y="305.28" style="fill: #ff4a1c; fill-opacity: 0.12"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_5">
+    <defs>
+     <path id="t4-23-katman-mf4faa3b299" d="M 7.2 -143.356596 
+L 7.2 -137.16766 
+L 443.585718 -137.16766 
+L 443.585718 -143.356596 
+L 443.585718 -143.356596 
+L 7.2 -143.356596 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-mf4faa3b299" x="0" y="305.28" style="fill: #ff4a1c; fill-opacity: 0.9"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_6">
+    <defs>
+     <path id="t4-23-katman-ma24fd8af61" d="M 7.2 -186.679149 
+L 7.2 -143.356596 
+L 443.585718 -143.356596 
+L 443.585718 -186.679149 
+L 443.585718 -186.679149 
+L 7.2 -186.679149 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-ma24fd8af61" x="0" y="305.28" style="fill: #ff4a1c; fill-opacity: 0.2"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_7">
+    <defs>
+     <path id="t4-23-katman-m2474c65deb" d="M 7.2 -192.868085 
+L 7.2 -186.679149 
+L 155.571144 -186.679149 
+L 155.571144 -192.868085 
+L 155.571144 -192.868085 
+L 7.2 -192.868085 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-m2474c65deb" x="0" y="305.28" style="fill: #8a5fbf; fill-opacity: 0.9"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_8">
+    <defs>
+     <path id="t4-23-katman-m280f489211" d="M 7.2 -230.001702 
+L 7.2 -192.868085 
+L 155.571144 -192.868085 
+L 155.571144 -230.001702 
+L 155.571144 -230.001702 
+L 7.2 -230.001702 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-m280f489211" x="0" y="305.28" style="fill: #2f62ff; fill-opacity: 0.55"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_9">
+    <defs>
+     <path id="t4-23-katman-m63885e3440" d="M 15.927714 -260.946383 
+L 15.927714 -230.001702 
+L 111.932572 -230.001702 
+L 111.932572 -260.946383 
+L 111.932572 -260.946383 
+L 15.927714 -260.946383 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-m63885e3440" x="0" y="305.28" style="fill: currentColor"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_10">
+    <defs>
+     <path id="t4-23-katman-me17034d02f" d="M 295.214574 -192.868085 
+L 295.214574 -186.679149 
+L 443.585718 -186.679149 
+L 443.585718 -192.868085 
+L 443.585718 -192.868085 
+L 295.214574 -192.868085 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-me17034d02f" x="0" y="305.28" style="fill: #8a5fbf; fill-opacity: 0.9"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_11">
+    <defs>
+     <path id="t4-23-katman-mad62dfd55d" d="M 295.214574 -230.001702 
+L 295.214574 -192.868085 
+L 443.585718 -192.868085 
+L 443.585718 -230.001702 
+L 443.585718 -230.001702 
+L 295.214574 -230.001702 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-mad62dfd55d" x="0" y="305.28" style="fill: #2f62ff; fill-opacity: 0.55"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_12">
+    <defs>
+     <path id="t4-23-katman-m16bbb8f432" d="M 338.853146 -260.946383 
+L 338.853146 -230.001702 
+L 434.858004 -230.001702 
+L 434.858004 -260.946383 
+L 434.858004 -260.946383 
+L 338.853146 -260.946383 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-m16bbb8f432" x="0" y="305.28" style="fill: currentColor"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_13">
+    <defs>
+     <path id="t4-23-katman-md6bd738a2b" d="M 212.301287 -223.812766 
+L 212.301287 -186.679149 
+L 238.484431 -186.679149 
+L 238.484431 -223.812766 
+L 238.484431 -223.812766 
+L 212.301287 -223.812766 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-md6bd738a2b" x="0" y="305.28" style="fill: #888888"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-FillBetweenPolyCollection_14">
+    <defs>
+     <path id="t4-23-katman-m99126f921f" d="M 190.482002 -254.757447 
+L 190.482002 -223.812766 
+L 260.303716 -223.812766 
+L 260.303716 -254.757447 
+L 260.303716 -254.757447 
+L 190.482002 -254.757447 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-p81a2bbf7d5)">
+     <use xlink:href="#t4-23-katman-m99126f921f" x="0" y="305.28" style="fill: #888888"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_1">
+    <!-- yarı yalıtkan GaAs taban -->
+    <g style="fill: currentColor" transform="translate(160.889226 276.052205) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-5c" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-f3" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 891 3584 
+L 891 3584 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-3" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-2a" d="M 3809 666 
+L 3809 1919 
+L 2778 1919 
+L 2778 2438 
+L 4434 2438 
+L 4434 434 
+Q 4069 175 3628 42 
+Q 3188 -91 2688 -91 
+Q 1594 -91 976 548 
+Q 359 1188 359 2328 
+Q 359 3472 976 4111 
+Q 1594 4750 2688 4750 
+Q 3144 4750 3555 4637 
+Q 3966 4525 4313 4306 
+L 4313 3634 
+Q 3963 3931 3569 4081 
+Q 3175 4231 2741 4231 
+Q 1884 4231 1454 3753 
+Q 1025 3275 1025 2328 
+Q 1025 1384 1454 906 
+Q 1884 428 2741 428 
+Q 3075 428 3337 486 
+Q 3600 544 3809 666 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-24" d="M 2188 4044 
+L 1331 1722 
+L 3047 1722 
+L 2188 4044 
+z
+M 1831 4666 
+L 2547 4666 
+L 4325 0 
+L 3669 0 
+L 3244 1197 
+L 1141 1197 
+L 716 0 
+L 50 0 
+L 1831 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-45" d="M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+M 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2969 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-5c"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(59.1875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-55" transform="translate(120.46875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-f3" transform="translate(161.578125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(189.359375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-5c" transform="translate(221.140625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(280.328125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4f" transform="translate(341.609375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-f3" transform="translate(369.390625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-57" transform="translate(397.171875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4e" transform="translate(436.375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(492.53125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-51" transform="translate(553.8125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(617.1875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-2a" transform="translate(648.96875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(726.453125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-24" transform="translate(787.734375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-56" transform="translate(856.140625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(908.234375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-57" transform="translate(940.015625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(979.21875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-45" transform="translate(1040.5 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(1103.984375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-51" transform="translate(1165.265625 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_2">
+    <!-- GaAs tampon -->
+    <g style="fill: currentColor" transform="translate(189.851179 223.445837) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-2a"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(77.484375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-24" transform="translate(138.765625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-56" transform="translate(207.171875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(259.265625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-57" transform="translate(291.046875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(330.25 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-50" transform="translate(391.53125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-53" transform="translate(488.9375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-52" transform="translate(552.421875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-51" transform="translate(613.609375 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_3">
+    <!-- AlGaAs engel -->
+    <g style="fill: currentColor" transform="translate(190.48364 142.990077) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-4a" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-24"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4f" transform="translate(68.40625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-2a" transform="translate(96.1875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(173.671875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-24" transform="translate(234.953125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-56" transform="translate(303.359375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(355.453125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-48" transform="translate(387.234375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-51" transform="translate(448.765625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4a" transform="translate(512.140625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-48" transform="translate(575.625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4f" transform="translate(637.15625 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_4">
+    <!-- n⁺ GaAs kapak -->
+    <g transform="translate(42.58315 96.573056) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-b55" d="M 1853 4334 
+L 1853 3359 
+L 2950 3359 
+L 2950 3063 
+L 1853 3063 
+L 1853 2088 
+L 1525 2088 
+L 1525 3063 
+L 428 3063 
+L 428 3359 
+L 1525 3359 
+L 1525 4334 
+L 1853 4334 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-51"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-b55" transform="translate(63.375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(116.15625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-2a" transform="translate(147.9375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(225.421875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-24" transform="translate(286.703125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-56" transform="translate(355.109375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(407.203125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4e" transform="translate(438.984375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(495.140625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-53" transform="translate(556.421875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(619.90625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4e" transform="translate(681.1875 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_5">
+    <!-- S -->
+    <g transform="translate(60.121081 35.050213) scale(0.12 -0.12)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-36" d="M 3425 4513 
+L 3425 3897 
+Q 3066 4069 2747 4153 
+Q 2428 4238 2131 4238 
+Q 1616 4238 1336 4038 
+Q 1056 3838 1056 3469 
+Q 1056 3159 1242 3001 
+Q 1428 2844 1947 2747 
+L 2328 2669 
+Q 3034 2534 3370 2195 
+Q 3706 1856 3706 1288 
+Q 3706 609 3251 259 
+Q 2797 -91 1919 -91 
+Q 1588 -91 1214 -16 
+Q 841 59 441 206 
+L 441 856 
+Q 825 641 1194 531 
+Q 1563 422 1919 422 
+Q 2459 422 2753 634 
+Q 3047 847 3047 1241 
+Q 3047 1584 2836 1778 
+Q 2625 1972 2144 2069 
+L 1759 2144 
+Q 1053 2284 737 2584 
+Q 422 2884 422 3419 
+Q 422 4038 858 4394 
+Q 1294 4750 2059 4750 
+Q 2388 4750 2728 4690 
+Q 3069 4631 3425 4513 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-36"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_6">
+    <!-- n⁺ GaAs kapak -->
+    <g transform="translate(330.597724 96.573056) scale(0.105 -0.105)">
+     <use xlink:href="#t4-23-katman-DejaVuSans-51"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-b55" transform="translate(63.375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(116.15625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-2a" transform="translate(147.9375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(225.421875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-24" transform="translate(286.703125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-56" transform="translate(355.109375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(407.203125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4e" transform="translate(438.984375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(495.140625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-53" transform="translate(556.421875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(619.90625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4e" transform="translate(681.1875 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_7">
+    <!-- D -->
+    <g transform="translate(382.235575 35.050213) scale(0.12 -0.12)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-27" d="M 1259 4147 
+L 1259 519 
+L 2022 519 
+Q 2988 519 3436 956 
+Q 3884 1394 3884 2338 
+Q 3884 3275 3436 3711 
+Q 2988 4147 2022 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 1925 4666 
+Q 3281 4666 3915 4102 
+Q 4550 3538 4550 2338 
+Q 4550 1131 3912 565 
+Q 3275 0 1925 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-27"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_8">
+    <!-- G -->
+    <g transform="translate(220.743796 38.144681) scale(0.12 -0.12)">
+     <use xlink:href="#t4-23-katman-DejaVuSans-2a"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_9">
+    <!-- elektron gazı -->
+    <g style="fill: #2f62ff" transform="translate(452.313432 189.407098) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-48"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4f" transform="translate(61.53125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-48" transform="translate(89.3125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4e" transform="translate(150.84375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-57" transform="translate(208.75 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-55" transform="translate(247.953125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-52" transform="translate(286.859375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-51" transform="translate(348.046875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(411.421875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4a" transform="translate(443.203125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(506.6875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-5d" transform="translate(567.96875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-f3" transform="translate(620.453125 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_10">
+    <!-- ayırıcı -->
+    <g style="fill: #888888" transform="translate(452.313432 176.409922) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-5c" transform="translate(61.28125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-f3" transform="translate(120.46875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-55" transform="translate(148.25 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-f3" transform="translate(189.359375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-46" transform="translate(217.140625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-f3" transform="translate(272.125 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_11">
+    <!-- delta katkı -->
+    <g style="fill: #ff4a1c" transform="translate(452.313432 160.937992) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-47"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-48" transform="translate(63.484375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4f" transform="translate(125.015625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-57" transform="translate(152.796875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(192 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(253.28125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4e" transform="translate(285.0625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(341.21875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-57" transform="translate(402.5 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-4e" transform="translate(441.703125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-f3" transform="translate(499.609375 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-text_12">
+    <!-- aşındırma durdurucu -->
+    <g style="fill: #8a5fbf" transform="translate(452.313432 117.615439) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-DejaVuSans-121" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+M 1935 0 
+Q 2106 -194 2190 -358 
+Q 2275 -522 2275 -672 
+Q 2275 -950 2087 -1092 
+Q 1900 -1234 1531 -1234 
+Q 1388 -1234 1252 -1215 
+Q 1116 -1197 981 -1159 
+L 981 -750 
+Q 1088 -803 1203 -826 
+Q 1319 -850 1466 -850 
+Q 1650 -850 1744 -775 
+Q 1838 -700 1838 -556 
+Q 1838 -463 1770 -327 
+Q 1703 -191 1563 0 
+L 1935 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-121" transform="translate(61.28125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-f3" transform="translate(113.375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-51" transform="translate(141.15625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-47" transform="translate(204.53125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-f3" transform="translate(268.015625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-55" transform="translate(295.796875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-50" transform="translate(335.15625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-44" transform="translate(432.5625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-3" transform="translate(493.84375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-47" transform="translate(525.625 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-58" transform="translate(589.109375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-55" transform="translate(652.484375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-47" transform="translate(691.84375 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-58" transform="translate(755.328125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-55" transform="translate(818.703125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-58" transform="translate(859.8125 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-46" transform="translate(923.1875 0)"/>
+     <use xlink:href="#t4-23-katman-DejaVuSans-58" transform="translate(978.171875 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="t4-23-katman-p81a2bbf7d5">
+   <rect x="7.2" y="7.2" width="576.029148" height="290.88"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 1. AlGaAs/GaAs HEMT kesiti (kendi çizimimiz, ölçeksiz).</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Katman</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n⁺ GaAs kapak</td>
+<td>Omik temas direncini düşürür</td>
+</tr>
+<tr>
+<td>Aşındırma durdurucu</td>
+<td>Çukuru tam istenen derinlikte bitirir</td>
+</tr>
+<tr>
+<td>AlGaAs engel</td>
+<td>Kapıyı kanaldan ayırır, kaçağı keser</td>
+</tr>
+<tr>
+<td>Delta katkı</td>
+<td>Elektronları verir</td>
+</tr>
+<tr>
+<td>Ayırıcı</td>
+<td>Saçılmayı önler</td>
+</tr>
+<tr>
+<td>GaAs tampon</td>
+<td>Temiz kristal, düşük kaçak</td>
+</tr>
+</tbody>
+</table>
+<p>Eşik gerilimi engel kalınlığına çok duyarlıdır. 15 nm yerine 12 nm kazınırsa aygıt değişir. Durdurucu katman (InGaP gibi) kullanılan plazmada aşınmaz; derinliği zaman değil <strong>malzeme</strong> belirler.</p>
+<h2 id="2-ne-buyutulur-ne-kucultulur">2. Ne büyütülür, ne küçültülür?</h2>
+<ul>
+<li><strong>Büyütülecek</strong>: \(\mu n_s\) çarpımı, \(g_m\), delinme gerilimi.</li>
+<li><strong>Küçültülecek</strong>: temas ve erişim dirençleri, kapı kaçağı, tampon kaçağı, kapı sığaları.</li>
+</ul>
+<p>Düşük gürültüde kısa kapı ve küçük parazit öndedir. Güçte akım, delinme ve verim. Hepsi birlikte en iyi yapılamaz.</p>
+<h2 id="3-omik-temas">3. Omik temas</h2>
+<p>Elektron metalden kanala inerken AlGaAs engelini geçmek zorundadır. Kapağın altına ince bir <strong>n⁺ AlGaAs</strong> eklenirse engel incelir ve tünelleme kolaylaşır. Tavlamada metal de aşağı doğru işler.</p>
+<h2 id="4-tampona-kacan-elektron">4. Tampona kaçan elektron</h2>
+<p>Kapı kapalıyken savak gerilimi elektronları tamponun içinden dolaştırabilir. Kapı kısaldıkça sorun büyür. Çözüm, kanalın altına da geniş aralıklı bir katman koymaktır: <strong>arka engel</strong> ya da çift heteroyapı. Elektron iki yandan da hapsolur.</p>
+<h2 id="5-alan-plakasi">5. Alan plakası</h2>
+<p>En yüksek alan kapının savak kenarındadır. Yalıtkanın üstünden savağa doğru uzanan bir metal, alanı iki noktaya paylaştırır. Tepe düşer, aynı gerilimde güvenlik artar.</p>
+<ul>
+<li><strong>Kapıya bağlı plaka</strong>: yapımı kolaydır ama \(C_{gd}\)'yi büyütür.</li>
+<li><strong>Kaynağa bağlı plaka</strong>: topraktadır; kapıyı savaktan perdeler ve \(C_{gd}\)'yi küçültür. Ek sığa kaynak–savak arasına gider.</li>
+</ul>
+<p>Birden çok plaka basamaklı da kullanılır.</p>
+<h2 id="kendi-notumuz">Kendi notumuz</h2>
+<blockquote>
+<p><strong>Plaka ne kadar uzun olmalı?</strong> Plakanın altını, gerilimi belirli bir değere çeken bir sığaç gibi modelledik. Savak 40 V'ta.</p>
+</blockquote>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 535.6875 276.48" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t4-23-plaka-figure_1">
+  <g id="t4-23-plaka-patch_1">
+   <path d="M 0 276.48 
+L 535.6875 276.48 
+L 535.6875 0 
+L 0 0 
+L 0 276.48 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t4-23-plaka-axes_1">
+   <g id="t4-23-plaka-patch_2">
+    <path d="M 53.105937 234.279062 
+L 518.945625 234.279062 
+L 518.945625 7.2 
+L 53.105937 7.2 
+L 53.105937 234.279062 
+z
+" style="fill: none"/>
+   </g>
+   <g id="t4-23-plaka-matplotlib.axis_1">
+    <g id="t4-23-plaka-xtick_1">
+     <g id="t4-23-plaka-line2d_1">
+      <defs>
+       <path id="t4-23-plaka-m32b44abe71" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#t4-23-plaka-m32b44abe71" x="53.105937" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_1">
+      <!-- 0 -->
+      <g transform="translate(49.288437 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-xtick_2">
+     <g id="t4-23-plaka-line2d_2">
+      <g>
+       <use xlink:href="#t4-23-plaka-m32b44abe71" x="119.654464" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_2">
+      <!-- 0,2 -->
+      <g transform="translate(110.112589 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-DejaVuSans-f" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+        <path id="t4-23-plaka-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-xtick_3">
+     <g id="t4-23-plaka-line2d_3">
+      <g>
+       <use xlink:href="#t4-23-plaka-m32b44abe71" x="186.202991" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_3">
+      <!-- 0,4 -->
+      <g transform="translate(176.661116 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-17" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-xtick_4">
+     <g id="t4-23-plaka-line2d_4">
+      <g>
+       <use xlink:href="#t4-23-plaka-m32b44abe71" x="252.751518" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_4">
+      <!-- 0,6 -->
+      <g transform="translate(243.209643 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-19" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-xtick_5">
+     <g id="t4-23-plaka-line2d_5">
+      <g>
+       <use xlink:href="#t4-23-plaka-m32b44abe71" x="319.300045" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_5">
+      <!-- 0,8 -->
+      <g transform="translate(309.75817 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-1b" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-xtick_6">
+     <g id="t4-23-plaka-line2d_6">
+      <g>
+       <use xlink:href="#t4-23-plaka-m32b44abe71" x="385.848571" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_6">
+      <!-- 1 -->
+      <g transform="translate(382.031071 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-14"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-xtick_7">
+     <g id="t4-23-plaka-line2d_7">
+      <g>
+       <use xlink:href="#t4-23-plaka-m32b44abe71" x="452.397098" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_7">
+      <!-- 1,2 -->
+      <g transform="translate(442.855223 250.39625) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-DejaVuSans-14"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-xtick_8">
+     <g id="t4-23-plaka-line2d_8">
+      <g>
+       <use xlink:href="#t4-23-plaka-m32b44abe71" x="518.945625" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_8">
+      <!-- 1,4 -->
+      <g transform="translate(509.40375 250.39625) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-DejaVuSans-14"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-f" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-17" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-text_9">
+     <!-- kapı kenarından uzaklık (µm) -->
+     <g transform="translate(198.872031 266.397187) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-f3" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 891 3584 
+L 891 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-5d" d="M 353 3500 
+L 3084 3500 
+L 3084 2975 
+L 922 459 
+L 3084 459 
+L 3084 0 
+L 275 0 
+L 275 525 
+L 2438 3041 
+L 353 3041 
+L 353 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-77" d="M 544 -1331 
+L 544 3500 
+L 1119 3500 
+L 1119 1325 
+Q 1119 872 1334 640 
+Q 1550 409 1972 409 
+Q 2434 409 2667 671 
+Q 2900 934 2900 1459 
+L 2900 3500 
+L 3475 3500 
+L 3475 806 
+Q 3475 619 3529 530 
+Q 3584 441 3700 441 
+Q 3728 441 3778 458 
+Q 3828 475 3916 513 
+L 3916 50 
+Q 3788 -22 3673 -56 
+Q 3559 -91 3450 -91 
+Q 3234 -91 3106 31 
+Q 2978 153 2931 403 
+Q 2775 156 2548 32 
+Q 2322 -91 2016 -91 
+Q 1697 -91 1473 31 
+Q 1250 153 1119 397 
+L 1119 -1331 
+L 544 -1331 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4e"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(56.15625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-53" transform="translate(117.4375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-f3" transform="translate(180.921875 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-3" transform="translate(208.703125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4e" transform="translate(240.484375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-48" transform="translate(294.828125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-51" transform="translate(356.359375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(419.734375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-55" transform="translate(481.015625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-f3" transform="translate(522.125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-51" transform="translate(549.90625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-47" transform="translate(613.28125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(676.765625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-51" transform="translate(738.046875 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-3" transform="translate(801.421875 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-58" transform="translate(833.203125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-5d" transform="translate(896.578125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(949.0625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4e" transform="translate(1010.34375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4f" transform="translate(1068.25 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-f3" transform="translate(1096.03125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4e" transform="translate(1123.8125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-3" transform="translate(1181.71875 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-b" transform="translate(1213.5 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-77" transform="translate(1252.515625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-50" transform="translate(1316.140625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-c" transform="translate(1413.546875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="t4-23-plaka-matplotlib.axis_2">
+    <g id="t4-23-plaka-ytick_1">
+     <g id="t4-23-plaka-line2d_9">
+      <defs>
+       <path id="t4-23-plaka-m69bc61f65c" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#t4-23-plaka-m69bc61f65c" x="53.105937" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_10">
+      <!-- 0 -->
+      <g transform="translate(38.470937 238.837656) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-ytick_2">
+     <g id="t4-23-plaka-line2d_10">
+      <g>
+       <use xlink:href="#t4-23-plaka-m69bc61f65c" x="53.105937" y="185.900278" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_11">
+      <!-- 200 -->
+      <g transform="translate(23.200937 190.458872) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-DejaVuSans-15"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-ytick_3">
+     <g id="t4-23-plaka-line2d_11">
+      <g>
+       <use xlink:href="#t4-23-plaka-m69bc61f65c" x="53.105937" y="137.521494" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_12">
+      <!-- 400 -->
+      <g transform="translate(23.200937 142.080087) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-DejaVuSans-17"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-ytick_4">
+     <g id="t4-23-plaka-line2d_12">
+      <g>
+       <use xlink:href="#t4-23-plaka-m69bc61f65c" x="53.105937" y="89.142709" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_13">
+      <!-- 600 -->
+      <g transform="translate(23.200937 93.701303) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-DejaVuSans-19"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-ytick_5">
+     <g id="t4-23-plaka-line2d_13">
+      <g>
+       <use xlink:href="#t4-23-plaka-m69bc61f65c" x="53.105937" y="40.763925" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-text_14">
+      <!-- 800 -->
+      <g transform="translate(23.200937 45.322519) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-DejaVuSans-1b"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-text_15">
+     <!-- alan (kV/cm) -->
+     <g transform="translate(16.318125 158.894844) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-DejaVuSans-39" d="M 1831 0 
+L 50 4666 
+L 709 4666 
+L 2188 738 
+L 3669 4666 
+L 4325 4666 
+L 2547 0 
+L 1831 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4f" transform="translate(61.28125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(89.0625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-51" transform="translate(150.34375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-3" transform="translate(213.71875 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-b" transform="translate(245.5 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4e" transform="translate(284.515625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-39" transform="translate(342.421875 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-12" transform="translate(410.828125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-46" transform="translate(444.515625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-50" transform="translate(499.5 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-c" transform="translate(596.90625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="t4-23-plaka-line2d_14">
+    <path d="M 53.105937 18.013289 
+L 350.652239 234.279062 
+L 519.145321 234.279062 
+L 519.145321 234.279062 
+" clip-path="url(#t4-23-plaka-pe3e2c82571)" style="fill: none; stroke: #888888; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-line2d_15">
+    <path d="M 53.105937 55.844379 
+L 57.848706 59.63009 
+L 62.591474 63.126109 
+L 67.334242 66.338234 
+L 72.07701 69.271795 
+L 76.819779 71.931656 
+L 81.312927 74.203057 
+L 85.806076 76.236156 
+L 90.299225 78.03398 
+L 94.792374 79.599203 
+L 99.285523 80.934158 
+L 103.778672 82.04083 
+L 108.271821 82.920868 
+L 112.764969 83.575582 
+L 117.258118 84.005945 
+L 121.751267 84.2126 
+L 126.244416 84.195853 
+L 130.737565 83.95568 
+L 135.230714 83.491723 
+L 139.723862 82.803291 
+L 144.217011 81.88936 
+L 148.71016 80.748569 
+L 152.95369 79.461324 
+L 365.879021 234.251658 
+L 367.127118 234.279062 
+L 519.145321 234.279062 
+L 519.145321 234.279062 
+" clip-path="url(#t4-23-plaka-pe3e2c82571)" style="fill: none; stroke: #8a5fbf; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-line2d_16">
+    <path d="M 53.105937 108.77334 
+L 58.847183 113.386055 
+L 64.588429 117.704904 
+L 70.329675 121.740387 
+L 76.07092 125.502311 
+L 81.812166 128.999823 
+L 87.553412 132.241423 
+L 93.294658 135.234991 
+L 99.035903 137.987804 
+L 105.026769 140.610851 
+L 111.017634 142.985977 
+L 117.008499 145.119468 
+L 122.999364 147.016971 
+L 128.990229 148.683509 
+L 134.981094 150.123492 
+L 140.971959 151.340732 
+L 146.962824 152.33845 
+L 152.95369 153.119287 
+L 159.194174 153.704258 
+L 165.434659 154.057815 
+L 171.675143 154.180976 
+L 177.915628 154.074094 
+L 184.156112 153.736861 
+L 190.396597 153.16831 
+L 196.387462 152.403366 
+L 202.378327 151.421714 
+L 208.369192 150.220754 
+L 214.360057 148.797309 
+L 220.350922 147.14761 
+L 226.341787 145.267291 
+L 232.332653 143.151376 
+L 238.323518 140.794263 
+L 244.314383 138.189715 
+L 250.055629 135.455131 
+L 255.796874 132.480327 
+L 261.53812 129.258072 
+L 267.279366 125.780533 
+L 273.020612 122.039257 
+L 278.761857 118.02515 
+L 284.503103 113.728455 
+L 286.250439 112.363101 
+L 453.994662 234.279062 
+L 519.145321 234.279062 
+L 519.145321 234.279062 
+" clip-path="url(#t4-23-plaka-pe3e2c82571)" style="fill: none; stroke: #2f62ff; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-patch_3">
+    <path d="M 53.105937 234.279062 
+L 53.105937 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-patch_4">
+    <path d="M 53.105937 234.279062 
+L 518.945625 234.279062 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-legend_1">
+    <g id="t4-23-plaka-text_16">
+     <!-- plaka uzantısı -->
+     <g transform="translate(425.44875 27.118125) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-53"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4f" transform="translate(63.484375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(91.265625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4e" transform="translate(152.546875 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(208.703125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-3" transform="translate(269.984375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-58" transform="translate(301.765625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-5d" transform="translate(365.140625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(417.625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-51" transform="translate(478.90625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-57" transform="translate(542.28125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-f3" transform="translate(581.484375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-56" transform="translate(609.265625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-f3" transform="translate(661.359375 0)"/>
+     </g>
+    </g>
+    <g id="t4-23-plaka-line2d_17">
+     <path d="M 425.856562 40.919062 
+L 437.856562 40.919062 
+L 449.856562 40.919062 
+" style="fill: none; stroke: #888888; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="t4-23-plaka-text_17">
+     <!-- plakasız -->
+     <g transform="translate(459.456562 45.119062) scale(0.12 -0.12)">
+      <use xlink:href="#t4-23-plaka-DejaVuSans-53"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4f" transform="translate(63.484375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(91.265625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-4e" transform="translate(152.546875 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-44" transform="translate(208.703125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-56" transform="translate(269.984375 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-f3" transform="translate(322.078125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-5d" transform="translate(349.859375 0)"/>
+     </g>
+    </g>
+    <g id="t4-23-plaka-line2d_18">
+     <path d="M 425.856562 58.92 
+L 437.856562 58.92 
+L 449.856562 58.92 
+" style="fill: none; stroke: #8a5fbf; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="t4-23-plaka-text_18">
+     <!-- 0,3 µm -->
+     <g transform="translate(459.456562 63.12) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-DejaVuSans-16" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-13"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-f" transform="translate(63.625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-16" transform="translate(95.40625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-3" transform="translate(159.03125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-77" transform="translate(190.8125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-50" transform="translate(254.4375 0)"/>
+     </g>
+    </g>
+    <g id="t4-23-plaka-line2d_19">
+     <path d="M 425.856562 76.920937 
+L 437.856562 76.920937 
+L 449.856562 76.920937 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="t4-23-plaka-text_19">
+     <!-- 0,7 µm -->
+     <g transform="translate(459.456562 81.120937) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-DejaVuSans-1a" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-13"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-f" transform="translate(63.625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-1a" transform="translate(95.40625 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-3" transform="translate(159.03125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-77" transform="translate(190.8125 0)"/>
+      <use xlink:href="#t4-23-plaka-DejaVuSans-50" transform="translate(254.4375 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="t4-23-plaka-pe3e2c82571">
+   <rect x="53.105937" y="7.2" width="465.839687" height="227.079062"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Şekil 2. Kapı kenarından savağa alan (kendi hesabımız, basit bir boyutlu model).</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Uzantı</th>
+<th>Tepe alan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yok</td>
+<td>894 kV/cm</td>
+</tr>
+<tr>
+<td>0,2 µm</td>
+<td>813</td>
+</tr>
+<tr>
+<td>0,5 µm</td>
+<td>605</td>
+</tr>
+<tr>
+<td>0,7 µm</td>
+<td>519</td>
+</tr>
+<tr>
+<td>1 µm</td>
+<td>473</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>İlk 0,7 µm alanı %42 düşürüyor, sonraki 0,3 µm yalnız %9 daha. İkinci tepe kapıdakine eşitlenince uzatmanın kazancı azalır. <strong>Doğru uzunluk, iki tepenin eşitlendiği yerdir.</strong></p>
+<p><strong>Bedeli.</strong> Plaka kapıya bağlıysa ve altında 100 nm silisyum nitrür varsa her 0,1 µm uzantı yaklaşık 66 fF/mm ekler. 0,7 µm'de 460 fF/mm eder; tipik \(C_{gd}\)'nin birkaç katıdır. Kaynağa bağlı plaka bu yüzden yeğlenir. Milimetre dalgada ise çoğu zaman plakadan hiç söz edilmez.</p>
+</blockquote>
+<h2 id="ozet">Özet</h2>
+<ul>
+<li>Her katmanın tek bir görevi vardır; kapak temas, engel kaçak, tampon yalıtım içindir.</li>
+<li>Eşiği durdurucu katman tekrarlanabilir kılar.</li>
+<li>Arka engel, kısa kapıda elektronun tampona kaçmasını önler.</li>
+<li>Alan plakası tepe alanı paylaştırır.</li>
+<li>Kaynağa bağlı plaka kazancı daha az bozar.</li>
+</ul>
+<h2 id="kendini-sina">Kendini sına</h2>
+<ol>
+<li>Kapı neden n⁺ kapağın üstüne konmaz?
+   <em>Cevap:</em> Engel oluşmaz, kapı kaçırır.</li>
+<li>Aşındırma durdurucunun yararı nedir?
+   <em>Cevap:</em> Engel kalınlığını ve eşiği bütün pulda aynı tutar.</li>
+<li>Tampon kaçağı en çok hangi aygıtta görülür?
+   <em>Cevap:</em> Kapısı çok kısa olanlarda.</li>
+<li>Kapıya bağlı plaka kazancı neden düşürür?
+   <em>Cevap:</em> \(C_{gd}\)'yi, yani geri beslemeyi büyütür.</li>
+<li>Plaka çok uzun yapılırsa ne olur?
+   <em>Cevap:</em> Alan kazancı durur, sığa büyümeyi sürdürür.</li>
+</ol></div>
+<div class="prose en"><h2 id="en-what-the-lecture-is-about">What the lecture is about</h2>
+<p>We have the electron gas. Now the layers and decisions that turn it into a working microwave transistor.</p>
+<h2 id="en-1-layers">1. Layers</h2>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 593.28 305.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t4-23-katman-en-figure_1">
+  <g id="t4-23-katman-en-patch_1">
+   <path d="M 0 305.28 
+L 593.28 305.28 
+L 593.28 0 
+L 0 0 
+L 0 305.28 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t4-23-katman-en-axes_1">
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_1">
+    <defs>
+     <path id="t4-23-katman-en-mca0082e8f2" d="M 7.2 -56.711489 
+L 7.2 -7.2 
+L 445.745455 -7.2 
+L 445.745455 -56.711489 
+L 445.745455 -56.711489 
+L 7.2 -56.711489 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-mca0082e8f2" x="0" y="305.28" style="fill: #888888; fill-opacity: 0.35"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_2">
+    <defs>
+     <path id="t4-23-katman-en-m56b43665ae" d="M 7.2 -112.411915 
+L 7.2 -56.711489 
+L 445.745455 -56.711489 
+L 445.745455 -112.411915 
+L 445.745455 -112.411915 
+L 7.2 -112.411915 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m56b43665ae" x="0" y="305.28" style="fill: #2f62ff; fill-opacity: 0.15"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_3">
+    <defs>
+     <path id="t4-23-katman-en-mb71f17accf" d="M 7.2 -124.789787 
+L 7.2 -112.411915 
+L 445.745455 -112.411915 
+L 445.745455 -124.789787 
+L 445.745455 -124.789787 
+L 7.2 -124.789787 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-mb71f17accf" x="0" y="305.28" style="fill: #2f62ff; fill-opacity: 0.85"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_4">
+    <defs>
+     <path id="t4-23-katman-en-mf7fe5ec8b9" d="M 7.2 -137.16766 
+L 7.2 -124.789787 
+L 445.745455 -124.789787 
+L 445.745455 -137.16766 
+L 445.745455 -137.16766 
+L 7.2 -137.16766 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-mf7fe5ec8b9" x="0" y="305.28" style="fill: #ff4a1c; fill-opacity: 0.12"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_5">
+    <defs>
+     <path id="t4-23-katman-en-m053d4e0698" d="M 7.2 -143.356596 
+L 7.2 -137.16766 
+L 445.745455 -137.16766 
+L 445.745455 -143.356596 
+L 445.745455 -143.356596 
+L 7.2 -143.356596 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m053d4e0698" x="0" y="305.28" style="fill: #ff4a1c; fill-opacity: 0.9"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_6">
+    <defs>
+     <path id="t4-23-katman-en-m102b668493" d="M 7.2 -186.679149 
+L 7.2 -143.356596 
+L 445.745455 -143.356596 
+L 445.745455 -186.679149 
+L 445.745455 -186.679149 
+L 7.2 -186.679149 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m102b668493" x="0" y="305.28" style="fill: #ff4a1c; fill-opacity: 0.2"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_7">
+    <defs>
+     <path id="t4-23-katman-en-m5357ff0130" d="M 7.2 -192.868085 
+L 7.2 -186.679149 
+L 156.305455 -186.679149 
+L 156.305455 -192.868085 
+L 156.305455 -192.868085 
+L 7.2 -192.868085 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m5357ff0130" x="0" y="305.28" style="fill: #8a5fbf; fill-opacity: 0.9"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_8">
+    <defs>
+     <path id="t4-23-katman-en-m956aededa0" d="M 7.2 -230.001702 
+L 7.2 -192.868085 
+L 156.305455 -192.868085 
+L 156.305455 -230.001702 
+L 156.305455 -230.001702 
+L 7.2 -230.001702 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m956aededa0" x="0" y="305.28" style="fill: #2f62ff; fill-opacity: 0.55"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_9">
+    <defs>
+     <path id="t4-23-katman-en-m294f98aa66" d="M 15.970909 -260.946383 
+L 15.970909 -230.001702 
+L 112.450909 -230.001702 
+L 112.450909 -260.946383 
+L 112.450909 -260.946383 
+L 15.970909 -260.946383 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m294f98aa66" x="0" y="305.28" style="fill: currentColor"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_10">
+    <defs>
+     <path id="t4-23-katman-en-m95f7f5cb9a" d="M 296.64 -192.868085 
+L 296.64 -186.679149 
+L 445.745455 -186.679149 
+L 445.745455 -192.868085 
+L 445.745455 -192.868085 
+L 296.64 -192.868085 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m95f7f5cb9a" x="0" y="305.28" style="fill: #8a5fbf; fill-opacity: 0.9"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_11">
+    <defs>
+     <path id="t4-23-katman-en-m24d06e23a4" d="M 296.64 -230.001702 
+L 296.64 -192.868085 
+L 445.745455 -192.868085 
+L 445.745455 -230.001702 
+L 445.745455 -230.001702 
+L 296.64 -230.001702 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m24d06e23a4" x="0" y="305.28" style="fill: #2f62ff; fill-opacity: 0.55"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_12">
+    <defs>
+     <path id="t4-23-katman-en-m1164bf7669" d="M 340.494545 -260.946383 
+L 340.494545 -230.001702 
+L 436.974545 -230.001702 
+L 436.974545 -260.946383 
+L 436.974545 -260.946383 
+L 340.494545 -260.946383 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m1164bf7669" x="0" y="305.28" style="fill: currentColor"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_13">
+    <defs>
+     <path id="t4-23-katman-en-m6597cc8d1d" d="M 213.316364 -223.812766 
+L 213.316364 -186.679149 
+L 239.629091 -186.679149 
+L 239.629091 -223.812766 
+L 239.629091 -223.812766 
+L 213.316364 -223.812766 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m6597cc8d1d" x="0" y="305.28" style="fill: #888888"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-FillBetweenPolyCollection_14">
+    <defs>
+     <path id="t4-23-katman-en-m958069df65" d="M 191.389091 -254.757447 
+L 191.389091 -223.812766 
+L 261.556364 -223.812766 
+L 261.556364 -254.757447 
+L 261.556364 -254.757447 
+L 191.389091 -254.757447 
+z
+"/>
+    </defs>
+    <g clip-path="url(#t4-23-katman-en-p6d7cea3631)">
+     <use xlink:href="#t4-23-katman-en-m958069df65" x="0" y="305.28" style="fill: #888888"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_1">
+    <!-- semi-insulating GaAs substrate -->
+    <g style="fill: currentColor" transform="translate(144.539915 276.052205) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-en-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-10" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-58" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-4a" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-3" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-2a" d="M 3809 666 
+L 3809 1919 
+L 2778 1919 
+L 2778 2438 
+L 4434 2438 
+L 4434 434 
+Q 4069 175 3628 42 
+Q 3188 -91 2688 -91 
+Q 1594 -91 976 548 
+Q 359 1188 359 2328 
+Q 359 3472 976 4111 
+Q 1594 4750 2688 4750 
+Q 3144 4750 3555 4637 
+Q 3966 4525 4313 4306 
+L 4313 3634 
+Q 3963 3931 3569 4081 
+Q 3175 4231 2741 4231 
+Q 1884 4231 1454 3753 
+Q 1025 3275 1025 2328 
+Q 1025 1384 1454 906 
+Q 1884 428 2741 428 
+Q 3075 428 3337 486 
+Q 3600 544 3809 666 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-24" d="M 2188 4044 
+L 1331 1722 
+L 3047 1722 
+L 2188 4044 
+z
+M 1831 4666 
+L 2547 4666 
+L 4325 0 
+L 3669 0 
+L 3244 1197 
+L 1141 1197 
+L 716 0 
+L 50 0 
+L 1831 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-45" d="M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+M 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2969 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-48" transform="translate(52.09375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-50" transform="translate(113.625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4c" transform="translate(211.03125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-10" transform="translate(238.8125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4c" transform="translate(274.890625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-51" transform="translate(302.671875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(366.046875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-58" transform="translate(418.140625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4f" transform="translate(481.515625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(509.296875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-57" transform="translate(570.578125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4c" transform="translate(609.78125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-51" transform="translate(637.5625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4a" transform="translate(700.9375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(764.421875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-2a" transform="translate(796.203125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(873.6875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-24" transform="translate(934.96875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(1003.375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(1055.46875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(1087.25 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-58" transform="translate(1139.34375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-45" transform="translate(1202.71875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(1266.203125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-57" transform="translate(1318.296875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-55" transform="translate(1357.5 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(1398.609375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-57" transform="translate(1459.890625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-48" transform="translate(1499.09375 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_2">
+    <!-- GaAs buffer -->
+    <g style="fill: currentColor" transform="translate(195.527259 223.446247) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-en-DejaVuSans-13ae" d="M 4531 4863 
+L 4531 4384 
+L 3981 4384 
+Q 3672 4384 3551 4259 
+Q 3431 4134 3431 3809 
+L 3431 3500 
+L 4378 3500 
+L 4378 3053 
+L 3431 3053 
+L 3431 0 
+L 2853 0 
+L 2853 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1394 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2853 3500 
+L 2853 3744 
+Q 2853 4328 3125 4595 
+Q 3397 4863 3988 4863 
+L 4531 4863 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-2a"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(77.484375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-24" transform="translate(138.765625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(207.171875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(259.265625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-45" transform="translate(291.046875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-58" transform="translate(354.53125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-13ae" transform="translate(417.90625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-48" transform="translate(486.796875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-55" transform="translate(548.328125 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_3">
+    <!-- AlGaAs barrier -->
+    <g style="fill: currentColor" transform="translate(188.520969 142.990077) scale(0.105 -0.105)">
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-24"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4f" transform="translate(68.40625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-2a" transform="translate(96.1875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(173.671875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-24" transform="translate(234.953125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(303.359375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(355.453125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-45" transform="translate(387.234375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(450.71875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-55" transform="translate(512 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-55" transform="translate(551.359375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4c" transform="translate(592.46875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-48" transform="translate(620.25 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-55" transform="translate(681.78125 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_4">
+    <!-- n⁺ GaAs cap -->
+    <g transform="translate(49.269173 96.572645) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-en-DejaVuSans-b55" d="M 1853 4334 
+L 1853 3359 
+L 2950 3359 
+L 2950 3063 
+L 1853 3063 
+L 1853 2088 
+L 1525 2088 
+L 1525 3063 
+L 428 3063 
+L 428 3359 
+L 1525 3359 
+L 1525 4334 
+L 1853 4334 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+      <path id="t4-23-katman-en-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-51"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-b55" transform="translate(63.375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(116.15625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-2a" transform="translate(147.9375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(225.421875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-24" transform="translate(286.703125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(355.109375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(407.203125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-46" transform="translate(438.984375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(493.96875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-53" transform="translate(555.25 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_5">
+    <!-- S -->
+    <g transform="translate(60.401847 35.050213) scale(0.12 -0.12)">
+     <defs>
+      <path id="t4-23-katman-en-DejaVuSans-36" d="M 3425 4513 
+L 3425 3897 
+Q 3066 4069 2747 4153 
+Q 2428 4238 2131 4238 
+Q 1616 4238 1336 4038 
+Q 1056 3838 1056 3469 
+Q 1056 3159 1242 3001 
+Q 1428 2844 1947 2747 
+L 2328 2669 
+Q 3034 2534 3370 2195 
+Q 3706 1856 3706 1288 
+Q 3706 609 3251 259 
+Q 2797 -91 1919 -91 
+Q 1588 -91 1214 -16 
+Q 841 59 441 206 
+L 441 856 
+Q 825 641 1194 531 
+Q 1563 422 1919 422 
+Q 2459 422 2753 634 
+Q 3047 847 3047 1241 
+Q 3047 1584 2836 1778 
+Q 2625 1972 2144 2069 
+L 1759 2144 
+Q 1053 2284 737 2584 
+Q 422 2884 422 3419 
+Q 422 4038 858 4394 
+Q 1294 4750 2059 4750 
+Q 2388 4750 2728 4690 
+Q 3069 4631 3425 4513 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-36"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_6">
+    <!-- n⁺ GaAs cap -->
+    <g transform="translate(338.709173 96.572645) scale(0.105 -0.105)">
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-51"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-b55" transform="translate(63.375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(116.15625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-2a" transform="translate(147.9375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(225.421875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-24" transform="translate(286.703125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(355.109375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(407.203125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-46" transform="translate(438.984375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(493.96875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-53" transform="translate(555.25 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_7">
+    <!-- D -->
+    <g transform="translate(384.114545 35.050213) scale(0.12 -0.12)">
+     <defs>
+      <path id="t4-23-katman-en-DejaVuSans-27" d="M 1259 4147 
+L 1259 519 
+L 2022 519 
+Q 2988 519 3436 956 
+Q 3884 1394 3884 2338 
+Q 3884 3275 3436 3711 
+Q 2988 4147 2022 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 1925 4666 
+Q 3281 4666 3915 4102 
+Q 4550 3538 4550 2338 
+Q 4550 1131 3912 565 
+Q 3275 0 1925 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-27"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_8">
+    <!-- G -->
+    <g transform="translate(221.823665 38.144681) scale(0.12 -0.12)">
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-2a"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_9">
+    <!-- electron gas -->
+    <g style="fill: #2f62ff" transform="translate(454.516364 189.407098) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-en-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-48"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4f" transform="translate(61.53125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-48" transform="translate(89.3125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-46" transform="translate(150.84375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-57" transform="translate(205.828125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-55" transform="translate(245.03125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-52" transform="translate(283.9375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-51" transform="translate(345.125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(408.5 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4a" transform="translate(440.28125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(503.765625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(565.046875 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_10">
+    <!-- spacer -->
+    <g style="fill: #888888" transform="translate(454.516364 176.409922) scale(0.105 -0.105)">
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-53" transform="translate(52.09375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(115.578125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-46" transform="translate(176.859375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-48" transform="translate(231.84375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-55" transform="translate(293.375 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_11">
+    <!-- delta doping -->
+    <g style="fill: #ff4a1c" transform="translate(454.516364 160.937992) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-en-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-47"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-48" transform="translate(63.484375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4f" transform="translate(125.015625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-57" transform="translate(152.796875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-44" transform="translate(192 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(253.28125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-47" transform="translate(285.0625 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-52" transform="translate(348.546875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-53" transform="translate(409.734375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4c" transform="translate(473.21875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-51" transform="translate(501 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4a" transform="translate(564.375 0)"/>
+    </g>
+   </g>
+   <g id="t4-23-katman-en-text_12">
+    <!-- etch stop -->
+    <g style="fill: #8a5fbf" transform="translate(454.516364 117.615439) scale(0.105 -0.105)">
+     <defs>
+      <path id="t4-23-katman-en-DejaVuSans-4b" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-48"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-57" transform="translate(61.53125 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-46" transform="translate(100.734375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-4b" transform="translate(155.71875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-3" transform="translate(219.09375 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-56" transform="translate(250.875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-57" transform="translate(302.96875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-52" transform="translate(342.171875 0)"/>
+     <use xlink:href="#t4-23-katman-en-DejaVuSans-53" transform="translate(403.359375 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="t4-23-katman-en-p6d7cea3631">
+   <rect x="7.2" y="7.2" width="578.88" height="290.88"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 1. Cross-section of an AlGaAs/GaAs HEMT (our own drawing, not to scale).</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Its job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n⁺ GaAs cap</td>
+<td>Lowers ohmic contact resistance</td>
+</tr>
+<tr>
+<td>Etch stop</td>
+<td>Ends the recess at exactly the wanted depth</td>
+</tr>
+<tr>
+<td>AlGaAs barrier</td>
+<td>Separates gate from channel, stops leakage</td>
+</tr>
+<tr>
+<td>Delta doping</td>
+<td>Supplies the electrons</td>
+</tr>
+<tr>
+<td>Spacer</td>
+<td>Prevents scattering</td>
+</tr>
+<tr>
+<td>GaAs buffer</td>
+<td>Clean crystal, low leakage</td>
+</tr>
+</tbody>
+</table>
+<p>Threshold voltage is very sensitive to barrier thickness. Etching to 12 nm instead of 15 nm gives a different device. The stop layer (such as InGaP) is not etched in the plasma used; the depth is set by the <strong>material</strong>, not by time.</p>
+<h2 id="en-2-what-to-raise-what-to-lower">2. What to raise, what to lower?</h2>
+<ul>
+<li><strong>Raise</strong>: the product \(\mu n_s\), \(g_m\), breakdown voltage.</li>
+<li><strong>Lower</strong>: contact and access resistances, gate leakage, buffer leakage, gate capacitances.</li>
+</ul>
+<p>For low noise, a short gate and small parasitics come first. For power, current, breakdown and efficiency. They cannot all be best at once.</p>
+<h2 id="en-3-ohmic-contact">3. Ohmic contact</h2>
+<p>On its way from metal to channel the electron has to cross the AlGaAs barrier. If a thin <strong>n⁺ AlGaAs</strong> is added under the cap, the barrier gets thinner and tunnelling easier. During the anneal the metal also works its way down.</p>
+<h2 id="en-4-electrons-escaping-into-the-buffer">4. Electrons escaping into the buffer</h2>
+<p>When the gate is off, the drain voltage can lead electrons around through the buffer. The shorter the gate, the bigger the problem. The solution is to put a wide-gap layer below the channel as well: a <strong>back barrier</strong> or double heterostructure. The electron is confined from both sides.</p>
+<h2 id="en-5-the-field-plate">5. The field plate</h2>
+<p>The highest field is at the drain edge of the gate. A metal reaching over the insulator towards the drain shares the field between two points. The peak drops and safety rises at the same voltage.</p>
+<ul>
+<li><strong>Gate-connected plate</strong>: easy to make but raises \(C_{gd}\).</li>
+<li><strong>Source-connected plate</strong>: it is at ground; it shields the gate from the drain and lowers \(C_{gd}\). The added capacitance goes between source and drain.</li>
+</ul>
+<p>Several plates are also used in steps.</p>
+<h2 id="en-our-own-note">Our own note</h2>
+<blockquote>
+<p><strong>How long should the plate be?</strong> We modelled the area under the plate as a capacitor pulling the voltage to a certain value. The drain is at 40 V.</p>
+</blockquote>
+
+<figure><svg fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 535.6875 276.48" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t4-23-plaka-en-figure_1">
+  <g id="t4-23-plaka-en-patch_1">
+   <path d="M 0 276.48 
+L 535.6875 276.48 
+L 535.6875 0 
+L 0 0 
+L 0 276.48 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t4-23-plaka-en-axes_1">
+   <g id="t4-23-plaka-en-patch_2">
+    <path d="M 53.105937 234.279062 
+L 518.945625 234.279062 
+L 518.945625 7.2 
+L 53.105937 7.2 
+L 53.105937 234.279062 
+z
+" style="fill: none"/>
+   </g>
+   <g id="t4-23-plaka-en-matplotlib.axis_1">
+    <g id="t4-23-plaka-en-xtick_1">
+     <g id="t4-23-plaka-en-line2d_1">
+      <defs>
+       <path id="t4-23-plaka-en-md6b7b4389d" d="M 0 0 
+L 0 3.5 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#t4-23-plaka-en-md6b7b4389d" x="53.105937" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_1">
+      <!-- 0 -->
+      <g transform="translate(49.288437 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-en-DejaVuSans-13" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-xtick_2">
+     <g id="t4-23-plaka-en-line2d_2">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-md6b7b4389d" x="119.654464" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_2">
+      <!-- 0.2 -->
+      <g transform="translate(110.112589 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-en-DejaVuSans-11" d="M 684 794 
+L 1344 794 
+L 1344 0 
+L 684 0 
+L 684 794 
+z
+" transform="scale(0.015625)"/>
+        <path id="t4-23-plaka-en-DejaVuSans-15" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-xtick_3">
+     <g id="t4-23-plaka-en-line2d_3">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-md6b7b4389d" x="186.202991" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_3">
+      <!-- 0.4 -->
+      <g transform="translate(176.661116 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-en-DejaVuSans-17" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-17" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-xtick_4">
+     <g id="t4-23-plaka-en-line2d_4">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-md6b7b4389d" x="252.751518" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_4">
+      <!-- 0.6 -->
+      <g transform="translate(243.209643 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-en-DejaVuSans-19" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-19" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-xtick_5">
+     <g id="t4-23-plaka-en-line2d_5">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-md6b7b4389d" x="319.300045" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_5">
+      <!-- 0.8 -->
+      <g transform="translate(309.75817 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-en-DejaVuSans-1b" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-1b" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-xtick_6">
+     <g id="t4-23-plaka-en-line2d_6">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-md6b7b4389d" x="385.848571" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_6">
+      <!-- 1 -->
+      <g transform="translate(382.031071 250.39625) scale(0.12 -0.12)">
+       <defs>
+        <path id="t4-23-plaka-en-DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-14"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-xtick_7">
+     <g id="t4-23-plaka-en-line2d_7">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-md6b7b4389d" x="452.397098" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_7">
+      <!-- 1.2 -->
+      <g transform="translate(442.855223 250.39625) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-14"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-15" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-xtick_8">
+     <g id="t4-23-plaka-en-line2d_8">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-md6b7b4389d" x="518.945625" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_8">
+      <!-- 1.4 -->
+      <g transform="translate(509.40375 250.39625) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-14"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-17" transform="translate(95.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-text_9">
+     <!-- distance from gate edge (µm) -->
+     <g transform="translate(196.136406 266.397187) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-en-DejaVuSans-47" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-4c" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-56" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-57" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-44" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-51" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-46" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-48" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-3" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-49" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-55" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-52" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-50" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-4a" d="M 2906 1791 
+Q 2906 2416 2648 2759 
+Q 2391 3103 1925 3103 
+Q 1463 3103 1205 2759 
+Q 947 2416 947 1791 
+Q 947 1169 1205 825 
+Q 1463 481 1925 481 
+Q 2391 481 2648 825 
+Q 2906 1169 2906 1791 
+z
+M 3481 434 
+Q 3481 -459 3084 -895 
+Q 2688 -1331 1869 -1331 
+Q 1566 -1331 1297 -1286 
+Q 1028 -1241 775 -1147 
+L 775 -588 
+Q 1028 -725 1275 -790 
+Q 1522 -856 1778 -856 
+Q 2344 -856 2625 -561 
+Q 2906 -266 2906 331 
+L 2906 616 
+Q 2728 306 2450 153 
+Q 2172 0 1784 0 
+Q 1141 0 747 490 
+Q 353 981 353 1791 
+Q 353 2603 747 3093 
+Q 1141 3584 1784 3584 
+Q 2172 3584 2450 3431 
+Q 2728 3278 2906 2969 
+L 2906 3500 
+L 3481 3500 
+L 3481 434 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-b" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-77" d="M 544 -1331 
+L 544 3500 
+L 1119 3500 
+L 1119 1325 
+Q 1119 872 1334 640 
+Q 1550 409 1972 409 
+Q 2434 409 2667 671 
+Q 2900 934 2900 1459 
+L 2900 3500 
+L 3475 3500 
+L 3475 806 
+Q 3475 619 3529 530 
+Q 3584 441 3700 441 
+Q 3728 441 3778 458 
+Q 3828 475 3916 513 
+L 3916 50 
+Q 3788 -22 3673 -56 
+Q 3559 -91 3450 -91 
+Q 3234 -91 3106 31 
+Q 2978 153 2931 403 
+Q 2775 156 2548 32 
+Q 2322 -91 2016 -91 
+Q 1697 -91 1473 31 
+Q 1250 153 1119 397 
+L 1119 -1331 
+L 544 -1331 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-c" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-47"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-4c" transform="translate(63.484375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-56" transform="translate(91.265625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-57" transform="translate(143.359375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-44" transform="translate(182.5625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-51" transform="translate(243.84375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-46" transform="translate(307.21875 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-48" transform="translate(362.203125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-3" transform="translate(423.734375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-49" transform="translate(455.515625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-55" transform="translate(490.71875 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-52" transform="translate(529.625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-50" transform="translate(590.8125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-3" transform="translate(688.21875 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-4a" transform="translate(720 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-44" transform="translate(783.484375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-57" transform="translate(844.765625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-48" transform="translate(883.96875 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-3" transform="translate(945.5 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-48" transform="translate(977.28125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-47" transform="translate(1038.8125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-4a" transform="translate(1102.296875 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-48" transform="translate(1165.78125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-3" transform="translate(1227.3125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-b" transform="translate(1259.09375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-77" transform="translate(1298.109375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-50" transform="translate(1361.734375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-c" transform="translate(1459.140625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="t4-23-plaka-en-matplotlib.axis_2">
+    <g id="t4-23-plaka-en-ytick_1">
+     <g id="t4-23-plaka-en-line2d_9">
+      <defs>
+       <path id="t4-23-plaka-en-m97b6c1dba2" d="M 0 0 
+L -3.5 0 
+" style="stroke: currentColor; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#t4-23-plaka-en-m97b6c1dba2" x="53.105937" y="234.279062" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_10">
+      <!-- 0 -->
+      <g transform="translate(38.470937 238.837656) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-ytick_2">
+     <g id="t4-23-plaka-en-line2d_10">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-m97b6c1dba2" x="53.105937" y="185.900278" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_11">
+      <!-- 200 -->
+      <g transform="translate(23.200937 190.458872) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-15"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-ytick_3">
+     <g id="t4-23-plaka-en-line2d_11">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-m97b6c1dba2" x="53.105937" y="137.521494" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_12">
+      <!-- 400 -->
+      <g transform="translate(23.200937 142.080087) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-17"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-ytick_4">
+     <g id="t4-23-plaka-en-line2d_12">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-m97b6c1dba2" x="53.105937" y="89.142709" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_13">
+      <!-- 600 -->
+      <g transform="translate(23.200937 93.701303) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-19"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-ytick_5">
+     <g id="t4-23-plaka-en-line2d_13">
+      <g>
+       <use xlink:href="#t4-23-plaka-en-m97b6c1dba2" x="53.105937" y="40.763925" style="stroke: currentColor; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="t4-23-plaka-en-text_14">
+      <!-- 800 -->
+      <g transform="translate(23.200937 45.322519) scale(0.12 -0.12)">
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-1b"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#t4-23-plaka-en-DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-text_15">
+     <!-- field (kV/cm) -->
+     <g transform="translate(16.318125 159.018594) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-en-DejaVuSans-13af" d="M 3431 3500 
+L 3431 0 
+L 2853 0 
+L 2853 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4316 967 4589 
+Q 1238 4863 1797 4863 
+L 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 3431 3500 
+z
+M 2853 4856 
+L 3431 4856 
+L 3431 4128 
+L 2853 4128 
+L 2853 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-4f" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-4e" d="M 581 4863 
+L 1159 4863 
+L 1159 1991 
+L 2875 3500 
+L 3609 3500 
+L 1753 1863 
+L 3688 0 
+L 2938 0 
+L 1159 1709 
+L 1159 0 
+L 581 0 
+L 581 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-39" d="M 1831 0 
+L 50 4666 
+L 709 4666 
+L 2188 738 
+L 3669 4666 
+L 4325 4666 
+L 2547 0 
+L 1831 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-12" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-13af"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-48" transform="translate(62.984375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-4f" transform="translate(124.515625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-47" transform="translate(152.296875 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-3" transform="translate(215.78125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-b" transform="translate(247.5625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-4e" transform="translate(286.578125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-39" transform="translate(344.484375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-12" transform="translate(412.890625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-46" transform="translate(446.578125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-50" transform="translate(501.5625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-c" transform="translate(598.96875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="t4-23-plaka-en-line2d_14">
+    <path d="M 53.105937 18.013289 
+L 350.652239 234.279062 
+L 519.145321 234.279062 
+L 519.145321 234.279062 
+" clip-path="url(#t4-23-plaka-en-p6ea52594b4)" style="fill: none; stroke: #888888; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-en-line2d_15">
+    <path d="M 53.105937 55.844379 
+L 57.848706 59.63009 
+L 62.591474 63.126109 
+L 67.334242 66.338234 
+L 72.07701 69.271795 
+L 76.819779 71.931656 
+L 81.312927 74.203057 
+L 85.806076 76.236156 
+L 90.299225 78.03398 
+L 94.792374 79.599203 
+L 99.285523 80.934158 
+L 103.778672 82.04083 
+L 108.271821 82.920868 
+L 112.764969 83.575582 
+L 117.258118 84.005945 
+L 121.751267 84.2126 
+L 126.244416 84.195853 
+L 130.737565 83.95568 
+L 135.230714 83.491723 
+L 139.723862 82.803291 
+L 144.217011 81.88936 
+L 148.71016 80.748569 
+L 152.95369 79.461324 
+L 365.879021 234.251658 
+L 367.127118 234.279062 
+L 519.145321 234.279062 
+L 519.145321 234.279062 
+" clip-path="url(#t4-23-plaka-en-p6ea52594b4)" style="fill: none; stroke: #8a5fbf; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-en-line2d_16">
+    <path d="M 53.105937 108.77334 
+L 58.847183 113.386055 
+L 64.588429 117.704904 
+L 70.329675 121.740387 
+L 76.07092 125.502311 
+L 81.812166 128.999823 
+L 87.553412 132.241423 
+L 93.294658 135.234991 
+L 99.035903 137.987804 
+L 105.026769 140.610851 
+L 111.017634 142.985977 
+L 117.008499 145.119468 
+L 122.999364 147.016971 
+L 128.990229 148.683509 
+L 134.981094 150.123492 
+L 140.971959 151.340732 
+L 146.962824 152.33845 
+L 152.95369 153.119287 
+L 159.194174 153.704258 
+L 165.434659 154.057815 
+L 171.675143 154.180976 
+L 177.915628 154.074094 
+L 184.156112 153.736861 
+L 190.396597 153.16831 
+L 196.387462 152.403366 
+L 202.378327 151.421714 
+L 208.369192 150.220754 
+L 214.360057 148.797309 
+L 220.350922 147.14761 
+L 226.341787 145.267291 
+L 232.332653 143.151376 
+L 238.323518 140.794263 
+L 244.314383 138.189715 
+L 250.055629 135.455131 
+L 255.796874 132.480327 
+L 261.53812 129.258072 
+L 267.279366 125.780533 
+L 273.020612 122.039257 
+L 278.761857 118.02515 
+L 284.503103 113.728455 
+L 286.250439 112.363101 
+L 453.994662 234.279062 
+L 519.145321 234.279062 
+L 519.145321 234.279062 
+" clip-path="url(#t4-23-plaka-en-p6ea52594b4)" style="fill: none; stroke: #2f62ff; stroke-width: 2.3; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-en-patch_3">
+    <path d="M 53.105937 234.279062 
+L 53.105937 7.2 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-en-patch_4">
+    <path d="M 53.105937 234.279062 
+L 518.945625 234.279062 
+" style="fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="t4-23-plaka-en-legend_1">
+    <g id="t4-23-plaka-en-text_16">
+     <!-- plate extension -->
+     <g transform="translate(415.43625 27.118125) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-en-DejaVuSans-53" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="t4-23-plaka-en-DejaVuSans-5b" d="M 3513 3500 
+L 2247 1797 
+L 3578 0 
+L 2900 0 
+L 1881 1375 
+L 863 0 
+L 184 0 
+L 1544 1831 
+L 300 3500 
+L 978 3500 
+L 1906 2253 
+L 2834 3500 
+L 3513 3500 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-53"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-4f" transform="translate(63.484375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-44" transform="translate(91.265625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-57" transform="translate(152.546875 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-48" transform="translate(191.75 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-3" transform="translate(253.28125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-48" transform="translate(285.0625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-5b" transform="translate(344.84375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-57" transform="translate(404.03125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-48" transform="translate(443.234375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-51" transform="translate(504.765625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-56" transform="translate(568.140625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-4c" transform="translate(620.234375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-52" transform="translate(648.015625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-51" transform="translate(709.203125 0)"/>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-line2d_17">
+     <path d="M 420.413437 40.919062 
+L 432.413437 40.919062 
+L 444.413437 40.919062 
+" style="fill: none; stroke: #888888; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="t4-23-plaka-en-text_17">
+     <!-- no plate -->
+     <g transform="translate(454.013438 45.119062) scale(0.12 -0.12)">
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-51"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-52" transform="translate(63.375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-3" transform="translate(124.5625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-53" transform="translate(156.34375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-4f" transform="translate(219.828125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-44" transform="translate(247.609375 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-57" transform="translate(308.890625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-48" transform="translate(348.09375 0)"/>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-line2d_18">
+     <path d="M 420.413437 58.92 
+L 432.413437 58.92 
+L 444.413437 58.92 
+" style="fill: none; stroke: #8a5fbf; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="t4-23-plaka-en-text_18">
+     <!-- 0.3 µm -->
+     <g transform="translate(454.013438 63.12) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-en-DejaVuSans-16" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-13"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-16" transform="translate(95.40625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-3" transform="translate(159.03125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-77" transform="translate(190.8125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-50" transform="translate(254.4375 0)"/>
+     </g>
+    </g>
+    <g id="t4-23-plaka-en-line2d_19">
+     <path d="M 420.413437 76.920937 
+L 432.413437 76.920937 
+L 444.413437 76.920937 
+" style="fill: none; stroke: #2f62ff; stroke-width: 2.3; stroke-linecap: square"/>
+    </g>
+    <g id="t4-23-plaka-en-text_19">
+     <!-- 0.7 µm -->
+     <g transform="translate(454.013438 81.120937) scale(0.12 -0.12)">
+      <defs>
+       <path id="t4-23-plaka-en-DejaVuSans-1a" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-13"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-11" transform="translate(63.625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-1a" transform="translate(95.40625 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-3" transform="translate(159.03125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-77" transform="translate(190.8125 0)"/>
+      <use xlink:href="#t4-23-plaka-en-DejaVuSans-50" transform="translate(254.4375 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="t4-23-plaka-en-p6ea52594b4">
+   <rect x="53.105937" y="7.2" width="465.839687" height="227.079062"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Figure 2. Field from the gate edge to the drain (our own calculation, simple one-dimensional model).</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Peak field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>894 kV/cm</td>
+</tr>
+<tr>
+<td>0.2 µm</td>
+<td>813</td>
+</tr>
+<tr>
+<td>0.5 µm</td>
+<td>605</td>
+</tr>
+<tr>
+<td>0.7 µm</td>
+<td>519</td>
+</tr>
+<tr>
+<td>1 µm</td>
+<td>473</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The first 0.7 µm lowers the field by 42 %, the next 0.3 µm by only 9 %. Once the second peak equals the one at the gate, the gain of lengthening fades. <strong>The right length is where the two peaks are equal.</strong></p>
+<p><strong>The price.</strong> If the plate is connected to the gate with 100 nm of silicon nitride below, every 0.1 µm of extension adds about 66 fF/mm. At 0.7 µm this makes 460 fF/mm, several times a typical \(C_{gd}\). That is why the source-connected plate is preferred. At millimetre waves plates are often left out altogether.</p>
+</blockquote>
+<h2 id="en-summary">Summary</h2>
+<ul>
+<li>Each layer has one job: the cap for contact, the barrier for leakage, the buffer for isolation.</li>
+<li>The stop layer makes the threshold repeatable.</li>
+<li>A back barrier keeps electrons from escaping into the buffer with short gates.</li>
+<li>A field plate shares the peak field.</li>
+<li>A source-connected plate harms gain less.</li>
+</ul>
+<h2 id="en-test-yourself">Test yourself</h2>
+<ol>
+<li>Why is the gate not placed on the n⁺ cap?
+   <em>Answer:</em> No barrier forms and the gate leaks.</li>
+<li>What is the benefit of the etch stop?
+   <em>Answer:</em> It keeps barrier thickness and threshold the same over the whole wafer.</li>
+<li>In which devices is buffer leakage seen most?
+   <em>Answer:</em> In those with a very short gate.</li>
+<li>Why does a gate-connected plate lower the gain?
+   <em>Answer:</em> It raises \(C_{gd}\), that is, the feedback.</li>
+<li>What happens if the plate is made very long?
+   <em>Answer:</em> The field stops improving while the capacitance keeps growing.</li>
+</ol></div>
+<p class="meta credit"><span class="tr">Bu notlar Prof. Digbijoy Nath'ın (Indian Institute of Science, Bengaluru) NPTEL kapsamında YouTube'da yayımlanan derslerini izleyerek kendi anlatımımla çıkardığım çalışma notlarıdır; transkript ya da slayt kopyası değildir. Konu anlatımının ve ders materyalinin hakları sahibine aittir. Ayrıntı ve kesin ifadeler için videoyu esas alın.</span><span class="en">These are my own study notes written while watching Prof. Digbijoy Nath's (Indian Institute of Science, Bengaluru) NPTEL lectures on YouTube; they are not a transcript or a copy of the slides. All rights to the lectures belong to their owner. For exact statements refer to the video.</span></p>
+<div class="post-nav"><a href="t4-22.html">← <span class="tr">HEMT&#x27;in Bant Çizgesi ve Yük Denetimi</span><span class="en">The Band Diagram of the HEMT and Charge Control</span></a><a href="index.html"><span class="tr">Ders listesi</span><span class="en">Lecture list</span></a></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="big"><a href="mailto:dorukyldn@gmail.com"><span class="tr">Birlikte bir şey yapalım →</span><span class="en">Let's build something →</span></a></p>
+      <div class="links"><a href="mailto:dorukyldn@gmail.com">dorukyldn@gmail.com</a><a href="https://www.linkedin.com/in/doruk-y%C4%B1ld%C3%B6n/">LinkedIn</a><a href="https://github.com/dorukyldn">GitHub</a><a href="https://dorukyldn.github.io/quantum/"><span class="tr">Kuantum Tezgahı</span><span class="en">Quantum Bench</span></a></div>
+      <div class="copy">© 2026 Sabahattin Doruk Yıldön · <a href="../../feed.xml">RSS</a></div>
+    </div>
+  </div>
+</footer>
+<script>{
+const H=document.documentElement;
+function set(l){H.setAttribute('data-lang',l);H.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.title=H.getAttribute('data-title-'+l)||document.title;
+for(const x of document.querySelectorAll('.lang button'))x.setAttribute('aria-pressed',x.dataset.l===l);document.dispatchEvent(new Event('langchange'))}
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',()=>set(x.dataset.l));
+set(H.getAttribute('data-lang'));
+const tb=document.getElementById('theme');const mq=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return H.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+function mark(){const d=cur()==='dark';tb.setAttribute('aria-pressed',d);tb.title=H.lang==='en'?(d?'Switch to light theme':'Switch to dark theme'):(d?'Açık temaya geç':'Koyu temaya geç');tb.setAttribute('aria-label',tb.title)}
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';H.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}mark()});
+for(const x of document.querySelectorAll('.lang button'))x.addEventListener('click',mark);
+mq.addEventListener('change',mark);mark();
+}</script>
+</body>
+</html>
