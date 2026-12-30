@@ -83,7 +83,7 @@ def page(path, title, desc, body, current="", extra_head="", og="assets/og/site.
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <meta name="theme-color" content="#1240e0">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261220a">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261230a">
 {extra_head}</head>
 <body>
 <header class="site-header">
@@ -820,6 +820,10 @@ TOOLS = [
      ("PA Tezgâhı", "PA Bench"),
      ("Güç kuvvetlendiricisi serisinin 22 dersine bağlı on altı modül: iletim açısı, F, E ve J sınıfları, yük çekme, transistör seçimi, geniş bant uyum, Doherty, LMBA, outphasing, zarf izleme, ön bozma, dağıtılmış PA, nötrleme, kazanç zinciri ve dizi.",
       "Sixteen modules tied to all 22 lectures of the power amplifier series: conduction angle, classes F, E and J, load pull, device choice, broadband matching, Doherty, LMBA, outphasing, envelope tracking, predistortion, distributed amplifiers, neutralization, gain chains and arrays.")),
+    ("araclar/pa-yapilari/", t("Benzetimli portal", "Portal with simulation"),
+     ("PA Yapıları Portalı", "PA Architecture Portal"),
+     ("Elli dört güç kuvvetlendirici yapısı: Doherty, LMBA, outphasing, zarf izleme, dalga şekli sınıfları, birleştirme ve doğrusallaştırma. Her birinde canlı blok diyagramı, sayfada çalışan benzetim, karşılaştırma ve yayın sonuçları.",
+      "Fifty-four power amplifier architectures: Doherty, LMBA, outphasing, envelope tracking, waveform classes, combining and linearization. Each has a live block diagram, a simulation running in the page, comparison and published results.")),
     ("araclar/pll/", t("Ders eşlikçisi", "Lecture companion"),
      ("PLL Tezgâhı", "PLL Bench"),
      ("65 PLL ders notuna bağlı 22 etkileşimli modül: titreme, kilitlenme ve çekme, faz algılayıcılar, yük pompalı döngü tasarımı, örnekleme sınırı, ölü bölge, referans çıkıntısı, gürültü bütçesi, halka osilatör, besleme düzenleyicisi, TDC, sayısal ve karma PLL, delta-sigma DAC.",
@@ -888,6 +892,9 @@ page("araclar/mikrodalga/index.html", ("Mikrodalga Tezgâhı · Doruk Yıldön",
 import pa_tezgah as PT  # noqa: E402
 page("araclar/pa/index.html", ("PA Tezgâhı · Doruk Yıldön", "PA Bench · Doruk Yıldön"),
      "Güç kuvvetlendiricisi derslerine bağlı etkileşimli modüller: A, AB, B, C, E, F ve J sınıfları, yük çekme, transistör seçimi, geniş bant uyum, Doherty, LMBA, outphasing, zarf izleme, ön bozma, dağıtılmış PA, nötrleme, kazanç zinciri, dizi ve EIRP.", PT.tezgah(t, b), "araclar")
+import pa_yapilari as PY  # noqa: E402
+page("araclar/pa-yapilari/index.html", ("PA Yapıları Portalı · Doruk Yıldön", "PA Architecture Portal · Doruk Yıldön"),
+     "Elli dört güç kuvvetlendirici yapısı canlı blok diyagramı ve devre benzetimiyle: Doherty, LMBA, outphasing, zarf izleme, E ve F sınıfları, dağıtılmış ve birleştirmeli PA, doğrusallaştırma, karşılaştırma ve yayın sonuçları.", PY.tezgah(t, b), "araclar")
 import pll_tezgah as PL  # noqa: E402
 page("araclar/pll/index.html", ("PLL Tezgâhı · Doruk Yıldön", "PLL Bench · Doruk Yıldön"),
      "PLL derslerine bağlı etkileşimli modüller: titreme, kilitlenme, frekans yakalama, faz algılayıcılar, yük pompalı döngü tasarımı, ölü bölge, referans çıkıntısı, gürültü bütçesi, halka osilatör, TDC, sayısal ve karma PLL, delta-sigma DAC.", PL.tezgah(t, b), "araclar")
@@ -903,6 +910,9 @@ page("araclar/kuantum/index.html", ("Kuantum Devre Tezgâhı · Doruk Yıldön",
 import transistor_tezgah as TT  # noqa: E402
 page("araclar/transistor/index.html", ("Transistör Tezgâhı · Doruk Yıldön", "Transistor Bench · Doruk Yıldön"),
      "Mikrodalga transistörleri derslerine bağlı etkileşimli modüller: Johnson sınırı, kuantum kuyusu, GaN elektron gazı, mikrodalga diyotları, MESFET, HEMT, akım çökmesi, alan plakası, LDMOS, HBT, Smith abağı, çip üstü bobin, ped ayıklama ve kalibrasyon.", TT.tezgah(t, b), "araclar")
+_css = (ROOT / "assets/site.css").read_text()
+if "/* pa yapıları portalı */" not in _css:
+    (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n\n" + PY.CSS)
 _css = (ROOT / "assets/site.css").read_text()
 if "/* mikrodalga tezgahı */" not in _css:
     (ROOT / "assets/site.css").write_text(_css.rstrip() + "\n" + MT.CSS)
